@@ -1,0 +1,19 @@
+<place>
+<id><?=$place["id"]?></id>
+<title><?=$place["title"]?></title> 
+<type><?=$place["PLACE_TYPE"]?></type>
+<kitchen><?=$place["PLACE_KITCHENS"]?></kitchen>
+<delivery><?=$place["PLACE_DELIVERY"]?></delivery>
+<bron><?=$place["PLACE_RESERVATION"]?></bron>
+<selfDeliv><?=$place["PLACE_TAKEAWAY"]?></selfDeliv>
+<adress><?=$place["PLACE_ADRESS"]?></adress>
+<minimum><? if ($place["PLACE_MIN_ORDER"]!='') echo ($place["PLACE_MIN_ORDER"]*100); else echo "0";?></minimum>
+<openTime>0<?=$place["openTime"]?></openTime>
+<closeTime>0<?=$place["closeTime"]?></closeTime>
+<workTime><?=$place["PLACE_WORK_TIME_TEXT"]?></workTime>
+<types><?=$place["PLACE_EAT_TYPES"]?></types>
+<koord1><?=$place["PLACE_ON_MAP"][1]?></koord1>
+<koord2><?=$place["PLACE_ON_MAP"][0]?></koord2>
+<enabled>1</enabled>
+<deliv_amount>0<?=$place["PLACE_DELIVERY_PRICE"]?></deliv_amount>
+</place>

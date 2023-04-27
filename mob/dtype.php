@@ -1,0 +1,94 @@
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
+$ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(4, $_REQUEST["type"]);
+$seo = $ipropValues->getValues();
+if ($seo["SECTION_META_TITLE"]) {
+	$title = $seo["SECTION_META_TITLE"]." ".cityName(currentCity());
+} else {
+	$title = $ar_res["NAME"]." ".cityName(currentCity());
+}
+setPageTitle($title);
+
+$APPLICATION->SetPageProperty("nav_title", getDtypeName($_REQUEST["type"]));
+$APPLICATION->SetPageProperty("data_page", "dtype");
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php");?>
+
+<div id="type-places" data-type="<?=$_REQUEST["type"]?>">
+<?$APPLICATION->IncludeComponent(
+	"bitrix:news.list", 
+	"places_on_main", 
+	array(
+		"IBLOCK_TYPE" => "catalog",
+		"IBLOCK_ID" => "5",
+		"NEWS_COUNT" => "100",
+		"SORT_BY1" => "RAND",
+		"SORT_ORDER1" => "DESC",
+		"SORT_BY2" => "SORT",
+		"SORT_ORDER2" => "ASC",
+		"FILTER_NAME" => "",
+		"FIELD_CODE" => array(
+			0 => "CODE",
+			1 => "NAME",
+			2 => "PREVIEW_PICTURE",
+			3 => "DETAIL_PICTURE",
+			4 => "",
+		),
+		"PROPERTY_CODE" => array(
+			0 => "PLACE_TYPE",
+			1 => "PLACE_ADRESS",
+			2 => "PLACE_DELIVERY_PRICE",
+			3 => "PLACE_WORK_TIME_TEXT",
+			4 => "PLACE_COMINGSOON",
+			5 => "PLACE_DELIVERY",
+			6 => "PLACE_TAKEAWAY",
+			7 => "PLACE_KITCHENS",
+			8 => "PLACE_FREE_DELIVERY_FROM",
+			9 => "PLACE_ACQUIRING",
+		),
+		"CHECK_DATES" => "Y",
+		"DETAIL_URL" => "",
+		"AJAX_MODE" => "N",
+		"AJAX_OPTION_JUMP" => "N",
+		"AJAX_OPTION_STYLE" => "Y",
+		"AJAX_OPTION_HISTORY" => "N",
+		"CACHE_TYPE" => "N",
+		"CACHE_TIME" => "1800",
+		"CACHE_FILTER" => "N",
+		"CACHE_GROUPS" => "Y",
+		"PREVIEW_TRUNCATE_LEN" => "",
+		"ACTIVE_DATE_FORMAT" => "d.m.Y",
+		"SET_TITLE" => "N",
+		"SET_BROWSER_TITLE" => "N",
+		"SET_META_KEYWORDS" => "N",
+		"SET_META_DESCRIPTION" => "N",
+		"SET_STATUS_404" => "N",
+		"INCLUDE_IBLOCK_INTO_CHAIN" => "N",
+		"ADD_SECTIONS_CHAIN" => "N",
+		"HIDE_LINK_WHEN_NO_DETAIL" => "N",
+		"PARENT_SECTION" => currentCity(),
+		"PARENT_SECTION_CODE" => "",
+		"INCLUDE_SUBSECTIONS" => "N",
+		"DISPLAY_DATE" => "N",
+		"DISPLAY_NAME" => "Y",
+		"DISPLAY_PICTURE" => "Y",
+		"DISPLAY_PREVIEW_TEXT" => "N",
+		"PAGER_TEMPLATE" => ".default",
+		"DISPLAY_TOP_PAGER" => "N",
+		"DISPLAY_BOTTOM_PAGER" => "N",
+		"PAGER_TITLE" => "Новости",
+		"PAGER_SHOW_ALWAYS" => "N",
+		"PAGER_DESC_NUMBERING" => "N",
+		"PAGER_DESC_NUMBERING_CACHE_TIME" => "36000",
+		"PAGER_SHOW_ALL" => "N",
+		"AJAX_OPTION_ADDITIONAL" => "",
+		"COMPONENT_TEMPLATE" => "places_on_main",
+		"SET_LAST_MODIFIED" => "N",
+		"PAGER_BASE_LINK_ENABLE" => "N",
+		"SHOW_404" => "N",
+		"MESSAGE_404" => ""
+	),
+	false
+);?>
+</div>
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

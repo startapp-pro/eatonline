@@ -1,0 +1,22 @@
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+setPageTitle("Îøèáêà");
+$APPLICATION->SetPageProperty("nav_title", "Îøèáêà");
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php");?>
+<div data-page="error" class="page no-navbar">
+	<!-- Begin: Page Content -->
+  <div class="page-content">
+		<div class="error-container">
+			<div class="error-media">
+				<img src="assets/custom/img/emoji-sad.svg" alt="Error 404" />
+			</div>
+			<div class="error-code">404</div>
+			<div class="error-message">Sorry, but this page doesn't exist.</div>
+			<div class="error-actions">
+				Maybe you would like to go back to our <a href="home.html" class="error-action">homepage</a> or <a href="contact-us.html" class="error-action">contact us</a>?
+			</div>
+		</div>
+
+	</div>
+	<!-- End: Page Content -->
+</div>
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

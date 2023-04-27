@@ -1,0 +1,18 @@
+<svg width="14px" height="18px" viewBox="0 0 14 18" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Dishes-1920" transform="translate(-1090.000000, -1115.000000)" fill-rule="nonzero" fill="#FFFFFF">
+            <g id="Place-1" transform="translate(74.000000, 653.000000)">
+                <g id="order-button" transform="translate(998.000000, 455.000000)">
+                    <g id="menu" transform="translate(18.052632, 7.000000)">
+                        <g id="Layer_1">
+                            <path d="M1.85250276,0 L10.3421053,3.12236719 C10.5267298,3.19014844 10.6276224,3.33123047 10.6276224,3.48774609 L10.6276224,13.7776641 C10.6986566,13.7626172 10.7593854,13.7546367 10.8201601,13.7546367 C10.8667648,13.7546367 10.923629,13.7593477 10.9707398,13.7692266 L13.1136364,14.2158867 L13.1136364,0 L1.85250276,0 Z" id="Shape"></path>
+                            <polygon id="Shape" points="0.0442123666 0.237128906 0.0442123666 11.4906094 9.56215495 14.9971992 9.56215495 3.74378906"></polygon>
+                            <polygon id="Shape" points="0.0442123666 12.3939492 0.0442123666 14.4934102 9.56215495 18 9.56215495 15.9005039"></polygon>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

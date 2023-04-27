@@ -1,0 +1,18 @@
+svg {
+
+}
+
+.choise_table,
+.choise_table rect,
+.choise_table path
+{
+-webkit-transition: fill 0.1s ease-out;
+transition: fill 0.1s ease-out;
+}
+
+.choise_table.select,
+.choise_table.select rect,
+.choise_table.select path
+{
+fill: #DA3232!important;
+}
