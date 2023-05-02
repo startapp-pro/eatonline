@@ -1,0 +1,68 @@
+<?php
+
+/**
+ * Класс для работы с CRM
+ *
+ * Class CUtilCRM
+ */
+class CUtilCRM
+{
+    /**
+     * Код компонента, вызываемого по умолчанию в CRM
+     */
+     const DEFAULT_COMPONENT = 'orders';
+
+    /**
+     * Список копонентов CRM
+     * @var array
+     */
+    private static $components = array(
+        'addrest' => 'restraunt.add',
+        'orders' => 'orders.list',
+        'restaurant' => 'restaurant',
+    );
+
+    /**
+     * Возвращает шаблон компонента
+     * @todo Проверить
+     * @param $componentCode
+     * @return string
+     */
+    public static function getTemplate($componentCode) {
+
+        if ($componentCode == 'orders') {
+            # Нам нужно по-разному выводить заказы - в зависимости от прав, и устройства
+            # Полноценный адаптив пока не завезли, соответственно пока обходимся так
+            $template = CEnvironment::isMobilePlatformDetected() ? 'mobile' : 'desktop';
+        } else {
+            $template = '.default';
+        }
+
+        return $template;
+    }
+    /**
+     * Проверяет наличие компонента в списке $components
+     *
+     * @param $componentCode
+     * @return bool
+     */
+    public static function isComponentValid($componentCode) {
+        return self::$components[$componentCode] !== NULL ? true : false;
+    }
+
+    /**
+     * Возвращает список компонентов CRM
+     * @return array
+     */
+    public static function getComponentsList() {
+        return self::$components;
+    }
+
+    /**
+     * Возвращает код компонента, вызываемого по умолчанию
+     * @return string
+     */
+    public static function getDefaultComponent() {
+        return self::DEFAULT_COMPONENT;
+    }
+}
