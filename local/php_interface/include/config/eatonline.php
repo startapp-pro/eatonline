@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * Инициализатор конфигурации
+ */
+CEnvironment::setConfiguration(
+	[
+	    // General
+        'siteLink'                      => 'https://eatonline.ru/',
+
+        // Debug Variables
+        'UserDebug'                     => 1,
+        'testRestaurant'                => 84840,
+
+        // IBlocks
+        'dishesIBlockID'                => 4, // Блюда, товары
+        'restaurantIBlockID'            => 5, // Заведения
+        'cuisineIBlockID'               => 8, // Кухни
+        'tablesIBlockID'                => 10, // Столики
+        'markersIBlockID'               => 11, // Маркеры
+        'blacklistIBlockID'             => 12, // Черный список клиентов
+        'pushClientsIBlockID'           => 13, // PUSH - клиенты
+
+        // OrdersStatuses
+        'accepted'                => 59, // Принят
+        'waiting'                 => 60, // Ожидает выполнения
+        'processing'              => 61, // Выполняется
+        'ready'                   => 62, // Готов
+        'canceled'                => 63, // Отменен
+        'issued'                  => 64, // Выдан
+        'dontIssued'              => 65, // Не выдан
+        'delivered'               => 150, // Не выдан
+
+        // CRM
+        'desktopAdminTabs' => [
+            0 => ['accepted'],
+            1 => ['waiting', 'processing'],
+            2 => ['ready'],
+            3 => ['delivered']
+        ],
+
+        'desktopTabNames' => [
+            'Принятые заказы',
+            'Заказы в приготовлении',
+            'Готовые заказы',
+            'Доставляемые заказы',
+        ],
+
+        'mobileTabNames' => [
+            'Принятые',
+            'Готовятся',
+            'Готовы',
+            'Доставляются'
+        ],
+    ]
+);
+
+include_once 'eatonline_override.php';
