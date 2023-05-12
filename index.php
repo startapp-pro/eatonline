@@ -13,12 +13,44 @@ if ($mobile) {
 	$APPLICATION->SetPageProperty("main_page", true);
 	$APPLICATION->SetPageProperty("data_page", "home");
 }
-require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php");?>
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php");
+
+$APPLICATION->IncludeComponent(
+    "bitrix:catalog.section.list",
+    "dtypes_on_main",
+    array(
+        "IBLOCK_TYPE" => "catalog",
+        "IBLOCK_ID" => "4",
+        "SECTION_ID" => "",
+        "SECTION_CODE" => "",
+        "COUNT_ELEMENTS" => "N",
+        "TOP_DEPTH" => "1",
+        "SECTION_FIELDS" => array(
+            0 => "",
+            1 => "",
+        ),
+        "SECTION_USER_FIELDS" => array(
+            0 => "UF_DTYPE_COL_ICON",
+            1 => "UF_DTYPE_CATEGORY",
+            2 => "",
+        ),
+        "VIEW_MODE" => "TILE",
+        "SHOW_PARENT_NAME" => "N",
+        "SECTION_URL" => "",
+        "CACHE_TYPE" => "Y",
+        "CACHE_TIME" => "36000000",
+        "CACHE_GROUPS" => "Y",
+        "ADD_SECTIONS_CHAIN" => "N",
+        "HIDE_SECTION_NAME" => "N",
+        "COMPONENT_TEMPLATE" => "dtypes_on_main"
+    ),
+    false
+);?>
 
 <?if ($mobile) {?>
 	<?$APPLICATION->IncludeComponent(
 		"bitrix:news.list", 
-		"places_on_main", 
+		"places_on_main",
 		array(
 			"IBLOCK_TYPE" => "catalog",
 			"IBLOCK_ID" => "5",
@@ -100,7 +132,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 <?} else {?>
 	<?$APPLICATION->IncludeComponent(
 		"bitrix:news.list", 
-		"places_on_main", 
+		"placesMain",
 		array(
 			"ACTIVE_DATE_FORMAT" => "",
 			"ADD_SECTIONS_CHAIN" => "N",
@@ -119,12 +151,14 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 			"DISPLAY_DATE" => "N",
 			"DISPLAY_NAME" => "N",
 			"DISPLAY_PICTURE" => "N",
-			"DISPLAY_PREVIEW_TEXT" => "N",
+			"DISPLAY_PREVIEW_TEXT" => "Y",
 			"DISPLAY_TOP_PAGER" => "N",
 			"FIELD_CODE" => array(
 				0 => "CODE",
 				1 => "NAME",
-				2 => "",
+                2 => "PREVIEW_PICTURE",
+                3 => "DETAIL_PICTURE",
+				4 => "",
 			),
 			"FILTER_NAME" => "",
 			"HIDE_LINK_WHEN_NO_DETAIL" => "N",
@@ -179,42 +213,8 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 		),
 		false
 	);?>
-	<?$APPLICATION->IncludeComponent(
-		"bitrix:catalog.section.list", 
-		"dtypes_on_main", 
-		array(
-			"IBLOCK_TYPE" => "catalog",
-			"IBLOCK_ID" => "4",
-			"SECTION_ID" => "",
-			"SECTION_CODE" => "",
-			"COUNT_ELEMENTS" => "N",
-			"TOP_DEPTH" => "1",
-			"SECTION_FIELDS" => array(
-				0 => "",
-				1 => "",
-			),
-			"SECTION_USER_FIELDS" => array(
-				0 => "UF_DTYPE_COL_ICON",
-				1 => "UF_DTYPE_CATEGORY",
-				2 => "",
-			),
-			"VIEW_MODE" => "TILE",
-			"SHOW_PARENT_NAME" => "N",
-			"SECTION_URL" => "",
-			"CACHE_TYPE" => "Y",
-			"CACHE_TIME" => "36000000",
-			"CACHE_GROUPS" => "Y",
-			"ADD_SECTIONS_CHAIN" => "N",
-			"HIDE_SECTION_NAME" => "N",
-			"COMPONENT_TEMPLATE" => "dtypes_on_main"
-		),
-		false
-	);?>
 	<div class="col-lg-12 main-about">
 		<?$APPLICATION->IncludeComponent("bitrix:main.include", "", array("AREA_FILE_SHOW" => "file", "PATH" => SITE_DIR."include/about_main.php"), false);?>
-		<div class="main-about-image">
-			<?drawSVG("scooter.svg")?>
-		</div>
 	</div>
 <?}?>
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>
