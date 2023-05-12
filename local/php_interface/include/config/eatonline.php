@@ -20,6 +20,7 @@ CEnvironment::setConfiguration(
         'markersIBlockID'               => 11, // Маркеры
         'blacklistIBlockID'             => 12, // Черный список клиентов
         'pushClientsIBlockID'           => 13, // PUSH - клиенты
+        'reviewsIBlockID'               => 15, // Отзывы
 
         // OrdersStatuses
         'accepted'                => 59, // Принят
@@ -30,6 +31,22 @@ CEnvironment::setConfiguration(
         'issued'                  => 64, // Выдан
         'dontIssued'              => 65, // Не выдан
         'delivered'               => 150, // Не выдан
+
+        // Trimmed names of dishes categories
+        'trimmedDishesCatNames' => [
+            'Первые блюда' => 'Первые',
+            'Вторые блюда' => 'Вторые',
+            'Фаст-фуд' => 'Фаст-фуд',
+            'Японская кухня' => 'Японская',
+            'Пицца' => 'Пицца',
+            'Шашлык, гриль' => 'Шашлык',
+            'Салаты' => 'Салаты',
+            'Выпечка' => 'Выпечка',
+            'Десерты' => 'Десерты',
+            'Напитки' => 'Напитки',
+            'Питьевая вода' => 'Вода',
+            'Вок блюда' => 'Вок',
+        ],
 
         // CRM
         'desktopAdminTabs' => [
