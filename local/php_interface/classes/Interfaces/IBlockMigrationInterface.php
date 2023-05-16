@@ -12,8 +12,9 @@ interface IBlockMigrationInterface
 {
     /**
      * IBlockMigrationInterface constructor.
+     * @param $IBlockID
      */
-    public function __construct();
+    public function __construct($IBlockID);
 
     /**
      * Применение миграции
