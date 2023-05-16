@@ -119,7 +119,7 @@ class CEnvironment
 	    print_r('<pre>');
             var_dump($var);
         print_r('</pre>');
-	    if (!$exit) die();
+	    if ($exit) die();
 	    return false;
     }
 }
