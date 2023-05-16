@@ -317,6 +317,14 @@ class mail_new {
             }
         }
 
+        // @todo во избежание дублирования кода обновление баланса пока помещено сюда
+        $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+        $arFields = [
+            'UF_PLACE_ID' => $place['ID'],
+            'UF_PLACE_BALANCE' => -$summaryPrice
+        ];
+        $placeBalance->updatePlaceBalance($arFields);
+
         sendEmail('operator@eatonline.ru', 'EATonline', $orderText);
         sendEmail('eatonline.anapa@yandex.ru', 'EATonline', $orderText);
 
