@@ -21,6 +21,9 @@ CEnvironment::setConfiguration(
         'blacklistIBlockID'             => 12, // Черный список клиентов
         'pushClientsIBlockID'           => 13, // PUSH - клиенты
 
+        // HLBlocks
+        'balanceHLBlockID'              => 1,
+
         // OrdersStatuses
         'accepted'                => 59, // Принят
         'waiting'                 => 60, // Ожидает выполнения
