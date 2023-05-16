@@ -2,6 +2,11 @@
 
 use Bitrix\Main\SystemException;
 
+/**
+ * Класс для работы с балансом заведений
+ * @todo Добавить статические методы для возмоности работы с одной записью
+ * Class CPlaceBalance
+ */
 class CPlaceBalance extends CHLBlockRepository
 {
 
