@@ -97,9 +97,25 @@ class CPayment
             "TerminalKey" => self::$TinkoffTerminal,
             "Amount" => $amount,
             "OrderId" => $data['orderID'],
-            "SuccessURL" => CEnvironment::getParam('siteLink') . 'ajax/balanceReplenishment.php',
+            "SuccessURL" => $this->_formatBackURL(),
             "PayType" => empty($data['payType']) ? 0 : $data['payType']
         ];
+    }
+
+    /**
+     * Формирует URL для возврата с платежного сервиса
+     * @return string
+     */
+    private function _formatBackURL()
+    {
+        return sprintf('%s%s%s%s%s%s&backURL=true',
+            CEnvironment::getParam('siteLink'),
+            'ajax/balanceReplenishment.php',
+            '?placeID=',
+            $this->paymentData['OrderId'],
+            '&amount=',
+            $this->paymentData['Amount']
+        );
     }
 
     /**

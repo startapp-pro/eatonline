@@ -103,12 +103,16 @@ myApp.onPageInit('orders', function(page) {
 		$('.js-balance-replenishment').on('click', function(e) {
 			$.post("../ajax/balanceReplenishment.php", {
 					placeID: $(this).data("place"),
+					amount: $('.js-amount').val(),
 					cratePayment: true,
 					dataType: 'json'
 				}, function(request) {
-					let paymentData = JSON.parse(request);
-					if (paymentData.paymentStatus == true) {
-						window.location.href = paymentData.paymentURL;
+					let data = JSON.parse(request);
+					if (data.paymentStatus == true) {
+						window.location.href = data.paymentURL;
+					}
+					if (data.wrongAmount) {
+						alert('you did not specify the amount correctly!');
 					}
 				}
 			);
