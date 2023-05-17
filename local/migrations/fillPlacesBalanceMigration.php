@@ -69,12 +69,7 @@ class fillPlacesBalanceMigration extends CIBlockMigration
             }
             $placesIDs[$placeID] = $allOrders[$placeID]['BALANCE'];
 
-            $arFields = [
-                "UF_PLACE_ID" => $placeID,
-                "UF_PLACE_BALANCE" => -$allOrders[$placeID]['BALANCE']
-            ];
-
-            if (!$placeBalance->updatePlaceBalance($arFields)) {
+            if (!$placeBalance->updatePlaceBalance($placeID, -$allOrders[$placeID]['BALANCE'])) {
                 CEnvironment::dump($placeBalance, false);
             }
         }
