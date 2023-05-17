@@ -10,7 +10,7 @@ CEnvironment::setConfiguration(
 
         // Debug Variables
         'UserDebug'                     => 1,
-        'testRestaurant'                => 84840,
+        'testPlace'                     => 348,
 
         // IBlocks
         'dishesIBlockID'                => 4, // Блюда, товары
