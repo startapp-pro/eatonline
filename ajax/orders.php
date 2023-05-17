@@ -2,6 +2,7 @@
 include_once("templates/mobile_orders_client.php");
 include_once("templates/mobile_orders_operator.php");
 include_once("templates/mobile_orders_place.php");
+include_once("templates/mobile_balance_alert.php");
 
 CModule::IncludeModule('sale');
 $arFilter = Array();
@@ -38,7 +39,7 @@ while ($ar_sales = $db_sales->Fetch()) {
 	$order["NUMBER"] = $ar_sales["ACCOUNT_NUMBER"];
 	$order["DATE"] = $ar_sales["DATE_INSERT"];
 	$order["USER_ID"] = $ar_sales["USER_ID"];
-	
+
 	switch ($ar_sales["STATUS_ID"]) {
 		case "N":
 			$order["STATUS"] = "processed";
@@ -118,8 +119,12 @@ while ($ar_sales = $db_sales->Fetch()) {
 		$order["DISHES"][] = $dish;
 	}
 	
-	$placeRes = CIBlockElement::GetList(Array(), Array('IBLOCK_ID' => 5, 'NAME' => $order["PLACE"]), false, false, Array("PROPERTY_PLACE_ADMIN_PHONES", "PROPERTY_PLACE_ADMIN_WHATSAPP", "PROPERTY_PLACE_ZONES_SID", "PROPERTY_PLACE_DOP_PHONES", "PROPERTY_PLACE_ADMIN_EMAIL", "PROPERTY_PLACE_WHOSE_DELIVERY"));
+	$placeRes = CIBlockElement::GetList(Array(), Array('IBLOCK_ID' => 5, 'NAME' => $order["PLACE"]), false, false, Array("ID", "PROPERTY_PLACE_ADMIN_PHONES", "PROPERTY_PLACE_ADMIN_WHATSAPP", "PROPERTY_PLACE_ZONES_SID", "PROPERTY_PLACE_DOP_PHONES", "PROPERTY_PLACE_ADMIN_EMAIL", "PROPERTY_PLACE_WHOSE_DELIVERY"));
 	while ($ar = $placeRes->GetNext()) {
+
+	    // нужно для выборки баланса и формирования ссылки в эквайринг
+        $order["PLACE_ID"] = (int)$ar["ID"];
+
 		if ($ar["PROPERTY_PLACE_ADMIN_PHONES_VALUE"]) {
 			$placePhone = "+".$ar["PROPERTY_PLACE_ADMIN_PHONES_VALUE"];
 			$placePhone = substr_replace($placePhone, " (", 2, 0);
@@ -144,6 +149,13 @@ while ($ar_sales = $db_sales->Fetch()) {
 	$order["PLACE_PHONE"] = $placePhone;
 	$order["PLACE_WHATSAPP"] = $whatsapp;
 	$orders[] = $order;	
+}
+
+$CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+$placeBalance =  $CPlaceBalance->getPlaceBalance($order["PLACE_ID"]);
+
+if ($placeBalance < 0 && $isAdmin) { // @todo убрать $isAdmin после успешной интеграции
+    echo printMobilePlaceBalanceAlert($order["PLACE_ID"], (int)-$placeBalance);
 }
 
 switch ($template){
