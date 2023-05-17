@@ -89,11 +89,6 @@ class CPlaceBalance extends CHLBlockRepository
             self::$instance = new self(CEnvironment::getParam('balanceHLBlockID'));
         }
 
-        $arFields = [
-            'UF_PLACE_ID' => $placeID,
-            'UF_PLACE_BALANCE' => $sumValue
-        ];
-
-        self::$instance->updatePlaceBalance($arFields);
+        self::$instance->updatePlaceBalance($placeID, $sumValue);
     }
 }
