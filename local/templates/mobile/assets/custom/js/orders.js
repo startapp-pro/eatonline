@@ -105,10 +105,10 @@ myApp.onPageInit('orders', function(page) {
 					placeID: $(this).data("place"),
 					cratePayment: true,
 					dataType: 'json'
-				}, function(request){
-					let result = JSON.parse(request);
-					if (result.ErrorCode == 0) {
-						window.location.href = result.PaymentURL;
+				}, function(request) {
+					let paymentData = JSON.parse(request);
+					if (paymentData.paymentStatus == true) {
+						window.location.href = paymentData.paymentURL;
 					}
 				}
 			);

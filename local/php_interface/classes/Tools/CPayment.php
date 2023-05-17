@@ -33,21 +33,19 @@ class CPayment
     protected $paymentData = [];
 
     /**
+     * @var array|mixed
+     */
+    protected $response = [];
+
+    /**
+     * Создает платеж в Tinkoff эквайринг
      * CPayment constructor.
      * @param $data
      */
     public function __construct($data)
     {
-         $this->setPaymentData($data);
-    }
+        $this->setPaymentData($data);
 
-    /**
-     * Создает ссылку для оплаты
-     * @param false $JSONDecoded
-     * @return bool|mixed|string
-     */
-    public function createPaymentLink($JSONDecoded = false)
-    {
         $ch = curl_init(self::$TinkoffPaymentLink);
         curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
         curl_setopt($ch, CURLOPT_POST, 1);
@@ -55,9 +53,37 @@ class CPayment
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_HEADER, false);
+
         $response = curl_exec($ch);
+        $this->response = json_decode($response, true);
         curl_close($ch);
-        return ($JSONDecoded) ? json_decode($response, true) : $response;
+    }
+
+    /**
+     * Возвращает массив данных созданного заказа
+     * @return array|mixed
+     */
+    public function getPaymentData()
+    {
+        return $this->response;
+    }
+
+    /**
+     * Возвращает ссылку для оплаты
+     * @return string
+     */
+    public function getPaymentLink()
+    {
+        return $this->response['PaymentURL'];
+    }
+
+    /**
+     * Возвращает статус оплаты
+     * @return bool|mixed|string
+     */
+    public function getPaymentStatus()
+    {
+        return $this->response['Success'];
     }
 
     /**
@@ -66,8 +92,6 @@ class CPayment
      */
     private function setPaymentData($data)
     {
-        // Если переданная сумма является задолженностью, то ее нужно преобразовать в положительное значение,
-        // Так же сумма дол
         $amount = $this->convertAmount($data['amount']);
         $this->paymentData = [
             "TerminalKey" => self::$TinkoffTerminal,
