@@ -99,10 +99,9 @@ abstract class CHLBlockRepository implements HLBlockRepository
         $dataClass = $this->entityDataClass;
         $rsData = $dataClass::getList([
             "select" => ['*'],
-            "order" => ["ID" => "ASC"]
+            "order" => ["ID" => "ASC"],
+            "filter" => $arFilter
         ]);
-
-        empty($arFilter) ?: $rsData['filter'] = $arFilter;
 
         while($arData = $rsData->Fetch()) {
             $arResult[$arData['UF_PLACE_ID']] = [
