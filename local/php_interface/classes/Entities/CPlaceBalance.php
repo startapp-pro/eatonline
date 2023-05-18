@@ -44,11 +44,14 @@ class CPlaceBalance extends CHLBlockRepository
     }
 
     /**
+     * Обновляет баланс заведения
      * @param $placeID
      * @param $placeBalance
+     * @param false $overwriteFlag
+     * @return bool|mixed|void
      * @throws Exception
      */
-    public function updatePlaceBalance($placeID, $placeBalance)
+    public function updatePlaceBalance($placeID, $placeBalance, $overwriteFlag = false)
     {
         $arFields = [
             'UF_PLACE_ID' => $placeID,
@@ -56,10 +59,10 @@ class CPlaceBalance extends CHLBlockRepository
         ];
         if ($this->checkPlaceID($placeID)) {
             $currentPlaceBalance = $this->getPlaceBalance($placeID);
-            $arFields['UF_PLACE_BALANCE'] += $currentPlaceBalance;
-            $this->updateElement($this->getPlaceBalanceID($placeID), $arFields);
+            if (!$overwriteFlag) $arFields['UF_PLACE_BALANCE'] += $currentPlaceBalance;
+            return $this->updateElement($this->getPlaceBalanceID($placeID), $arFields);
         } else {
-            $this->addPlaceToBalanceList($arFields);
+            return $this->addPlaceToBalanceList($arFields);
         }
     }
 
