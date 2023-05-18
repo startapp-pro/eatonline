@@ -28,7 +28,8 @@ class fillPlacesBalanceMigration extends CIBlockMigration
 
         $arFilter = [
             '>=DATE_INSERT' => $BitrixDateTime,
-            'CANCELED' => 'N'
+            'CANCELED' => 'N',
+            '@STATUS_ID' => ['F', 'P']
         ];
 
         $db_sales = CSaleOrder::GetList(array("ID" => "DESC"), $arFilter, false, false, array());
@@ -67,12 +68,14 @@ class fillPlacesBalanceMigration extends CIBlockMigration
         foreach ($allOrders as $placeID => $placeOrders) {
 
             foreach ($placeOrders as $placeOrder) {
-                $allOrders[$placeID]['BALANCE'] += $placeOrder['PRICE'] * 0.1;
+                $allOrders[$placeID]['BALANCE'] += $placeOrder['PRICE'];
             }
-            $placesIDs[$placeID] = $allOrders[$placeID]['BALANCE'];
 
-            $placeBalance->updatePlaceBalance($placeID, -$allOrders[$placeID]['BALANCE'], true);
-            CEnvironment::dump($placeBalance->getPlaceBalance($placeID), false);
+            // ќт суммы высчитываетс€ 10%, округл€етс€ в меньшую сторону, и преобразуетс€ в отрицательный, т.к это долг
+            $balance = -floor((float)$allOrders[$placeID]['BALANCE'] * 0.1);
+
+            $placeBalance->updatePlaceBalance($placeID, $balance, true);
+            CEnvironment::dump($balance, false);
         }
     }
 
