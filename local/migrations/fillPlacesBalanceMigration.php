@@ -21,7 +21,7 @@ class fillPlacesBalanceMigration extends CIBlockMigration
         CModule::IncludeModule('sale');
 
         $datetime = new DateTime();
-        $datetime->setDate(2023, 4, 1);
+        $datetime->setDate(2023, 3, 1);
         $datetime->setTime(0, 0, 0);
 
         $BitrixDateTime = Date::createFromPhp($datetime);
@@ -39,8 +39,7 @@ class fillPlacesBalanceMigration extends CIBlockMigration
             $db_vals = CSaleOrderPropsValue::GetList(
                 array(),
                 array(
-                    "ORDER_ID" => $order["ID"],
-                    //"ORDER_PROPS_ID" => $PROPS_ID
+                    "ORDER_ID" => $order["ID"]
                 )
             );
 
@@ -69,9 +68,8 @@ class fillPlacesBalanceMigration extends CIBlockMigration
             }
             $placesIDs[$placeID] = $allOrders[$placeID]['BALANCE'];
 
-            if (!$placeBalance->updatePlaceBalance($placeID, -$allOrders[$placeID]['BALANCE'])) {
-                CEnvironment::dump($placeBalance, false);
-            }
+            $placeBalance->updatePlaceBalance($placeID, -$allOrders[$placeID]['BALANCE'], true);
+            CEnvironment::dump($placeBalance->getPlaceBalance($placeID), false);
         }
     }
 
