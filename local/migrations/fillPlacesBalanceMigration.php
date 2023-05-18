@@ -26,7 +26,10 @@ class fillPlacesBalanceMigration extends CIBlockMigration
 
         $BitrixDateTime = Date::createFromPhp($datetime);
 
-        $arFilter = ['>=DATE_INSERT' => $BitrixDateTime];
+        $arFilter = [
+            '>=DATE_INSERT' => $BitrixDateTime,
+            'CANCELED' => 'N'
+        ];
 
         $db_sales = CSaleOrder::GetList(array("ID" => "DESC"), $arFilter, false, false, array());
 
