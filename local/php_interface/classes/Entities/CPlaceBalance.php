@@ -71,8 +71,14 @@ class CPlaceBalance extends CHLBlockRepository
         return $this->mapping[$placeID]['ID'];
     }
 
-    public function getPlaceBalance($placeID)
+    public function getPlaceBalance($placeID, $fromBaseFlag = false)
     {
+        if ($fromBaseFlag) {
+            $placeBalance = $this->getElements([
+                'UF_PLACE_ID' => $placeID
+            ]);
+            return (double)$placeBalance[$placeID]['UF_PLACE_BALANCE'];
+        }
         return $this->mapping[$placeID]['UF_PLACE_BALANCE'];
     }
 
