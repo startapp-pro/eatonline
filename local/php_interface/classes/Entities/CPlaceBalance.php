@@ -58,8 +58,10 @@ class CPlaceBalance extends CHLBlockRepository
             'UF_PLACE_BALANCE' => $placeBalance
         ];
         if ($this->checkPlaceID($placeID)) {
-            $currentPlaceBalance = $this->getPlaceBalance($placeID);
-            if (!$overwriteFlag) $arFields['UF_PLACE_BALANCE'] += $currentPlaceBalance;
+            if (!$overwriteFlag) {
+                $currentPlaceBalance = $this->getPlaceBalance($placeID);
+                $arFields['UF_PLACE_BALANCE'] += $currentPlaceBalance;
+            }
             return $this->updateElement($this->getPlaceBalanceID($placeID), $arFields);
         } else {
             return $this->addPlaceToBalanceList($arFields);
