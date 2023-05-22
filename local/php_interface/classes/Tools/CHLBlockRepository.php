@@ -104,10 +104,25 @@ abstract class CHLBlockRepository implements HLBlockRepository
         ]);
 
         while($arData = $rsData->Fetch()) {
-            $arResult[$arData['UF_PLACE_ID']] = [
-                'ID' => $arData['ID'],
-                'UF_PLACE_BALANCE' => $arData['UF_PLACE_BALANCE']
-            ];
+            $arResult[$arData['UF_PLACE_ID']] = $arData;
+        }
+
+        return $arResult;
+    }
+
+    public function getElementByID($ID)
+    {
+        $arResult = [];
+
+        $dataClass = $this->entityDataClass;
+        $rsData = $dataClass::getList([
+            "select" => ['*'],
+            "order" => ["ID" => "ASC"],
+            "filter" => ['ID' => $ID]
+        ]);
+
+        while($arData = $rsData->Fetch()) {
+            $arResult = $arData;
         }
 
         return $arResult;
