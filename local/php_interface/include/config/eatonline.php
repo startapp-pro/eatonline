@@ -23,6 +23,7 @@ CEnvironment::setConfiguration(
 
         // HLBlocks
         'balanceHLBlockID'              => 1,
+        'depositsHLBlockID'             => 2,
 
         // OrdersStatuses
         'accepted'                => 59, // Принят
