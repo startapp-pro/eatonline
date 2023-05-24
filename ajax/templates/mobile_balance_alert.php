@@ -5,8 +5,8 @@
             <div class="item-inner line">
                 <div class="item-title"><b>задолженность: <?= $placeBalance ?> р.</b></div>
                 <div class="item-date">
-                    <button type="button" class="button button-fill color-red js-balance-replenishment" data-place="<?= $placeID ?>">Пополнить</button></div>
                 </div>
+            </div>
         </div>
     </a>
     <div class="accordion-item-content order-info">
@@ -17,9 +17,10 @@
                         <div class="item-inner">
                             <div class="item-title">
                                 <label for="balance">Введите сумму:</label>
+                                <input id="balance" class="js-amount" style="max-width: 70px;" type="number" value="<?= $placeBalance ?>" required>
                             </div>
                             <div class="item-after">
-                                <input id="balance" class="js-amount" style="max-width: 70px;" type="number" value="<?= $placeBalance ?>" required>
+                                <button type="button" class="button button-fill color-red js-balance-replenishment" data-place="<?= $placeID ?>">Пополнить</button>
                             </div>
                         </div>
                     </li>
