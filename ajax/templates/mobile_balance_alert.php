@@ -17,7 +17,7 @@
                         <div class="item-inner">
                             <div class="item-title">
                                 <label for="balance">Введите сумму:</label>
-                                <input id="balance" class="js-amount" style="max-width: 70px;" type="number" value="<?= $placeBalance ?>" required>
+                                <input id="balance" class="js-amount" type="number" value="<?= $placeBalance ?>" required>
                             </div>
                             <div class="item-after">
                                 <button type="button" class="button button-fill color-red js-balance-replenishment" data-place="<?= $placeID ?>">Пополнить</button>
