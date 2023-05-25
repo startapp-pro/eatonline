@@ -16,6 +16,7 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
         );
 
         $payment = new CPayment($data);
+        $payment->init();
 
         $response = [
             'paymentStatus' => $payment->getPaymentStatus(),
