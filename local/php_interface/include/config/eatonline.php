@@ -11,6 +11,11 @@ CEnvironment::setConfiguration(
         // Debug Variables
         'UserDebug'                     => 1,
         'testPlace'                     => 348,
+        'testDish'                      => 2328,
+
+        // TinkoffMerchant
+        'tinkoffTerminal'               => '1680158171009DEMO',
+        'tinkoffTerminalKey'            => '8xapswsfwkr6uthno',
 
         // IBlocks
         'dishesIBlockID'                => 4, // Блюда, товары

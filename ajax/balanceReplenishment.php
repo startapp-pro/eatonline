@@ -3,12 +3,14 @@
 $CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
 $placeBalance =  $CPlaceBalance->getPlaceBalance($_REQUEST['placeID']);
 
+$session = \Bitrix\Main\Application::getInstance()->getSession();
+
 if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
 
     // Если в запросе пришла сумма
     if (!empty($_REQUEST['amount'] && $_REQUEST['amount'] > 0)) {
 
-        $placeBalance = intval($_REQUEST['amount']);
+        $placeBalance = $_REQUEST['amount'];
 
         $data = array(
             "placeID" => $_REQUEST['placeID'],
@@ -16,12 +18,14 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
         );
 
         $payment = new CPayment($data);
-        $payment->init();
+
+        $session->set('orderID', $payment->getCurrentPaymentID());
 
         $response = [
-            'paymentStatus' => $payment->getPaymentStatus(),
+            'paymentStatus' => true,
             'paymentURL' => $payment->getPaymentLink()
         ];
+
     } else {
         $response = [
             'paymentStatus' => false,
@@ -29,16 +33,24 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
         ];
     }
 
-    echo json_encode($response, true);
+    echo json_encode($response, JSON_UNESCAPED_SLASHES);
 
-} elseif ($_REQUEST['backURL'] && $_REQUEST['paymentID']) {
+} elseif ($_REQUEST['success']) {
 
-    $payment = CPayment::getPayment($_REQUEST['paymentID']);
+    var_dump($session->get('orderID'));
 
-    if (!$payment['UF_PAID']) {
-        $CPlaceBalance->updatePlaceBalance($payment['UF_PLACE_ID'], $payment['UF_DEPOSIT_AMOUNT']);
-        CPayment::setPaid($_REQUEST['paymentID']);
+    if ($session->has('orderID'))
+    {
+        $payment = CPayment::getPayment($session['orderID']);
+
+        if (!$payment['UF_PAID']) {
+            $CPlaceBalance->updatePlaceBalance($payment['UF_PLACE_ID'], $payment['UF_DEPOSIT_AMOUNT']);
+            CPayment::setPaid($session['orderID']);
+            $session->remove('orderID');
+        }
+        header('Location: ' . CEnvironment::getParam('siteLink'));
     }
 
+} elseif ($_REQUEST['failed']) {
     header('Location: ' . CEnvironment::getParam('siteLink'));
 }

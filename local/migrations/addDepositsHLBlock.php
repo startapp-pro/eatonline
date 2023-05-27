@@ -102,6 +102,17 @@ class addDepositsHLBlock extends CIBlockMigration
                     "LIST_FILTER_LABEL" => Array('ru'=>'Оплачено', 'en'=>'paid'),
                     "ERROR_MESSAGE" => Array('ru'=>'', 'en'=>''),
                     "HELP_MESSAGE" => Array('ru'=>'', 'en'=>''),
+                ),
+                'UF_INVOICE_ID'=>Array(
+                    'ENTITY_ID' => $HLBlockID,
+                    'FIELD_NAME' => 'UF_INVOICE_ID',
+                    'USER_TYPE_ID' => 'boolean',
+                    'EDIT_IN_LIST' => 'N',
+                    "EDIT_FORM_LABEL" => Array('ru'=>'ID платежа', 'en'=>'Invoice ID'),
+                    "LIST_COLUMN_LABEL" => Array('ru'=>'ID платежа', 'en'=>'Invoice ID'),
+                    "LIST_FILTER_LABEL" => Array('ru'=>'ID платежа', 'en'=>'Invoice ID'),
+                    "ERROR_MESSAGE" => Array('ru'=>'', 'en'=>''),
+                    "HELP_MESSAGE" => Array('ru'=>'', 'en'=>''),
                 )
             );
 

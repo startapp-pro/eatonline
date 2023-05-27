@@ -1,5 +1,8 @@
 <?php
 
+use Bitrix\Main\ORM\Data\AddResult;
+use Bitrix\Main\SystemException;
+
 /**
  * Класс для работы с оплатой
  *
@@ -7,103 +10,44 @@
  */
 class CPayment
 {
-    /**
-     * @var int
-     */
-    public static $paymentSystem = null;
+    public $payKeeperServer = 'https://eatonline.server.paykeeper.ru';
 
-    /**
-     * @var self
-     */
-    protected static $instance = null;
+    public $tokenURL = '/info/settings/token/';
+    public $payURL = '/change/invoice/preview/';
+    public $invoiceURL = '/info/invoice/byid/?id=';
 
-    /**
-     * @var
-     */
-    protected static $TinkoffPaymentLink = 'https://securepay.tinkoff.ru/v2/Init';
+    private $login = 'admin';
+    private $password = '6e7c45ea737d';
 
-    /**
-     * @var
-     */
-    protected static $TinkoffTerminal = '1680158171009DEMO';
-
-    /**
-     * @var
-     */
-    protected static $TinkoffTerminalKey = '8xapswsfwkr6uthno';
-
-    /**
-     * @var array
-     */
-    protected $paymentData = [];
-
-    /**
-     * @var array|mixed
-     */
+    protected $headers = [];
     protected $response = [];
-
-    /**
-     * @var null
-     */
+    protected $token = null;
     protected $paymentID = null;
 
+    protected $paymentData = [];
+    protected $paymentLink;
+    protected $invoiceID;
+
     /**
-     * Создает платеж в Tinkoff эквайринг
      * CPayment constructor.
      * @param $data
-     * @throws \Bitrix\Main\SystemException
      */
     public function __construct($data)
+    {
+        $base64 = base64_encode("$this->login:$this->password");
+        array_push($this->headers, 'Content-Type: application/x-www-form-urlencoded');
+        array_push($this->headers, 'Authorization: Basic ' . $base64);
+
+        $this->init($data);
+    }
+
+    public function init($data)
     {
         $payment = $this->_addPayment($data['placeID'], $data['amount']);
         $this->paymentID = $payment->getId();
         $this->_setPaymentData($data);
-    }
-
-    public function init()
-    {
-        $this->_sendRequest();
-    }
-
-    public function initWithAPI()
-    {
-        $tinkoffMerchantAPI = new TinkoffMerchantAPI(
-            self::$TinkoffTerminal,
-            self::$TinkoffTerminalKey
-        );
-        $this->response = $tinkoffMerchantAPI->init($this->paymentData);
-    }
-
-    public function getCurrentPaymentID()
-    {
-        return $this->paymentID;
-    }
-
-    /**
-     * Возвращает массив данных созданного заказа
-     * @return array|mixed
-     */
-    public function getPaymentData()
-    {
-        return $this->response;
-    }
-
-    /**
-     * Возвращает ссылку для оплаты
-     * @return string
-     */
-    public function getPaymentLink()
-    {
-        return $this->response['PaymentURL'];
-    }
-
-    /**
-     * Возвращает статус оплаты
-     * @return bool|mixed|string
-     */
-    public function getPaymentStatus()
-    {
-        return $this->response['Success'];
+        $this->token = $this->_getToken();
+        $this->paymentLink = $this->_generatePaymentLink();
     }
 
     public static function getPayment($paymentID)
@@ -112,6 +56,11 @@ class CPayment
         return $deposit->getElementByID($paymentID);
     }
 
+    /**
+     * Ставит отметку "оплачен"
+     * @param $paymentID
+     * @throws SystemException
+     */
     public static function setPaid($paymentID)
     {
         $deposit = new CPlaceBalance(CEnvironment::getParam('depositsHLBlockID'));
@@ -120,8 +69,65 @@ class CPayment
         ]);
     }
 
+    public function getCurrentPaymentID()
+    {
+        return $this->paymentID;
+    }
+
     /**
-     * Формирует массив с данными для оплаты
+     * @return string
+     */
+    public function getPaymentLink()
+    {
+        if (!$this->paymentLink) {
+            $this->paymentLink = $this->_generatePaymentLink();
+        }
+        return $this->paymentLink;
+    }
+
+    /**
+     * Возвращает статус оплаты
+     * @param $invoice_id
+     * @return mixed
+     */
+    public function getPaymentStatus($invoice_id)
+    {
+        $response = $this->_sendRequest($this->invoiceURL . $invoice_id);
+        if (isset($response['status'])) {
+            return $response['status'];
+        } else {
+            return 'ERROR: status missed';
+        }
+    }
+
+    /**
+     * Сохраняет invoice_id для payKeeper в текущую оплату
+     * @throws SystemException
+     */
+    private function _saveInvoiceID()
+    {
+        $deposit = new CPlaceBalance(CEnvironment::getParam('depositsHLBlockID'));
+        $deposit->updateElement($this->paymentID, [
+            'UF_INVOICE_ID' => $this->invoiceID
+        ]);
+    }
+
+    private function _generatePaymentLink()
+    {
+        $request = http_build_query(array_merge($this->paymentData, ['token'=>$this->token]));
+        $response = $this->_sendRequest($this->payURL, 'POST', $request);
+
+        if ($this->invoiceID = $response['invoice_id']) {
+            $this->_saveInvoiceID();
+            return "$this->payKeeperServer/bill/$this->invoiceID/";
+        } else {
+            CEnvironment::dump($response);
+            return false;
+        }
+    }
+
+    /**
+     * Формирует массив данных платежа для payKeeper
      * @param $data
      */
     private function _setPaymentData($data)
@@ -129,52 +135,17 @@ class CPayment
         global $USER;
         $amount = $this->_convertAmount($data['amount']);
         $this->paymentData = [
-            'TerminalKey' => self::$TinkoffTerminal,
-            'Amount' => $amount,
-            'OrderId' => $this->paymentID,
-            'SuccessURL' => $this->_formatBackURL(),
-            'PayType' => empty($data['payType']) ? 0 : $data['payType'],
-            'DATA' => [
-                'Email' => $USER->GetEmail(),
-                'Phone' => $USER->GetByID($USER->GetID())->Fetch()['PERSONAL_PHONE'],
-            ],
-            'Receipt' => [
-                'Email' => $USER->GetEmail(),
-                'Phone' => $USER->GetByID($USER->GetID())->Fetch()['PERSONAL_PHONE'],
-                'EmailCompany' => $USER->GetEmail(),
-                'Taxation' => 'osn',
-                'Items' => [[
-                    'name' => 'Пополнение баланса',
-                    'Price' => $amount,
-                    'Quantity' => 1.00,
-                    'Amount' => $amount,
-                    'PaymentMethod' => 'full_prepayment',
-                    'PaymentObject' => 'service',
-                    'Tax' => 'none',
-                    //'Ean13' => '0123456789'
-                ]]
-            ]
+            'pay_amount' => $amount,
+            'clientid' => $USER->GetFullName(),
+            'orderid' => $this->paymentID,
+            'client_email' => $USER->GetEmail(),
+            'service_name' => 'Услуга',
+            'client_phone' => $USER->GetByID($USER->GetID())->Fetch()['PERSONAL_PHONE']
         ];
     }
 
     /**
-     * Формирует URL для возврата с платежного сервиса
-     * @return string
-     */
-    private function _formatBackURL()
-    {
-        return sprintf('%s%s%s%s&backURL=true',
-            CEnvironment::getParam('siteLink'),
-            'ajax/balanceReplenishment.php',
-            '?paymentID=',
-            $this->paymentID
-        );
-    }
-
-    /**
-     * Конвертирует сумму оплаты:
      * Если переданная сумма является задолженностью, то значение все равно должно быть положительным
-     * Возвращает сумму в копейках
      * @param $amount
      * @return float|int
      */
@@ -183,14 +154,14 @@ class CPayment
         if ($amount < 0) {
             $amount *= -1;
         }
-        return $amount * 100;
+        return $amount;
     }
 
     /**
      * @param $placeID
      * @param $amount
-     * @return \Bitrix\Main\ORM\Data\AddResult|mixed
-     * @throws \Bitrix\Main\SystemException
+     * @return AddResult|mixed
+     * @throws SystemException
      */
     private function _addPayment($placeID, $amount)
     {
@@ -200,23 +171,36 @@ class CPayment
             'UF_PLACE_ID' => $placeID,
             'UF_DEPOSIT_DATE' => date('d.m.Y H:i:s'),
             'UF_USER_ID' => $USER->getID(),
-            'UF_DEPOSIT_AMOUNT' => $amount
+            'UF_DEPOSIT_AMOUNT' => $amount,
+            'UF_INVOICE_ID' => $this->invoiceID
         ];
         return $deposit->addElement($arFields);
     }
 
-    private function _sendRequest()
+    private function _getToken()
     {
-        $ch = curl_init(self::$TinkoffPaymentLink);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($this->paymentData, JSON_UNESCAPED_UNICODE));
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_HEADER, false);
+        $response = $this->_sendRequest($this->tokenURL, 'GET');
+        if (isset($response['token'])) {
+            return $response['token'];
+        } else {
+            CEnvironment::dump($response);
+        }
+        return false;
+    }
 
-        $response = curl_exec($ch);
-        $this->response = json_decode($response, true);
-        curl_close($ch);
+    private function _sendRequest($url, $method = 'POST', $request = [])
+    {
+        $curl = curl_init();
+
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($curl,CURLOPT_URL,$this->payKeeperServer . $url);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $this->headers);
+        curl_setopt($curl, CURLOPT_HEADER, false);
+        curl_setopt($curl,CURLOPT_POSTFIELDS, $request);
+
+        $response = curl_exec($curl);
+        curl_close($curl);
+        return json_decode($response, true);
     }
 }
