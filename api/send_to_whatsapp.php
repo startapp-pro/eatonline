@@ -38,7 +38,7 @@ function sendToWhatsApp($orderId)
     if ($arRes = $res->Fetch()) {
         $placeId = $arRes['PROPERTY_DISH_PLACE_VALUE'];
 
-        $res = CIBlockElement::GetList([], ['IBLOCK_ID' => 5, 'ID' => $placeId], false, false, ['ID', 'PROPERTY_PLACE_ADMIN_WHATSAPP']);
+        $res = CIBlockElement::GetList([], ['IBLOCK_ID' => 5, 'ID' => $placeId], false, false, ['ID', 'NAME', 'PROPERTY_PLACE_ADMIN_WHATSAPP']);
         if ($arRes = $res->Fetch()) {
             if (!empty($arRes['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE'])) {
                 $phone = preg_replace("/[^0-9]/", '', $arRes['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE']);
@@ -58,7 +58,7 @@ function sendToWhatsApp($orderId)
                             ],
                             [
                                 'type' => 'text',
-                                'text' => $clientTime
+                                'text' => $clientTime . ' в ресторан ' . $arRes['NAME']
                             ],
                             [
                                 'type' => 'text',
