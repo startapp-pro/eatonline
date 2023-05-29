@@ -1,0 +1,11 @@
+.place-slider {
+    height: initial !important;
+}
+
+.place-slider .swiper-wrapper {
+    flex-wrap: wrap;
+}
+
+.place-slider .swiper-wrapper .swiper-slide {
+    width: initial;
+}

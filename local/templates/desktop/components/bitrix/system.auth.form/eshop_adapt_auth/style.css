@@ -1,0 +1,61 @@
+#popup-window-overlay-AuthorizePopup {
+    background: #0b0b0b;
+    opacity: 0.8;
+}
+
+#AuthorizePopup {
+    padding: 20px;
+    min-width: 400px;
+    min-height: 350px;    
+}
+
+#AuthorizePopup h2 {
+	color: #505050;
+    margin: 0 0 20px 0;
+    border-bottom: 1px solid #EAEDED;   
+}
+
+div.bx-auth,
+div.bx-auth-title,
+div.bx-auth-note,
+div.bx-auth-services {
+	display: none;
+}
+
+.bx_auth_form strong {
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: .19px;	
+}
+
+.bx_auth_form input {
+    height: 36px;
+    width: 100%;
+    padding: 0 10px;
+    border: 1px solid #EAEDED;
+    border-radius: 5px;
+    letter-spacing: .19px;
+    margin-top: 10px;   
+    font-size: 16px; 
+}
+
+.bx_auth_form input[type="checkbox"] {
+    width: initial;
+    height: initial;
+    margin-right: 10px;
+}
+
+.bx_auth_form input[type="submit"] {
+    padding: 0;	
+	border: none;
+	border-radius: 5px;
+    background-color: #cb4335;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    display: block;
+    width: 191px;
+    height: 40px;
+    margin: 30px auto 0 auto;    
+}
