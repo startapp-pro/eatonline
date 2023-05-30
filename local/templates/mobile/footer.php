@@ -156,7 +156,18 @@
     })(document, window, "yandex_metrika_callbacks");
 </script> <noscript><div><img src="https://mc.yandex.ru/watch/31773131" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-
+<?
+    $session = \Bitrix\Main\Application::getInstance()->getSession();
+    if ($session->has('successPayment')) :
+?>
+    <script type="text/javascript">
+        <? if ($session->get('successPayment')) : ?>
+            alert('Оплата прошла успешно!');
+        <? else: ?>
+            alert('Ошибка проведения платежа!');
+        <? endif; ?>
+    </script>
+<? endif; ?>
 <!-- Begin: Scripts -->
 
 <?//if ($APPLICATION->GetPageProperty("data_page") != "orders") {?>

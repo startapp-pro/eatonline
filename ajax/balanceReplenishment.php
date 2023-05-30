@@ -37,8 +37,6 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
 
 } elseif ($_REQUEST['success']) {
 
-    var_dump($session->get('orderID'));
-
     if ($session->has('orderID'))
     {
         $payment = CPayment::getPayment($session['orderID']);
@@ -48,9 +46,11 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
             CPayment::setPaid($session['orderID']);
             $session->remove('orderID');
         }
+        $session->set('successPayment', true);
         header('Location: ' . CEnvironment::getParam('siteLink'));
     }
 
 } elseif ($_REQUEST['failed']) {
+    $session->set('successPayment', false);
     header('Location: ' . CEnvironment::getParam('siteLink'));
 }
