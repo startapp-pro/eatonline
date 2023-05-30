@@ -123,7 +123,7 @@
 
 <!-- Yandex.Metrika informer -->
 <a href="https://metrika.yandex.ru/stat/?id=31773131&amp;from=informer" target="_blank" rel="nofollow" id="yametrika">
-	<img src="https://informer.yandex.ru/informer/31773131/3_0_C54141FF_A52121FF_1_pageviews" style="width:88px; height:31px; border:0;" alt="СЏРЅРґРµРєСЃ.РјРµС‚СЂРёРєР°" title="СЏРЅРґРµРєСЃ.РјРµС‚СЂРёРєР°: РґР°РЅРЅС‹Рµ Р·Р° СЃРµРіРѕРґРЅСЏ (РїСЂРѕСЃРјРѕС‚СЂС‹, РІРёР·РёС‚С‹ Рё СѓРЅРёРєР°Р»СЊРЅС‹Рµ РїРѕСЃРµС‚РёС‚РµР»Рё)" class="ym-advanced-informer" data-cid="31773131" data-lang="ru" />
+	<img src="https://informer.yandex.ru/informer/31773131/3_0_C54141FF_A52121FF_1_pageviews" style="width:88px; height:31px; border:0;" alt="яндекс.метрика" title="яндекс.метрика: данные за сегодня (просмотры, визиты и уникальные посетители)" class="ym-advanced-informer" data-cid="31773131" data-lang="ru" />
 </a>
 <!-- /Yandex.Metrika informer -->
 <!-- Yandex.Metrika counter -->
@@ -162,9 +162,9 @@
 ?>
     <script type="text/javascript">
         <? if ($session->get('successPayment')) : ?>
-            alert('РћРїР»Р°С‚Р° РїСЂРѕС€Р»Р° СѓСЃРїРµС€РЅРѕ!');
+            alert('Оплата прошла успешно!');
         <? else: ?>
-            alert('РћС€РёР±РєР° РїСЂРѕРІРµРґРµРЅРёСЏ РїР»Р°С‚РµР¶Р°!');
+            alert('Ошибка проведения платежа!');
         <? endif; ?>
     </script>
 <? endif; ?>
