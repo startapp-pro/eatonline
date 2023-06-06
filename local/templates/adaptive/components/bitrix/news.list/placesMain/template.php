@@ -238,7 +238,7 @@ $markersMap = allSvgMarkers();
                                             <div class="raiting__content"><b>4.8</b> из 5</div>
                                         </div>
                                     </div>
-                                    <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="item__card__logo">
+                                    <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="item__card__logo">
                                         <picture>
                                             <?$logo = cropImage($arItem["PROPERTIES"]["PLACE_LOGO"]["VALUE"], 298, 264);?>
                                             <source type="image/webp" srcset="<?=$logo?>">

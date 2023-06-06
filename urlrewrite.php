@@ -8,8 +8,9 @@ $arUrlRewrite = array(
     ),
     array(
         "CONDITION" => "#^/places/([a-z0-9-_]+)/?(.+)#",
-        "RULE" => "place=\$1",
-        'PATH' => '/index.php'
+        "RULE" => "placeCode=\$1",
+        'PATH' => '/place/index.php',
+        'ID' => 'news.detail'
     ),
     array(
         'CONDITION' => '#^/search/#',
