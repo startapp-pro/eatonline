@@ -55,13 +55,13 @@ class CDishes extends CIBlockRepository
     }
 
     /**
-     * Выбирает рандомные блюда для заведения. С параметром $dishTypeID - дополнительно фильтрует тип блюда
+     * Выбирает рандомные блюда для заведения. С параметром $dishTypeCode - дополнительно фильтрует тип блюда
      * @param $restaurantID
-     * @param $dishTypeID
+     * @param $dishTypeCode
      * @param $count
      * @return array
      */
-    public function getRandomDishesForRestaurant($restaurantID, $count, $dishTypeID = NULL)
+    public function getRandomDishesForRestaurant($restaurantID, $count, $dishTypeCode = NULL)
     {
         $dishesList = [];
 
@@ -72,15 +72,15 @@ class CDishes extends CIBlockRepository
                 'ACTIVE' => 'Y'
             ];
 
-        if (!empty($dishTypeID)) $arFilter['SECTION_ID'] = $dishTypeID;
+        $nTopCount = false;
+        if (!empty($dishTypeCode)) $arFilter['SECTION_CODE'] = $dishTypeCode;
+        if (!empty($count)) $nTopCount = ['nTopCount' => $count];
 
         $dbDishes = $this->getList(
             ['SORT' => 'RAND'],
             $arFilter,
             false,
-            [
-                'nTopCount' => $count
-            ],
+            $nTopCount,
             ['ID', 'NAME', 'DETAIL_PICTURE', 'CATALOG_PRICE_1', 'CATALOG_GROUP_1', 'PROPERTY_DISH_DET_WEIGHT', 'PROPERTY_DISH_BY_UNITS']
         );
 
