@@ -51,6 +51,7 @@ CJSCore::Init(array("fx"));
     Asset::getInstance()->addJs(sprintf('%s/js/slick.min.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/common.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addCss(sprintf('%s/css/style.css', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addCss(sprintf('%s/css/responsive.css', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addCss(sprintf('%s/css/magnific-popup.css', SITE_TEMPLATE_PATH));
 
     $APPLICATION->SetPageProperty("description", GetMessage("SITE_DESCRIPTION"));
