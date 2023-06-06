@@ -19,7 +19,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 
 $APPLICATION->IncludeComponent(
     "bitrix:catalog.section.list",
-    "dtypes_on_main",
+    "dishesMenu",
     array(
         "IBLOCK_TYPE" => "catalog",
         "IBLOCK_ID" => "4",
@@ -60,7 +60,7 @@ $APPLICATION->IncludeComponent(
         "SORT_ORDER1" => "DESC",
         "SORT_BY2" => "SORT",
         "SORT_ORDER2" => "ASC",
-        "FILTER_NAME" => "",
+        "FILTER_NAME" => "arrFilter",
         "FIELD_CODE" => array(
             0 => "CODE",
             1 => "NAME",
