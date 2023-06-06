@@ -1,0 +1,157 @@
+:root{
+	--border-color: rgba(0, 0, 0, .1);
+	--main-color: #F24C4C;
+	--main-color-hover: #E84242;
+	--main-bg-color: #F5F4F2;
+	--main-bg-color-hover: #EBEAE8;
+	--text-color: #21201F;
+	--text-color-light: rgba(33, 32, 31, 0.5);
+	--success: #6DC33A;
+	--warn: #d6c20e;
+	--grey: #CBCAC8;
+	--border-radius: 20px;
+}
+html, body{
+	min-height: 100%;
+}
+html{
+	font-size: 10px;
+}
+body{
+	background-color: #fff;
+	color: var(--text-color);
+	font-family: "Inter", sans-serif;
+	font-size: 1.4rem;
+}
+img{
+	max-width: 100%;
+}
+a{
+	color: currentColor;
+	transition: all .2s;
+}
+h1, .h1{
+	font-size: max(3.6rem, 24px);
+	line-height: 1.2;
+	font-weight: 700;
+}
+h2, .h2{
+	font-size: max(2.4rem, 20px);
+	line-height: 1.2;
+}
+h3, .h3{
+	font-size: max(1.8rem, 1.5px);
+	line-height: 1.2;
+}
+h4, .h4{
+	font-size: max(1.6rem, 14px);
+	line-height: 1.2;
+}
+p,.text {
+	font-size: 1.4rem;
+}
+.text-sm {
+	font-size: max(1.2rem, 12px);
+}
+p {
+	line-height: 1.7;
+}
+.font-700,
+b, strong{
+	font-weight: 700;
+}
+.text-center{
+	text-align: center;
+}
+.text-uppercase{
+	text-transform: uppercase;
+}
+.wrapper{
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.container{
+	width: 100%;
+	max-width: 1510px;
+	margin: 0 auto;
+	padding: 0 15px;
+	&--full {
+		max-width: none;
+	}
+}
+.main{
+	flex: 1 0 auto;
+}
+.footer{
+	flex: 0 0 auto;
+}
+.flex{
+	display: flex;
+}
+.flex-wrap{
+	flex-wrap: wrap;
+}
+.align-center{
+	align-items: center;
+}
+.justify-center{
+	justify-content: center;
+}
+.justify-between{
+	justify-content: space-between;
+}
+
+.icon {
+	display: inline-block;
+	width: 1.6rem;
+	height: 1.6rem;
+	color: var(--text-color);
+	flex: none;
+	svg {
+		width: 100%;
+		height: 100%;
+	}
+	&--lg {
+		width: 3rem;
+		height: 3rem;
+	}
+	&--sm {
+		width: 1.4rem;
+		height: 1.4rem;
+	}
+}
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	color: #fff;
+	border-radius: 10px;
+	padding: 2rem;
+	text-align: center;
+	background: var(--main-color);
+	border: none;
+	outline: none;
+	appearance: none;
+	&--full {
+		width: 100%;
+	}
+	&:hover {
+		background: var(--main-color-hover);
+	}
+}
+.grey {
+	color: rgba(#21201F, .5)
+}
+.green {
+	color: var(--success);
+}
+.link {
+	&:hover {
+		color: var(--main-color)
+	}
+}
+.show-mobile{
+	display: none !important;
+}

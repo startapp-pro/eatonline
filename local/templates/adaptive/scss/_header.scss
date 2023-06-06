@@ -1,0 +1,93 @@
+/*Header*/ 
+.header {
+    padding: 1.9rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 7rem;
+    &__left {
+        gap: 4rem
+    }
+    .logo {
+        width: 8.7rem;
+        height: 6.2rem;
+        img {
+            width: 100%;
+        }
+    }
+}
+.search-field {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--main-color);
+    height: 6.2rem;
+    width: 52.8rem;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    input {
+        appearance: none;
+        border: none;
+        outline: none;
+        padding: 0;
+        background: transparent;
+    }
+    .input {
+        flex-grow: 1;
+        height: 100%;
+        font-size: 16px;
+        padding-left: 2.75em;
+        color: var(--text-color);
+        background: url('../img/search.svg') 15px center no-repeat;
+        &::placeholder{
+            color: rgba(#21201F, .4)
+        }
+    }
+    .submit {
+        width: 12.3rem;
+        background-color: var(--main-color);
+        color: #fff;
+        font-size: 18px;
+        transition: all .3s;
+        &:hover {
+            background-color: var(--main-color-hover);
+        }
+    }
+}
+.header-cart {
+    width: 6.2rem;
+    height: 6.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    background-color: var(--main-bg-color);
+    .icon {
+        color: #CBCAC8;
+        transition: all .3s;
+    }
+    &:hover {
+        background-color: var(--main-color-hover);
+        .icon {
+            color: #fff;
+        }
+    }
+
+    &--not-empty {
+        width: auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        color: #fff;
+        background-color: var(--main-color);
+        .icon {
+            color: currentColor;
+        }
+        .header-cart__content {
+            display: block;
+        }
+    }
+    &__content {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: currentColor;
+        margin-left: 0.75em;
+        display: none;
+    }
+}
