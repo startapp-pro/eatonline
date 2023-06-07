@@ -17,7 +17,8 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
             "amount" => $placeBalance
         );
 
-        $payment = new CPayment($data);
+        $payment = new CPayment();
+        $payment->init($data);
 
         $session->set('orderID', $payment->getCurrentPaymentID());
 
@@ -39,11 +40,20 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
 
     if ($session->has('orderID'))
     {
-        $payment = CPayment::getPayment($session['orderID']);
+        global $USER;
+        // @todo наверное стоит убрать в конструктор
+        $paymentFields = CPayment::getPayment($session['orderID']);
 
-        if (!$payment['UF_PAID']) {
-            $CPlaceBalance->updatePlaceBalance($payment['UF_PLACE_ID'], $payment['UF_DEPOSIT_AMOUNT']);
+        if (!$paymentFields['UF_PAID']) {
+            $payment = new CPayment();
+            $CPlaceBalance->updatePlaceBalance($paymentFields['UF_PLACE_ID'], $paymentFields['UF_DEPOSIT_AMOUNT']);
             CPayment::setPaid($session['orderID']);
+            $data = [
+                'invoiceID' => $paymentFields['UF_INVOICE_ID'],
+                'phone' => $USER->GetByID($USER->GetID())->Fetch()['PERSONAL_PHONE'],
+                'amount' => $paymentFields['amount'],
+            ];
+            $payment->generateReceipt($data);
             $session->remove('orderID');
         }
         $session->set('successPayment', true);

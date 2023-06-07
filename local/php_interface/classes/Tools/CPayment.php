@@ -15,6 +15,7 @@ class CPayment
     public $tokenURL = '/info/settings/token/';
     public $payURL = '/change/invoice/preview/';
     public $invoiceURL = '/info/invoice/byid/?id=';
+    public $receiptURL = '/change/receipt/print/';
 
     private $login = 'admin';
     private $password = '6e7c45ea737d';
@@ -30,15 +31,12 @@ class CPayment
 
     /**
      * CPayment constructor.
-     * @param $data
      */
-    public function __construct($data)
+    public function __construct()
     {
         $base64 = base64_encode("$this->login:$this->password");
         array_push($this->headers, 'Content-Type: application/x-www-form-urlencoded');
         array_push($this->headers, 'Authorization: Basic ' . $base64);
-
-        $this->init($data);
     }
 
     public function init($data)
@@ -54,6 +52,19 @@ class CPayment
     {
         $deposit = new CPlaceBalance(CEnvironment::getParam('depositsHLBlockID'));
         return $deposit->getElementByID($paymentID);
+    }
+
+    public function generateReceipt($data)
+    {
+        return $this->_sendRequest(
+            $this->receiptURL,
+            'POST',
+            [
+                'payment_id' => $data['invoiceID'],
+                'contact' => $data['phone'],
+                'sum_cashless' => $data['amount'],
+            ]
+        );
     }
 
     /**
