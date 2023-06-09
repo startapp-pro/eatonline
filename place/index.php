@@ -1,36 +1,4 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");?>
-<?
-$APPLICATION->IncludeComponent(
-    "bitrix:catalog.section.list",
-    "dishesMenu",
-    array(
-        "IBLOCK_TYPE" => "catalog",
-        "IBLOCK_ID" => "4",
-        "SECTION_ID" => "",
-        "SECTION_CODE" => "",
-        "COUNT_ELEMENTS" => "N",
-        "TOP_DEPTH" => "1",
-        "SECTION_FIELDS" => array(
-            0 => "",
-            1 => "",
-        ),
-        "SECTION_USER_FIELDS" => array(
-            0 => "UF_DTYPE_COL_ICON",
-            1 => "UF_DTYPE_CATEGORY",
-            2 => "",
-        ),
-        "VIEW_MODE" => "TILE",
-        "SHOW_PARENT_NAME" => "N",
-        "SECTION_URL" => "",
-        "CACHE_TYPE" => "Y",
-        "CACHE_TIME" => "36000000",
-        "CACHE_GROUPS" => "Y",
-        "ADD_SECTIONS_CHAIN" => "N",
-        "HIDE_SECTION_NAME" => "N"
-    ),
-    false
-);
-?>
 <?$APPLICATION->IncludeComponent(
     "bitrix:news.detail",
     "placeDetail",
