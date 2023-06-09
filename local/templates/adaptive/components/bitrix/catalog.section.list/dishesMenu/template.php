@@ -20,18 +20,18 @@ $this->setFrameMode(true);?>
             <? endif; ?>
 
             <? if ($hiddenSections) : ?>
-            <li class="has-submenu dropdown hide-on-mobile">
-                <a href="#" class="dropdown__title">Ещё</a>
-                <div class="dropdown__content">
-                    <ul class="submenu">
-                        <? foreach ($hiddenSections as $section) :?>
-                            <li><a href="#"><?= $section['NAME']; ?></a></li>
-                        <? endforeach; ?>
-                    </ul>
-                </div>
-            </li>
+                <li class="has-submenu dropdown hide-on-mobile">
+                    <a href="#" class="dropdown__title">Ещё</a>
+                    <div class="dropdown__content">
+                        <ul class="submenu">
+                            <? foreach ($hiddenSections as $section) :?>
+                                <li><a href="#"><?= $section['NAME']; ?></a></li>
+                            <? endforeach; ?>
+                        </ul>
+                    </div>
+                </li>
+            <? endif; ?>
         </ul>
-        <? endif; ?>
         <!-- /.menu-category -->
         <div class="filter dropdown">
             <div class="dropdown__title">Сортировать</div>
