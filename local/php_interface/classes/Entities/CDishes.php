@@ -14,6 +14,14 @@ class CDishes extends CIBlockRepository
     public static $iBlockId;
 
     /**
+     * —тандартный набор полей дл€ выборки
+     * @var int
+     */
+    public static $defaultArSelect = [
+        'ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'PREVIEW_TEXT', 'IBLOCK_SECTION_ID', 'CATALOG_PRICE_1', 'PROPERTY_*'
+    ];
+
+    /**
      * @return self
      */
     public static function getInstance()
@@ -26,21 +34,61 @@ class CDishes extends CIBlockRepository
         return self::$instance;
     }
 
-    /**
-     * ¬озвращает блюда, сортирует по заведени€м.
-     * ≈сли указан $restaurantID - выбирает только дл€ него
-     * @param $restaurantID
-     * @return array
-     */
-    public function getDishes($restaurantID = NULL)
+    public function getCategories()
+    {
+        $dbResult = $this->getSectionsList(['SORT' => 'ASC'], ['IBLOCK_ID' => self::$iBlockId, 'DEPTH_LEVEL' => 1]);
+        $i = 0;
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arFields = $res->GetFields();
+            $arProps = $res->GetProperties();
+
+            $arResult[$arFields['ID']] = $arFields;
+            $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
+
+            $i++;
+        }
+
+        return $arResult;
+    }
+
+    public function getDishesForPlaceBySections($placeID)
     {
         $result = [];
-        $arSelect = Array('ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'PREVIEW_TEXT', 'PROPERTY_*');
 
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId,
+            'PROPERTY_DISH_PLACE' => $placeID
+        ];
+
+        $dbResult = $this->IBlockElementGateway->GetList(Array(), $arFilter, false, false, self::$defaultArSelect);
+
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arDish = $res->GetFields();
+            $arDish['PROPERTIES'] = $res->GetProperties();
+
+            $result[$arDish['IBLOCK_SECTION_ID']][] = $arDish;
+        }
+        return $result;
+    }
+
+    /**
+     * ¬озвращает блюда, сортирует по заведени€м.
+     * @return array
+     */
+    public function getAllDishesByPlaces()
+    {
+        $result = [];
         $arFilter['IBLOCK_ID'] = self::$iBlockId;
-        if (!empty($restaurantID)) $arFilter['PROPERTY_DISH_PLACE'] = $restaurantID;
 
-        $dbResult = $this->IBlockElementGateway->GetList(Array(), $arFilter, false, false, $arSelect);
+        $dbResult = $this->IBlockElementGateway->GetList(
+            Array('SORT' => 'RAND'),
+            $arFilter,
+            false,
+            false,
+            ['ID', 'NAME', 'DETAIL_PICTURE', 'CATALOG_PRICE_1', 'CATALOG_GROUP_1', 'PROPERTY_DISH_DET_WEIGHT', 'PROPERTY_DISH_BY_UNITS']
+        );
 
         while ($res = $dbResult->GetNextElement()) {
 
