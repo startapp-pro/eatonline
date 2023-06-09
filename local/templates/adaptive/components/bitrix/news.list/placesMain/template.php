@@ -213,7 +213,7 @@ $markersMap = allSvgMarkers();
                 $placeOutput = false;
                 if ($arItem["PROPERTIES"]["PLACE_OUTPUTS"]["VALUE"]) $placeOutput = checkOutputDays($arItem["PROPERTIES"]["PLACE_OUTPUTS"]["VALUE"]);
                 $placeSoon = ($arItem["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"]) ? true : false;
-                $placeClosed = (isPlaceOpened($arItem["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arItem["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"])) ? false : true;
+                $placeClosed = (isPlaceOpened($arItem["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arItem["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"]));
                 ?>
             <div id="<?=$arItem["ID"]?>" class="item js-item<?= empty($placeSoon || $placeOutput || $placeClosed) ? '' : ' closed';?>" data-id="<?=$arItem["ID"]?>">
                 <div class="item-badges flex align-center">
