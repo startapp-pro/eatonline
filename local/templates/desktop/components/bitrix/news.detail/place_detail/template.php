@@ -46,7 +46,7 @@ $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetAr
             <span class="place-slider-item-top__type"><?=implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"])?></span>
         </div>
         <div class="place-slider-item-middle">
-            <?$logo = cropImage($arResult["PROPERTIES"]["PLACE_LOGO"]["VALUE"], 240, 240);?>
+            <?$logo = cropImage($arResult["PROPERTIES"]["PLACE_LOGO"]["VALUE"], 855, 350);?>
             <img src="<?=$logo?>" alt="<?=$arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"][0]." ".trimCityName($arResult["NAME"])?>">
         </div>
 
