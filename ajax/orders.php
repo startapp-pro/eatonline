@@ -151,10 +151,10 @@ while ($ar_sales = $db_sales->Fetch()) {
 	$orders[] = $order;	
 }
 
-$CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
-$placeBalance =  $CPlaceBalance->getPlaceBalance($order["PLACE_ID"]);
-
 $placeID = $isAdmin ? CEnvironment::getParam('testPlace') : $order["PLACE_ID"];
+
+$CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+$placeBalance =  $CPlaceBalance->getPlaceBalance($placeID);
 
 if ($placeBalance < 0 && $isAdmin) { // @todo убрать $isAdmin после успешной интеграции
     echo printMobilePlaceBalanceAlert($placeID, -$placeBalance);
