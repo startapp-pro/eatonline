@@ -1,4 +1,7 @@
 <?
+/**
+ * @var $arResult
+ */
 $arOpenPlaces = [];
 $arClosedPlaces = [];
 

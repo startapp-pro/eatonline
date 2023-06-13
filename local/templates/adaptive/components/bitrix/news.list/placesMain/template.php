@@ -85,7 +85,7 @@ $markersMap = allSvgMarkers();
 <div class="container">
     <!-- on-map--overlay класс на мобильном. Для подложки -->
     <div class="on-map">
-        <div class="card-map">
+        <div class="card-map hidden">
             <div class="close-card">
                 <a href="#">
                     <span class="icon">
@@ -176,7 +176,7 @@ $markersMap = allSvgMarkers();
                         <a href="#" class="link font-700">Смотреть все 319 отзывов</a>
                     </div>
                 </div>
-                <a href="#" class="btn btn--full">Смотреть меню</a>
+                <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full">Смотреть меню</a>
             </div>
         </div>
         <div class="map" id="map"></div>
@@ -308,7 +308,7 @@ $markersMap = allSvgMarkers();
                                     <? endif; ?>
                                 </div>
                             </div>
-                            <a href="<?= $arItem["DETAIL_PAGE_URL"] ?>" class="btn btn--full hide-on-mobile">Смотреть меню</a>
+                            <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full hide-on-mobile">Смотреть меню</a>
                         </div>
                     </div>
                     <div class="item__right">
@@ -369,7 +369,7 @@ $markersMap = allSvgMarkers();
                                 </div>
                             <? endif; ?>
                         </div>
-                        <a href="#" class="btn btn--full show-mobile">Смотреть меню</a>
+                        <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full show-mobile">Смотреть меню</a>
                     </div>
                 </div>
                 <div class="item__bottom flex align-center justify-between">
