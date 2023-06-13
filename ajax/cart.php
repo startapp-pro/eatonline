@@ -3,14 +3,21 @@
 CModule::IncludeModule("sale");
 CModule::IncludeModule("catalog");
 
-if ($itemID = $_REQUEST['itemID']) {
+$action = $_REQUEST['action'];
 
+$CART = CCart::getInstance();
+
+if ($_REQUEST['itemID'] && $action == 'addItem') {
+
+    $itemID = $_REQUEST['itemID'];
     $quantity = (int)isset($_REQUEST['quantity']) ? $_REQUEST['quantity'] : 1;
 
-    $CART = CCart::getInstance();
     $CART->addItems($itemID, $quantity);
+    $CART->getView();
 
-    CEnvironment::dump($CART->getCart());
+} elseif ($action == 'clearCart') {
+    $CART->clearCart();
+    $CART->getView();
 } else {
     print_r('ERROR');
 }

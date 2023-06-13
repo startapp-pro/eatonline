@@ -1,6 +1,11 @@
 <?php
 
+use Bitrix\Main\Loader;
 
+Loader::includeModule('sale');
+/**
+ * Class CCart
+ */
 class CCart
 {
     /**
@@ -9,11 +14,11 @@ class CCart
     protected static $instance = null;
 
     protected $cart;
-    protected $D7cart;
+    protected $cartItems;
+    protected $cartStorage;
 
     /**
      * @return self
-     * @return COrder
      */
     public static function getInstance()
     {
@@ -27,22 +32,26 @@ class CCart
 
     public function __construct()
     {
-        $resBasket = CSaleBasket::GetList(
-            [],
-            [
-                'FUSER_ID' => CSaleBasket::GetBasketUserID(),
-                'LID' => SITE_ID,
-                'ORDER_ID' => 'NULL'
-            ]
-        );
-        $currentBasket = [];
+        $this->cart = Bitrix\Sale\Basket::loadItemsForFUser(Bitrix\Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());
+    }
 
-        while ($arBasketProd = $resBasket->GetNext()) {
-            $currentBasket[$arBasketProd['PRODUCT_ID']] = intval($arBasketProd['QUANTITY']);
+    /**
+     * @return array
+     */
+    public function getCartItems()
+    {
+        $itemsIDs = [];
+        $basketItems = $this->cart->getBasketItems();
+
+        foreach ($basketItems as $basketItem) {
+            $itemsIDs[] = (int)$basketItem->getField('PRODUCT_ID');
         }
+        return CDishes::getInstance()->getDishesByIDs($itemsIDs);
+    }
 
-        $this->cart = $currentBasket;
-        $this->D7cart = Bitrix\Sale\Basket::loadItemsForFUser(Bitrix\Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());;
+    public function getItemQuantity($itemID)
+    {
+        return $this->cart[$itemID]->getQuantity();
     }
 
     public function getCart()
@@ -50,18 +59,13 @@ class CCart
         return $this->cart;
     }
 
-    public function getD7Cart()
-    {
-        return $this->D7cart;
-    }
-
     public function addItems($itemID, $quantity = 1)
     {
-        if ($item = $this->D7cart->getExistsItem('catalog', $itemID)) {
+        if ($item = $this->cart->getExistsItem('catalog', $itemID)) {
             $item->setField('QUANTITY', $item->getQuantity() + $quantity);
         }
         else {
-            $item = $this->D7cart->createItem('catalog', $itemID);
+            $item = $this->cart->createItem('catalog', $itemID);
             $item->setFields(array(
                 'QUANTITY' => $quantity,
                 'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
@@ -79,24 +83,23 @@ class CCart
            ));
            */
         }
-        $this->D7cart->save();
+        $this->cart->save();
         // Bitrix\Catalog\Product\Basket::addProduct($itemID);
     }
 
-    public function clearCart($cartID)
+    public function clearCart()
     {
-        CSaleBasket::delete($cartID);
+        CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID());
     }
 
-    public function refreshView()
+    public function getView()
     {
         global $APPLICATION;
         $APPLICATION->IncludeComponent(
-            "bitrix:sale.basket.basket.small",
-            "checkoutBasket",
+            'eatonline:basket',
+            'checkoutBasket',
             [
-                "PATH_TO_BASKET" => "/personal/cart/",
-                "PATH_TO_ORDER" => "/personal/order/"
+                'PATH_TO_ORDER' => '/personal/order.php',
             ]
         );
     }
