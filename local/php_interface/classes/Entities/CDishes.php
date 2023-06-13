@@ -138,4 +138,23 @@ class CDishes extends CIBlockRepository
 
         return $dishesList;
     }
+
+    public function getDishesByIDs($IDs)
+    {
+        $dishesList = [];
+
+        $dbDishes = $this->getList(
+            ['SORT' => 'ASC'],
+            ['ID' => $IDs],
+            false,
+            false,
+            self::$defaultArSelect
+        );
+
+        while ($arDishes = $dbDishes->GetNext()) {
+            $dishesList[] = $arDishes;
+        }
+
+        return $dishesList;
+    }
 }
