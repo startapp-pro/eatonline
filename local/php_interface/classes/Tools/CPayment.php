@@ -28,6 +28,7 @@ class CPayment
     protected $paymentData = [];
     protected $paymentLink;
     protected $invoiceID;
+    protected $error = null;
 
     /**
      * CPayment constructor.
@@ -45,26 +46,23 @@ class CPayment
         $this->paymentID = $payment->getId();
         $this->_setPaymentData($data);
         $this->token = $this->_getToken();
-        $this->paymentLink = $this->_generatePaymentLink();
+
+        if ($this->token) {
+            $this->paymentLink = $this->_generatePaymentLink();
+        } else {
+            self::_deletePayment($this->paymentID);
+        }
+    }
+
+    public function getError()
+    {
+        return $this->error;
     }
 
     public static function getPayment($paymentID)
     {
         $deposit = new CPlaceBalance(CEnvironment::getParam('depositsHLBlockID'));
         return $deposit->getElementByID($paymentID);
-    }
-
-    public function generateReceipt($data)
-    {
-        return $this->_sendRequest(
-            $this->receiptURL,
-            'POST',
-            [
-                'payment_id' => $data['invoiceID'],
-                'contact' => $data['phone'],
-                'sum_cashless' => $data['amount'],
-            ]
-        );
     }
 
     /**
@@ -78,6 +76,19 @@ class CPayment
         $deposit->updateElement($paymentID, [
             'UF_PAID' => true
         ]);
+    }
+
+    public function generateReceipt($data)
+    {
+        return $this->_sendRequest(
+            $this->receiptURL,
+            'POST',
+            [
+                'payment_id' => $data['invoiceID'],
+                'contact' => $data['phone'],
+                'sum_cashless' => $data['amount'],
+            ]
+        );
     }
 
     public function getCurrentPaymentID()
@@ -109,6 +120,12 @@ class CPayment
         } else {
             return 'ERROR: status missed';
         }
+    }
+
+    private static function _deletePayment($paymentID)
+    {
+        $deposit = new CPlaceBalance(CEnvironment::getParam('depositsHLBlockID'));
+        $deposit->deleteElement($paymentID);
     }
 
     /**
@@ -193,8 +210,6 @@ class CPayment
         $response = $this->_sendRequest($this->tokenURL, 'GET');
         if (isset($response['token'])) {
             return $response['token'];
-        } else {
-            CEnvironment::dump($response);
         }
         return false;
     }
