@@ -18,7 +18,7 @@ class CPayment
     public $receiptURL = '/change/receipt/print/';
 
     private $login = 'admin';
-    private $password = '6e7c45ea737d';
+    private $password = 'V7w7w1Mr1UGwW75K';
 
     protected $headers = [];
     protected $response = [];
