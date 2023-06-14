@@ -52,7 +52,7 @@ function orderPayed ($id, $val) {
         $arOrder = CSaleOrder::GetByID($id);
         $notifyText = "Заказ №".$arOrder["ACCOUNT_NUMBER"]." оплачен картой";
         $notifyText = utf($notifyText);
-        send_sms('79186651009', $notifyText);
+        send_sms('79220242417', $notifyText);
     }
 }
 
