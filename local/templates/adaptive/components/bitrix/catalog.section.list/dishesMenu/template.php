@@ -1,31 +1,39 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
-$this->setFrameMode(true);?>
+/**
+ * @var $arResult
+ */
+$this->setFrameMode(true);
+
+if (!CEnvironment::isMobile()) {
+    // Если категорий блюд больше 8, то остальные убираются в dropdown
+    if ($arResult["SECTIONS_COUNT"] > 8) {
+        $countSections = count($arResult["SECTIONS_COUNT"]);
+        $sections = array_slice($arResult["SECTIONS"], 0, 8);
+        $hiddenSections = array_slice($arResult["SECTIONS"], 8, $countSections-8);
+    } else {
+        $sections = $arResult["SECTIONS"];
+    }
+} else {
+    $sections = $arResult["SECTIONS"];
+}
+?>
 
 <div class="main-menu-wrapper">
     <div class="h1">Блюда</div>
     <div class="main-menu-block flex align-center justify-between">
         <ul class="menu-category">
-            <? if ($arResult["SECTIONS_COUNT"] > 0) : ?>
-                <?
-                if ($arResult["SECTIONS_COUNT"] > 6) {
-                    $sections = array_slice($arResult["SECTIONS"], 5);
-                    $hiddenSections = array_slice($arResult["SECTIONS"], 5);
-                } else {
-                    $sections = $arResult["SECTIONS"];
-                }
-                ?>
-                <? foreach ($sections as $section) : ?>
-                    <li><a href="/dishes/<?= $section["CODE"] ?>/"><?= explode(' ', $section['NAME'])[0]; ?></a></li>
-                <? endforeach; ?>
-            <? endif; ?>
-
-            <? if ($hiddenSections) : ?>
+            <li><a href="/dishes/all/">Все</a></li>
+            <? foreach ($sections as $section) : ?>
+                <? if (empty($section["CODE"])) continue ?>
+                <li><a href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
+            <? endforeach; ?>
+            <? if ($hiddenSections && !CEnvironment::isMobile()) : ?>
                 <li class="has-submenu dropdown hide-on-mobile">
                     <a href="#" class="dropdown__title">Ещё</a>
                     <div class="dropdown__content">
                         <ul class="submenu">
                             <? foreach ($hiddenSections as $section) :?>
-                                <li><a href="#"><?= $section['NAME']; ?></a></li>
+                                <li><a href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
                             <? endforeach; ?>
                         </ul>
                     </div>
