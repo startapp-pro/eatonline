@@ -156,7 +156,7 @@ $placeID = $isAdmin ? CEnvironment::getParam('testPlace') : $order["PLACE_ID"];
 $CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
 $placeBalance =  $CPlaceBalance->getPlaceBalance($placeID);
 
-if ($placeBalance < 0 && $isAdmin) { // @todo убрать $isAdmin после успешной интеграции
+if ($placeBalance < 0) {
     echo printMobilePlaceBalanceAlert($placeID, -$placeBalance);
 }
 
