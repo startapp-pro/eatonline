@@ -33,6 +33,7 @@ if (!CEnvironment::isMobile()) {
                     <div class="dropdown__content">
                         <ul class="submenu">
                             <? foreach ($hiddenSections as $section) :?>
+                                <? if (empty($section["CODE"])) continue ?>
                                 <li><a href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
                             <? endforeach; ?>
                         </ul>
