@@ -34,9 +34,21 @@ class CDishes extends CIBlockRepository
         return self::$instance;
     }
 
-    public function getCategories()
+    /**
+     * Получает категории блюд
+     * @param false $IDs
+     * @return mixed
+     */
+    public function getCategories($IDs = false)
     {
-        $dbResult = $this->getSectionsList(['SORT' => 'ASC'], ['IBLOCK_ID' => self::$iBlockId, 'DEPTH_LEVEL' => 1]);
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId,
+            'DEPTH_LEVEL' => 1
+        ];
+
+        empty($IDs) ?: $arFilter['ID'] = $IDs;
+
+        $dbResult = $this->getSectionsList(['SORT' => 'ASC'], $arFilter);
         $i = 0;
         while ($res = $dbResult->GetNextElement()) {
 
