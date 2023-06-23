@@ -1,13 +1,27 @@
 <?php
 
+use Bitrix\Main\ArgumentException;
+
 /**
- * РџСЂРѕРІР°Р№РґРµСЂ РґР°РЅРЅС‹С…
+ * Провайдер данных
  * Class CCommunicator
  */
 abstract class CCommunicator
 {
+    private static function delay($repeats)
+    {
+        if ($repeats < 4) {
+            $delay = 30;
+        } elseif ($repeats == 4) {
+            $delay = 300;
+        } else {
+            $delay = 86400;
+        }
+        return $delay;
+    }
+
     /**
-     * Р“РµС‚С‚РµСЂ РєСѓРєРё
+     * Геттер куки
      * @param string $key
      *
      * @return string
@@ -18,7 +32,7 @@ abstract class CCommunicator
     }
 
     /**
-     * РЎРµС‚С‚РµСЂ РєСѓРєРё
+     * Сеттер куки
      * @param string $key
      * @param string $value
      */
@@ -28,7 +42,7 @@ abstract class CCommunicator
     }
 
     /**
-     * РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ $_REQUEST
+     * Обрабатывает $_REQUEST
      *
      * @return array
      */
@@ -52,7 +66,7 @@ abstract class CCommunicator
     }
 
     /**
-     * РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РїР°СЂР°РјРµС‚СЂ: СѓР±РёСЂР°РµС‚ РїСЂРѕР±РµР»С‹, html, РїСЂРѕРІРµСЂСЏРµС‚ РїРѕРґРѕР·СЂРёС‚РµР»СЊРЅС‹Рµ СЃРёРјРІРѕР»С‹
+     * Обрабатывает параметр: убирает пробелы, html, проверяет подозрительные символы
      *
      * @param string $parameter
      *
@@ -64,7 +78,7 @@ abstract class CCommunicator
         $unShieldedParam = stripslashes($trimmedParam);
         $htmlCarvedParam = htmlspecialchars($unShieldedParam);
 
-        // Р•СЃР»Рё РјС‹ РѕР±РЅР°СЂСѓР¶РёР»Рё РїРѕРґРѕР·СЂРёС‚РµР»СЊРЅС‹Рµ СЃРёРјРІРѕР»С‹, РїСЂРµРєСЂР°С‰Р°РµРј СЂР°Р±РѕС‚Сѓ
+        // Если мы обнаружили подозрительные символы, прекращаем работу
         if (preg_match('/^(\*\<\>)/', $htmlCarvedParam)) return false;
 
         return $htmlCarvedParam;
@@ -72,7 +86,7 @@ abstract class CCommunicator
 
 
     /**
-     * РџРµСЂРµР±РёСЂР°РµС‚ РјР°СЃСЃРёРІ РїР°СЂР°РјРµС‚СЂРѕРІ Р»СЋР±РѕР№ РІР»РѕР¶РµРЅРЅРѕСЃС‚Рё
+     * Перебирает массив параметров любой вложенности
      *
      * @param array $parameters
      *
@@ -91,8 +105,8 @@ abstract class CCommunicator
     }
 
     /**
-     * РћС‚РїСЂР°РІР»СЏРµС‚ SMS РЅР° РЅРѕРјРµСЂ $phone СЃ С‚РµРєСЃС‚РѕРј $message
-     * @todo Р—Р°РіР»СѓС€РєР°
+     * Отправляет SMS на номер $phone с текстом $message
+     * @todo Заглушка
      * @param $phone
      * @param $message
      * @return array|bool
@@ -102,8 +116,149 @@ abstract class CCommunicator
         return false;
     }
 
+    public static function checkCode()
+    {
+        return false;
+    }
+
     /**
-     * РћС‚РїСЂР°РІР»СЏРµС‚ email РЅР° Р°РґСЂРµСЃ $mail СЃ Р·Р°РіРѕР»РѕРІРєРѕРј $title Рё С‚РµРєС‚РѕРј $message
+     * Отправялет заказ на whatsApp
+     * @todo проверить
+     * @param $orderID
+     * @throws ArgumentException
+     */
+    public static function sendToWhatsApp($orderID)
+    {
+        $arOrderType = [
+            0 => 'Доставка',
+            1 => 'На вынос',
+            2 => 'Бронирование',
+        ];
+        $arOrder = CSaleOrder::GetByID($orderID);
+        $orderNumber = $arOrder['ACCOUNT_NUMBER'];
+        $clientInfo = explode('|', $arOrder['ADDITIONAL_INFO']);
+        $clientName = $clientInfo[0];
+        $clientPhone = $clientInfo[1];
+        $clientAddress = !empty($clientInfo[2]) ? $clientInfo[2] : 'На вынос';
+        $clientTime = !empty($clientInfo[3]) ? $clientInfo[3] : 'как можно быстрее';
+        $paySystem = CSalePaySystem::GetByID($arOrder['PAY_SYSTEM_ID'])['NAME'];
+        $delivery = $arOrderType[CSaleOrderPropsValue::GetList([], ['ORDER_ID' => $orderID, 'ORDER_PROPS_ID' => 11])->Fetch()['VALUE']];
+        $comment = !empty($arOrder['USER_DESCRIPTION']) ? $arOrder['USER_DESCRIPTION'] : 'Нет';
+        /* получаем заказ и данные клиента */
+
+        /* получаем корзину заказа и считаем итоговую сумму */
+        $productionId = 0;
+        $price = 0;
+        $dishes = '';
+
+        $arBasket = CSaleBasket::GetList([], ['ORDER_ID' => $orderID], false, false, []);
+        while ($arRes = $arBasket->Fetch()) {
+            $productionId = $arRes['PRODUCT_ID'];
+            $dishes .= $arRes['NAME'] . ' x' . intval($arRes['QUANTITY']) . ', ';
+            $price += intval($arRes['PRICE']) * intval($arRes['QUANTITY']);
+        }
+
+        $dishes = substr($dishes, 0, -1);
+        /* получаем корзину заказа и считаем итоговую сумму */
+
+        /* получаем данные по заведению */
+        $res = CIBlockElement::GetList([], ['IBLOCK_ID' => 4, 'ID' => $productionId], false, false, ['ID', 'PROPERTY_DISH_PLACE']);
+        if ($arRes = $res->Fetch()) {
+            $placeId = $arRes['PROPERTY_DISH_PLACE_VALUE'];
+
+            $res = CIBlockElement::GetList([], ['IBLOCK_ID' => 5, 'ID' => $placeId], false, false, ['ID', 'NAME', 'PROPERTY_PLACE_ADMIN_WHATSAPP']);
+            if ($arRes = $res->Fetch()) {
+                if (!empty($arRes['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE'])) {
+                    $phone = preg_replace("/[^0-9]/", '', $arRes['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE']);
+                    $url = 'https://api.1msg.io/LOK493479430/sendTemplate';
+                    $token = '6d3TZkhO1oRi43ptBnpzX4t8tW1JPiWI';
+                    $params = [
+                        [
+                            'type' => 'body',
+                            'parameters' => [
+                                [
+                                    'type' => 'text',
+                                    'text' => $orderNumber
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => $delivery
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => $clientTime . ' в ресторан ' . $arRes['NAME']
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => $dishes
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => strval($price)
+                                ],
+
+                                [
+                                    'type' => 'text',
+                                    'text' => $paySystem
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => $clientName . ' ' . $clientPhone
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => $clientAddress
+                                ],
+                                [
+                                    'type' => 'text',
+                                    'text' => $comment
+                                ]
+                            ]
+                        ]
+                    ];
+
+                    $data = \Bitrix\Main\Web\Json::encode([
+                        'token' => $token,
+                        'template' => 'new_order_notif',
+                        'language' => [
+                            'policy' => 'deterministic',
+                            'code' => 'ru'
+                        ],
+                        'namespace' => 'fd4cfbb8_371e_4a46_85c2_44e37d49aa1c',
+                        'params' => $params,
+                        'phone' => $phone
+                    ]);
+
+                    $retryCount = 0;
+
+                    retry:
+                    $retryCount++;
+
+                    $curl = curl_init($url);
+                    curl_setopt($curl, CURLOPT_URL, $url);
+                    curl_setopt($curl, CURLOPT_POST, 1);
+                    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+                    curl_setopt($curl, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+                    curl_setopt($curl, CURLOPT_POSTFIELDS, $data);
+                    $response = curl_exec($curl);
+                    curl_close($curl);
+
+                    $jsonResponse = json_decode($response, true);
+                    $text = $orderNumber . ': ' . ($jsonResponse['sent'] ? $jsonResponse['description'] : $jsonResponse['error']['message']) . PHP_EOL;
+
+                    file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/whatsappApiLog.txt', $text, FILE_APPEND);
+
+                    if ($jsonResponse['sent'] == false && $retryCount < 5) {
+                        goto retry;
+                    }
+                }
+            }
+        }
+
+    }
+
+    /**
+     * Отправляет email на адрес $mail с заголовком $title и тектом $message
      * @param $mail
      * @param $title
      * @param $message

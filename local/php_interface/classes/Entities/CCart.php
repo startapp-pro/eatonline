@@ -1,5 +1,6 @@
 <?php
 
+use Bitrix\Main\Application;
 use Bitrix\Main\Loader;
 
 Loader::includeModule('sale');
@@ -14,8 +15,10 @@ class CCart
     protected static $instance = null;
 
     protected $cart;
+    protected $place;
     protected $cartItems;
-    protected $cartStorage;
+    protected $basketProperties;
+    protected $currentPlace;
 
     /**
      * @return self
@@ -47,6 +50,43 @@ class CCart
             $itemsIDs[] = (int)$basketItem->getField('PRODUCT_ID');
         }
         return CDishes::getInstance()->getDishesByIDs($itemsIDs);
+    }
+
+    /**
+     * ¬озвращает ID текущего заведени€, сохран€ет в сессию
+     * @return mixed
+     */
+    public function getCurrentPlaceID()
+    {
+        $session = Application::getInstance()->getSession();
+        if (!$session->has('currentPlaceID'))
+        {
+            $res = CIBlockElement::GetProperty(
+                CEnvironment::getParam('dishesIBlockID'),
+                $this->getCartItems()[0]['ID'],
+                false,
+                false,
+                ['CODE' => 'DISH_PLACE']
+            );
+            if ($placeProperty = $res->GetNext()) {
+                $session->set('currentPlaceID', $placeProperty['VALUE']);
+            }
+        }
+        return $session->get('currentPlaceID');
+    }
+
+    public function getCurrentPlaceFields()
+    {
+        return CPlaceHelper::getPlaceByID($this->getCurrentPlaceID());
+    }
+
+    public static function unsetCurrentPlace()
+    {
+        $session = Application::getInstance()->getSession();
+        if ($session->has('currentPlaceID'))
+        {
+            $session->remove('currentPlaceID');
+        }
     }
 
     public function getItemQuantity($itemID)
@@ -87,17 +127,29 @@ class CCart
         // Bitrix\Catalog\Product\Basket::addProduct($itemID);
     }
 
+    public function deleteItem($itemIndex, $quantity = 1)
+    {
+        if ($item = $this->cart->getItemByIndex($itemIndex)) {
+            if ($item->getQuantity() > $quantity) {
+                $item->setField('QUANTITY', $item->getQuantity() - $quantity);
+            } else {
+                $item->delete();
+            }
+        }
+        $this->cart->save();
+    }
+
     public function clearCart()
     {
         CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID());
     }
 
-    public function getView()
+    public function getView($basketTemplate)
     {
         global $APPLICATION;
         $APPLICATION->IncludeComponent(
             'eatonline:basket',
-            'checkoutBasket',
+            $basketTemplate,
             [
                 'PATH_TO_ORDER' => '/personal/order.php',
             ]

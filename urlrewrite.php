@@ -18,9 +18,9 @@ $arUrlRewrite = array(
         'PATH' => '/places/search.php',
     ),
     array(
-        'CONDITION' => '#^/status/#',
-        'RULE' => 'number=$1',
-        'PATH' => '/checkout/status.php',
+        'CONDITION' => '#^/status/([a-z0-9-_]+)/?(.+)#',
+        'RULE' => 'orderNumber=$1',
+        'PATH' => '/status/index.php',
     ),
     array(
         'CONDITION' => '#^/about#',

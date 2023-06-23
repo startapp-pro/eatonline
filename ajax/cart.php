@@ -3,21 +3,73 @@
 CModule::IncludeModule("sale");
 CModule::IncludeModule("catalog");
 
-$action = $_REQUEST['action'];
+$itemIndex = ($_REQUEST['itemIndex'] || $_REQUEST['itemIndex'] == 0) ? $_REQUEST['itemIndex'] : NULL;
+$action = $_REQUEST['action'] ? $_REQUEST['action'] : NULL;
+$itemID = $_REQUEST['itemID'] ? $_REQUEST['itemID'] : NULL;
+$quantity = $_REQUEST['quantity'] ? (int)$_REQUEST['quantity'] : NULL;
+
+$response = [];
 
 $CART = CCart::getInstance();
 
-if ($_REQUEST['itemID'] && $action == 'addItem') {
+// Добавление нового товара в корзину
+if ($itemID && $action == 'addNewItem') {
 
-    $itemID = $_REQUEST['itemID'];
-    $quantity = (int)isset($_REQUEST['quantity']) ? $_REQUEST['quantity'] : 1;
+    $additionQuantity = $quantity ? $quantity : 1;
 
-    $CART->addItems($itemID, $quantity);
-    $CART->getView();
+    $CART->addItems($itemID, $additionQuantity);
+    $item = $CART->getCart()->getExistsItem('catalog', $itemID);
 
-} elseif ($action == 'clearCart') {
+    $response = [
+        'itemID' => $itemID,
+        'itemIndex' => $item->getInternalIndex(),
+        'quantity' => $item->getQuantity(),
+        'total' => $CART->getCart()->getPrice()
+    ];
+}
+
+// Добавление существующего в корзине товара
+if (!is_null($itemIndex) && $action == 'addItem') {
+
+    $item = $CART->getCart()->getItemByIndex($itemIndex);
+    $item->setField('QUANTITY', $item->getQuantity() + 1);
+    $CART->getCart()->save();
+
+    $response = [
+        'itemIndex' => $itemIndex,
+        'quantity' => $item->getQuantity(),
+        'positionTotal' => $item->getPrice() * $item->getQuantity(),
+        'total' => $CART->getCart()->getPrice()
+    ];
+}
+
+// Уменьшение количества товара, если остался 1 - то удаление из корзины
+if (!is_null($itemIndex) && $action == 'deleteItem') {
+
+    $CART->deleteItem($itemIndex);
+    $positionTotal = 0;
+
+    if ($item = $CART->getCart()->getItemByIndex($_REQUEST['itemIndex'])) {
+        $itemQuantity = $item->getQuantity();
+        $positionTotal = $item->getPrice() * $item->getQuantity();
+    } else {
+        $itemQuantity = 0;
+    }
+
+    $response = [
+        'itemIndex' => $itemIndex,
+        'quantity' => $itemQuantity,
+        'positionTotal' => $positionTotal,
+        'total' => $CART->getCart()->getPrice()
+    ];
+}
+
+if ($action == 'clearCart') {
     $CART->clearCart();
-    $CART->getView();
+}
+
+if ($_REQUEST['getView']) {
+    $CART->getView('small');
 } else {
-    print_r('ERROR');
+    echo json_encode($response);
 }

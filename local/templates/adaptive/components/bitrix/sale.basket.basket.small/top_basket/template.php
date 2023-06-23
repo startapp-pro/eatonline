@@ -4,13 +4,13 @@
  */
 ?>
 
-<a href="/checkout/" class="header-cart <?= $arResult['SUMMARY'] < 0 ? '' : 'header-cart--not-empty'?>" title="Перейти в корзину">
+<a href="/checkout/" class="header-cart <?= $arResult['SUMMARY'] < 1 ? '' : 'header-cart--not-empty'?> js-top-cart" title="Перейти в корзину">
     <span class="icon icon--lg">
         <svg>
             <use xlink:href="#icon-cart"></use>
         </svg>
     </span>
     <? if ($arResult['SUMMARY'] > 0) : ?>
-        <span class="header-cart__content"><?= $arResult['SUMMARY']?> руб.</span>
+        <span class="header-cart__content"><span class="js-order-total"><?= $arResult['SUMMARY']?></span> руб.</span>
     <? endif; ?>
 </a>

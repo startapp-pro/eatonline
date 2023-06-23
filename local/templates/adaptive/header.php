@@ -49,6 +49,7 @@ CJSCore::Init(array("fx"));
 
     Asset::getInstance()->addJs(sprintf('%s/js/libs.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/slick.min.js', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addJs(sprintf('%s/js/Cart.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/common.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addCss(sprintf('%s/css/style.css', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addCss(sprintf('%s/css/responsive.css', SITE_TEMPLATE_PATH));
@@ -117,7 +118,5 @@ if ($_REQUEST["src"]) {
         </div>
     </header>
     <!-- header-->
-
-    <!-- content-->
-    <div class="content parent">
-        <div class="container">
+    <!--main-->
+    <main class="main">

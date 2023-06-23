@@ -32,8 +32,8 @@ foreach ($arResult['ITEMS'] as $item) {
     */
     $item['DISHES'] = CDishes::getInstance()->getRandomDishesForRestaurant($item['ID'], 10);
 
-    $placeSoon = $item['PROPERTIES']['PLACE_COMINGSOON']['VALUE'] ? true : false;
-    $placeClosed = isPlaceOpened($item['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE']) ? false : true;
+    $placeSoon = $item['PROPERTIES']['PLACE_COMINGSOON']['VALUE'];
+    $placeClosed = isPlaceOpened($item['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE']);
     $placeOutput = false;
 
     if ($item['PROPERTIES']['PLACE_OUTPUTS']['VALUE']) {

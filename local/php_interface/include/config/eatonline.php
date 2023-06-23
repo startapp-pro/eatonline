@@ -22,6 +22,8 @@ CEnvironment::setConfiguration(
         'pushClientsIBlockID'           => 13, // PUSH - клиенты
         'reviewsIBlockID'               => 15, // Отзывы
 
+        'placePropertyID'               => 9, // ID свойства PLACE в корзине
+
         // OrdersStatuses
         'accepted'                => 59, // Принят
         'waiting'                 => 60, // Ожидает выполнения
