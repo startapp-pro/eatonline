@@ -3,8 +3,6 @@
 
 class CPlaceHelper
 {
-    static $isPlaceOpen = NULL;
-
     /**
      * Заведение открыто?
      * @param $openHour
@@ -13,17 +11,27 @@ class CPlaceHelper
      */
     public static function isPlaceOpen($openHour, $closeHour)
     {
-        if (is_null(self::$isPlaceOpen)) {
-            $curHour = date("G");
-            if ($openHour < $closeHour) { // закрытие до полуночи
-                self::$isPlaceOpen = ($openHour <= $curHour) && ($curHour < $closeHour);
-            } elseif ($openHour > $closeHour) { // закрытие после полуночи
-                self::$isPlaceOpen = ($openHour <= $curHour) || ($curHour < $closeHour);
-            } else { // работает круглосуточно
-                self::$isPlaceOpen = true;
-            }
+        $curHour = date("G");
+
+        if ($openHour < $closeHour) { // закрытие до полуночи
+            $isPlaceOpen = ($openHour <= $curHour) && ($curHour < $closeHour);
+        } elseif ($openHour > $closeHour) { // закрытие после полуночи
+            $isPlaceOpen = ($openHour <= $curHour) || ($curHour < $closeHour);
+        } else { // работает круглосуточно
+            $isPlaceOpen = true;
         }
-        return self::$isPlaceOpen;
+        return $isPlaceOpen;
+    }
+
+    /**
+     * Заведение закрыто?
+     * @param $openHour
+     * @param $closeHour
+     * @return bool
+     */
+    public static function isPlaceClosed($openHour, $closeHour)
+    {
+        return !self::isPlaceOpen($openHour, $closeHour);
     }
 
     public static function getPlaceByID($placeID)
@@ -36,11 +44,6 @@ class CPlaceHelper
             ['ID', 'NAME', 'PROPERTY_PLACE_DELIVERY', 'PROPERTY_PLACE_MIN_ORDER', 'PROPERTY_PLACE_ZONES_SID', 'PROPERTY_PLACE_DELIVERY_PRICE', 'PROPERTY_PLACE_FREE_DELIVERY_FROM']);
         $placeFields = $placeRes->GetNext();
         return $placeFields;
-    }
-
-    public static function isPlaceClosed($openHour, $closeHour)
-    {
-        return !self::isPlaceOpen($openHour, $closeHour);
     }
 
     /**
