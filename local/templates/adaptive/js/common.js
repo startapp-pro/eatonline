@@ -32,6 +32,18 @@ function sendRequest(data) {
     });
 }
 
+function search(searchText) {
+    $('.js-item').each(function () {
+        let item = $(this);
+        let placeTitle = item.data('name').toLowerCase();
+        if (placeTitle.indexOf(searchText) !== -1) {
+            item.css('display', 'block');
+        } else {
+            item.css('display', 'none');
+        }
+    });
+}
+
 $(document).ready(function() {
 
     let phoneMask = new Numbered('.js-customer-phone', {
@@ -283,6 +295,16 @@ $(document).ready(function() {
         let cartItem = $(this).closest('.js-cart-item');
         let itemID = cartItem.data('id');
         //Cart.reduceItemQuantity(itemID);
+    });
+
+    $('.js-search-text').bind('input', function() {
+        search($(this).val().toLowerCase())
+    });
+
+    $('.js-search-button').on('click', function (e) {
+        e.preventDefault();
+        let searchText = $('.js-search-text').val().toLowerCase();
+        search(searchText);
     });
 
     $('.js-order-submit').on('click', function (e) {

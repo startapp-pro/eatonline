@@ -215,7 +215,7 @@ $markersMap = allSvgMarkers();
                 $placeSoon = $arItem["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"] ? true : false;
                 $placeClosed = CPlaceHelper::isPlaceClosed($arItem["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arItem["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"]);
                 ?>
-            <div id="<?=$arItem["ID"]?>" class="item js-item<?= empty($placeSoon || $placeOutput || $placeClosed) ? '' : ' closed';?>" data-id="<?=$arItem["ID"]?>">
+            <div id="<?=$arItem["ID"]?>" data-name="<?= $arItem["NAME"] ?>" class="item js-item<?= empty($placeSoon || $placeOutput || $placeClosed) ? '' : ' closed';?>" data-id="<?=$arItem["ID"]?>">
                 <div class="item-badges flex align-center">
                     <div class="badge badge--outline"><?=implode("-", $arItem["PROPERTIES"]["PLACE_TYPE"]["VALUE"]);?></div>
                     <? if ($placeOutput || $placeClosed) : ?><div class="badge badge--warn">Закрыто</div><? endif; ?>

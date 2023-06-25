@@ -14,8 +14,8 @@ $arUrlRewrite = array(
     ),
     array(
         'CONDITION' => '#^/search/#',
-        'RULE' => 'SEARCH_TEXT=$1',
-        'PATH' => '/places/search.php',
+        'RULE' => 'searchPlace=$1',
+        'PATH' => '/index.php',
     ),
     array(
         'CONDITION' => '#^/status/([a-z0-9-_]+)/?(.+)#',

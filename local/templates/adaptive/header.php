@@ -86,10 +86,10 @@ if ($_REQUEST["src"]) {
                 <a href="/" class="logo">
                     <img src="<?= SITE_TEMPLATE_PATH ?>/img/logo.svg" alt="EatOnline.ru">
                 </a>
-                <form class="dish-search-form" action="">
-                    <div class="search-field js-dish-search-page">
-                        <input type="search" name="dish_search_request" class="input" placeholder="Найти блюдо или ресторан">
-                        <input type="submit" class="submit" value="Найти">
+                <form class="dish-search-form">
+                    <div class="search-field">
+                        <input type="search" name="search_request" class="input js-search-text" placeholder="Найти ресторан">
+                        <input type="submit" class="submit js-search-button" value="Найти">
                     </div>
                 </form>
             </div>
