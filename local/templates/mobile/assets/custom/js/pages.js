@@ -244,18 +244,18 @@ myApp.onPageInit('authorise', function(page) {
 						$.cookie('BITRIX_SM_UIDH', json.hash, { expires : 100 });
 						$.cookie('BITRIX_SM_UIDL', loginField.val(), { expires : 100 });
 						$.cookie('BITRIX_SM_LOGIN', loginField.val(), { expires : 100 });
-						
-						if(json.role == 'admin'){
-							location.replace("/mob/operator_orders.php");
-						} else if (json.role == 'client') {
-							location.replace("/mob");
-						} else if (json.role == 'operator') {
-							location.replace("/mob/operator_orders.php");
-						} else if (json.role == 'place') {
-							location.replace("/mob/place_orders.php");
-						} else if (json.role == 'other') {
-							location.replace("/mob");
-						}
+					}
+
+					if(json.role == 'admin'){
+						location.replace("/mob/operator_orders.php");
+					} else if (json.role == 'client') {
+						location.replace("/mob");
+					} else if (json.role == 'operator') {
+						location.replace("/mob/operator_orders.php");
+					} else if (json.role == 'place') {
+						location.replace("/mob/place_orders.php");
+					} else if (json.role == 'other') {
+						location.replace("/mob");
 					}
 				});
 			
