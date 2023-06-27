@@ -140,7 +140,7 @@ $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_
                     <div class="aside-menu-mobile">
                         <ul class="aside-menu flex align-center">
                             <? foreach($arResult['CATEGORIES'] as $category) :?>
-                                <li><a href="/dishes/<?= $category['CODE'] ?>/" class="active"><?= $category['NAME'] ?></a></li>
+                                <li><a href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
                             <? endforeach; ?>
                         </ul>
                     </div>
@@ -433,4 +433,13 @@ $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_
             </div>
         </div>
     </div>
+</div>
+<div class="fixed-price-wrapper js-min-order-alert<?= $arResult['orderPrice'] > $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ? '' : ' hidden' ?>" data-min-price="<?= $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>">
+    <a href="#" class="fixed-price-info flex align-center justify-between">
+        <p>До минимального заказа <br>ещё <b><span class="js-min-price"><?= $arResult['orderPrice'] - $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?></span> &#8381</b></p>
+        <div class="fixed-price-col flex align-center justify-between">
+            <span class="fixed-price-text">К заказу</span>
+            <span class="fixed-price-text">640 &#8381 <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span></span>
+        </div>
+    </a>
 </div>
