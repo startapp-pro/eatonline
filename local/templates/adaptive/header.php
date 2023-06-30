@@ -92,6 +92,34 @@ if ($_REQUEST["src"]) {
                         <input type="submit" class="submit js-search-button" value="Найти">
                     </div>
                 </form>
+                <?$APPLICATION->IncludeComponent(
+                    "bitrix:catalog.section.list",
+                    "citySelect",
+                    array(
+                        "ADD_SECTIONS_CHAIN" => "N",
+                        "CACHE_GROUPS" => "N",
+                        "CACHE_TIME" => "36000000",
+                        "CACHE_TYPE" => "N",
+                        "COUNT_ELEMENTS" => "N",
+                        "IBLOCK_ID" => "5",
+                        "IBLOCK_TYPE" => "catalog",
+                        "SECTION_CODE" => "",
+                        "SECTION_FIELDS" => array(
+                            0 => "",
+                            1 => "",
+                        ),
+                        "SECTION_ID" => "",
+                        "SECTION_URL" => "",
+                        "SECTION_USER_FIELDS" => array(
+                            0 => "",
+                            1 => "",
+                        ),
+                        "SHOW_PARENT_NAME" => "Y",
+                        "TOP_DEPTH" => "2",
+                        "VIEW_MODE" => "LINE"
+                    ),
+                    false
+                );?>
             </div>
             <div class="header__right flex align-center">
                 <div class="search-btn show-mobile">

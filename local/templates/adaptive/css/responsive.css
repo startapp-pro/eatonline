@@ -86,10 +86,10 @@
   .radio input:checked + label::before {
     width: 5px;
     border-width: 5px;
-  }
+  } /*
   .dropdown__content {
     width: 280px;
-  }
+  } */
 }
 @media (max-width: 768px) {
   html {
@@ -251,6 +251,10 @@
     overflow-y: auto;
     padding: 5px;
   }
+  .menu-category.city {
+    background: #fff;
+    overflow-y: visible;
+  }
   .container {
     padding: 0 20px;
   }
@@ -369,7 +373,7 @@
     z-index: 2;
   }
   .product-slider .slick-list {
-    overflow: visible;
+    overflow: hidden;
   }
   .reviews-block__item {
     width: 100%;

@@ -46,19 +46,26 @@ function search(searchText) {
 
 $(document).ready(function() {
 
-    let phoneMask = new Numbered('.js-customer-phone', {
-        mask: '+7 (___) ___-__-__',
-        numbered: '_',
-        empty: '_'
-    });
-
-    //$(codeInput).mask("9999");
-    let SMSCodeMask = new Numbered('.sms-popup input', {
-        mask: '____',
-        numbered: '_',
-        empty: '_',
-        placeholder: false
-    });
+    // CitySelect
+        $('.js-city-select').on('click', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/city.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                action: 'changeCity',
+                cityCode: $(this).data('city-code')
+            },
+            success: function (response) {
+                if (typeof response.successfully !== undefined) {
+                    location.reload();
+                } else {
+                    alert('City change has been failed!');
+                }
+            }
+        });
+    })
 
     // Delivery selector
     $('#takeaway, #delivery').change(function () {
@@ -184,26 +191,6 @@ $(document).ready(function() {
             $(this).text('Показать больше')
         }
     })
-
-    // close card on map
-    $('.close-card').on('click', function(e) {
-        e.preventDefault()
-
-        $(this).closest('.card-map').hide()
-        $('.on-map').removeClass('on-map--overlay')
-    })
-    // show on map Просто демонстрация работы
-    $('#map, #list').change(function() {
-        if ($('#map').is(':checked')) {
-          $('.on-map').show().addClass('on-map--overlay');
-          $('.items-wrapper').addClass('hidden')
-          $('.card-map').show()
-        } else {
-          $('.on-map').hide().removeClass('on-map--overlay');;
-          $('.items-wrapper').removeClass('hidden')
-          $('.card-map').hide()
-        }
-      });
 
     //   info tip
     $('.info-block').on('click', function() {
@@ -378,4 +365,4 @@ $(document).ready(function() {
             });
         }
     });
-})
+});
