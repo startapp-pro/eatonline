@@ -50,18 +50,18 @@ document.addEventListener("DOMContentLoaded", function (event) {
     $('.close-card').on('click', function(e) {
         e.preventDefault()
 
-        $(this).closest('.card-map').hide()
-        $('.on-map').removeClass('on-map--overlay')
+        // $(this).closest('.card-map').hide()
+        // $('.on-map').removeClass('on-map--overlay')
     })
 
     // Открытие карты
     $('#openMap, #list').change(function() {
         if ($('#openMap').is(':checked')) {
-            $('.on-map').show().addClass('on-map--overlay');
+            $('.on-map').show() // .addClass('on-map--overlay');
             $('.items-wrapper').addClass('hidden')
-            $('.card-map').show()
+            // $('.card-map').show()
         } else {
-            $('.on-map').hide().removeClass('on-map--overlay');
+            $('.on-map').hide() // .removeClass('on-map--overlay');
             $('.items-wrapper').removeClass('hidden')
             $('.card-map').hide()
         }

@@ -2,6 +2,20 @@
 // Селектор +/-
 $(document).ready(function() {
 
+    let phoneMask = new Numbered('.js-customer-phone', {
+        mask: '+7 (___) ___-__-__',
+        numbered: '_',
+        empty: '_'
+    });
+
+    //$(codeInput).mask("9999");
+    let SMSCodeMask = new Numbered('.sms-popup input', {
+        mask: '____',
+        numbered: '_',
+        empty: '_',
+        placeholder: false
+    });
+
     $('.js-min').click(function () {
         var $input = $(this).parent().find('input');
         var count = parseInt($input.val()) - 1;

@@ -85,100 +85,7 @@ $markersMap = allSvgMarkers();
 <div class="container">
     <!-- on-map--overlay класс на мобильном. Для подложки -->
     <div class="on-map">
-        <div class="card-map hidden">
-            <div class="close-card">
-                <a href="#">
-                    <span class="icon">
-                        <svg>
-                            <use xlink:href="#icon-close"></use>
-                        </svg>
-                    </span>
-                </a>
-            </div>
-            <div class="item__card">
-                <div class="item__card__body">
-                    <div class="item__card__body__top flex align-center">
-                        <a href="#" class="item__card__logo">
-                            <picture>
-                                <source type="image/webp" srcset="">
-                                <img decoding="async" loading="lazy" src="" alt="">
-                            </picture>
-                        </a>
-                        <div class="item__card__body__top__data">
-                            <div class="text">Кафе</div>
-                            <div class="item__card__title h3 font-700">Пешков-Стрит</div>
-                            <div class="raiting">
-                                <span class="icon green">
-                                    <svg>
-                                        <use xlink:href="#icon-star"></use>
-                                    </svg>
-                                </span>
-                                <div class="raiting__content"><b>4.8</b> из 5</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="badges">
-                        <div class="badge">Мин. заказ 499 руб.</div>
-                        <div class="badge">Доставка 50–80 минут</div>
-                        <div class="badge">Есть акции</div>
-                    </div>
-                    <div class="item__card__options">
-                        <div class="item__card__options__item">
-                            <span class="icon icon--sm">
-                                <svg>
-                                    <use xlink:href="#icon-clock"></use>
-                                </svg>
-                            </span>
-                            11:00–22:00
-                        </div>
-                        <div class="item__card__options__item">
-                            <span class="icon icon--sm">
-                                <svg>
-                                    <use xlink:href="#icon-location"></use>
-                                </svg>
-                            </span>
-                            ул. Толстого 130
-                        </div>
-                        <div class="item__card__options__item">
-                            <span class="icon icon--sm">
-                                <svg>
-                                    <use xlink:href="#icon-wallet"></use>
-                                </svg>
-                            </span>
-                            Оплата: наличными
-                        </div>
-                        <div class="item__card__options__item">
-                            <span class="icon icon--sm">
-                                <svg>
-                                    <use xlink:href="#icon-delivery"></use>
-                                </svg>
-                            </span>
-                            Доставка: от 100 ?
-                        </div>
-                    </div>
-                    <div class="reviews-block__item">
-                        <div class="raiting">
-                            <span class="icon">
-                                <svg>
-                                    <use xlink:href="#icon-star"></use>
-                                </svg>
-                            </span>
-                            <div class="raiting__content"><b>4.8 Сергей</b></div>
-                        </div>
-                        <div class="reviews-block__item__body">
-                            <p>
-                                Лучшая пицца в&nbsp;городе! От&nbsp;подачи до&nbsp;вкуса, всё&nbsp;на&nbsp;высшем уровне.
-                                Рекомендую классическую пепперони. Огонь! Lorem ipsum dolor sit amet
-                                consectetur adipisicing elit. Veniam et illum doloribus repellat odit
-                                asperiores quae iure similique nihil odio.
-                            </p>
-                        </div>
-                        <a href="#" class="link font-700">Смотреть все 319 отзывов</a>
-                    </div>
-                </div>
-                <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full">Смотреть меню</a>
-            </div>
-        </div>
+        <? // @todo добавить карточку ресторана! ?>
         <div class="map" id="map"></div>
     </div>
 </div>
@@ -418,8 +325,9 @@ $markersMap = allSvgMarkers();
     </div>
 </div>
 <?
-$citiesInfo = citiesInfo();
-$cityInfo = $citiesInfo[currentCity()];
+// @todo Сделать нормально
+$citiesInfo = CPlace::getInstance()->getPlacesCoordinates();
+$cityInfo = $citiesInfo[CCity::getCurrentCityID()];
 $js_map = \Bitrix\Main\Web\Json::encode($map);
 $js_map_center = \Bitrix\Main\Web\Json::encode($cityInfo);
 echo "<script>var mapCenter = $js_map_center; var mapOfPlaces = $js_map;</script>";
