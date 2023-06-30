@@ -71,8 +71,10 @@ $isOperator = in_array(6, $arGroups);
                     <input name="time" type="text" placeholder="<?=GetMessage("INPUT_TIME")?>">
                 </div>
                 <div class="order-credential__payment">
-                    <input id="cash" type="radio" name="payment" value="0" checked>
-                    <label for="cash"><?=GetMessage("INPUT_CASH")?></label>
+                    <?if ($placeInfo["PROPERTY_PLACE_CASH_VALUE"]) {?>
+                        <input id="cash" type="radio" name="payment" value="0" checked>
+                        <label for="cash"><?=GetMessage("INPUT_CASH")?></label>
+                    <?}?>
 					<?if ($placeInfo["PROPERTY_PLACE_COURIER_CARD_VALUE"]) {?>
 						<input id="courier" type="radio" name="payment" value="1">
 						<label for="courier"><?=ucfirst(GetMessage("PAYMENT_COURIER"))?></label>
