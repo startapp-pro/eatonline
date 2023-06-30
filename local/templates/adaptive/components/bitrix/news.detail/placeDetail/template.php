@@ -21,15 +21,9 @@ if ($arResult["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"]) {
     $title = implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"])." ".trimCityName($arResult["NAME"]);
 }
 
-$res = CIBlockSection::GetByID(currentCity());
-if($ar_res = $res->GetNext()) {
-    $cityName = $ar_res["NAME"];
-}
-$title .= ", ".$cityName;
-
-setPageTitle($title);
-
+$APPLICATION->SetTitle(sprintf('%s, %s - EATonline.ru', $title, CCity::getCurrentCityName()));
 $APPLICATION->SetPageProperty("description", strip_tags($arResult["DETAIL_TEXT"]));
+
 $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_EDIT"));
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 
@@ -113,10 +107,12 @@ $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_
                                     </div>
                                 </div>
                                 <div class="main-img-bottom flex justify-between align-center">
+                                    <? /* @todo Скрыто до разработки отзывов
                                     <a href="#" class="product-testimonial-link flex align-center">
                                         Отзывы
                                         <span class="testimonial-num flex align-center">12</span>
                                     </a>
+                                    */ ?>
                                     <a href="#" class="info-block">
                                         <div class="info">
                                             <span class="icon">
