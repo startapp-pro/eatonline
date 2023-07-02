@@ -70,7 +70,8 @@ class CDishes extends CIBlockRepository
 
         $arFilter = [
             'IBLOCK_ID' => self::$iBlockId,
-            'PROPERTY_DISH_PLACE' => $placeID
+            'PROPERTY_DISH_PLACE' => $placeID,
+            'ACTIVE' => 'Y'
         ];
 
         $dbResult = $this->IBlockElementGateway->GetList(Array(), $arFilter, false, false, self::$defaultArSelect);
@@ -151,6 +152,11 @@ class CDishes extends CIBlockRepository
         return $dishesList;
     }
 
+    /**
+     * Возвращает блюда по ID
+     * @param $IDs int|array
+     * @return array
+     */
     public function getDishesByIDs($IDs)
     {
         $dishesList = [];
@@ -164,7 +170,7 @@ class CDishes extends CIBlockRepository
         );
 
         while ($arDishes = $dbDishes->GetNext()) {
-            $dishesList[] = $arDishes;
+            $dishesList[$arDishes['ID']] = $arDishes;
         }
 
         return $dishesList;

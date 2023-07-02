@@ -11,8 +11,7 @@
 /** @var string $componentPath */
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
-?>
-<?
+
 IncludeTemplateLangFile($_SERVER["DOCUMENT_ROOT"]."/local/templates/".SITE_TEMPLATE_ID."/content.php");
 
 if ($arResult["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"]) {
@@ -28,6 +27,7 @@ $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayB
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 
 $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arResult["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"]));
+$CART = CCart::getInstance();
 ?>
 
 <main class="main">
@@ -51,7 +51,7 @@ $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_
                     </div>
                 </div>
                 <div id="<?=$this->GetEditAreaId($arResult['ID']);?>" class="main__body">
-                    <div class="product-info">
+                    <div class="product-info js-place-card" data-place-id="<?= $arResult['ID'] ?>">
                         <div class="cart-main-img">
                             <?
                             if ($arResult["DETAIL_PICTURE"]) {
@@ -414,12 +414,16 @@ $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_
             </div>
         </div>
         */?>
+        <div class="hidden js-other-place-alert">У вас есть товары, добавленные из другого заведения. Они будут удалены!
+            <a href="/checkout/" style="color: #a00">вернуться к оформлению.</a>
+            <input class="js-other-place" type="hidden" value="0">
+        </div>
         <div class="addition-product-row flex align-center justify-between">
             <div class="addition-product flex">
                 <a href="#" class="btn js-item-id js-add-to-cart">Добавить</a>
                 <div class="number">
                     <div class="min js-minus"></div>
-                    <input type="number" value="1" size="5">
+                    <input class="js-items-quantity" type="number" value="1" size="5">
                     <div class="max js-plus"></div>
                 </div>
             </div>

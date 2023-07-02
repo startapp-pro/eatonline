@@ -11,22 +11,30 @@ function sendRequest(data) {
             if (data.getView) {
                 $('.js-cart-view').html(response);
             } else {
+
                 if (data.quantity > 0) {
-                    $('#' + data.itemIndex).find('input').val(data.quantity);
+                    $('#' + data.itemID).find('input').val(data.quantity);
                 } else {
-                    $('#' + data.itemIndex).remove();
+                    $('#' + data.itemID).remove();
                 }
                 if (data.total < 1) {
-                    window.location.href = '/';
+
+                    if (location.pathname == 'checkout') {
+                        window.location.href = '/';
+                    }
                 }
+
                 $('.js-order-total').html(data.total);
-                $('#' + data.itemIndex).find('.js-item-total').html(data.positionTotal);
+                $('#' + data.itemID).find('.js-item-total').html(data.positionTotal);
                 $('.js-cart-total').html(data.total);
 
-                // ≈сли товар был удален - нужно обновить индексы
-                $('.js-cart-item').each(function (index, element) {
-                    $(element).attr('id', index);
-                });
+                let placeIDBox = $('.js-cart-sidebar');
+
+                if (placeIDBox.data('cart-place-id') !== undefined) {
+                    placeIDBox.data('cart-place-id', data.placeID)
+                }
+
+                console.log(placeIDBox.data('cart-place-id'));
             }
         }
     });
@@ -243,9 +251,9 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-deleteItem', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemIndex = cartItem.attr('id');
+        let itemID = cartItem.attr('id');
         sendRequest({
-            itemIndex: itemIndex,
+            itemID: itemID,
             action: 'deleteItem',
             getView: true,
             dataType: 'html'
@@ -254,9 +262,9 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-add', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemIndex = cartItem.attr('id');
+        let itemID = cartItem.attr('id');
         sendRequest({
-            itemIndex: itemIndex,
+            itemID: itemID,
             quantity: 1,
             action: 'addItem'
         });
@@ -264,9 +272,9 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-del', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemIndex = cartItem.attr('id');
+        let itemID = cartItem.attr('id');
         sendRequest({
-            itemIndex: itemIndex,
+            itemID: itemID,
             action: 'deleteItem'
         });
     });

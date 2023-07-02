@@ -8,6 +8,9 @@ $response = [];
 // Изменение города
 if ($cityCode && $action == 'changeCity') {
 
+    // При изменении города чистим корзину!
+    CCart::getInstance()->clearCart();
+
     $response = [
         'successfully' => CCity::setCurrentCity($cityCode),
     ];

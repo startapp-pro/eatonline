@@ -39,9 +39,10 @@ class CCart
     }
 
     /**
+     * Получает блюда из инфоблока
      * @return array
      */
-    public function getCartItems()
+    public function buildDishesMapping()
     {
         $itemsIDs = [];
         $basketItems = $this->cart->getBasketItems();
@@ -49,30 +50,63 @@ class CCart
         foreach ($basketItems as $basketItem) {
             $itemsIDs[] = (int)$basketItem->getField('PRODUCT_ID');
         }
-        return CDishes::getInstance()->getDishesByIDs($itemsIDs);
+
+        return $itemsIDs ? CDishes::getInstance()->getDishesByIDs($itemsIDs) : $itemsIDs;
     }
 
     /**
      * Возвращает ID текущего заведения, сохраняет в сессию
      * @return mixed
      */
-    public function getCurrentPlaceID()
+    public function getCurrentPlace()
     {
         $session = Application::getInstance()->getSession();
-        if (!$session->has('currentPlaceID'))
-        {
-            $res = CIBlockElement::GetProperty(
-                CEnvironment::getParam('dishesIBlockID'),
-                $this->getCartItems()[0]['ID'],
-                false,
-                false,
-                ['CODE' => 'DISH_PLACE']
-            );
-            if ($placeProperty = $res->GetNext()) {
-                $session->set('currentPlaceID', $placeProperty['VALUE']);
+        // Если корзина пустая, проверяем/убираем заведение и отдаем false
+        if (empty($this->cart->getBasketItems())) {
+            if ($session->has('currentPlace')) $session->set('currentPlace', false);
+            return false;
+        } else {
+            // если заведение есть в сессии - возвращаем его
+            if ($session->has('currentPlace') && $session->get('currentPlace') !== NULL) {
+                return $session->get('currentPlace');
+            } else {
+                // если корзина не пустая - берем заведение первого товара
+                $res = CIBlockElement::GetProperty(
+                    CEnvironment::getParam('dishesIBlockID'),
+                    $this->cart->getItemByIndex(0)->getField('PRODUCT_ID'),
+                    false,
+                    false,
+                    ['CODE' => 'DISH_PLACE']
+                );
+                if ($placeProperty = $res->GetNext()) {
+                    // Получаем поля заведения и сохраняем в сессию
+                    $currentPlace = CPlace::getInstance()->getPlaceByID($placeProperty['VALUE']);
+                    $this->_savePlaceToSession($currentPlace['ID'], $currentPlace['CODE'], $currentPlace['NAME']);
+                }
             }
         }
-        return $session->get('currentPlaceID');
+        return $session->get('currentPlace');
+    }
+
+    private function _savePlaceToSession($placeID, $placeCode, $placeName)
+    {
+        $session = Application::getInstance()->getSession();
+        $session->set('currentPlace', ['ID' => $placeID, 'CODE' => $placeCode, 'NAME' => $placeName]);
+    }
+
+    public function getCurrentPlaceID()
+    {
+        return $this->getCurrentPlace()['ID'];
+    }
+
+    public function getCurrentCityCode()
+    {
+        return $this->getCurrentPlace()['CODE'];
+    }
+
+    public function getCurrentCityName()
+    {
+        return $this->getCurrentPlace()['NAME'];
     }
 
     public function getCurrentPlaceFields()
@@ -83,15 +117,15 @@ class CCart
     public static function unsetCurrentPlace()
     {
         $session = Application::getInstance()->getSession();
-        if ($session->has('currentPlaceID'))
+        if ($session->has('currentPlace'))
         {
-            $session->remove('currentPlaceID');
+            $session->remove('currentPlace');
         }
     }
 
     public function getItemQuantity($itemID)
     {
-        return $this->cart[$itemID]->getQuantity();
+        return $this->cart->getItemById($itemID)->getQuantity();
     }
 
     public function getCart()
@@ -99,42 +133,50 @@ class CCart
         return $this->cart;
     }
 
+    public function findItemByID($itemID)
+    {
+        foreach ($this->cart as $item) {
+            if ($item->getProductId() == $itemID) {
+                return $item;
+            }
+        }
+        return false;
+    }
+
     public function addItems($itemID, $quantity = 1)
     {
-        if ($item = $this->cart->getExistsItem('catalog', $itemID)) {
+        $item = $this->findItemByID($itemID);
+        if ($item) {
             $item->setField('QUANTITY', $item->getQuantity() + $quantity);
-        }
-        else {
+        } else {
             $item = $this->cart->createItem('catalog', $itemID);
             $item->setFields(array(
                 'QUANTITY' => $quantity,
                 'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
                 'LID' => Bitrix\Main\Context::getCurrent()->getSite(),
                 'PRODUCT_PROVIDER_CLASS' => 'CCatalogProductProvider',
+                // При необходимости добавить товар с произвольной ценой:
+                // 'PRICE' => $customPrice,
+                // 'CUSTOM_PRICE' => 'Y',
             ));
-            /*
-            При необходимости добавить товар с произвольной ценой:
-            $item->setFields(array(
-                'QUANTITY' => $quantity,
-                'CURRENCY' => Bitrix\Currency\CurrencyManager::getBaseCurrency(),
-                'LID' => Bitrix\Main\Context::getCurrent()->getSite(),
-                'PRICE' => $customPrice,
-                'CUSTOM_PRICE' => 'Y',
-           ));
-           */
         }
         $this->cart->save();
-        // Bitrix\Catalog\Product\Basket::addProduct($itemID);
     }
 
-    public function deleteItem($itemIndex, $quantity = 1)
+    public function deleteItem($itemID, $quantity = 1)
     {
-        if ($item = $this->cart->getItemByIndex($itemIndex)) {
+        $item = $this->findItemByID($itemID);
+
+        if ($item) {
             if ($item->getQuantity() > $quantity) {
                 $item->setField('QUANTITY', $item->getQuantity() - $quantity);
             } else {
                 $item->delete();
             }
+        }
+        // Если товаров больше нет - удаляем текущее заведение
+        if (empty($this->cart->getBasketItems())) {
+            self::unsetCurrentPlace();
         }
         $this->cart->save();
     }
@@ -142,6 +184,7 @@ class CCart
     public function clearCart()
     {
         CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID());
+        self::unsetCurrentPlace();
     }
 
     public function getView($basketTemplate)

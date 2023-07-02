@@ -203,7 +203,7 @@
                                 <span>Доставка</span>
                                 <span class="pay-total"><?= empty($arResult['DELIVERY_PRICE']) ? 0 : $arResult['DELIVERY_PRICE'] ?> &#8381</span>
                             </div>
-                            <a href="#" class="promo-link">Есть промокод?</a>
+                            <? // @todo Отложено до изобретения промокодов <a href="#" class="promo-link">Есть промокод?</a> ?>
                         </div>
                         <div class="sidebar-pay-bottom">
                             <div class="summ-row flex justify-between">

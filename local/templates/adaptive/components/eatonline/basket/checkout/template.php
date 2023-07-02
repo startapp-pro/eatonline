@@ -130,8 +130,8 @@
             <span class="h2">Ваш заказ из <a href="/places/<?= $arResult['PLACE']['CODE'] ?>/" class="text-colored"><?= $arResult['PLACE']['NAME'] ?></a></span>
             <a href="#" class="clear-order js-clear-cart">Очистить</a>
         </div>
-        <? foreach ($arResult['ITEMS'] as $item) : ?>
-            <div id="<?= $item['INDEX'] ?>" class="corf-inner flex align-center justify-between js-cart-item" data-price="<?= $item['CATALOG_PRICE_1'] ?>">
+        <? foreach ($arResult['ITEMS'] as $itemIndex => $item) : ?>
+            <div id="<?= $itemIndex ?>" class="corf-inner flex align-center justify-between js-cart-item" data-price="<?= $item['CATALOG_PRICE_1'] ?>">
                 <div class="corf-inner-info flex align-center">
                     <div class="corf-inner-img">
                         <? $picture = cropImage($item['DETAIL_PICTURE'], 70, 70) ?>
@@ -198,7 +198,7 @@
                 <span>Доставка</span>
                 <span class="pay-total"><?= empty($arResult['DELIVERY_PRICE']) ? 0 : $arResult['DELIVERY_PRICE'] ?> &#8381</span>
             </div>
-            <a href="#" class="promo-link">Есть промокод?</a>
+            <? // @todo Отложено до изобретения промокодов <a href="#" class="promo-link">Есть промокод?</a> ?>
         </div>
         <div class="sidebar-pay-bottom">
             <div class="summ-row flex justify-between">

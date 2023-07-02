@@ -11,7 +11,9 @@ if (!CModule::IncludeModule("sale"))
 }
 
 $arSetParentWeight = [];
+$dishesMapping = [];
 $arBasketItems = [];
+$i = 0;
 
 $CART = CCart::getInstance();
 
@@ -20,18 +22,13 @@ if ($CART->getCart()->getPrice() > 0) {
     $fuserId = (int)CSaleBasket::GetBasketUserID(true);
     if ($fuserId > 0)
     {
-        $arBasketItems = $CART->getCartItems();
+        $dishesMapping = $CART->buildDishesMapping();
 
-        foreach($arBasketItems as $itemID => &$arBasketItem)
+        foreach($CART->getCart() as $item)
         {
-            if (CSaleBasketHelper::isSetItem($arBasketItem))
-                $arSetParentWeight[$arBasketItem["SET_PARENT_ID"]] += $arBasketItem["WEIGHT"] * $arBasketItem['QUANTITY'];
-
-            $arBasketItem['QUANTITY'] = $CART->getItemQuantity($itemID);
-            $arBasketItem['INDEX'] = $itemID;
-
-            if (CSaleBasketHelper::isSetParent($arBasketItem))
-                $arItem["WEIGHT"] = $arSetParentWeight[$arBasketItem["ID"]] / $arBasketItem["QUANTITY"];
+            $itemID = $item->getField('PRODUCT_ID');
+            $arBasketItems[$itemID] = $dishesMapping[$itemID];
+            $arBasketItems[$itemID]['QUANTITY'] = $item->getQuantity();
         }
     }
 

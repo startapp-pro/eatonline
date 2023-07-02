@@ -5,7 +5,7 @@
  */
 ?>
 
-<div class="sidebar-wrapper">
+<div class="sidebar-wrapper js-cart-sidebar" data-cart-place-id="<?= CCart::getInstance()->getCurrentPlaceID() ?>">
     <div class="corf-head flex align-center justify-between">
         <span class="h2"><b>Корзина <?= (!$arResult['ITEMS']) ? ' пуста' : ''?></b></span>
         <? if ($arResult['ITEMS']): ?>
@@ -13,8 +13,8 @@
         <? endif; ?>
     </div>
     <? if ($arResult['ITEMS']): ?>
-        <? foreach ($arResult['ITEMS'] as $itemID => $item): ?>
-            <div id="<?= $itemID ?>" class="corf-inner flex align-center justify-between js-cart-item">
+        <? foreach ($arResult['ITEMS'] as $item): ?>
+            <div id="<?= $item['ID'] ?>" class="corf-inner flex align-center justify-between js-cart-item">
                 <div class="corf-inner-info flex align-center">
                     <div class="corf-inner-img">
                         <? $picture = cropImage($item['DETAIL_PICTURE'], 70, 70) ?>
