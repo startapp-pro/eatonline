@@ -22,19 +22,19 @@ if (!CEnvironment::isMobile()) {
     <div class="h1">Блюда</div>
     <div class="main-menu-block flex align-center justify-between">
         <ul class="menu-category">
-            <li><a href="/">Все</a></li>
+            <li><a rel="tag" href="/">Все</a></li>
             <? foreach ($sections as $section) : ?>
                 <? if (empty($section["CODE"])) continue ?>
-                <li><a href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
+                <li><a rel="tag" href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
             <? endforeach; ?>
             <? if ($hiddenSections && !CEnvironment::isMobile()) : ?>
                 <li class="has-submenu dropdown hide-on-mobile">
-                    <a href="#" class="dropdown__title">Ещё</a>
+                    <a rel="nofollow" href="#" class="dropdown__title">Ещё</a>
                     <div class="dropdown__content">
                         <ul class="submenu">
                             <? foreach ($hiddenSections as $section) :?>
                                 <? if (empty($section["CODE"])) continue ?>
-                                <li><a href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
+                                <li><a rel="tag" href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
                             <? endforeach; ?>
                         </ul>
                     </div>

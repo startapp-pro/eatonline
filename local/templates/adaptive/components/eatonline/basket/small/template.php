@@ -9,7 +9,7 @@
     <div class="corf-head flex align-center justify-between">
         <span class="h2"><b>Корзина <?= (!$arResult['ITEMS']) ? ' пуста' : ''?></b></span>
         <? if ($arResult['ITEMS']): ?>
-            <a href="#" class="clear-cart js-clear-cart">Очистить</a>
+            <a rel="nofollow" href="#" class="clear-cart js-clear-cart">Очистить</a>
         <? endif; ?>
     </div>
     <? if ($arResult['ITEMS']): ?>
@@ -41,7 +41,7 @@
             <? if ($arResult['ORDER_PRICE'] < $arResult['PROPERTY_PLACE_MIN_ORDER_VALUE']): ?>
                 <span class="sidebar-total-title">До минимального заказа ещё <b><?= $arResult['PROPERTY_PLACE_MIN_ORDER_VALUE'] - $arResult['ORDER_PRICE'] ?> &#8381</b></span>
             <? endif; ?>
-            <a href="/checkout/" class="sidebar-total-price flex align-center justify-between">
+            <a rel="canonical" href="/checkout/" class="sidebar-total-price flex align-center justify-between">
                 <span class="stp-text">К оплате</span>
                 <span class="total-price"><span class="js-order-total"><?= $arResult['ORDER_PRICE'] ?></span> рублей</span>
             </a>

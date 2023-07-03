@@ -8,21 +8,21 @@
 <div class="aside">
     <form id="orderForm">
     <div class="aside-wrapper">
-        <a href="#" class="common-link flex align-center">
+        <a rel="prev" href="#" class="common-link flex align-center">
             <div class="common-link-icon">
                 <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
             </div>
             Назад
         </a>
         <ul class="aside-menu">
-            <li><a href="#conditions">Условия доставки</a></li>
-            <li><a href="#deliveryTime">Время доставки</a></li>
-            <li><a href="#yoursOrder">Ваш заказ</a></li>
+            <li><a rel="bookmark" href="#conditions">Условия доставки</a></li>
+            <li><a rel="bookmark" href="#deliveryTime">Время доставки</a></li>
+            <li><a rel="bookmark" href="#yoursOrder">Ваш заказ</a></li>
         </ul>
     </div>
 </div>
 <div class="main__body">
-    <a href="#" class="common-link flex align-center">
+    <a rel="prev" href="#" class="common-link flex align-center">
         <div class="common-link-icon">
             <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
         </div>
@@ -99,9 +99,9 @@
                         <div class="time-select-block">
                             <div class="time-select flex align-center justify-between">
                                 Выберите время
-                                <span class="icon icon-arrow-down"><svg>
-                                                        <use xlink:href="#icon-arrow-down"></use>
-                                                    </svg></span>
+                                <span class="icon icon-arrow-down">
+                                    <svg><use xlink:href="#icon-arrow-down"></use></svg>
+                                </span>
                             </div>
                             <div class="time-block">
                                 <div class="time-list-wrap">
@@ -117,7 +117,7 @@
                                     </ul>
                                 </div>
                                 <div class="btn-wrapper">
-                                    <a href="#" class="btn">Выбрать</a>
+                                    <a rel="nofollow" href="#" class="btn">Выбрать</a>
                                 </div>
                             </div>
                         </div>
@@ -127,8 +127,8 @@
     </div>
     <div id="yoursOrder" class="order-pack common-wrapper">
         <div class="order-pack-head flex align-center justify-between">
-            <span class="h2">Ваш заказ из <a href="/places/<?= $arResult['PLACE']['CODE'] ?>/" class="text-colored"><?= $arResult['PLACE']['NAME'] ?></a></span>
-            <a href="#" class="clear-order js-clear-cart">Очистить</a>
+            <span class="h2">Ваш заказ из <a rel="canonical" href="/places/<?= $arResult['PLACE']['CODE'] ?>/" class="text-colored"><?= $arResult['PLACE']['NAME'] ?></a></span>
+            <a rel="nofollow" href="#" class="clear-order js-clear-cart">Очистить</a>
         </div>
         <? foreach ($arResult['ITEMS'] as $itemIndex => $item) : ?>
             <div id="<?= $itemIndex ?>" class="corf-inner flex align-center justify-between js-cart-item" data-price="<?= $item['CATALOG_PRICE_1'] ?>">
@@ -198,14 +198,14 @@
                 <span>Доставка</span>
                 <span class="pay-total"><?= empty($arResult['DELIVERY_PRICE']) ? 0 : $arResult['DELIVERY_PRICE'] ?> &#8381</span>
             </div>
-            <? // @todo Отложено до изобретения промокодов <a href="#" class="promo-link">Есть промокод?</a> ?>
+            <? // @todo Отложено до изобретения промокодов <a rel="nofollow" href="#" class="promo-link">Есть промокод?</a> ?>
         </div>
         <div class="sidebar-pay-bottom">
             <div class="summ-row flex justify-between">
                 <span class="h2">Итого</span>
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
-            <a href="#" class="btn js-order-submit<?= $USER->IsAdmin() ?' withoutCheck' : '' ?>">Оплатить заказ</a>
+            <a rel="nofollow" href="#" class="btn js-order-submit<?= $USER->IsAdmin() ?' withoutCheck' : '' ?>">Оплатить заказ</a>
         </div>
     </div>
     </form>

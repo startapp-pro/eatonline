@@ -39,7 +39,6 @@ $deliveryTimeTo = date('H:i', $newTimestamp);
 
 $address = $propAddress->getValue();
 ?>
-
     <div class="main-content">
         <div class="container">
             <div class="main-content-wrapper flex">
@@ -100,8 +99,8 @@ $address = $propAddress->getValue();
                         <span class="order-status-text">Заказ <?= COrder::getInstance()->getOrderStatus($orderNumber) ?></span>
                         <? /* @todo в перспективе
                         <div class="btn-row flex justify-between">
-                            <a href="#" class="btn btn--light">Связаться с курьером</a>
-                            <a href="#" class="btn btn--light">Чат с поддержкой</a>
+                            <a rel="nofollow" href="#" class="btn btn--light">Связаться с курьером</a>
+                            <a rel="nofollow" href="#" class="btn btn--light">Чат с поддержкой</a>
                         </div>
                         */?>
                         <div class="acc-item status-detail">

@@ -36,7 +36,7 @@ $CART = CCart::getInstance();
             <div class="main-content-wrapper flex pad-mobile">
                 <div class="aside">
                     <div class="aside-wrapper">
-                        <a href="/" class="common-link flex align-center">
+                        <a rel="tag" href="/" class="common-link flex align-center">
                             <div class="common-link-icon">
                                 <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
                             </div>
@@ -45,7 +45,7 @@ $CART = CCart::getInstance();
                         <span class="aside-title">Меню</span>
                         <ul class="aside-menu">
                             <? foreach($arResult['CATEGORIES'] as $categoryID => $category) :?>
-                                <li><a href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
+                                <li><a rel="bookmark" href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
                             <? endforeach; ?>
                         </ul>
                     </div>
@@ -77,7 +77,7 @@ $CART = CCart::getInstance();
 
                             <div class="main-img-content">
                                 <div class="main-img-mobile-content flex align-center justify-between">
-                                    <a href="#" class="common-link flex align-center">
+                                    <a rel="tag" href="#" class="common-link flex align-center">
                                         <div class="common-link-icon">
                                             <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
                                         </div>
@@ -108,12 +108,12 @@ $CART = CCart::getInstance();
                                 </div>
                                 <div class="main-img-bottom flex justify-between align-center">
                                     <? /* @todo Скрыто до разработки отзывов
-                                    <a href="#" class="product-testimonial-link flex align-center">
+                                    <a rel="canonical" href="#" class="product-testimonial-link flex align-center">
                                         Отзывы
                                         <span class="testimonial-num flex align-center">12</span>
                                     </a>
                                     */ ?>
-                                    <a href="#" class="info-block">
+                                    <a rel="nofollow" href="#" class="info-block">
                                         <div class="info">
                                             <span class="icon">
                                                 <svg>
@@ -130,13 +130,13 @@ $CART = CCart::getInstance();
                             <div class="hidden-text">
                                 <p><?=$arResult["DETAIL_TEXT"]?></p>
                             </div>
-                            <a href="#" class="show-more">Читать дальше</a>
+                            <a rel="nofollow" href="#" class="show-more">Читать дальше</a>
                         </div>
                     </div>
                     <div class="aside-menu-mobile">
                         <ul class="aside-menu flex align-center">
                             <? foreach($arResult['CATEGORIES'] as $category) :?>
-                                <li><a href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
+                                <li><a rel="bookmark" href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
                             <? endforeach; ?>
                         </ul>
                     </div>
@@ -147,7 +147,7 @@ $CART = CCart::getInstance();
                                 <? foreach ($dishes as $dish) : ?>
                                     <div class="grid-item">
                                         <div class="card js-card" data-id="<?= $dish['ID'] ?>">
-                                            <a href="#" class="card__img">
+                                            <a rel="nofollow" href="#" class="card__img">
                                                 <div class="card__img__badges"></div>
                                                 <picture>
                                                     <? $image = cropImage($dish["DETAIL_PICTURE"], 855, 350); ?>
@@ -157,12 +157,13 @@ $CART = CCart::getInstance();
                                             </a>
                                             <div class="card__content">
                                                 <div class="card__content__body">
-                                                    <a href="#" class="card__content__title h4 font-700 js-name"><?= $dish['NAME'] ?></a>
+                                                    <? // @todo При интеграции деталки блюда поменять rel="canonical" ?>
+                                                    <a rel="nofollow" href="#" class="card__content__title h4 font-700 js-name"><?= $dish['NAME'] ?></a>
                                                     <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> гр</div>
                                                     <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                                 </div>
                                                 <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
-                                                <a href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
+                                                <a rel="nofollow" href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
                                             </div>
                                         </div>
                                     </div>
@@ -362,7 +363,7 @@ $CART = CCart::getInstance();
                             </div>
                         </div>
                         <div class="btn-container flex">
-                            <a href="#" class="btn btn--light show-hidden-block">Показать все 12 отзывов</a>
+                            <a rel="canonical" href="#" class="btn btn--light show-hidden-block">Показать все 12 отзывов</a>
                         </div>
                     </div>
                 </div>
@@ -416,12 +417,12 @@ $CART = CCart::getInstance();
         </div>
         */?>
         <div class="hidden js-other-place-alert">У вас есть товары, добавленные из другого заведения. Они будут удалены!
-            <a href="/checkout/" style="color: #a00">вернуться к оформлению.</a>
+            <a rel="nofollow" href="/checkout/" style="color: #a00">вернуться к оформлению.</a>
             <input class="js-other-place" type="hidden" value="0">
         </div>
         <div class="addition-product-row flex align-center justify-between">
             <div class="addition-product flex">
-                <a href="#" class="btn js-item-id js-add-to-cart">Добавить</a>
+                <a rel="nofollow" href="#" class="btn js-item-id js-add-to-cart">Добавить</a>
                 <div class="number">
                     <div class="min js-minus"></div>
                     <input class="js-items-quantity" type="number" value="1" size="5">
@@ -436,7 +437,7 @@ $CART = CCart::getInstance();
     </div>
 </div>
 <div class="fixed-price-wrapper js-min-order-alert<?= $arResult['orderPrice'] > $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ? '' : ' hidden' ?>" data-min-price="<?= $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>">
-    <a href="#" class="fixed-price-info flex align-center justify-between">
+    <a rel="nofollow" href="#" class="fixed-price-info flex align-center justify-between">
         <p>До минимального заказа <br>ещё <b><span class="js-min-price"><?= $arResult['orderPrice'] - $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?></span> &#8381</b></p>
         <div class="fixed-price-col flex align-center justify-between">
             <span class="fixed-price-text">К заказу</span>

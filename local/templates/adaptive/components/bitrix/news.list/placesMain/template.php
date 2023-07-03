@@ -145,7 +145,7 @@ $markersMap = allSvgMarkers();
                                             <div class="raiting__content"><b>4.8</b> из 5</div>
                                         </div>
                                     </div>
-                                    <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="item__card__logo">
+                                    <a rel="canonical" href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="item__card__logo">
                                         <picture>
                                             <?$logo = cropImage($arItem["PROPERTIES"]["PLACE_LOGO"]["VALUE"], 298, 264);?>
                                             <source type="image/webp" srcset="<?=$logo?>">
@@ -215,14 +215,14 @@ $markersMap = allSvgMarkers();
                                     <? endif; ?>
                                 </div>
                             </div>
-                            <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full hide-on-mobile">Смотреть меню</a>
+                            <a rel="canonical" href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full hide-on-mobile">Смотреть меню</a>
                         </div>
                     </div>
                     <div class="item__right">
                         <div class="product-slider">
                             <? foreach ($arItem['DISHES'] as $DISH) : ?>
                                 <div class="product-slider__item">
-                                    <a href="<?=CFile::GetPath($DISH["DETAIL_PICTURE"]);?>" class="card">
+                                    <a rel="nofollow" href="<?=CFile::GetPath($DISH["DETAIL_PICTURE"]);?>" class="card">
                                         <div class="card__img">
                                             <? if (!empty($topCondition)) : ?>
                                                 <div class="card__img__badges">
@@ -276,7 +276,7 @@ $markersMap = allSvgMarkers();
                                 </div>
                             <? endif; ?>
                         </div>
-                        <a href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full show-mobile">Смотреть меню</a>
+                        <a rel="canonical" href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full show-mobile">Смотреть меню</a>
                     </div>
                 </div>
                 <div class="item__bottom flex align-center justify-between">

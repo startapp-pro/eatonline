@@ -83,7 +83,7 @@ if ($_REQUEST["src"]) {
     <header class="header">
         <div class="container container--full flex align-center justify-between">
             <div class="header__left flex align-center">
-                <a href="/" class="logo">
+                <a rel="icon" href="/" class="logo">
                     <img src="<?= SITE_TEMPLATE_PATH ?>/img/logo.svg" alt="EatOnline.ru">
                 </a>
                 <form class="dish-search-form">

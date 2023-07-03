@@ -8,56 +8,56 @@
                     <div class="footer__main__item">
                         <div class="h3 font-700">Контакты</div>
                         <p>
-                            По вопросам качества и сотрудничества<br> <a href="tel:+79675551159">+7 (967) 555-11-59</a>
+                            По вопросам качества и сотрудничества<br> <a rel="nofollow" href="tel:+79675551159">+7 (967) 555-11-59</a>
                         </p>
                         <p>
-                            Эл. почта:<br> <a href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                            Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
                         </p>
                     </div>
                     <div class="footer__main__item">
                         <div class="h3 font-700">Открыть франшизу</div>
                         <p>
-                            Эл. почта:<br> <a href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                            Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
                         </p>
                     </div>
                     <div class="footer__main__item">
                         <div class="h3 font-700">Основное</div>
                         <p>
-                            <a href="https://eatonline.ru/about">О нас</a>
+                            <a rel="canonical" href="https://eatonline.ru/about">О нас</a>
                         </p>
                         <p>
-                            <a href="https://eatonline.ru/status/">Что с моим заказом?</a>
+                            <a rel="canonical" href="https://eatonline.ru/status/">Что с моим заказом?</a>
                         </p>
                         <p>
-                            <a href="https://eatonline.ru/partners">Информация для партнеров</a>
+                            <a rel="canonical" href="https://eatonline.ru/partners">Информация для партнеров</a>
                         </p>
                     </div>
                     <div class="footer__main__item">
                         <div class="h3 font-700">Eatonline в приложении</div>
                         <p class="store-links">
-                            <a href="https://itunes.apple.com/us/app/eatonine/id982213880">
+                            <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
                                 <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
                             </a>
-                            <a href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl">
+                            <a rel="nofollow" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl">
                                 <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
                             </a>
                         </p>
                     </div>
                 </div>
                 <div class="footer__main__bottom">
-                    <a href="#">Войти</a>
+                    <a rel="nofollow" href="#">Войти</a>
                 </div>
             </div>
         </div>
         <div class="footer__bottom">
             <div class="container flex align-center justify-between">
                 <div class="footer__bottom__left">
-                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">• Политика конфиденциальности</a> <a
-                            href="https://eatonline.ru/agreement" target="_blank">• Условия использования</a> <a href="#" target="_blank">• Публичная
+                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">• Политика конфиденциальности</a> <a rel="nofollow"
+                            href="https://eatonline.ru/agreement" target="_blank">• Условия использования</a> <a rel="nofollow" href="#" target="_blank">• Публичная
                         офрта</a>
                 </div>
                 <div class="footer__bottom__right">
-                    <a href="#" class="link">Показать больше</a>
+                    <a rel="nofollow" href="#" class="link">Показать больше</a>
                 </div>
             </div>
         </div>
