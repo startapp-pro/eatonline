@@ -18,7 +18,7 @@ class CDishes extends CIBlockRepository
      * @var int
      */
     public static $defaultArSelect = [
-        'ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'PREVIEW_TEXT', 'IBLOCK_SECTION_ID', 'CATALOG_PRICE_1', 'PROPERTY_*'
+        'ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'DETAIL_TEXT', 'IBLOCK_SECTION_ID', 'CATALOG_PRICE_1', 'PROPERTY_*'
     ];
 
     /**

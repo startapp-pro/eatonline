@@ -159,6 +159,7 @@ $CART = CCart::getInstance();
                                                 <div class="card__content__body">
                                                     <a href="#" class="card__content__title h4 font-700 js-name"><?= $dish['NAME'] ?></a>
                                                     <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> гр</div>
+                                                    <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                                 </div>
                                                 <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
                                                 <a href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
