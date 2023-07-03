@@ -1,10 +1,7 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 setPageTitle(GetMessage("CHECKOUT_TITLE"));?>
 <?
-$currentBasket = CCart::getInstance()->getCartItems();
-$currentPlace = CCart::getInstance()->getCurrentPlaceFields();
-
-if (!$currentPlace) {
+if (CCart::getInstance()->isCartEmpty()) {
     LocalRedirect('/');
 }
 ?>

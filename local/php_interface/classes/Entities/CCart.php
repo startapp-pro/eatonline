@@ -60,6 +60,15 @@ class CCart
     }
 
     /**
+     * Корзина пуста?
+     * @return bool
+     */
+    public function isCartEmpty()
+    {
+        return $this->cart[0] ? false : true;
+    }
+
+    /**
      * Возвращает ID текущего заведения, сохраняет в сессию
      * @return mixed
      */
