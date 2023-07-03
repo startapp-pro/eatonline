@@ -20,7 +20,7 @@ foreach ($arResult['ITEMS'] as $item) {
     $arFilter['dishType'] = $_REQUEST['dishType'];
 
     if ($arFilter) {
-        $item['DISHES'] = CDishes::getInstance()->getRandomDishesForRestaurant($item['ID'], 0, $arFilter['dishType']);
+        $item['DISHES'] = CDishes::getInstance()->getRandomDishesForRestaurant($item['ID'], 10, $arFilter['dishType']);
         if (empty($item['DISHES'])) {
             unset($arResult['ITEMS'][$i]);
             continue;
