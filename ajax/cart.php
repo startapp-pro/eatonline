@@ -1,13 +1,19 @@
-<?php require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+<?php
+
+use Bitrix\Main\Application;
+
+require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
 CModule::IncludeModule("sale");
 CModule::IncludeModule("catalog");
 
-$itemIndex = ($_REQUEST['itemIndex'] || $_REQUEST['itemIndex'] == 0) ? $_REQUEST['itemIndex'] : NULL;
-$action = $_REQUEST['action'] ? $_REQUEST['action'] : NULL;
-$itemID = $_REQUEST['itemID'] ? $_REQUEST['itemID'] : NULL;
-$quantity = $_REQUEST['quantity'] ? (int)$_REQUEST['quantity'] : NULL;
-$newPlace = $_REQUEST['newPlace'] ? (int)$_REQUEST['newPlace'] : NULL;
+$request = Application::getInstance()->getContext()->getRequest();
+
+$itemIndex = ($request->get('itemIndex') || $request->get('itemIndex') == 0) ? $request->get('itemIndex') : NULL;
+$action = $request->get('action') ? $request->get('action') : NULL;
+$itemID = $request->get('itemID') ? $request->get('itemID') : NULL;
+$quantity = $request->get('quantity') ? (int)$request->get('quantity') : NULL;
+$newPlace = $request->get('newPlace') ? (int)$request->get('newPlace') : NULL;
 
 $response = [];
 
@@ -19,8 +25,6 @@ if ($itemID && $action == 'addNewItem') {
     if ($newPlace) {
         $CART->clearCart();
     }
-
-
 
     $additionQuantity = $quantity ? $quantity : 1;
 

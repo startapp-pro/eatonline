@@ -35,6 +35,11 @@ class CCart
 
     public function __construct()
     {
+        $this->_initCart();
+    }
+
+    private function _initCart()
+    {
         $this->cart = Bitrix\Sale\Basket::loadItemsForFUser(Bitrix\Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());
     }
 
@@ -63,7 +68,7 @@ class CCart
         $session = Application::getInstance()->getSession();
         // Если корзина пустая, проверяем/убираем заведение и отдаем false
         if (empty($this->cart->getBasketItems())) {
-            if ($session->has('currentPlace')) $session->set('currentPlace', false);
+            self::unsetCurrentPlace();
             return false;
         } else {
             // если заведение есть в сессии - возвращаем его
@@ -183,8 +188,9 @@ class CCart
 
     public function clearCart()
     {
-        CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID());
         self::unsetCurrentPlace();
+        CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID());
+        $this->_initCart();
     }
 
     public function getView($basketTemplate)

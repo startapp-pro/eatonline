@@ -26,14 +26,14 @@ document.addEventListener("DOMContentLoaded", function () {
     $('.js-product-preselection').on('click', function (e) {
         e.preventDefault();
 
-        let $placeID = $('.js-cart-sidebar').data('cart-place-id');
-
-        if ($placeID && $placeID !== $('.js-place-card').data('place-id')) {
-            $additionModal.find('.js-other-place-alert').removeClass('hidden');
-            $additionModal.find('.js-other-place').val(1);
-        } else {
-            $additionModal.find('.js-other-place-alert').addClass('hidden');
-            $additionModal.find('.js-other-place').val(0);
+        if ($('.js-cart-sidebar').data('cart-place-id')) {
+            if ($('.js-cart-sidebar').data('cart-place-id') !== $('.js-place-card').data('place-id')) {
+                $additionModal.find('.js-other-place-alert').removeClass('hidden');
+                $additionModal.find('.js-other-place').val(1);
+            } else {
+                $additionModal.find('.js-other-place-alert').addClass('hidden');
+                $additionModal.find('.js-other-place').val(0);
+            }
         }
 
         let card = $(this).closest('.js-card'),
