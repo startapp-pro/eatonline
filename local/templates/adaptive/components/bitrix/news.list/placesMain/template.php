@@ -230,7 +230,7 @@ $markersMap = allSvgMarkers();
                         <div class="product-slider">
                             <? foreach ($arItem['DISHES'] as $DISH) : ?>
                                 <div class="product-slider__item">
-                                    <a rel="nofollow" href="<?=CFile::GetPath($DISH["DETAIL_PICTURE"]);?>" class="card">
+                                    <a rel="nofollow" href="/places<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="card">
                                         <div class="card__img">
                                             <? if (!empty($topCondition)) : ?>
                                                 <div class="card__img__badges">
