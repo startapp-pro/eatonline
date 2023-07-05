@@ -52,7 +52,7 @@ function orderPayed ($id, $val) {
         $arOrder = CSaleOrder::GetByID($id);
         $notifyText = "Заказ №".$arOrder["ACCOUNT_NUMBER"]." оплачен картой";
         $notifyText = utf($notifyText);
-        send_sms('79186651009', $notifyText);
+        send_sms('79220242417', $notifyText);
     }
 }
 
@@ -316,6 +316,11 @@ class mail_new {
                 send_sms($place["PHONE"], $placeOrderText); // оповещение заведения
             }
         }
+
+        // @todo во избежание дублирования кода обновление баланса пока помещено сюда
+        $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+
+        $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice);
 
         sendEmail('operator@eatonline.ru', 'EATonline', $orderText);
         sendEmail('eatonline.anapa@yandex.ru', 'EATonline', $orderText);

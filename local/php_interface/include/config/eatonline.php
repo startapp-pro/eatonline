@@ -10,7 +10,12 @@ CEnvironment::setConfiguration(
 
         // Debug Variables
         'UserDebug'                     => 1,
-        'testRestaurant'                => 84840,
+        'testPlace'                     => 348,
+        'testDish'                      => 2328,
+
+        // TinkoffMerchant
+        'tinkoffTerminal'               => '1680158171009DEMO',
+        'tinkoffTerminalKey'            => '8xapswsfwkr6uthno',
 
         // IBlocks
         'dishesIBlockID'                => 4, // Блюда, товары
@@ -23,6 +28,10 @@ CEnvironment::setConfiguration(
         'reviewsIBlockID'               => 15, // Отзывы
 
         'placePropertyID'               => 9, // ID свойства PLACE в корзине
+
+        // HLBlocks
+        'balanceHLBlockID'              => 1,
+        'depositsHLBlockID'             => 2,
 
         // OrdersStatuses
         'accepted'                => 59, // Принят

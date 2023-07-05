@@ -1,29 +1,19 @@
 <?php
 
 
-class CIBlockMigration implements \Eatonline\Interfaces\IBlockMigrationInterface
+abstract class CIBlockMigration implements \Eatonline\Interfaces\IBlockMigrationInterface
 {
+    /**
+     * @var $IBlockID
+     */
+    protected $IBlockID;
 
     /**
-     * @inheritDoc
+     * CIBlockMigration constructor.
+     * @param $IBlockID
      */
-    public function __construct()
+    public function __construct($IBlockID)
     {
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function up()
-    {
-        // TODO: Implement up() method.
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function down()
-    {
-        // TODO: Implement down() method.
+        $this->IBlockID = $IBlockID;
     }
 }
