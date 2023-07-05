@@ -302,75 +302,11 @@ $(document).ready(function() {
         search(searchText);
     });
 
-    $('.js-order-submit').on('click', function (e) {
+    // ѕриобщить к модалке в деталке заведени€!
+    $('.close-popup, .popup-overlay, .close-popup-btn, .js-close-popup').on('click', function (e) {
         e.preventDefault();
-
-        let withoutCheck = !!$(this).hasClass('withoutCheck');
-
-        let name = $('.js-customer-name'),
-            phone = $('.js-customer-phone'),
-            address = $('.js-customer-address'),
-            comment = $('.js-comment'),
-            deliveryDay = $('input[name="day"]:checked'),
-            deliveryTime = $('input[name="time"]:checked'),
-            orderType = $('input[name="orderType"]:checked'),
-            paymentType = $('input[name="paymentType"]'),
-            persons = $('input[name="persons"]');
-
-        let data = {
-            name: name.val(),
-            phone: phone.val(),
-            address: address.val(),
-            comment: comment.val(),
-            deliveryDay: deliveryDay.val(),
-            deliveryTime: deliveryTime.val(),
-            orderType: orderType.val(),
-            paymentType: paymentType.val(),
-            persons: persons.val(),
-            withoutCheck: withoutCheck,
-        }
-
-        if (!name.val()) {
-            name.focus();
-        } else if (withoutCheck) {
-            data.action = 'placeAnOrder';
-            $.ajax({
-                url: '/ajax/order.php',
-                method: 'post',
-                dataType: 'json',
-                data: data,
-                success: function(response) {
-                    if (response.order) {
-                        location.href = encodeURI('/status/' + response.order);
-                    } else {
-                        console.log(response);
-                    }
-                }
-            });
-        } else if (!phone.val()) {
-            phone.focus();
-        } else if (!address.val()) {
-            address.focus();
-        } else {
-            data.action = 'getSMSCode';
-            $.ajax({
-                url: '/ajax/order.php',
-                method: 'post',
-                dataType: 'json',
-                data: data,
-                success: function(response) {
-
-                    if (response.status === 'sent') {
-                        $('.js-sms-popup').removeClass('wrong-code');
-                        $.magnificPopup.open({
-                            items: {
-                                src: '#other-place-popup',
-                                type: 'inline'
-                            }
-                        });
-                    }
-                }
-            });
-        }
-    });
+        $('.popup-overlay').hide();
+        $('.popup-window').removeClass('active');
+        $('body').removeClass('noscroll');
+    })
 });

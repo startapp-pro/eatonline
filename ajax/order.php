@@ -8,15 +8,27 @@ use Bitrix\Main\Application;
 
 $action = $_REQUEST['action'] ? $_REQUEST['action'] : NULL;
 $phone = $_REQUEST['phone'] ? $_REQUEST['phone'] : NULL;
+$code = $_REQUEST['code'] ? $_REQUEST['code'] : NULL;
 $response = [];
 
 // Запрос SMS кода
 if ($action == 'getSMSCode' && $phone) {
 
-    // $result = sentCheckingCode($phone);
+    $_SESSION['CODE'] = sentCheckingCode($phone);
     $response = [
+        'phone' => $phone,
         'status' => 'sent'
     ];
+}
+
+if ($action == 'checkCode' && $code) {
+
+    if ($_SESSION['CODE'] == $code) {
+        $response['success'] = true;
+        unset($_SESSION['CODE']);
+    } else {
+        $response['success'] = false;
+    }
 }
 
 // Офромление заказа @todo проверить коректность

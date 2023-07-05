@@ -26,15 +26,33 @@ $APPLICATION->AddChainItem('Оформление заказа', '/checkout/');
     </div>
 </main>
 
-<div style="display: none;">
-    <div id="other-place-popup" class="sms-popup js-sms-popup">
-        <p><?=GetMessage("CHECKOUT_WAIT_CODE")?></p>
-        <p><?=GetMessage("WRONG_CODE")?></p>
-        <input type="text" placeholder="<?=GetMessage("CHECKOUT_CODE")?>">
-        <button class="popup-yes" onclick="yaCounter31773131.reachGoal('Zakaz'); return true;">
-            <span><?=GetMessage("STATUS_CHECK")?></span>
-            <img src="/include/img/indicator.gif">
-        </button>
+<div class="popup-overlay"></div>
+<!-- SMS popup -->
+<div class="sms-popup popup-window js-sms-popup">
+    <span class="close-popup"></span>
+    <div class="popup__content">
+        <span class="h2">Введите код из SMS</span>
+        <p>Код отправлен на номер <span class="js-phone"></span></p>
+        <div class="addition-subtitle-block">
+            <a class="js-close-popup" href="#">Изменить номер</a>
+        </div>
+        <p>
+            <input class="code-input js-code" type="text">
+            <input class="code-input js-code" type="text">
+            <input class="code-input js-code" type="text">
+            <input class="code-input js-code" type="text">
+        </p>
+        <p>
+            <span class="wrong-code" style="display: none">Неверный код</span>
+        </p>
+        <p>
+            <a href="#">Отправить код повторно</a>
+        </p>
+        <div class="addition-product-row flex align-center justify-between">
+            <div class="addition-product flex">
+                <button rel="nofollow" href="#" class="btn js-check-code">Далее</button>
+            </div>
+        </div>
     </div>
 </div>
 
