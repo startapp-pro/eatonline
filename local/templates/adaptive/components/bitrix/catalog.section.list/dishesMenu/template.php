@@ -3,19 +3,6 @@
  * @var $arResult
  */
 $this->setFrameMode(true);
-
-if (!CEnvironment::isMobile()) {
-    // Если категорий блюд больше 8, то остальные убираются в dropdown
-    if ($arResult["SECTIONS_COUNT"] > 8) {
-        $countSections = count($arResult["SECTIONS_COUNT"]);
-        $sections = array_slice($arResult["SECTIONS"], 0, 8);
-        $hiddenSections = array_slice($arResult["SECTIONS"], 8, $countSections-8);
-    } else {
-        $sections = $arResult["SECTIONS"];
-    }
-} else {
-    $sections = $arResult["SECTIONS"];
-}
 ?>
 
 <div class="main-menu-wrapper">
@@ -23,16 +10,16 @@ if (!CEnvironment::isMobile()) {
     <div class="main-menu-block flex align-center justify-between">
         <ul class="menu-category">
             <li><a rel="tag" href="/">Все</a></li>
-            <? foreach ($sections as $section) : ?>
+            <? foreach ($arResult['SECTIONS'] as $section) : ?>
                 <? if (empty($section["CODE"])) continue ?>
                 <li><a rel="tag" href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
             <? endforeach; ?>
-            <? if ($hiddenSections && !CEnvironment::isMobile()) : ?>
+            <? if ($arResult['HIDDEN_SECTIONS'] && !CEnvironment::isMobile()) : ?>
                 <li class="has-submenu dropdown hide-on-mobile">
                     <a rel="nofollow" href="#" class="dropdown__title">Ещё</a>
                     <div class="dropdown__content">
                         <ul class="submenu">
-                            <? foreach ($hiddenSections as $section) :?>
+                            <? foreach ($arResult['HIDDEN_SECTIONS'] as $section) :?>
                                 <? if (empty($section["CODE"])) continue ?>
                                 <li><a rel="tag" href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
                             <? endforeach; ?>
