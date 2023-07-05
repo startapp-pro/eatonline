@@ -8,7 +8,7 @@
 <div class="aside">
     <form id="orderForm">
     <div class="aside-wrapper">
-        <a rel="prev" href="#" class="common-link flex align-center">
+        <a rel="prev" href="/places/<?= $arResult['PLACE']['CODE'] ?>/" class="common-link flex align-center">
             <div class="common-link-icon">
                 <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
             </div>
