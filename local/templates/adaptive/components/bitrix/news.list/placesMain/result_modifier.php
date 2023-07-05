@@ -1,5 +1,6 @@
 <?
 /**
+ * @var $APPLICATION
  * @var $arResult
  */
 $arOpenPlaces = [];
@@ -7,6 +8,12 @@ $arClosedPlaces = [];
 
 $arReviews = CReviews::getInstance()->getReviews();
 //$arDishes = CDishes::getInstance()->getDishes();
+
+// Если пришел тип блюда
+if ($_REQUEST['dishType']) {
+    $arFilter['dishType'] = $_REQUEST['dishType'];
+    $APPLICATION->AddChainItem('Блюда', '/'. $arFilter['dishType']);
+}
 
 $i = 0;
 foreach ($arResult['ITEMS'] as $item) {
@@ -16,8 +23,6 @@ foreach ($arResult['ITEMS'] as $item) {
     }
 
     $item['DISHES'] = false;
-
-    $arFilter['dishType'] = $_REQUEST['dishType'];
 
     if ($arFilter) {
         $item['DISHES'] = CDishes::getInstance()->getRandomDishesForRestaurant($item['ID'], 10, $arFilter['dishType']);

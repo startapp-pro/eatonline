@@ -1,16 +1,14 @@
 <? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
 /**
+ * @var $APPLICATION
  * @var $USER
  */
 use Bitrix\Main\Application;
 
-setPageTitle(GetMessage("STATUS_TITLE"));
-
-$city = CEnvironment::dump();
+$APPLICATION->SetTitle(GetMessage('STATUS_TITLE') . ' - EATonline.ru');
 
 $session = Application::getInstance()->getSession();
 $orderNumber = empty($session->get('orderNumber')) ? $_REQUEST['orderNumber'] : $session->get('orderNumber');
-
 $order = COrder::getInstance()->getUserOrderByNumber($orderNumber);
 
 // Защита от просмотра чужих заказов
@@ -38,9 +36,16 @@ $newTimestamp = strtotime($deliveryTimeFrom) + 60*60;
 $deliveryTimeTo = date('H:i', $newTimestamp);
 
 $address = $propAddress->getValue();
+$APPLICATION->AddChainItem('Статус заказа', '/checkout/');
 ?>
     <div class="main-content">
         <div class="container">
+            <? $APPLICATION->IncludeComponent("bitrix:breadcrumb", "", array(
+                    "START_FROM" => "0",
+                    "PATH" => "",
+                    "SITE_ID" => "s1"
+                )
+            ); ?>
             <div class="main-content-wrapper flex">
                 <div class="status-section flex">
                     <div class="status__body common-wrapper">

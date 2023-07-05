@@ -1,14 +1,24 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+/**
+ * @var $APPLICATION
+ */
 setPageTitle(GetMessage("CHECKOUT_TITLE"));?>
 <?
 if (CCart::getInstance()->isCartEmpty()) {
     LocalRedirect('/');
 }
+$APPLICATION->AddChainItem('ќформление заказа', '/checkout/');
 ?>
 
 <main class="main">
     <div class="main-content">
         <div class="container">
+            <? $APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
+                    "START_FROM" => "0",
+                    "PATH" => "",
+                    "SITE_ID" => "s1"
+                )
+            ); ?>
             <div class="main-content-wrapper flex js-cart-view">
                 <? CCart::getInstance()->getView('checkout'); ?>
             </div>

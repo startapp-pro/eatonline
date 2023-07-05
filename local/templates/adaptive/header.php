@@ -74,7 +74,7 @@ if ($_REQUEST["src"]) {
     $APPLICATION->set_cookie("SOURCE", $_REQUEST["src"], time() + 60 * 60 * 24 * 30 * 12 * 2, "", $_SERVER['HTTP_HOST']);
 }
 ?>
-<body class="<?= $APPLICATION->GetCurPage(false) == '/' ? '' : 'gray--bg' ?> <?= $adminPanel ? 'with-panel' : '' ?> <?= $mainPage ? "main-page" : '' ?>">
+<body class="<?= $APPLICATION->GetCurPage(false) == '/' || strpos($APPLICATION->GetCurPage(false), 'dishes') ? '' : 'gray--bg' ?> <?= $adminPanel ? 'with-panel' : '' ?> <?= $mainPage ? "main-page" : '' ?>">
 
 <div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
 <div class="wrapper">
@@ -148,3 +148,4 @@ if ($_REQUEST["src"]) {
     <!-- header-->
     <!--main-->
     <main class="main">
+        <? $APPLICATION->AddChainItem('Главная', '/'); ?>

@@ -1,6 +1,7 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 $this->setFrameMode(true);
 /**
+ * @var $APPLICATION
  * @global $arResult
  */
 ?>
@@ -10,6 +11,13 @@ $map = [];
 $index = 0;
 $markersMap = allSvgMarkers();
 ?>
+
+<? $APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
+        "START_FROM" => "0",
+        "PATH" => "",
+        "SITE_ID" => "s1"
+    )
+); ?>
 
 <div class="top-row flex align-center justify-between">
     <div class="total-count grey"><span class="hide-on-mobile">Найдено </span><?= count($arResult["ITEMS"]) ?> заведения
