@@ -320,7 +320,7 @@ class mail_new {
         // @todo во избежание дублирования кода обновление баланса пока помещено сюда
         $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
 
-        $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice);
+        $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice * 0.1);
 
         sendEmail('operator@eatonline.ru', 'EATonline', $orderText);
         sendEmail('eatonline.anapa@yandex.ru', 'EATonline', $orderText);
