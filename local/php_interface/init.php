@@ -325,8 +325,8 @@ class mail_new {
         sendEmail('operator@eatonline.ru', 'EATonline', $orderText);
         sendEmail('eatonline.anapa@yandex.ru', 'EATonline', $orderText);
 
-        if ($place["PLACE_ADMIN_EMAIL"]) {
-            sendEmail($place["PLACE_ADMIN_EMAIL"], utf('Заказ с EatOnline.ru'), $orderMailText);
+        if ($place["EMAIL"]) {
+            sendEmail($place["EMAIL"], utf('Заказ с EatOnline.ru'), $orderMailText);
             if ($place["ID"] == 69399) { // Пример отправки на дополнительный email заведения
                 sendEmail("corsica24rabo@mail.ru", utf('Заказ с EatOnline.ru'), $orderMailText);
             }
