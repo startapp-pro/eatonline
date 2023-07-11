@@ -39,12 +39,13 @@ document.addEventListener("DOMContentLoaded", function () {
         let card = $(this).closest('.js-card'),
             id = card.data('id'),
             name =  card.find('.js-name').text(),
-            price = card.find('.js-price').data('price'),
+            price = parseFloat(card.find('.js-price').data('price')),
             text = card.find('.js-description').val();
 
         $additionModal.find('.js-item-id').data('id', id);
         $additionModal.find('.js-name').text(name);
         $additionModal.find('.js-product-price').text(price);
+        $additionModal.find('.js-product-price').data('price', price);
         $additionModal.find('.js-description').text(text);
 
         let btn = $(this).data('modal');
