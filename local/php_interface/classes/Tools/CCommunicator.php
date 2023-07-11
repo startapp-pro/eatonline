@@ -259,17 +259,24 @@ abstract class CCommunicator
 
     /**
      * Отправляет email на адрес $mail с заголовком $title и тектом $message
-     * @param $mail
+     * @param $to
      * @param $title
      * @param $message
+     * @return bool
      */
-    public static function sendEmail($mail, $title, $message)
+    public static function sendEmail($to, $title, $message)
     {
-        mail(
-            $mail,
+        $from = "admin@eatonline.ru";
+
+        $headers = "MIME-Version: 1.0\r\n";
+        $headers .= "Content-type: text/html; charset=WIN1251\r\n";
+        $headers .= "From: $from \r\n";
+
+        return mail(
+            $to,
             $title,
             $message,
-            'From: admin@eatonline.ru'
+            $headers
         );
     }
 }

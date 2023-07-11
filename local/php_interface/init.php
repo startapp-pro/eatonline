@@ -322,13 +322,13 @@ class mail_new {
 
         $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice);
 
-        sendEmail('operator@eatonline.ru', 'EATonline', $orderText);
-        sendEmail('eatonline.anapa@yandex.ru', 'EATonline', $orderText);
+        CCommunicator::sendEmail('operator@eatonline.ru','EATonline',$orderText);
+        CCommunicator::sendEmail('eatonline.anapa@yandex.ru','EATonline',$orderText);
 
         if ($place["EMAIL"]) {
-            sendEmail($place["EMAIL"], utf('Заказ с EatOnline.ru'), $orderMailText);
+            CCommunicator::sendEmail($place["EMAIL"],'Заказ с EatOnline.ru', $orderMailText);
             if ($place["ID"] == 69399) { // Пример отправки на дополнительный email заведения
-                sendEmail("corsica24rabo@mail.ru", utf('Заказ с EatOnline.ru'), $orderMailText);
+                CCommunicator::sendEmail("corsica24rabo@mail.ru",'Заказ с EatOnline.ru', $orderMailText);
             }
         }
 
