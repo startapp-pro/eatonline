@@ -15,6 +15,32 @@ function placeAnOrder(data) {
     });
 }
 
+function getCode(phone) {
+    $.ajax({
+        url: '/ajax/order.php',
+        method: 'post',
+        dataType: 'json',
+        data: {
+            action: 'getSMSCode',
+            phone: phone
+        },
+        success: function(response) {
+
+            if (response.status === 'success') {
+                $('.js-wrong-phone-alert').hide();
+                $('.js-phone').html(response.phone);
+                $('.js-sms-popup').addClass('active');
+                $('.popup-overlay').show();
+                $('.js-code:first-child').focus();
+                $('body').addClass('noscroll');
+            } else {
+                $('.js-wrong-phone-alert').show();
+                $('.js-customer-phone').focus();
+            }
+        }
+    });
+}
+
 function getOrderData() {
 
     let name = $('.js-customer-name'),
@@ -44,15 +70,9 @@ function getOrderData() {
 $(document).ready(function() {
 
     let phoneMask = new Numbered('.js-customer-phone', {
-        mask: '+7 (___) ___-__-__',
+        mask: '+7(___)___-__-__',
         numbered: '_',
         empty: '_'
-    });
-
-    //$(codeInput).mask("9");
-    let SMSCodeMask = new Numbered('.sms-popup input', {
-        mask: '_',
-        numbered: '_'
     });
 
     $('.js-min').click(function () {
@@ -90,12 +110,15 @@ $(document).ready(function() {
             dataType: 'json',
             data: data,
             success: function(response) {
-                console.log(response);
-                if (response.success == true) {
+                if (response.status == 'success') {
                     let data = getOrderData();
                     placeAnOrder(data)
                 } else {
-                    $('.wrong-code').css({"display": "block"});
+                    $('.js-code').each(function() {
+                        $(this).val('');
+                    });
+                    $('.wrong-code').css({"display": "block"});;
+                    $('.js-code:first-child').val('').focus();
                 }
             }
         });
@@ -105,6 +128,7 @@ $(document).ready(function() {
         e.preventDefault();
 
         let withoutCheck = !!$(this).hasClass('withoutCheck');
+        // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
 
         // @todo сделать нормально
         let name = $('.js-customer-name'),
@@ -113,36 +137,40 @@ $(document).ready(function() {
 
         let data = getOrderData();
 
-        if (!name) {
+        if (!name.val()) {
             name.focus();
         } else if (withoutCheck) {
             placeAnOrder(data)
-        } else if (!phone.val()) {
+        } else if (!phone.val()) { // !phoneCheck.test(phone)
             phone.focus();
         } else if (!address.val()) {
             address.focus();
         } else {
-            data.action = 'getSMSCode';
-            $.ajax({
-                url: '/ajax/order.php',
-                method: 'post',
-                dataType: 'json',
-                data: data,
-                success: function(response) {
-
-                    if (response.status === 'sent') {
-                        $('.js-phone').html(response.phone);
-                        $('.js-sms-popup').addClass('active')
-                        $('.popup-overlay').show();
-                        $('body').addClass('noscroll');
-                    }
-                }
-            });
+            getCode(phone);
         }
     });
 
-    $('.js-code').change(function() {
-        let inputs = $(this).parent().find('.js-code');
-        inputs.eq(inputs.index(this) + 1).focus();
+    $('.js-code').on('keyup', function() {
+        let curTabIndex = parseInt($(this).attr('tabindex'));
+        let nextTabIndex = curTabIndex + 1;
+        $('[tabindex=' + nextTabIndex + ']').val('').focus();
+        // $(this).next('.js-code').val('').focus();
+    });
+
+    $('.js-check-code').on('focus', function() {
+        $('.js-check-code').click();
+    });
+
+    $('.js-change-phone').on('click', function(e) {
+        e.preventDefault();
+        $('.popup-overlay').hide();
+        $('.popup-window').removeClass('active');
+        $('body').removeClass('noscroll');
+        $('.js-customer-phone').val('').focus();
+    });
+
+    $('.js-repeat-code').on('click', function(e) {
+        e.preventDefault();
+        getCode($('.js-customer-phone'));
     });
 });

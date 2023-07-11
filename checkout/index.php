@@ -34,23 +34,23 @@ $APPLICATION->AddChainItem('Оформление заказа', '/checkout/');
         <span class="h2">Введите код из SMS</span>
         <p>Код отправлен на номер <span class="js-phone"></span></p>
         <div class="addition-subtitle-block">
-            <a class="js-close-popup" href="#">Изменить номер</a>
+            <a class="js-change-phone" href="#">Изменить номер</a>
         </div>
         <p>
-            <input class="code-input js-code" type="text">
-            <input class="code-input js-code" type="text">
-            <input class="code-input js-code" type="text">
-            <input class="code-input js-code" type="text">
+            <input class="code-input js-code" maxlength="1" tabindex="0" pattern="\d">
+            <input class="code-input js-code" maxlength="1" tabindex="1" pattern="\d">
+            <input class="code-input js-code" maxlength="1" tabindex="2" pattern="\d">
+            <input class="code-input js-code" maxlength="1" tabindex="3" pattern="\d">
         </p>
         <p>
             <span class="wrong-code" style="display: none">Неверный код</span>
         </p>
         <p>
-            <a href="#">Отправить код повторно</a>
+            <a class="js-repeat-code" href="#">Отправить код повторно</a>
         </p>
         <div class="addition-product-row flex align-center justify-between">
             <div class="addition-product flex">
-                <button rel="nofollow" href="#" class="btn js-check-code">Далее</button>
+                <button rel="nofollow" href="#" class="btn js-check-code" tabindex="4">Далее</button>
             </div>
         </div>
     </div>

@@ -183,10 +183,12 @@
             </span>
             <div class="placeholder flex align-center">Картой на сайте</div>
             <ul>
-                <li data-payment="card">Картой на сайте</li>
-                <li data-payment="cash">Наличными</li>
+                <? if ($arResult['PLACE']['PROPERTY_PLACE_CASH_VALUE']): ?><li data-payment="courierCash">Наличными курьеру</li><? endif; ?>
+                <? if ($arResult['PLACE']['PROPERTY_PLACE_COURIER_CARD_VALUE']): ?><li data-payment="courierCard">Картой курьеру</li><? endif; ?>
+                <? if ($arResult['PLACE']['PROPERTY_PLACE_ACQUIRING_VALUE']): ?><li data-payment="card">Онлайн оплата</li><? endif; ?>
+                <? if ($arResult['PLACE']['PROPERTY_PLACE_SBER_ONLINE_VALUE']): ?><li data-payment="sberPay">Сбербанк онлайн</li><? endif; ?>
             </ul>
-            <input name="paymentType" type="hidden" value="card"/>
+            <input name="paymentType" type="hidden" value="courierCash"/>
         </div>
         <div class="pay-detail">
             <p>Детали:</p>
@@ -206,6 +208,7 @@
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
             <a rel="nofollow" href="#" class="btn js-order-submit<?= $USER->IsAdmin() ?' withoutCheck' : '' ?>">Оплатить заказ</a>
+            <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>
     </div>
     </form>

@@ -14,20 +14,27 @@ $response = [];
 // Запрос SMS кода
 if ($action == 'getSMSCode' && $phone) {
 
-    $_SESSION['CODE'] = sentCheckingCode($phone);
-    $response = [
-        'phone' => $phone,
-        'status' => 'sent'
-    ];
+    if (preg_match("/^((8|\+7)[\- ]?)?(\(?\d{3}\)?[\- ]?)?[\d\- ]{7,10}$/", $phone)) {
+
+        $result = sentCheckingCode($phone, true);
+        $response['status'] = 'success';
+        $response['phone'] = $phone;
+    } else {
+        $response['error'] = 'phone number was entered incorrectly';
+    }
 }
 
 if ($action == 'checkCode' && $code) {
 
-    if ($_SESSION['CODE'] == $code) {
-        $response['success'] = true;
+    // @todo возможно, алгоритм стоит пересмотреть
+    $result = checkCode($phone, $code);
+
+    if ($result['result']) {
+        $response['status'] = 'success';
         unset($_SESSION['CODE']);
     } else {
-        $response['success'] = false;
+        $response['status'] = 'error';
+        $response['error'] = false;
     }
 }
 
@@ -124,7 +131,7 @@ if ($action == 'placeAnOrder') {
             'CLIENT' => CStringHelper::convertToWin($_REQUEST['name']),
             'PHONE' => $phone,
             'ADDRESS' =>CStringHelper::convertToWin($_REQUEST['address']),
-            'PLACE' => CCart::getInstance()->getCurrentPlaceFields()['NAME'],
+            'PLACE' => CCart::getInstance()->getCurrentPlaceName(),
             'PEOPLE_NUM' => $_REQUEST['persons'],
             'ORDER_TYPE' => $orderType,
             'FOR_TIME' => $deliveryTime,
