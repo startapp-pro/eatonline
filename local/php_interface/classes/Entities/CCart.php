@@ -113,12 +113,12 @@ class CCart
         return $this->getCurrentPlace()['ID'];
     }
 
-    public function getCurrentCityCode()
+    public function getCurrentPlaceCode()
     {
         return $this->getCurrentPlace()['CODE'];
     }
 
-    public function getCurrentCityName()
+    public function getCurrentPlaceName()
     {
         return $this->getCurrentPlace()['NAME'];
     }
