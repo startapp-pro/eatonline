@@ -335,7 +335,7 @@ $markersMap = allSvgMarkers();
 <?
 // @todo Сделать нормально
 $citiesInfo = CPlace::getInstance()->getPlacesCoordinates();
-$cityInfo = $citiesInfo[CCity::getCurrentCityID()];
+$cityInfo = $citiesInfo[CCity::getInstance()->getCurrentCityID()];
 $js_map = \Bitrix\Main\Web\Json::encode($map);
 $js_map_center = \Bitrix\Main\Web\Json::encode($cityInfo);
 echo "<script>var mapCenter = $js_map_center; var mapOfPlaces = $js_map;</script>";

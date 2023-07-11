@@ -2,68 +2,98 @@
 
 use Bitrix\Main\Application;
 
-class CCity extends CIBlockRepository
+class CCity
 {
     /**
      * @var self
      */
     protected static $instance = null;
 
-    private static $currentCity;
-    // Выбираемый город по умолчанию
-    private static $defaultCityCode = 'anapa';
+    private $currentCity;
+    private $defaultCityCode = 'anapa';
+    private $cityCodeFromURL;
 
-    public function getInstance()
+    public function __construct()
+    {
+        $this->currentCity = $this->_getCityFromSession();
+        $this->cityCodeFromURL = $this->_getCityCodeFromURL();
+
+        if ($this->currentCity) { // Если есть сохраненный город
+
+            if ($this->cityCodeFromURL) { // Проверяем, есть ли в субдомене
+
+                if ($this->cityCodeFromURL !== $this->getCurrentCityCode()) { // Если город из субдомена не соответствует - сохраняем новый город из субдомена
+                    $this->setCurrentCity($this->cityCodeFromURL);
+                }
+            }
+        } else { // Если город не установлен
+            if ($this->cityCodeFromURL) { // Проверяем, есть ли в субдомене
+                $this->setCurrentCity($this->cityCodeFromURL);
+            } elseif ($cityNameByIP = $this->_getCityNameByIP()) { // Если получается определить город по IP
+
+                $cityList = self::getCityList();
+
+                foreach ($cityList as $city) { // Ищем среди существующих городов по названию
+                    if ($cityNameByIP == $city['NAME']) {
+                        $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
+                    }
+                }
+            } else {
+                // Иначе сохраняем дефолтный в $this->defaultCityCode
+                $city = self::getCityList($this->defaultCityCode);
+                if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
+            }
+        }
+    }
+
+    public static function getInstance()
     {
         if (is_null(self::$instance)) {
             self::$instance = new self();
-            self::$iBlockId = CEnvironment::getParam('restaurantIBlockID');
         }
 
         return self::$instance;
     }
 
-    public static function getCurrentCity()
+    public function getCurrentCity()
     {
-        if (!self::$currentCity) {
-
-            global $APPLICATION;
-            $session = Application::getInstance()->getSession();
-
-            if ($cityID = $APPLICATION->get_cookie('CITY_CODE')) {
-                $city = self::getCityList($cityID);
-                self::saveCity($city['ID'], $city['CODE'], $city['NAME']);
-            }
-
-            if (!self::$currentCity) self::$currentCity = $session->get('CITY');
-
-            // если город не установлен в cookie или сессии
-            if (empty(self::$currentCity)) {
-                self::setCurrentCity(self::$defaultCityCode);
-            }
-        }
-        return self::$currentCity;
+        return $this->currentCity;
     }
 
-    public static function setCurrentCity($cityCode = NULL)
+    public function getCurrentCityID()
     {
-        if ($cityCode) {
-            $city = self::getCityList($cityCode);
-            if ($city['ID']) self::saveCity($city['ID'], $city['CODE'], $city['NAME']);
-        } elseif ($cityNameByIP = self::getCityNameByIP()) {
-
-            $cityList = self::getCityList();
-
-            foreach ($cityList as $city) {
-                if ($cityNameByIP == $city['NAME']) {
-                    self::saveCity($city['ID'], $city['CODE'], $city['NAME']);
-                }
-            }
-        }
-        return !empty(self::getCurrentCityID());
+        return self::getCurrentCity()['ID'];
     }
 
-    public static function getCityList($cityCode = NULL)
+    public function getCurrentCityCode()
+    {
+        return self::getCurrentCity()['CODE'];
+    }
+
+    public function getCurrentCityName()
+    {
+        return self::getCurrentCity()['NAME'];
+    }
+
+    private function _getCityCodeFromURL()
+    {
+        $cityCode = '';
+        $domains = explode('.', $_SERVER['SERVER_NAME']);
+        if (count($domains) > 2) {
+            $cityCode = $domains[0];
+            self::setCurrentCity($cityCode);
+        }
+        return $cityCode;
+    }
+
+    public function setCurrentCity($cityCode, $districtFlag = false)
+    {
+        $city = $this->getCityList($cityCode);
+        if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME'], $districtFlag);
+        return !empty($this->getCurrentCityID());
+    }
+
+    public function getCityList($cityCode = NULL)
     {
         $arResult = [];
         $arFilter = [
@@ -91,26 +121,28 @@ class CCity extends CIBlockRepository
         return $arResult;
     }
 
-    public static function getCurrentCityID()
+    private function _saveCity($cityID, $cityCode, $cityName, $districtFlag = false)
     {
-        return self::getCurrentCity()['ID'];
+        $this->currentCity['ID'] = $cityID;
+        $this->currentCity['CODE'] = $cityCode;
+        $this->currentCity['NAME'] = $cityName;
+        empty($districtFlag) ?: $this->currentCity['DISTRICT'] = $districtFlag;
+
+        $session = Application::getInstance()->getSession();
+        $session->set('CITY', $this->currentCity);
     }
 
-    public static function getCurrentCityCode()
+    private function _getCityFromSession()
     {
-        return self::getCurrentCity()['CODE'];
-    }
-
-    public static function getCurrentCityName()
-    {
-        return self::getCurrentCity()['NAME'];
+        $session = Application::getInstance()->getSession();
+        return $session->get('CITY');
     }
 
     /**
      * Получает название города через ip-api.com
      * @return mixed
      */
-    private static function getCityNameByIP()
+    private function _getCityNameByIP()
     {
         $ch = curl_init('http://ip-api.com/json/' . $_SERVER['REMOTE_ADDR'] . '?lang=ru');
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -120,20 +152,6 @@ class CCity extends CIBlockRepository
         curl_close($ch);
 
         $res = json_decode($res, true);
-        print_r($res);
         return $res['city'];
-    }
-
-    public static function saveCity($cityID, $cityCode, $cityName)
-    {
-        self::$currentCity['ID'] = $cityID;
-        self::$currentCity['CODE'] = $cityCode;
-        self::$currentCity['NAME'] = $cityName;
-
-        setcookie('CITY_CODE', $cityCode, strtotime('+30 days'));
-        setcookie('CITY_NAME', $cityName, strtotime('+30 days'));
-
-        $session = Application::getInstance()->getSession();
-        $session->set('CITY', self::$currentCity);
     }
 }

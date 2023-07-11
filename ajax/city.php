@@ -12,7 +12,7 @@ if ($cityCode && $action == 'changeCity') {
     CCart::getInstance()->clearCart();
 
     $response = [
-        'successfully' => CCity::setCurrentCity($cityCode),
+        'successfully' => CCity::getInstance()->setCurrentCity($cityCode)
     ];
 }
 

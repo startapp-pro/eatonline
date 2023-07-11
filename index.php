@@ -108,7 +108,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
             "INCLUDE_IBLOCK_INTO_CHAIN" => "N",
             "ADD_SECTIONS_CHAIN" => "N",
             "HIDE_LINK_WHEN_NO_DETAIL" => "N",
-            "PARENT_SECTION" => CCity::getCurrentCityID(),
+            "PARENT_SECTION" => CCity::getInstance()->getCurrentCityID(),
             "PARENT_SECTION_CODE" => "",
             "INCLUDE_SUBSECTIONS" => "N",
             "DISPLAY_DATE" => "N",

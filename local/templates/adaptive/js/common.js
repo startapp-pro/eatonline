@@ -63,7 +63,8 @@ $(document).ready(function() {
             dataType: 'json',
             data: {
                 action: 'changeCity',
-                cityCode: $(this).data('city-code')
+                cityCode: $(this).data('city-code'),
+                districtFlag: $(this).data('district-flag')
             },
             success: function (response) {
                 if (typeof response.successfully !== undefined) {

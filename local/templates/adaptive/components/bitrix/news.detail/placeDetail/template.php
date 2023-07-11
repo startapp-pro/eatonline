@@ -20,7 +20,7 @@ if ($arResult["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"]) {
     $title = implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"])." ".trimCityName($arResult["NAME"]);
 }
 
-$APPLICATION->SetTitle(sprintf('%s, %s - EATonline.ru', $title, CCity::getCurrentCityName()));
+$APPLICATION->SetTitle(sprintf('%s, %s - EATonline.ru', $title, CCity::getInstance()->getCurrentCityName()));
 $APPLICATION->SetPageProperty("description", strip_tags($arResult["DETAIL_TEXT"]));
 
 $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_EDIT"));
