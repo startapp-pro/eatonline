@@ -106,6 +106,6 @@
     <script src="<?=SITE_TEMPLATE_PATH?>/js/numbered.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/main.js"></script>
     <?checkBanners();?>
-    <? CMain::IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
+    <? $APPLICATION->IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
 </body>
 </html>
