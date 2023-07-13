@@ -186,7 +186,9 @@ $(document).ready(function() {
                 }
             }
         ]
-    })
+    });
+
+    $('.product-slider').show();
 
     // show footer 
     $('.footer__bottom__right .link').on('click', function(e) {

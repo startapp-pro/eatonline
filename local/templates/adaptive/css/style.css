@@ -950,6 +950,7 @@ b, strong {
 }
 
 .product-slider {
+  display: none;
   margin: 0 -1rem 2rem;
 }
 .product-slider .slick-track {
@@ -1484,7 +1485,6 @@ b, strong {
   display: block;
 }
 .card__img img {
-  width: 100%;
   border-radius: 20px 20px 0 0;
   aspect-ratio: 1.4;
   object-fit: cover;
