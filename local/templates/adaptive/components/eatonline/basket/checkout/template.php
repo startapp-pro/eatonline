@@ -181,12 +181,11 @@
                     <use xlink:href="#icon-arrow-down"></use>
                 </svg>
             </span>
-            <div class="placeholder flex align-center">Картой на сайте</div>
+            <div class="placeholder flex align-center">Наличными курьеру</div>
             <ul>
-                <? if ($arResult['PLACE']['PROPERTY_PLACE_CASH_VALUE']): ?><li data-payment="courierCash">Наличными курьеру</li><? endif; ?>
-                <? if ($arResult['PLACE']['PROPERTY_PLACE_COURIER_CARD_VALUE']): ?><li data-payment="courierCard">Картой курьеру</li><? endif; ?>
-                <? if ($arResult['PLACE']['PROPERTY_PLACE_ACQUIRING_VALUE']): ?><li data-payment="card">Онлайн оплата</li><? endif; ?>
-                <? if ($arResult['PLACE']['PROPERTY_PLACE_SBER_ONLINE_VALUE']): ?><li data-payment="sberPay">Сбербанк онлайн</li><? endif; ?>
+                <? foreach ($arResult['PLACE']['PAYMENT_TYPES'] as $paymentType => $paymentName) : ?>
+                    <li data-payment="<?= $paymentType ?>"><?= $paymentName ?></li>
+                <? endforeach; ?>
             </ul>
             <input name="paymentType" type="hidden" value="courierCash"/>
         </div>
