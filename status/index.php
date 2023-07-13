@@ -11,16 +11,28 @@ $session = Application::getInstance()->getSession();
 $orderNumber = empty($session->get('orderNumber')) ? $_REQUEST['orderNumber'] : $session->get('orderNumber');
 $order = COrder::getInstance()->getUserOrderByNumber($orderNumber);
 
+// @todo Сделать по-человечески обработку ошибок, и завернуть все это добро в компонент
+if (!$order) {
+    print_r('Номер заказа ' . $orderNumber . ' не найден!');
+    die();
+}
+
 // Защита от просмотра чужих заказов
 if ($order->getUserId() !== $USER->getId() && !$USER->isAdmin()) {
     print_r('Доступ запрещен!');
-    die(); // @todo <-- сделать нормально
+    die();
 }
 
 // Получение блюд
 $basket = $order->getBasket();
 foreach ($basket as $basketItem) {
     $productsIDs[] = $basketItem->getField('PRODUCT_ID');
+}
+
+// Если в заказ каким-то образом не записались блюда
+if (!$productsIDs) {
+    print_r('С Вашим заказом произошла ошибка, блюда не были добавлены. Пожалуйста, свяжитесь с техподдержкой!');
+    die();
 }
 
 $products = CDishes::getInstance()->getDishesByIDs($productsIDs);
