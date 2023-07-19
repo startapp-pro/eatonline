@@ -57,6 +57,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
         array(
             "IBLOCK_TYPE" => "catalog",
             "IBLOCK_ID" => "5",
+            "ACTIVE" => "Y",
             "NEWS_COUNT" => "100",
             "SORT_BY1" => "RAND",
             "SORT_ORDER1" => "DESC",
