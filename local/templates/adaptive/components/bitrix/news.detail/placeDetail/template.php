@@ -27,8 +27,7 @@ $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayB
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 
 $placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arResult["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"]));
-$APPLICATION->AddChainItem('Заведения', '/places/');
-$APPLICATION->AddChainItem($arResult['NAME'], '/places/' . $arResult['CODE']);
+$APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
 ?>
 
 <main class="main">
