@@ -704,6 +704,9 @@
     margin-bottom:0;
   }
 
-
+  .sms-popup .code-input {
+    height: 55px;
+    width: 55px;
+  }
 
 }
