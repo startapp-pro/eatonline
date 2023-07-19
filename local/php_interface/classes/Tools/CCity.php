@@ -29,7 +29,7 @@ class CCity
         } else { // Если город не установлен
             if ($this->cityCodeFromURL) { // Проверяем, есть ли в субдомене
                 $this->setCurrentCity($this->cityCodeFromURL);
-            } elseif ($cityNameByIP = $this->_getCityNameByIP()) { // Если получается определить город по IP
+            } elseif ($cityNameByIP = CStringHelper::convertToWin($this->_getCityNameByIP())) { // Если получается определить город по IP
 
                 $cityList = self::getCityList();
 
@@ -38,8 +38,9 @@ class CCity
                         $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
                     }
                 }
-            } else {
-                // Иначе сохраняем дефолтный в $this->defaultCityCode
+            }
+            // Если ничего не помогло, сохраняем дефолтный в $this->defaultCityCode
+            if (!$this->getCurrentCity()) {
                 $city = self::getCityList($this->defaultCityCode);
                 if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
             }
