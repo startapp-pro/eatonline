@@ -16,7 +16,9 @@ if ($action == 'getSMSCode' && $phone) {
 
     if (preg_match("/^((8|\+7)[\- ]?)?(\(?\d{3}\)?[\- ]?)?[\d\- ]{7,10}$/", $phone)) {
 
-        $result = sentCheckingCode($phone, true);
+        $needToCheckSMS = $USER->IsAdmin();
+
+        $result = sentCheckingCode($phone, $needToCheckSMS);
         $response['status'] = 'success';
         $response['phone'] = $phone;
     } else {
