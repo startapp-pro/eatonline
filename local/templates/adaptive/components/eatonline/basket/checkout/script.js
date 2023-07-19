@@ -1,4 +1,6 @@
-function placeAnOrder(data) {
+// Процедура оформления заказа
+function placeAnOrder() {
+    let data = getOrderData();
     data.action = 'placeAnOrder';
     $.ajax({
         url: '/ajax/order.php',
@@ -111,8 +113,7 @@ $(document).ready(function() {
             data: data,
             success: function(response) {
                 if (response.status == 'success') {
-                    let data = getOrderData();
-                    placeAnOrder(data)
+                    placeAnOrder()
                 } else {
                     $('.js-code').each(function() {
                         $(this).val('');
@@ -124,30 +125,29 @@ $(document).ready(function() {
         });
     });
 
-    $('.js-order-submit').on('click', function (e) {
-        e.preventDefault();
-
-        let withoutCheck = !!$(this).hasClass('withoutCheck');
-        // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
+    // валидация полей и запрос SMS кода
+    $('.js-get-code').on('click', function (e) {
 
         // @todo сделать нормально
         let name = $('.js-customer-name'),
             phone = $('.js-customer-phone'),
             address = $('.js-customer-address');
 
-        let data = getOrderData();
-
         if (!name.val()) {
             name.focus();
-        } else if (withoutCheck) {
-            placeAnOrder(data)
         } else if (!phone.val()) { // !phoneCheck.test(phone)
             phone.focus();
         } else if (!address.val()) {
             address.focus();
         } else {
-            getCode(phone);
+            getCode(phone.val());
         }
+    });
+
+    $('.js-order-submit').on('click', function (e) {
+        e.preventDefault();
+        placeAnOrder(true);
+        // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
     });
 
     $('.js-code').on('keyup', function() {
