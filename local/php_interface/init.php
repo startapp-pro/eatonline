@@ -322,8 +322,8 @@ class mail_new {
 
         $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice * 0.1);
 
-        CCommunicator::sendEmail('operator@eatonline.ru','EATonline',$orderText);
-        CCommunicator::sendEmail('eatonline.anapa@yandex.ru','EATonline',$orderText);
+        CCommunicator::sendEmail('operator@eatonline.ru','EATonline', CStringHelper::convertToWin($orderText));
+        CCommunicator::sendEmail('eatonline.anapa@yandex.ru','EATonline', CStringHelper::convertToWin($orderText));
 
         if ($place["EMAIL"]) {
             CCommunicator::sendEmail($place["EMAIL"],'Заказ с EatOnline.ru', $orderMailText);
