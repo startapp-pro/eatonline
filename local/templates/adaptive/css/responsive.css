@@ -710,3 +710,11 @@
   }
 
 }
+@media (max-width: 320px) {
+  .addition-product-row .btn {
+    width: 16rem;
+  }
+  .addition-product-row .min, .addition-product-row .max {
+    min-width: 2em;
+  }
+}
