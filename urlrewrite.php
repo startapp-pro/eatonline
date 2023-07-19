@@ -7,12 +7,6 @@ $arUrlRewrite = array(
         'PATH' => '/index.php'
     ),
     array(
-        "CONDITION" => "#^/places/([a-z0-9-_]+)/?(.+)#",
-        "RULE" => "placeCode=\$1",
-        'PATH' => '/places/index.php',
-        'ID' => 'news.detail'
-    ),
-    array(
         'CONDITION' => '#^/search/([a-z0-9-_]+)/?(.+)#',
         'RULE' => 'searchPlace=$1',
         'PATH' => '/index.php',
@@ -26,6 +20,12 @@ $arUrlRewrite = array(
         'CONDITION' => '#^/about#',
         'RULE' => '',
         'PATH' => '/static_pages/about.php',
+    ),
+    array(
+        "CONDITION" => "#^/([a-z0-9-_]+)/?(.+)#",
+        "RULE" => "placeCode=\$1",
+        'PATH' => '/places/index.php',
+        'ID' => 'news.detail'
     ),
     array(
         'CONDITION' => '#^/agreement#',
