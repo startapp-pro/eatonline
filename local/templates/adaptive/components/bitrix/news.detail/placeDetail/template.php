@@ -429,7 +429,7 @@ $APPLICATION->AddChainItem($arResult['NAME'], '/places/' . $arResult['CODE']);
         </div>
         <div class="addition-product-row flex align-center justify-between">
             <div class="addition-product flex">
-                <a rel="nofollow" href="#" class="btn js-item-id js-add-to-cart">Добавить</a>
+                <a rel="nofollow" href="#" class="btn js-add-to-cart">Добавить</a>
                 <div class="number">
                     <div class="min js-minus"></div>
                     <input class="js-items-quantity" type="number" value="1" size="5">
