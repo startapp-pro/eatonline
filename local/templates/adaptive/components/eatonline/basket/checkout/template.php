@@ -206,7 +206,7 @@
                 <span class="h2">Итого</span>
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
-            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?>">Оплатить заказ</a>
+            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?>">Заказать</a>
             <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>
     </div>
