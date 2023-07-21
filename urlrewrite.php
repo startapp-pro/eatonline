@@ -22,7 +22,7 @@ $arUrlRewrite = array(
         'PATH' => '/static_pages/about.php',
     ),
     array(
-        "CONDITION" => "#^/([a-z0-9-_]+)/?(.+)#",
+        "CONDITION" => "#^/([a-z0-9-_]+)#",
         "RULE" => "placeCode=\$1",
         'PATH' => '/places/index.php',
         'ID' => 'news.detail'
