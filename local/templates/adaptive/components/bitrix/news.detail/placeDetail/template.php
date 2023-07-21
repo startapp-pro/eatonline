@@ -102,7 +102,7 @@ $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
                                 </div>
                                 <div class="main-img-head">
                                     <span class="main-img-subtitle"><?= implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"]) ?></span>
-                                    <span class="h1 main-img-title"><?= trimCityName($arResult["NAME"]) ?></span>
+                                    <h1 class="h1 main-img-title"><?= trimCityName($arResult["NAME"]) ?></h1>
                                     <div class="raiting">
                                             <span class="icon green">
                                                 <svg>
