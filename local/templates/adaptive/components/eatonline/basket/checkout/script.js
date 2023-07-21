@@ -157,10 +157,6 @@ $(document).ready(function() {
         // $(this).next('.js-code').val('').focus();
     });
 
-    $('.js-check-code').on('focus', function() {
-        $('.js-check-code').click();
-    });
-
     $('.js-change-phone').on('click', function(e) {
         e.preventDefault();
         $('.popup-overlay').hide();
