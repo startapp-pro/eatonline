@@ -69,7 +69,7 @@ while($ar_result = $db_list->GetNext()) {
     $dtypeURLs[] = array(
         "CONDITION" => "#^/".$ar_result["CODE"]."#",
         "RULE" => "dishType=" . $ar_result["CODE"],
-        "PATH" => "/index.php",
+        "PATH" => "/dishes/index.php",
     );
 }
 
