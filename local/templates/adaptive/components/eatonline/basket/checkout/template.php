@@ -8,7 +8,7 @@
 <div class="aside">
     <form id="orderForm">
     <div class="aside-wrapper">
-        <a rel="prev" href="/<?= $arResult['PLACE']['CODE'] ?>/" class="common-link flex align-center">
+        <a rel="prev" href="/<?= $arResult['PLACE']['CODE'] ?>" class="common-link flex align-center">
             <div class="common-link-icon">
                 <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
             </div>
@@ -22,7 +22,7 @@
     </div>
 </div>
 <div class="main__body">
-    <a rel="prev" href="/<?= $arResult['PLACE']['CODE'] ?>/" class="common-link flex align-center">
+    <a rel="prev" href="/<?= $arResult['PLACE']['CODE'] ?>" class="common-link flex align-center">
         <div class="common-link-icon">
             <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
         </div>

@@ -12,7 +12,7 @@ $this->setFrameMode(true);
             <li><a rel="tag" href="/">Все</a></li>
             <? foreach ($arResult['SECTIONS'] as $section) : ?>
                 <? if (empty($section["CODE"])) continue ?>
-                <li><a rel="tag" href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
+                <li><a rel="tag" href="/<?= $section["CODE"] ?>"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
             <? endforeach; ?>
             <? if ($arResult['HIDDEN_SECTIONS'] && !CEnvironment::isMobile()) : ?>
                 <li class="has-submenu dropdown hide-on-mobile">
@@ -21,7 +21,7 @@ $this->setFrameMode(true);
                         <ul class="submenu">
                             <? foreach ($arResult['HIDDEN_SECTIONS'] as $section) :?>
                                 <? if (empty($section["CODE"])) continue ?>
-                                <li><a rel="tag" href="/dishes/<?= $section["CODE"] ?>/"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
+                                <li><a rel="tag" href="/<?= $section["CODE"] ?>"><?= str_replace(',', '', explode(' ', $section['NAME'])[0]); ?></a></li>
                             <? endforeach; ?>
                         </ul>
                     </div>
