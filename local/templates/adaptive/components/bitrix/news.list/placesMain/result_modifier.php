@@ -13,6 +13,21 @@ $arReviews = CReviews::getInstance()->getReviews();
 if ($_REQUEST['dishType']) {
     $arFilter['dishType'] = $_REQUEST['dishType'];
     $APPLICATION->AddChainItem('Блюда', '/'. $arFilter['dishType']);
+
+    $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $_REQUEST['dishTypeID']);
+    $IPROPERTY  = $ipropValues->getValues();
+
+    if ($IPROPERTY['SECTION_META_TITLE']) {
+        $APPLICATION->SetPageProperty("title", $IPROPERTY['SECTION_META_TITLE']);
+        $APPLICATION->SetTitle($IPROPERTY['SECTION_META_TITLE']);
+    }
+
+    if ($IPROPERTY['SECTION_META_KEYWORDS']) {
+        $APPLICATION->SetPageProperty("keywords", $IPROPERTY['SECTION_META_KEYWORDS']);
+    }
+    if ($IPROPERTY['SECTION_META_DESCRIPTION']) {
+        $APPLICATION->SetPageProperty("description", $IPROPERTY['SECTION_META_DESCRIPTION']);
+    }
 }
 
 $i = 0;
