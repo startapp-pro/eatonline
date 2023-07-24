@@ -2,7 +2,10 @@
 global $APPLICATION;
 
 $title = "«аказ и бесплатна€ доставка еды ".cityName($GLOBALS["CURRENT_CITY"])."&#127829;";
-setPageTitle($title);
+
+$APPLICATION->SetTitle($title);
+$APPLICATION->SetPageProperty('title', '«аказать еду в %s и  раснодарском крае на eatonline.ru - Ѕыстра€ доставка еды по доступной цене', CCity::getInstance()->getCurrentCityName());
+$APPLICATION->SetPageProperty('keywords', sprintf(' доставка еды %s цена недорого краснодарский край заказать', CCity::getInstance()->getCurrentCityName()));
 
 $mobile = isMobileDevice();
 if ($mobile) {
