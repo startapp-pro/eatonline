@@ -130,6 +130,7 @@ class CDishes extends CIBlockRepository
             [
                 'IBLOCK_ID' => CEnvironment::getParam('dishesIBlockID'),
                 'PROPERTY_DISH_PLACE' => $restaurantID,
+                'INCLUDE_SUBSECTIONS' => 'Y',
                 'ACTIVE' => 'Y'
             ];
 
