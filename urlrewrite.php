@@ -4,7 +4,7 @@ $arUrlRewrite = array(
     array(
         'CONDITION' => "#^/places/([a-z0-9-_]+)/?(.+)#",
         'RULE' => 'placeType=$1',
-        'PATH' => '/places/index.php',
+        'PATH' => '/index.php',
         'ID' => 'news.detail'
     ),
     array(

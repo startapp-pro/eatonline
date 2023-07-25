@@ -43,6 +43,27 @@ CEnvironment::setConfiguration(
         'dontIssued'              => 65, // Не выдан
         'delivered'               => 150, // Не выдан
 
+        // Временное решение для фильтрации заведений по PLACE_TYPE XML_ID
+        'placeTypes' => [
+            'fastfoods' => 24,
+            'cafe' => 25,
+            'pizzerias' => 27,
+            'restaurant' => 28,
+            'sushi_bars' => 29,
+            'bar' => 45,
+            'shops' => 38,
+            'coffee' => 52,
+            'bistro' => 54,
+            'burgers' => 57,
+            'barbecue_house' => 48,
+            'eatery' => 49,
+            'canteen' => 56,
+            'pub' => 60,
+            'suvlachnaya' => 63,
+            'chaihana' => 64,
+            'delivery' => 70,
+        ],
+
         // Trimmed names of dishes categories
         'trimmedDishesCatNames' => [
             'Первые блюда' => 'Первые',

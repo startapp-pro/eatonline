@@ -54,6 +54,10 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
         false
     );
 
+    if ($_REQUEST['placeType']) {
+        $arrFilter = ['PROPERTY_PLACE_TYPE' => CEnvironment::getParam('placeTypes')[$_REQUEST['placeType']]];
+    }
+
     $APPLICATION->IncludeComponent(
         "bitrix:news.list",
         "placesMain",
@@ -66,6 +70,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
             "SORT_ORDER1" => "DESC",
             "SORT_BY2" => "SORT",
             "SORT_ORDER2" => "ASC",
+            "USE_FILTER" => "Y",
             "FILTER_NAME" => "arrFilter",
             "FIELD_CODE" => array(
                 0 => "CODE",
