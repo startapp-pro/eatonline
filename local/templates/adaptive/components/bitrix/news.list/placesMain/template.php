@@ -20,7 +20,7 @@ $markersMap = allSvgMarkers();
 ); ?>
 
 <div class="top-row flex align-center justify-between">
-    <div class="total-count grey"><span class="hide-on-mobile">Найдено </span><?= count($arResult["ITEMS"]) ?> заведения
+    <div class="total-count grey"><span class="hide-on-mobile">Найдено </span><?= CStringHelper::getPlaceTermination(count($arResult['ITEMS'])) ?>
     </div>
     <div class="sort-block flex align-center">
         <div class="filter dropdown show-mobile">
