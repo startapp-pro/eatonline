@@ -55,7 +55,8 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
     );
 
     if ($_REQUEST['placeType']) {
-        $arrFilter = ['PROPERTY_PLACE_TYPE' => CEnvironment::getParam('placeTypes')[$_REQUEST['placeType']]];
+        $placeTypeID = CEnvironment::getParam('placeTypes')[$_REQUEST['placeType']];
+        $arrFilter = ['PROPERTY_PLACE_TYPE' => $placeTypeID ? $placeTypeID : 0];
     }
 
     $APPLICATION->IncludeComponent(
