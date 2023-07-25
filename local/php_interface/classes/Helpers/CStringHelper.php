@@ -25,6 +25,7 @@ abstract class CStringHelper
         if ($lastSymbol == 1) $term = "е";
         if ($lastSymbol > 1)  $term = "я";
         if ($lastSymbol > 4)  $term = "й";
+        if ($number == 11 || $number == 12 || $number == 13 || $number == 14) $term = "й";
 
         return $number . ' заведени' . $term;
     }
