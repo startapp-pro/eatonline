@@ -42,8 +42,7 @@ class CDishes extends CIBlockRepository
     public function getCategories($IDs = false)
     {
         $arFilter = [
-            'IBLOCK_ID' => self::$iBlockId,
-            'DEPTH_LEVEL' => 1
+            'IBLOCK_ID' => self::$iBlockId
         ];
 
         empty($IDs) ?: $arFilter['ID'] = $IDs;
