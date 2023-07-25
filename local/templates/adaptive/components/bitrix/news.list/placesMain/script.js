@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
         var baloons = new Array();
         function makeBallon(name, type, address, logo, link) {
             var markup = '';
-            markup += '<a href="places' + link + '/" class="marker-baloon js-get-place">';
+            markup += '<a href="place' + link + '/" class="marker-baloon js-get-place">';
             markup += '<div class="marker-place-logo"><img src="' + logo + '"></div>';
             markup += '<div class="marker-type-name">';
             markup += '<div class="marker-place-name">' + name + '</div>';
