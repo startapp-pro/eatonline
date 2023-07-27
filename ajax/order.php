@@ -61,8 +61,8 @@ if ($action == 'placeAnOrder') {
             $phone = '+' . $phone;
         }
 
-        $deliveryDay = ($_REQUEST['deliveryDay'] == 'today' ? CStringHelper::convertToWin('Сегодня') : CStringHelper::convertToWin('Завтра'));
-        $deliveryTime = $_REQUEST['deliveryTime'];
+        $deliveryDay = $_REQUEST['deliveryDay'] == 'today' ? CStringHelper::convertToWin('Сегодня') : CStringHelper::convertToWin('Завтра');
+        $deliveryTime = $_REQUEST['deliveryTime'] ? $_REQUEST['deliveryTime'] : CStringHelper::convertToWin('Как можно быстрее');
 
         $orderInfo = sprintf('%s|%s|%s|%s|%s|%s',
             $_REQUEST['name'],

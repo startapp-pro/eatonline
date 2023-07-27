@@ -100,6 +100,22 @@ $(document).ready(function() {
         $('.time-select').not(this).removeClass('active').next().slideUp();
     })
 
+    $('.js-close-time-list').on('click', function (e) {
+        e.preventDefault();
+        $('.time-select').click();
+    });
+
+    // Работа с выбором времени доставки
+    $('.js-disabled-today').hide();
+
+    $('#today').on('click', function () {
+        $('.js-disabled-today').hide();
+    });
+
+    $('#tomorrow').on('click', function () {
+        $('.js-disabled-today').show();
+    });
+
     // Dropdown
     $('.select').on('click', '.placeholder', function () {
         let parent = $(this).closest('.select');

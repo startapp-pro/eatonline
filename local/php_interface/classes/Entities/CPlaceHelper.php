@@ -41,7 +41,22 @@ class CPlaceHelper
             ['IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID'), 'ID' => $placeID],
             false,
             false,
-            ['ID', 'NAME', 'CODE', 'PROPERTY_PLACE_DELIVERY', 'PROPERTY_PLACE_MIN_ORDER', 'PROPERTY_PLACE_ZONES_SID', 'PROPERTY_PLACE_DELIVERY_PRICE', 'PROPERTY_PLACE_FREE_DELIVERY_FROM', 'PROPERTY_PLACE_ACQUIRING', 'PROPERTY_PLACE_CASH', 'PROPERTY_PLACE_COURIER_CARD', 'PROPERTY_PLACE_SBER_ONLINE']);
+            [
+                'ID',
+                'NAME',
+                'CODE',
+                'PROPERTY_PLACE_OPEN_HOUR',
+                'PROPERTY_PLACE_CLOSE_HOUR',
+                'PROPERTY_PLACE_DELIVERY',
+                'PROPERTY_PLACE_MIN_ORDER',
+                'PROPERTY_PLACE_ZONES_SID',
+                'PROPERTY_PLACE_DELIVERY_PRICE',
+                'PROPERTY_PLACE_FREE_DELIVERY_FROM',
+                'PROPERTY_PLACE_ACQUIRING',
+                'PROPERTY_PLACE_CASH',
+                'PROPERTY_PLACE_COURIER_CARD',
+                'PROPERTY_PLACE_SBER_ONLINE'
+            ]);
         $placeFields = $placeRes->GetNext();
         return $placeFields;
     }

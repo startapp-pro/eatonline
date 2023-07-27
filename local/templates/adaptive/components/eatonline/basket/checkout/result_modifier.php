@@ -15,3 +15,16 @@ foreach ($paymentTypes as $paymentType => $paymentName) {
         $arResult['PLACE']['PAYMENT_TYPES'][$paymentType] = $paymentName;
     }
 }
+
+$currentHour = date('H') + 1;
+$currentMinute = date('i');
+$openHour = $arResult['PLACE']['PROPERTY_PLACE_OPEN_HOUR_VALUE'] ? $arResult['PLACE']['PROPERTY_PLACE_OPEN_HOUR_VALUE'] : 9;
+$closeHour = $arResult['PLACE']['PROPERTY_PLACE_CLOSE_HOUR_VALUE'] ? $arResult['PLACE']['PROPERTY_PLACE_CLOSE_HOUR_VALUE'] : 21;
+
+// Если идет вторая половина часа - то заказывать будем предлагать уже через час
+if ($currentMinute > 29) $currentHour++;
+
+$arResult['CURRENT_HOUR'] = $currentHour;
+$arResult['OPEN_HOUR'] = $openHour;
+$arResult['CLOSE_HOUR'] = $closeHour;
+$arResult['ALLOWED_HOURS'] = ($currentHour < $closeHour) ? $closeHour - $currentHour : NULL;

@@ -82,14 +82,14 @@
                     <div class="grid-item">
                         <div class="delivery-select flex align-center">
                             <div class="delivery-select__item">
-                                <input type="radio" name="day" id="today" value="today" checked>
+                                <input type="radio" name="day" id="today" value="today" <?= $arResult['ALLOWED_HOURS'] ? 'checked' : 'disabled' ?>>
                                 <label for="today">
                                     Сегодня
                                 </label>
                             </div>
                             <div class="delivery-select__item">
-                                <input type="radio" name="day" id="yesterday" value="yesterday">
-                                <label for="yesterday">
+                                <input type="radio" name="day" id="tomorrow" value="tomorrow" <?= $arResult['ALLOWED_HOURS'] ? '' : 'checked' ?>>
+                                <label for="tomorrow">
                                     Завтра
                                 </label>
                             </div>
@@ -106,18 +106,19 @@
                             <div class="time-block">
                                 <div class="time-list-wrap">
                                     <ul class="time-list">
-                                        <? for ($i = 3; $i <= 24; $i++): ?>
-                                        <li>
+                                        <? for ($i = $arResult['OPEN_HOUR']; $i <= $arResult['CLOSE_HOUR']; $i++): ?>
+                                        <? $time = date('H:i', mktime($i,00)) ?>
+                                        <li class="<?= $arResult['ALLOWED_HOURS'] && $i < $arResult['CURRENT_HOUR'] ? 'js-disabled-today' : '' ?>">
                                             <div class="time-unite">
-                                                <input type="radio" name="time" id="time-<?= $i ?>" value="<?= date('H:00', strtotime('+'.$i.' hours')) ?>">
-                                                <label for="time-<?= $i ?>"><?= date('H:00', strtotime('+'.$i.' hours')) ?></label>
+                                                <input type="radio" name="time" id="time-<?= $i ?>" value="<?= $time ?>" <?= $i == $arResult['CURRENT_HOUR'] ? ' checked' : '' ?>>
+                                                <label for="time-<?= $i ?>"><?= $time ?></label>
                                             </div>
                                         </li>
                                         <? endfor; ?>
                                     </ul>
                                 </div>
                                 <div class="btn-wrapper">
-                                    <a rel="nofollow" href="#" class="btn">Выбрать</a>
+                                    <a rel="nofollow" href="#" class="btn js-close-time-list">Выбрать</a>
                                 </div>
                             </div>
                         </div>
