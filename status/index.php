@@ -124,7 +124,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                         <span class="order-status-text"><b>Заказ <?= COrder::getInstance()->getOrderStatus($orderNumber) ?></b></span>
                         <p class="order-status-text">Контактные телефоны<br>
                             <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
-                            <?= // @todo при необходимости добавить: $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
+                            <? // @todo при необходимости добавить: $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
                         </p>
                         <? /* @todo в перспективе
                         <div class="btn-row flex justify-between">
