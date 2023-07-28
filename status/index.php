@@ -46,7 +46,10 @@ $products = CDishes::getInstance()->getDishesByIDs($productsIDs);
 $collection = $order->getPropertyCollection();
 $propDeliveryTime = $collection->getItemByOrderPropertyCode('FOR_TIME');
 $propAddress = $collection->getItemByOrderPropertyCode('ADDRESS');
+$propPlace = $collection->getItemByOrderPropertyCode('PLACE');
 $deliveryTimeFrom = $propDeliveryTime->getValue();
+$placeName = $propPlace->getValue();
+$placeFields = CPlaceHelper::getPlaceByName($placeName);
 
 // Добавление 1 часа к доставке
 $newTimestamp = strtotime($deliveryTimeFrom) + 60*60;
@@ -68,7 +71,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                     <div class="status__body common-wrapper">
                         <div class="status__body__head flex justify-between">
                             <div class="status__head__item">
-                                <span class="h2">Заказ</span>
+                                <span class="h2">Заказ в <?= $placeName ?></span>
                                 <span class="articul"><?= $orderNumber ?></span>
                             </div>
                             <div class="status__head__item">
@@ -119,6 +122,11 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                             </div>
                         </div>
                         <span class="order-status-text">Заказ <?= COrder::getInstance()->getOrderStatus($orderNumber) ?></span>
+                        <p class="order-status-text">Контактные телефоны:<br>
+                            <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
+                            <?= $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
+                            <?= $placeFields['PROPERTY_PLACE_DOP_PHONES_VALUE'] ? sprintf('Дополнительные телефоны: %s<br>', $placeFields['PROPERTY_PLACE_DOP_PHONES_VALUE']) : '' ?>
+                        </p>
                         <? /* @todo в перспективе
                         <div class="btn-row flex justify-between">
                             <a rel="nofollow" href="#" class="btn btn--light">Связаться с курьером</a>

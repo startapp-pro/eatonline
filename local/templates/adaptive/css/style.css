@@ -2403,7 +2403,7 @@ b, strong {
 .order-status-text {
   display:block;
   text-align: center;
-  margin-bottom:3em;
+  margin-bottom:1em;
   font-size: max(1.4rem, 14px);
 }
 .status__aside .btn {

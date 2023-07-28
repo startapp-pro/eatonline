@@ -62,6 +62,28 @@ class CPlaceHelper
     }
 
     /**
+     * @param $placeName
+     * @return array
+     */
+    public static function getPlaceByName($placeName)
+    {
+        $placeRes = CIBlockElement::GetList(
+            [],
+            ['IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID'), 'NAME' => $placeName],
+            false,
+            false,
+            [
+                'ID',
+                'CODE',
+                'PROPERTY_PLACE_ADMIN_PHONES',
+                'PROPERTY_PLACE_COURIER_PHONE',
+                'PROPERTY_PLACE_DOP_PHONES',
+            ]);
+        $placeFields = $placeRes->GetNext();
+        return $placeFields;
+    }
+
+    /**
      * У заведеия есть акции?
      * @return false
      */
