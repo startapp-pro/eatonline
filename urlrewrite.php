@@ -1,61 +1,82 @@
-<?require($_SERVER['DOCUMENT_ROOT'].'/bitrix/modules/main/include/prolog_before.php');
-
-$arUrlRewrite = array(
-    array(
-        'CONDITION' => "#^/places/([a-z0-9-_]+)/?(.+)#",
-        'RULE' => 'placeType=$1',
-        'PATH' => '/index.php',
-        'ID' => 'news.detail'
-    ),
-    array(
-        'CONDITION' => "#^/place/([a-z0-9-_]+)/?(.+)#",
-        'RULE' => 'placeCode=$1',
-        'PATH' => '/places/index.php',
-        'ID' => 'news.detail'
-    ),
-    array(
-        'CONDITION' => "#^/dishes/([a-z0-9-_]+)/?(.+)#",
-        'RULE' => 'dishType=$1',
-        'PATH' => '/index.php'
-    ),
-    array(
-        'CONDITION' => "#^/dish/([a-z0-9-_]+)/?(.+)#",
-        'RULE' => 'dishCode=$1',
-        'PATH' => '/index.php'
-    ),
-    array(
-        'CONDITION' => '#^/status/([a-z0-9-_]+)/?(.+)#',
-        'RULE' => 'orderNumber=$1',
-        'PATH' => '/status/index.php',
-    ),
-    array(
-        'CONDITION' => '#^/search/([a-z0-9-_]+)/?(.+)#',
-        'RULE' => 'searchPlace=$1',
-        'PATH' => '/index.php',
-    ),
-    array(
-        'CONDITION' => '#^/about#',
-        'RULE' => '',
-        'PATH' => '/static_pages/about.php',
-    ),
-    array(
-        'CONDITION' => '#^/agreement#',
-        'RULE' => '',
-        'PATH' => '/static_pages/agreement.php',
-    ),
-    array(
-        'CONDITION' => '#^/partners#',
-        'RULE' => '',
-        'PATH' => '/static_pages/partners.php',
-    ),
-    array(
-        'CONDITION' => '#^/delivery#',
-        'RULE' => '',
-        'PATH' => '/static_pages/delivery.php',
-    ),
-    array(
-        'CONDITION' => '#^/cashback#',
-        'RULE' => '',
-        'PATH' => '/static_pages/cashback.php',
-    ),
+<?php
+$arUrlRewrite=array (
+  0 =>
+  array (
+    'CONDITION' => '#^/places/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'placeType=$1',
+    'PATH' => '/index.php',
+    'ID' => 'news.detail',
+    'SORT' => 100,
+  ),
+  2 =>
+  array (
+    'CONDITION' => '#^/dishes/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'dishType=$1',
+    'PATH' => '/index.php',
+    'SORT' => 100,
+  ),
+  4 =>
+  array (
+    'CONDITION' => '#^/status/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'orderNumber=$1',
+    'PATH' => '/status/index.php',
+    'SORT' => 100,
+  ),
+  5 =>
+  array (
+    'CONDITION' => '#^/search/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'searchPlace=$1',
+    'PATH' => '/index.php',
+    'SORT' => 100,
+  ),
+  1 =>
+  array (
+    'CONDITION' => '#^/place/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'placeCode=$1',
+    'PATH' => '/places/index.php',
+    'ID' => 'news.detail',
+    'SORT' => 100,
+  ),
+  3 =>
+  array (
+    'CONDITION' => '#^/dish/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'dishCode=$1',
+    'PATH' => '/index.php',
+    'SORT' => 100,
+  ),
+  7 =>
+  array (
+    'CONDITION' => '#^/agreement#',
+    'RULE' => '',
+    'PATH' => '/static_pages/agreement.php',
+    'SORT' => 100,
+  ),
+  8 =>
+  array (
+    'CONDITION' => '#^/partners#',
+    'RULE' => '',
+    'PATH' => '/static_pages/partners.php',
+    'SORT' => 100,
+  ),
+  9 =>
+  array (
+    'CONDITION' => '#^/delivery#',
+    'RULE' => '',
+    'PATH' => '/static_pages/delivery.php',
+    'SORT' => 100,
+  ),
+  10 =>
+  array (
+    'CONDITION' => '#^/cashback#',
+    'RULE' => '',
+    'PATH' => '/static_pages/cashback.php',
+    'SORT' => 100,
+  ),
+  6 =>
+  array (
+    'CONDITION' => '#^/about#',
+    'RULE' => '',
+    'PATH' => '/static_pages/about.php',
+    'SORT' => 100,
+  ),
 );
