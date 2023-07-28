@@ -117,6 +117,46 @@ if (count($domains) > 2) {
                 <li>десерты и выпечка;</li>
                 <li>шаурма.</li>
             <p>В меню также есть блюда вегетарианской кухни, чтобы каждый человек мог реализовать и удовлетворить свои гастрономические пристрастия. Закажите доставку еды в Анапе на сайте или в приложении EATonline.ru и наслаждайтесь вкусным обедом без хлопот. </p>
+            <table>
+                <tbody>
+                <tr>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Стоимость доставки:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        0 руб.
+                    </td>
+                </tr>
+                <tr class="basic-table__row">
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Доставка пиццы - минимальная цена заказа:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        от 300 руб.
+                    </td>
+                </tr>
+                <tr class="basic-table__row">
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Доставка суши и роллов:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        от 300 руб. до 6000 руб.
+                    </td>
+                </tr>
+                <tr>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Срок доставки:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        от 20 минут до 2,5 часов
+                    </td>
+                </tr>
+                </tbody>
+            </table>
         <? endif; ?>
     <? } elseif ($cityCode == "gelendzhik") {?>
         <h1>Единая служба заказа и доставки еды в Геленджике</h1>
@@ -127,12 +167,46 @@ if (count($domains) > 2) {
         Служба заказа и доставки еды EATonline.ru - это отличный выбор для ланча на работе, ужина на дому или больших посиделок в любом другом месте. Почему бы не сделать заказ прямо сейчас?
         </p>
         <h2><b>Доставка еды Геленджик — средние расценки в городе</b></h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 350 руб.<br>
-            <b>Доставка суши и роллов:</b> от 300 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 15 минут до 2,5 часов
-        </p>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } elseif ($cityCode == "novorossiysk") {?>
         <h1>Единая служба заказа и доставки еды в Новороссийске</h1>
         <p>Новороссийск, встречай нового главного помощника в борьбе с голодом - службу заказа и бесплатной доставки еды на дом и в офис EATonline.ru!
@@ -142,12 +216,46 @@ if (count($domains) > 2) {
         Изучайте меню любимых заведений и скорее определяйтесь с заказом!
         </p>
         <h2><b>Доставка еды Новороссийск — средние расценки в городе</b></h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 400 руб.<br>
-            <b>Доставка суши и роллов:</b> от 320 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 25 минут до 2,5 часов
-        </p>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } elseif ($cityCode == "armavir") {?>
         <h1>Единая служба заказа и доставки готовой еды в Армавире</h1>
         <p>EATonline.ru - это настоящая новинка для Армавира, ведь только у нас вы можете найти лучшие предложения на доставку готовой еды на дом и в офис от популярных заведений города!
@@ -156,13 +264,47 @@ if (count($domains) > 2) {
         Не забывайте следить за обновлениями на наших официальных страницах в соц.сетях <a href="http://vk.com/eatonline" target="_blank">ВКонтакте</a>, <a href="https://www.facebook.com/eatonline.ru" target="_blank">Facebook</a> и <a href="http://instagram.com/eatonline.ru" target="_blank">Instagram</a>, а также проверять актуальные и аппетитные акции в разделе "Афиша" приложения и мобильной версии сайта.
         Зачем тратить время на готовку, если это дело можно предоставить опытным поварам кафе и ресторанов Армавира? Сделайте заказ на доставку готовой еды на дом или в офис и распоряжайтесь освободившимся временем так, как Вам этого действительно хочется.
         </p>
-        <h2><b>Доставка еды Армавир — средние расценки в городе</b></h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 360 руб.<br>
-            <b>Доставка суши и роллов:</b> от 320 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 20 минут до 2,5 часов
-        </p>
+        <h2><b>Доставка еды Армавир — средние расценки в городе.</b></h2>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } elseif ($cityCode == "tuapse") {?>
         <h1>Самая быстрая служба доставки готовой еды в Туапсе!</h1>
         <p>С бесплатной доставкой готовой еды от EATonline.ru жить в Туапсе стало легко, комфортно и, главное, вкусно! Ваш любимый фаст фуд, изысканные деликатесы высокой кухни, <a href="/rolly">роллы</a> и <a href="/wok_blyuda">воки</a> – всю эту еду теперь можно в два счета заказать на дом или в любое другое место по бесплатному телефону <a href="tel:88002009113">8 800 200 911 3</a>, на сайте EATonline.ru или в мобильном приложении для <a href="https://itunes.apple.com/us/app/eatonine/id982213880" target="_blank">iOS</a>/<a href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl" target="_blank">Android</a>!
@@ -171,12 +313,46 @@ if (count($domains) > 2) {
         Не отвлекайтесь от любимых дел на приготовление еды – курьерская служба заказа и бесплатной доставки готовых блюд EATonline.ru всегда на страже голода жителей Туапсе!
         </p>
         <h2><b>Доставка суши, роллов и пиццы в Туапсе - цены</b></h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 370 руб.<br>
-            <b>Доставка суши и роллов:</b> от 300 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 20 минут до 2,5 часов
-        </p>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } elseif ($cityCode == "temryuk") {?>
         <h1>Единая служба заказа и доставки еды в Темрюке</h1>
         <p><a href="/pizza">Пицца</a>...<a href="/rolly">Роллы</a>...<a href="/burgery">Бургеры</a>... Проголодались? Спешите заказать доставку еды из кафе и ресторанов Темрюка на EATonline.ru! Теперь лучшие предложения в Темрюке собраны в одном месте, и заказать любимые блюда на дом можно легко и быстро на сайте EATonline.ru, в мобильном приложении или по бесплатному номеру <a href="tel:88002009113">8-800-200-911-3</a>.
@@ -185,12 +361,46 @@ if (count($domains) > 2) {
         Почему бы не заказать доставку еды из любимых <a href="/cafe">кафе</a> и <a href="/restaurant">ресторанов</a> Темрюка на дом прямо сейчас?
         </p>
         <h2><b>Доставка еды Темрюк - стоимость</b></h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 360 руб.<br>
-            <b>Доставка суши и роллов:</b> от 300 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 20 минут до 2,5 часов
-        </p>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } elseif ($cityCode == "krymsk") {?>
         <h1>Единая служба заказа и доставки еды в Крымске</h1>
         <p>Ищете сервис доставки еды на дом из кафе и ресторанов Крымска? Поиски подходящего сайта можно остановить: единая служба заказа и доставки еды на дом EATonline — это то, что Вам нужно! Большой ассортимент кафе и ресторанов Крымска, Ваши любимые блюда, удобный и понятный сайт, быстрая доставка еды на дом… Спешите заказать уже сейчас!
@@ -199,12 +409,46 @@ if (count($domains) > 2) {
         Не забудьте подписаться на наши страницы в соц.сетях <a href="http://instagram.com/eatonline.ru" target="_blank">Instagram</a>, <a href="http://vk.com/eatonline" target="_blank">ВКонтакте</a> и <a href="https://www.facebook.com/eatonline.ru" target="_blank">Facebook</a>, чтобы всегда быть в курсе важных новостей <a href="/cafe">кафе</a> и <a href="/restaurant">ресторанов</a> города. Ждем ваших заказов!
         </p>
         <h2><b>Доставка еды Крымск - цены на пиццу и роллы</b></h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 320 руб.<br>
-            <b>Доставка суши и роллов:</b> от 300 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 20 минут до 2,5 часов
-        </p>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } elseif ($cityCode == "slavyansk") {?>
         <h1>Единая служба заказа и доставки еды в Славянске на Кубани</h1>
         <p>Голод подкрался незаметно? Совсем нет сил готовить? Доставка готовой еды от EATonline.ru добралась и в Славянск на Кубани! Больше не нужно часами стоять у плиты или тратить драгоценное время на походы по заведениям — EATonline все сделает за Вас!
@@ -213,13 +457,47 @@ if (count($domains) > 2) {
         Информацию обо всех обновлениях, скидках и выгодных предложениях заведений Славянска на Кубани можно найти на наших страницах в социальных сетях <a href="http://vk.com/eatonline" target="_blank">ВКонтакте</a>, <a href="http://instagram.com/eatonline.ru" target="_blank">Instagram</a> и <a href="https://www.facebook.com/eatonline.ru" target="_blank">Facebook</a>. Подпишитесь и будьте всегда в курсе важных новостей!
         Не откладывайте удовольствие на потом - спешите заказать готовую еду с доставкой из кафе и ресторанов Славянска на Кубани уже сегодня!
         </p>
-        <h2><b>Доставка еды Славянск на Кубани - средние цены</h2>
-        <p>
-            <b>Стоимость доставки:</b> 0 руб.<br>
-            <b>Доставка пиццы — минимальная цена:</b> от 310 руб.<br>
-            <b>Доставка суши и роллов:</b> от 300 до 6000 руб.<br>
-            <b>Срок доставки:</b> от 20 минут до 2,5 часов
-        </p>
+        <h2>Доставка еды Славянск на Кубани - средние цены</h2>
+        <table>
+            <tbody>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Стоимость доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    0 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка пиццы - минимальная цена заказа:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб.
+                </td>
+            </tr>
+            <tr class="basic-table__row">
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Доставка суши и роллов:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 300 руб. до 6000 руб.
+                </td>
+            </tr>
+            <tr>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >&#128997; Срок доставки:
+                </td>
+                <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                >
+                    от 20 минут до 2,5 часов
+                </td>
+            </tr>
+            </tbody>
+        </table>
     <? } else { ?>
         <? if (strpos($_SERVER['REQUEST_URI'], '/raki')): ?>
             <h1>Заказать раки в Анапе</h1>
@@ -271,12 +549,46 @@ if (count($domains) > 2) {
                 Актуальные сведения о бонусах, акциях и других приятных сюрпризах можно найти не только на нашем сайте, но и на официальных страницах сервиса в соц.сетях <a href="http://vk.com/eatonline" target="_blank">ВКонтакте</a>, <a href="http://instagram.com/eatonline.ru" target="_blank">Instagram</a> и <a href="https://www.facebook.com/eatonline.ru" target="_blank">Facebook</a>.
                 На сайте для удобства также доступны разделы <a href="/places/">"Заведения"</a> и "Блюда", где Вы можете сделать заказ, исходя из своих особых предпочтений.</p>
             <h2><b>Доставка еды Краснодар — средние расценки в городе</b></h2>
-            <p>
-                <b>Стоимость доставки:</b> 0 руб.<br>
-                <b>Доставка пиццы — минимальная цена:</b> от 350 руб.<br>
-                <b>Доставка суши и роллов:</b> от 400 до 6000 руб.<br>
-                <b>Срок доставки:</b> от 20 минут до 2,5 часов
-            </p>
+            <table>
+                <tbody>
+                <tr>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Стоимость доставки:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        0 руб.
+                    </td>
+                </tr>
+                <tr class="basic-table__row">
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Доставка пиццы - минимальная цена заказа:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        от 300 руб.
+                    </td>
+                </tr>
+                <tr class="basic-table__row">
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Доставка суши и роллов:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        от 300 руб. до 6000 руб.
+                    </td>
+                </tr>
+                <tr>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >&#128997; Срок доставки:
+                    </td>
+                    <td class="padding-vert-medium padding-vert-mobile-small padding-right-large border-top-colorMinorGrayLighten text-size-4 text-nowrap"
+                    >
+                        от 20 минут до 2,5 часов
+                    </td>
+                </tr>
+                </tbody>
+            </table>
         <? endif; ?>
     <?}?>
 </div>
