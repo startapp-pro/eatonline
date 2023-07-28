@@ -9,11 +9,16 @@ $APPLICATION->SetTitle(GetMessage('STATUS_TITLE') . ' - EATonline.ru');
 
 $session = Application::getInstance()->getSession();
 $orderNumber = empty($session->get('orderNumber')) ? $_REQUEST['orderNumber'] : $session->get('orderNumber');
+
+if (!$orderNumber) {
+    LocalRedirect('/');
+}
+
 $order = COrder::getInstance()->getUserOrderByNumber($orderNumber);
 
 // @todo Сделать по-человечески обработку ошибок, и завернуть все это добро в компонент
 if (!$order) {
-    print_r('Номер заказа ' . $orderNumber . ' не найден!');
+    print_r('Заказ с номером ' . $orderNumber . ' не найден!');
     die();
 }
 
@@ -122,7 +127,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                         */?>
                         <div class="acc-item status-detail">
                             <div class="acc__head flex align-center justify-between">
-                                <span class="acc__head__text">Детали заказа</span>
+                                <h1 class="acc__head__text">Детали заказа</h1>
                                 <div class="acc-right-icon">
                                         <span class="icon icon-arrow-down"><svg>
                                             <use xlink:href="#icon-arrow-down"></use>
