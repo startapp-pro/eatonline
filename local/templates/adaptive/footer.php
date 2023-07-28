@@ -8,9 +8,6 @@
                     <div class="footer__main__item">
                         <div class="h3 font-700">Контакты</div>
                         <p>
-                            По вопросам качества и сотрудничества<br> <a rel="nofollow" href="tel:+79675551159">+7 (967) 555-11-59</a>
-                        </p>
-                        <p>
                             Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
                         </p>
                     </div>
