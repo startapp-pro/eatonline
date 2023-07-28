@@ -122,7 +122,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                             </div>
                         </div>
                         <span class="order-status-text"><b>Заказ <?= COrder::getInstance()->getOrderStatus($orderNumber) ?></b></span>
-                        <p class="order-status-text">Контактные телефоны:<br>
+                        <p class="order-status-text">Контактные телефоны<br>
                             <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
                             <?= $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
                             <?= $placeFields['PROPERTY_PLACE_DOP_PHONES_VALUE'] ? sprintf('Дополнительные телефоны: %s<br>', $placeFields['PROPERTY_PLACE_DOP_PHONES_VALUE']) : '' ?>
