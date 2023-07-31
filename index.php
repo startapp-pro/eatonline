@@ -1,11 +1,11 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 global $APPLICATION;
 
-$title = "«аказ и бесплатна€ доставка еды ".cityName($GLOBALS["CURRENT_CITY"])."&#127829;";
+$title = sprintf('«аказ и бесплатна€ доставка еды в городе %s &#127829', CCity::getInstance()->getCurrentCityName());
 
 $APPLICATION->SetTitle($title);
-$APPLICATION->SetPageProperty('title', sprintf('«аказать еду в %s и  раснодарском крае на eatonline.ru - Ѕыстра€ доставка еды по доступной цене', CCity::getInstance()->getCurrentCityName()));
-$APPLICATION->SetPageProperty('keywords', sprintf(' доставка еды %s цена недорого краснодарский край заказать', CCity::getInstance()->getCurrentCityName()));
+$APPLICATION->SetPageProperty('title', sprintf('«аказать еду в городе %s и  раснодарском крае на eatonline.ru - Ѕыстра€ доставка еды по доступной цене', CCity::getInstance()->getCurrentCityName()));
+$APPLICATION->SetPageProperty('keywords', sprintf('доставка еды %s цена недорого краснодарский край заказать', CCity::getInstance()->getCurrentCityName()));
 
 $mobile = isMobileDevice();
 if ($mobile) {

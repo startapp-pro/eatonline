@@ -1,4 +1,7 @@
 <?
+/**
+ * @var $APPLICATION
+ */
 $cityCode = "";
 $domains = explode(".", $_SERVER["SERVER_NAME"]);
 if (count($domains) > 2) {
@@ -61,6 +64,11 @@ if (count($domains) > 2) {
                 А еще это блюдо универсально, его обожают и взрослые, и дети. Доставка шаурмы в Анапе экономит время на походы к точкам продажи и на сравнение предложений из разных заведений. Заказывайте и наслаждайтесь свежеприготовленной шавермой, ведь для этого аппетитного блюда не надо искать особого повода.
             </p>
         <? elseif (strpos($_SERVER['REQUEST_URI'], '/sushi_bars')): ?>
+        <?
+            $APPLICATION->SetPageProperty("description", sprintf('Заказать еду в суши-барах города %s и Краснодарском крае с доставкой? Лучшие предложения Краснодарского края на eatonline.ru. Только вкусные и свежие блюда по доступным ценам',
+                CCity::getInstance()->getCurrentCityName()
+            ));
+        ?>
             <h1>Доставка суши в Анапе</h1>
             <p>Хотите вкусно и сытно перекусить, но нет времени на готовку? Закажите суши в Анапе на сайте EATonline.ru. Мы предлагаем меню из лучших суши-баров и ресторанов города по самым доступным ценам.</p>
             <h2><b>Доставка суши на дом и в офис</b></h2>
@@ -591,4 +599,20 @@ if (count($domains) > 2) {
             </table>
         <? endif; ?>
     <?}?>
+    <?
+        $placeTypes = [
+            'sushi_bars' => 'суши-барах',
+            'cafe' => 'кафе',
+            'pizzerias' => 'пиццериях',
+            'restaurant' => 'ресторанах'
+        ];
+        foreach ($placeTypes as $placeTypeCode => $placeType) {
+            if (strpos($_SERVER['REQUEST_URI'], $placeTypeCode)) {
+                $APPLICATION->SetPageProperty("description", sprintf('Заказать еду в %s города %s и Краснодарском крае с доставкой? Лучшие предложения Краснодарского края на eatonline.ru. Только вкусные и свежие блюда по доступным ценам',
+                    $placeType,
+                    CCity::getInstance()->getCurrentCityName()
+                ));
+            }
+        }
+    ?>
 </div>
