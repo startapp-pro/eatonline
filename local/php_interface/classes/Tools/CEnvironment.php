@@ -112,9 +112,14 @@ class CEnvironment
      * Служебный метод для отладки
      * @param $var
      * @param bool $exit
+     * @param bool $adminOnly
      * @return false
      */
-	public static function dump($var, $exit = true) {
+	public static function dump($var, $exit = true, $adminOnly = true) {
+	    global $USER;
+	    if ($adminOnly && !$USER->isAdmin()) {
+            return false;
+        }
 	    print_r('<pre>');
             var_dump($var);
         print_r('</pre>');
