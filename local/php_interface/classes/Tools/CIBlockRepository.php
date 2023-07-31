@@ -70,6 +70,22 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
     }
 
     /**
+     * Получает набор разделов
+     *
+     * @param array $arOrder
+     * @param array $arFilter
+     * @param bool $arGroupBy
+     * @param bool $arNavStartParams
+     * @param array $arSelectFields
+     *
+     * @return CIBlockResult|int
+     */
+    public function getSectionsList($arOrder = array("SORT" => "ASC"), $arFilter = [], $arGroupBy = false, $arNavStartParams = false, $arSelectFields = [])
+    {
+        return $this->IBlockSectionGateway->GetList($arOrder = array("SORT" => "ASC"), $arFilter,  $arGroupBy = false, $arNavStartParams = false, $arNavStartParams = []);
+    }
+
+    /**
      * @param array $arSectionFields
      * @return mixed bool|int
      */
@@ -140,41 +156,6 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
             $elementID,
             $fields
         );
-    }
-
-    /**
-     * Получает список разделов
-     *
-     * @param array $arFilter
-     * @return array
-     */
-    public function getSectionsList($arFilter = [])
-    {
-        $arResult = [];
-        $arSelect = [];
-        $arOrder = Array("SORT"=>"ASC");
-
-        $dbResult = $this->IBlockSectionGateway->GetList(
-            $arOrder,
-            $arFilter,
-            false,
-            $arSelect,
-            false
-        );
-
-        $i = 0;
-        while ($res = $dbResult->GetNextElement()) {
-
-            $arFields = $res->GetFields();
-            $arProps = $res->GetProperties();
-
-            $arResult[$i] = $arFields;
-            $arResult[$i]['PROP'] = $arProps;
-
-            $i++;
-        }
-
-        return $arResult;
     }
 
     /**

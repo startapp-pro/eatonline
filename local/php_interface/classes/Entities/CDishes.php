@@ -11,7 +11,15 @@ class CDishes extends CIBlockRepository
     /**
      * @var int
      */
-    public static $iBlockId;
+    public static $iBlockId = 4;
+
+    /**
+     * Стандартный набор полей для выборки
+     * @var int
+     */
+    public static $defaultArSelect = [
+        'ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'DETAIL_TEXT', 'IBLOCK_SECTION_ID', 'CATALOG_PRICE_1', 'PROPERTY_*'
+    ];
 
     /**
      * @return self
@@ -20,9 +28,150 @@ class CDishes extends CIBlockRepository
     {
         if (is_null(self::$instance)) {
             self::$instance = new self();
-            self::$iBlockId = CEnvironment::getParam('dishesIBlockID');
         }
 
         return self::$instance;
+    }
+
+    /**
+     * Получает категории блюд
+     * @param false $IDs
+     * @return mixed
+     */
+    public function getCategories($IDs = false)
+    {
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId
+        ];
+
+        empty($IDs) ?: $arFilter['ID'] = $IDs;
+
+        $dbResult = $this->getSectionsList(['SORT' => 'ASC'], $arFilter);
+        $i = 0;
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arFields = $res->GetFields();
+            $arProps = $res->GetProperties();
+
+            $arResult[$arFields['ID']] = $arFields;
+            $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
+
+            $i++;
+        }
+
+        return $arResult;
+    }
+
+    public function getDishesForPlaceBySections($placeID)
+    {
+        $result = [];
+
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId,
+            'PROPERTY_DISH_PLACE' => $placeID,
+            'ACTIVE' => 'Y'
+        ];
+
+        $dbResult = $this->IBlockElementGateway->GetList(Array(), $arFilter, false, false, self::$defaultArSelect);
+
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arDish = $res->GetFields();
+            $arDish['PROPERTIES'] = $res->GetProperties();
+
+            $result[$arDish['IBLOCK_SECTION_ID']][] = $arDish;
+        }
+        return $result;
+    }
+
+    /**
+     * Возвращает блюда, сортирует по заведениям.
+     * @return array
+     */
+    public function getAllDishesByPlaces()
+    {
+        $result = [];
+        $arFilter['IBLOCK_ID'] = self::$iBlockId;
+
+        $dbResult = $this->IBlockElementGateway->GetList(
+            Array('SORT' => 'RAND'),
+            $arFilter,
+            false,
+            false,
+            ['ID', 'NAME', 'DETAIL_PICTURE', 'CATALOG_PRICE_1', 'CATALOG_GROUP_1', 'PROPERTY_DISH_DET_WEIGHT', 'PROPERTY_DISH_BY_UNITS']
+        );
+
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arDish = $res->GetFields();
+            $arDish['PROPERTIES'] = $res->GetProperties();
+
+            $restaurantID = $arDish['PROPERTIES']['DISH_PLACE']['VALUE'];
+
+            $result[$restaurantID][] = $arDish;
+        }
+        return $result;
+    }
+
+    /**
+     * Выбирает рандомные блюда для заведения. С параметром $dishTypeCode - дополнительно фильтрует тип блюда
+     * @param $restaurantID
+     * @param $dishTypeCode
+     * @param $count
+     * @return array
+     */
+    public function getRandomDishesForRestaurant($restaurantID, $count, $dishTypeCode = NULL)
+    {
+        $dishesList = [];
+
+        $arFilter =
+            [
+                'IBLOCK_ID' => CEnvironment::getParam('dishesIBlockID'),
+                'PROPERTY_DISH_PLACE' => $restaurantID,
+                'INCLUDE_SUBSECTIONS' => 'Y',
+                'ACTIVE' => 'Y'
+            ];
+
+        $nTopCount = false;
+        if (!empty($dishTypeCode)) $arFilter['SECTION_CODE'] = $dishTypeCode;
+        if (!empty($count)) $nTopCount = ['nTopCount' => $count];
+
+        $dbDishes = $this->getList(
+            ['SORT' => 'RAND'],
+            $arFilter,
+            false,
+            $nTopCount,
+            ['ID', 'NAME', 'DETAIL_PICTURE', 'CATALOG_PRICE_1', 'CATALOG_GROUP_1', 'PROPERTY_DISH_DET_WEIGHT', 'PROPERTY_DISH_BY_UNITS']
+        );
+
+        while ($arDishes = $dbDishes->GetNext()) {
+            $dishesList[] = $arDishes;
+        }
+
+        return $dishesList;
+    }
+
+    /**
+     * Возвращает блюда по ID
+     * @param $IDs int|array
+     * @return array
+     */
+    public function getDishesByIDs($IDs)
+    {
+        $dishesList = [];
+
+        $dbDishes = $this->getList(
+            ['SORT' => 'ASC'],
+            ['ID' => $IDs],
+            false,
+            false,
+            self::$defaultArSelect
+        );
+
+        while ($arDishes = $dbDishes->GetNext()) {
+            $dishesList[$arDishes['ID']] = $arDishes;
+        }
+
+        return $dishesList;
     }
 }

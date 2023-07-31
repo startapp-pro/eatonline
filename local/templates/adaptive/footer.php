@@ -1,0 +1,108 @@
+<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
+    </main>
+    <!-- content-->
+    <footer class="footer">
+        <div class="footer__body">
+            <div class="container">
+                <div class="footer__main flex">
+                    <div class="footer__main__item">
+                        <div class="h3 font-700">Контакты</div>
+                        <p>
+                            Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                        </p>
+                    </div>
+                    <div class="footer__main__item">
+                        <div class="h3 font-700">Открыть франшизу</div>
+                        <p>
+                            Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                        </p>
+                    </div>
+                    <div class="footer__main__item">
+                        <div class="h3 font-700">Основное</div>
+                        <p>
+                            <a rel="canonical" href="https://eatonline.ru/about">О нас</a>
+                        </p>
+                        <p>
+                            <a rel="canonical" href="https://eatonline.ru/status/">Что с моим заказом?</a>
+                        </p>
+                        <p>
+                            <a rel="canonical" href="https://eatonline.ru/partners">Информация для партнеров</a>
+                        </p>
+                    </div>
+                    <div class="footer__main__item">
+                        <div class="h3 font-700">Eatonline в приложении</div>
+                        <p class="store-links">
+                            <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
+                                <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
+                            </a>
+                            <a rel="nofollow" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl">
+                                <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="footer__main__bottom">
+                    <a rel="nofollow" href="#">Войти</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="container flex align-center justify-between">
+                <div class="footer__bottom__left">
+                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">• Политика конфиденциальности</a> <a rel="nofollow"
+                            href="https://eatonline.ru/agreement" target="_blank">• Условия использования</a> <a rel="nofollow" href="#" target="_blank">• Публичная
+                        офрта</a>
+                </div>
+                <div class="footer__bottom__right">
+                    <a rel="nofollow" href="#" class="link">Показать больше</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div id="overlay"></div>
+    </div>
+    <!-- Yandex.Metrika informer -->
+	<a href="https://metrika.yandex.ru/stat/?id=31773131&amp;from=informer" target="_blank" rel="nofollow" id="yametrika">
+		<img src="https://informer.yandex.ru/informer/31773131/3_0_C54141FF_A52121FF_1_pageviews" style="width:88px; height:31px; border:0;" alt="яндекс.метрика" title="яндекс.метрика: данные за сегодня (просмотры, визиты и уникальные посетители)" class="ym-advanced-informer" data-cid="31773131" data-lang="ru" />
+	</a>
+	<!-- /Yandex.Metrika informer -->
+	<!-- Yandex.Metrika counter -->
+	<script type="text/javascript">
+		(function(d, w, c) {
+			(w[c] = w[c] || []).push(function() {
+				try {
+					w.yaCounter31773131 = new Ya.Metrika({
+						id: 31773131,
+						clickmap: true,
+						trackLinks: true,
+						accurateTrackBounce: true,
+						webvisor: true
+					});
+				} catch (e) {}
+			});
+			var n = d.getElementsByTagName("script")[0],
+				s = d.createElement("script"),
+				f = function() {
+					n.parentNode.insertBefore(s, n);
+				};
+			s.type = "text/javascript";
+			s.async = true;
+			s.src = "https://mc.yandex.ru/metrika/watch.js";
+			if (w.opera == "[object Opera]") {
+				d.addEventListener("DOMContentLoaded", f, false);
+			} else {
+				f();
+			}
+		})(document, window, "yandex_metrika_callbacks");
+	</script> <noscript><div><img src="https://mc.yandex.ru/watch/31773131" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+	<!-- /Yandex.Metrika counter -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=dbeee137-f1da-4ad4-85b6-9056f9062283&lang=ru_RU"></script>
+    <!--script src="<?//=SITE_TEMPLATE_PATH?>/js/jquery.maskedinput.js"></script-->
+    <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.magnific-popup.min.js"></script>
+    <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.cookie.js"></script>
+    <script src="<?=SITE_TEMPLATE_PATH?>/js/numbered.js"></script>
+    <script src="<?=SITE_TEMPLATE_PATH?>/js/main.js"></script>
+    <?checkBanners();?>
+    <? $APPLICATION->IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
+</body>
+</html>

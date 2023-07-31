@@ -50,9 +50,9 @@ AddEventHandler("sale", "OnSalePayOrder", "orderPayed");
 function orderPayed ($id, $val) {
     if ($val=='Y') {
         $arOrder = CSaleOrder::GetByID($id);
-        $notifyText = "Р—Р°РєР°Р· в„–".$arOrder["ACCOUNT_NUMBER"]." РѕРїР»Р°С‡РµРЅ РєР°СЂС‚РѕР№";
+        $notifyText = "Заказ №".$arOrder["ACCOUNT_NUMBER"]." оплачен картой";
         $notifyText = utf($notifyText);
-        send_sms('79186651009', $notifyText);
+        send_sms('79220242417', $notifyText);
     }
 }
 
@@ -80,10 +80,10 @@ function orderStatusChangeNotify($order, $val, $oldVal) {
             $arUser = $rsUser->Fetch();
             if (in_array(5, CUser::GetUserGroup($arOrder["USER_ID"]))) {
                 if ($ordersForBonusCount == 1) {
-                    send_sms($arUser["LOGIN"], utf("РљСЌС€Р±СЌРє 10% РїСЂРё СЃР»РµРґСѓСЋС‰РµРј Р·Р°РєР°Р·Рµ. РџРѕРґСЂРѕР±РЅРѕСЃС‚Рё РЅР° EATonline.ru/cashback"));
+                    send_sms($arUser["LOGIN"], utf("Кэшбэк 10% при следующем заказе. Подробности на EATonline.ru/cashback"));
                 } elseif ($ordersForBonusCount == 0) {
                     $cashbackValue = getCashbackValue($ID);
-                    $cashbackText = "Р’Р°С€ РљР­РЁР‘Р­Рљ Р·Р° РїСЏС‚С‹Р№ Р·Р°РєР°Р· СЃРѕСЃС‚Р°РІР»СЏРµС‚ ".$cashbackValue." СЂСѓР±. EATonline.ru/cashback";
+                    $cashbackText = "Ваш КЭШБЭК за пятый заказ составляет ".$cashbackValue." руб. EATonline.ru/cashback";
                     send_sms($arUser["LOGIN"], utf($cashbackText));
                     writeToLog("SEND CASHBACK SMS", "userPhone: ".$arUser["LOGIN"].", cashbackValue: ".$cashbackValue);
                 }
@@ -101,13 +101,13 @@ function orderStatusChangeNotify($order, $val, $oldVal) {
     $placeName = getOrderPropValue($ID, 9);
 
     if ($val == "P" && $oldVal == "N") {
-        $notifyText = "Р’Р°С€ Р·Р°РєР°Р· в„–".$orderNum." РїСЂРёРЅСЏС‚. Р“РѕСЂСЏС‡Р°СЏ Р»РёРЅРёСЏ ".$operatorPhone." (WhatsApp)";
+        $notifyText = "Ваш заказ №".$orderNum." принят. Горячая линия ".$operatorPhone." (WhatsApp)";
         $placeId = getElementIDbyName($placeName);
         if ($placeId) {
             $placeMidnightPhone = placeMidnightPhone($placeId);
             $currentHour = (int)date("G");
             if ($placeMidnightPhone && $currentHour < 10) {
-                $notifyText = "Р’Р°С€ Р·Р°РєР°Р· в„–".$orderNum." РїСЂРёРЅСЏС‚. РўРµР»РµС„РѕРЅ РґР»СЏ СЃРїСЂР°РІРѕРє: ".$placeMidnightPhone;
+                $notifyText = "Ваш заказ №".$orderNum." принят. Телефон для справок: ".$placeMidnightPhone;
             }
         }
 
@@ -127,7 +127,7 @@ function orderStatusChangeNotify($order, $val, $oldVal) {
     }
 
     if ($val == "C" && $oldVal != "C") {
-        $notifyText = "Р—Р°РєР°Р· в„–".$orderNum." РѕС‚РјРµРЅРµРЅ. Р“РѕСЂСЏС‡Р°СЏ Р»РёРЅРёСЏ ".$operatorPhone." (WhatsApp)";
+        $notifyText = "Заказ №".$orderNum." отменен. Горячая линия ".$operatorPhone." (WhatsApp)";
         $notifyText = utf($notifyText);
 
         if (strlen($deviceToken) > 160) {
@@ -226,20 +226,20 @@ class mail_new {
         //$phone = trimTelephone($phone);
 
         if ($_POST['ORDER_PROP_12']) {
-            $time = " Рє".$_POST['ORDER_PROP_12']." ";
+            $time = " к".$_POST['ORDER_PROP_12']." ";
         }
 
         if ($_POST['ORDER_PROP_11'] == 0 || $mobType == 0) {
-            $orType = "РґРѕСЃС‚.";
+            $orType = "дост.";
         }
 
         if ($_POST['ORDER_PROP_11'] == 1 || $mobType == 1) {
-            $orType = "РЅР° РІС‹РЅРѕСЃ";
+            $orType = "на вынос";
             $adress = "";
         }
 
         if ($_POST['ORDER_PROP_11'] == 2 || $mobType == 2) {
-            $orType = "СЃС‚РѕР»РёРє";
+            $orType = "столик";
             $adress = "";
         }
 
@@ -254,17 +254,17 @@ class mail_new {
             $adress = $tempArr[2];
 
             if (strpos($tempArr[3], ":") !== false) {
-                $time = "Рє".$tempArr[3]." ";
+                $time = "к".$tempArr[3]." ";
             } elseif ($tempArr[3] > (time()+600)) {
-                $time = "Рє".date("H:i" , $tempArr[3])." ";
+                $time = "к".date("H:i" , $tempArr[3])." ";
             }
 
 
             if ($tempArr[4] == "1") {
-                $payment = "РѕРїР»Р°С‚Р° РєР°СЂС‚РѕР№ РєСѓСЂСЊРµСЂСѓ";
+                $payment = "оплата картой курьеру";
             }
             if ($tempArr[4] == "2") {
-                $payment = "РѕРїР»Р°С‚Р° СЃР±РµСЂР±Р°РЅРє РѕРЅР»Р°Р№РЅ";
+                $payment = "оплата сбербанк онлайн";
             }
         }
         //writeToLog ("payment ".iconv('WINDOWS-1251', 'UTF-8', $payment));
@@ -274,60 +274,65 @@ class mail_new {
         $phone = str_replace(" )", ")", $phone);
 
 
-        $orderText = $place["NAME"]." в„–".$orderNum."(".$orType."): ".$time.$itemsList."РёС‚РѕРіРѕ".$summaryPrice."СЂ. ".$name." ".$phone." ".$adress.$comments;
+        $orderText = $place["NAME"]." №".$orderNum."(".$orType."): ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
         if ($cashback) {
-            $orderText = "РљР­РЁР‘Р­Рљ ".$orderText;
+            $orderText = "КЭШБЭК ".$orderText;
         }
         if ($place["WHATSAPP"]) {
             $orderText = "WHATSAPP ".$orderText;
         }
 
-        $placeOrderText = "в„–".$orderNum."(".$orType."): ".$time.$itemsList."РёС‚РѕРіРѕ".$summaryPrice."СЂ. ".$name." ".$phone." ".$adress.$comments;
+        $placeOrderText = "№".$orderNum."(".$orType."): ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
 
-        $orderMailText = "Р—Р°РєР°Р· в„–".$orderNum."(".$orType."):\n\n";
+        $orderMailText = "Заказ №".$orderNum."(".$orType."):\n\n";
         $orderMailText.= $emailItemsList;
-        $orderMailText.= "\nРћР±С‰Р°СЏ СЃСѓРјРјР°: ".$summaryPrice."СЂ.\n";
-        $orderMailText.= "\nРљ СЌС‚РѕРјСѓ РІСЂРµРјРµРЅРё: ".$time."\n";
-        $orderMailText.= "\nРРјСЏ РєР»РёРµРЅС‚Р°: ".$name."\n";
-        $orderMailText.= "РўРµР»РµС„РѕРЅ: ".$phone."\n";
-        $orderMailText.= "РђРґСЂРµСЃ: ".$adress."\n";
-        $orderMailText.= "\nРљРѕРјРјРµРЅС‚Р°СЂРёРё:".$comments;
+        $orderMailText.= "\nОбщая сумма: ".$summaryPrice."р.\n";
+        $orderMailText.= "\nК этому времени: ".$time."\n";
+        $orderMailText.= "\nИмя клиента: ".$name."\n";
+        $orderMailText.= "Телефон: ".$phone."\n";
+        $orderMailText.= "Адрес: ".$adress."\n";
+        $orderMailText.= "\nКомментарии:".$comments;
 
         if (strlen($payment) > 0) {
-            $orderMailText.= "\nРћРїР»Р°С‚Р°: ".$payment;
+            $orderMailText.= "\nОплата: ".$payment;
             $orderText .= ", ".$payment;
             $placeOrderText .= ", ".$payment;
         }
 
-        $placeOrderText = str_replace ("СЃРїР°Р№СЃРё", "СЃРїР°РёСЃРё", $placeOrderText);
+        $placeOrderText = str_replace ("спайси", "спаиси", $placeOrderText);
         $orderText = utf($orderText);
         $placeOrderText = utf($placeOrderText);
         $orderMailText = utf($orderMailText);
 
-        $notifyText = "Р—Р°РєР°Р· (".$orType.") РІ ".$place["NAME"]." в„–".$orderNum.$time;
+        $notifyText = "Заказ (".$orType.") в ".$place["NAME"]." №".$orderNum.$time;
         $notifyText = utf($notifyText);
 
-        $deliveryText = "Р—Р°РєР°Р· (".$orType.") РІ ".$place["NAME"]." в„–".$orderNum." Р·Р°".$summaryPrice."СЂ.".$time.$name." ".$phone." ".$adress;
-        if (!$phone) $deliveryText = "Р—Р°РєР°Р· (".$orType.") РІ ".$place["NAME"]." в„–".$orderNum." Р·Р°".$summaryPrice."СЂ. ".$additionalInfo.$comments;
+        $deliveryText = "Заказ (".$orType.") в ".$place["NAME"]." №".$orderNum." за".$summaryPrice."р.".$time.$name." ".$phone." ".$adress;
+        if (!$phone) $deliveryText = "Заказ (".$orType.") в ".$place["NAME"]." №".$orderNum." за".$summaryPrice."р. ".$additionalInfo.$comments;
         $deliveryText = utf($deliveryText);
 
         if ($place["ID"] != 348) {
             if ($place["PHONE"]) {
-                send_sms($place["PHONE"], $placeOrderText); // РѕРїРѕРІРµС‰РµРЅРёРµ Р·Р°РІРµРґРµРЅРёСЏ
+                send_sms($place["PHONE"], $placeOrderText); // оповещение заведения
             }
         }
 
-        sendEmail('operator@eatonline.ru', 'EATonline', $orderText);
-        sendEmail('eatonline.anapa@yandex.ru', 'EATonline', $orderText);
+        // @todo во избежание дублирования кода обновление баланса пока помещено сюда
+        $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+
+        $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice * 0.1);
+
+        CCommunicator::sendEmail('operator@eatonline.ru','EATonline', CStringHelper::convertToWin($orderText));
+        CCommunicator::sendEmail('eatonline.anapa@yandex.ru','EATonline', CStringHelper::convertToWin($orderText));
 
         if ($place["EMAIL"]) {
-            sendEmail($place["EMAIL"], utf('Р—Р°РєР°Р· СЃ EatOnline.ru'), $orderMailText);
-            if ($place["ID"] == 69399) { // РџСЂРёРјРµСЂ РѕС‚РїСЂР°РІРєРё РЅР° РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Р№ email Р·Р°РІРµРґРµРЅРёСЏ
-                sendEmail("corsica24rabo@mail.ru", utf('Р—Р°РєР°Р· СЃ EatOnline.ru'), $orderMailText);
+            CCommunicator::sendEmail($place["EMAIL"],'Заказ с EatOnline.ru', CStringHelper::convertToWin($orderMailText));
+            if ($place["ID"] == 69399) { // Пример отправки на дополнительный email заведения
+                CCommunicator::sendEmail("corsica24rabo@mail.ru",'Заказ с EatOnline.ru', CStringHelper::convertToWin($orderMailText));
             }
         }
 
-        if ($_POST['ORDER_PROP_11'] == 0 && $place["DEL_PHONE"]) {  // РѕРїРѕРІРµС‰РµРЅРёРµ РґРѕСЃС‚Р°РІС‰РёРєР°, РјРѕР¶РЅРѕ С‚РѕР¶Рµ РїСЂРѕРїРёСЃР°С‚СЊ
+        if ($_POST['ORDER_PROP_11'] == 0 && $place["DEL_PHONE"]) {  // оповещение доставщика, можно тоже прописать
             send_sms($place["DEL_PHONE"], $deliveryText);
         }
 

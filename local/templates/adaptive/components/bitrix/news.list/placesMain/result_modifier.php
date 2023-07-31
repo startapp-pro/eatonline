@@ -1,0 +1,75 @@
+<?
+/**
+ * @var $APPLICATION
+ * @var $arResult
+ */
+$arOpenPlaces = [];
+$arClosedPlaces = [];
+
+$arReviews = CReviews::getInstance()->getReviews();
+//$arDishes = CDishes::getInstance()->getDishes();
+
+// Если пришел тип блюда
+if ($_REQUEST['dishType']) {
+    $arFilter['dishType'] = $_REQUEST['dishType'];
+    $APPLICATION->AddChainItem('Блюда', '/'. $arFilter['dishType']);
+
+    $section = CIBlockSection::GetList(
+        [],
+        ['IBLOCK_ID' => CDishes::$iBlockId, 'CODE' => $arFilter['dishType']],
+        false,
+        ['ID', 'CODE']
+    )->Fetch();
+
+    $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $section['ID']);
+    $IPROPERTY  = $ipropValues->getValues();
+
+    if ($IPROPERTY['SECTION_META_TITLE']) {
+        $APPLICATION->SetPageProperty("title", $IPROPERTY['SECTION_META_TITLE']);
+        $APPLICATION->SetTitle($IPROPERTY['SECTION_META_TITLE']);
+    }
+
+    if ($IPROPERTY['SECTION_META_KEYWORDS']) {
+        $APPLICATION->SetPageProperty("keywords", $IPROPERTY['SECTION_META_KEYWORDS']);
+    }
+    if ($IPROPERTY['SECTION_META_DESCRIPTION']) {
+        $APPLICATION->SetPageProperty("description", $IPROPERTY['SECTION_META_DESCRIPTION']);
+    }
+}
+
+$i = 0;
+foreach ($arResult['ITEMS'] as $item) {
+
+    if (in_array($item['ID'], $arReviews)) {
+        $arResult['ITEMS'][$i]['reviews'] = $arReviews[$item['ID']];
+    }
+
+    $item['DISHES'] = false;
+
+    if ($arFilter) {
+        $item['DISHES'] = CDishes::getInstance()->getRandomDishesForRestaurant($item['ID'], 10, $arFilter['dishType']);
+        if (empty($item['DISHES'])) {
+            unset($arResult['ITEMS'][$i]);
+            continue;
+        }
+    } else {
+        $item['DISHES'] = CDishes::getInstance()->getRandomDishesForRestaurant($item['ID'], 10);
+    }
+
+    $placeSoon = $item['PROPERTIES']['PLACE_COMINGSOON']['VALUE'];
+    $placeClosed = !isPlaceOpened($item['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE']);
+    $placeOutput = false;
+
+    if ($item['PROPERTIES']['PLACE_OUTPUTS']['VALUE']) {
+        $placeOutput = checkOutputDays($item['PROPERTIES']['PLACE_OUTPUTS']['VALUE']);
+    }
+
+    if ($placeSoon || $placeClosed || $placeOutput) {
+        $arClosedPlaces[] = $item;
+    } else {
+        $arOpenPlaces[] = $item;
+    }
+    $i++;
+}
+
+$arResult['ITEMS'] = array_merge($arOpenPlaces, $arClosedPlaces);

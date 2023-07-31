@@ -11,6 +11,7 @@ if ($USER->IsAdmin() || in_array(6, $USER->GetUserGroupArray())) {?>
 		<div class="preloader"></div>
 		<div class="pull-to-refresh-arrow"></div>
 	</div>
+    <div class="notification"></div>
 	<div class="list-block accordion-list orders-list operator">
 		<ul id="ordersList">
 		</ul>

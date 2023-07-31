@@ -1,0 +1,151 @@
+<? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
+
+use Bitrix\main\page\Asset,
+    Bitrix\Main\Localization\Loc;
+
+global $APPLICATION;
+global $USER;
+
+Loc::loadMessages(sprintf('%s/bitrix/templates/%s/header.php', $_SERVER["DOCUMENT_ROOT"], SITE_TEMPLATE_PATH));
+
+$wizTemplateId = COption::GetOptionString("main", "wizard_template_id", "eshop_adapt_horizontal", SITE_ID);
+CJSCore::Init(array("fx"));
+?>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="<?= LANGUAGE_ID ?>" lang="<?= LANGUAGE_ID ?>">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+<? /*
+    <link rel="apple-touch-icon" sizes="57x57" href="/include/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/include/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/include/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/include/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/include/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/include/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/include/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/include/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/include/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/include/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/include/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/include/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/include/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/include/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/include/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+*/ ?>
+    <?
+    echo '<meta http-equiv="Content-Type" content="text/html; charset=' . LANG_CHARSET . '"' . (true ? ' /' : '') . '>' . "\n";
+    $APPLICATION->ShowMeta("robots", false, true);
+    $APPLICATION->ShowMeta("keywords", false, true);
+    $APPLICATION->ShowMeta("description", false, true);
+    $APPLICATION->ShowCSS(true, true);
+
+    $APPLICATION->ShowHeadStrings();
+    $APPLICATION->ShowHeadScripts();
+
+    Asset::getInstance()->addJs(sprintf('%s/js/libs.js', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addJs(sprintf('%s/js/slick.min.js', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addJs(sprintf('%s/js/Cart.js', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addJs(sprintf('%s/js/common.js', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addCss(sprintf('%s/css/style.css', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addCss(sprintf('%s/css/responsive.css', SITE_TEMPLATE_PATH));
+    Asset::getInstance()->addCss(sprintf('%s/css/magnific-popup.css', SITE_TEMPLATE_PATH));
+
+    $APPLICATION->SetPageProperty("description", GetMessage("SITE_DESCRIPTION"));
+    //$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/script.js");
+    ?>
+    <title><? $APPLICATION->ShowTitle() ?></title>
+    <? Asset::getInstance()->addJs(sprintf('%s/js/googleAnalytics.js', SITE_TEMPLATE_PATH)); ?>
+    <script type="text/javascript">(window.Image ? (new Image()) : document.createElement('img')).src = 'https://vk.com/rtrg?p=VK-RTRG-151787-7cUWa';</script>
+</head>
+<? if ($USER->IsAdmin() || in_array(6, $USER->GetUserGroupArray()) || in_array(7, $USER->GetUserGroupArray())) {
+    $adminPanel = true;
+}
+// @todo Очень некрасиво, переделать allActions
+$GLOBALS["all_actions"] = allActions();
+$mainPage = ($APPLICATION->GetCurPage(false) == SITE_DIR);
+
+if ($_REQUEST["src"]) {
+    $_SESSION['SOURCE'] = $_REQUEST["src"];
+    $APPLICATION->set_cookie("SOURCE", $_REQUEST["src"], time() + 60 * 60 * 24 * 30 * 12 * 2, "", $_SERVER['HTTP_HOST']);
+}
+?>
+<body class="<?= $APPLICATION->GetCurPage(false) == '/' || strpos($APPLICATION->GetCurPage(false), 'dishes') || strpos($APPLICATION->GetCurPage(false), 'places ') ? '' : 'gray--bg' ?> <?= $adminPanel ? 'with-panel' : '' ?> <?= $mainPage ? "main-page" : '' ?>">
+
+<div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
+<div class="wrapper">
+    <!-- header-->
+
+    <header class="header">
+        <div class="container container--full flex align-center justify-between">
+            <div class="header__left flex align-center">
+                <a rel="icon" href="/" class="logo">
+                    <img src="<?= SITE_TEMPLATE_PATH ?>/img/logo.svg" alt="EatOnline.ru">
+                </a>
+                <form class="dish-search-form">
+                    <div class="search-field">
+                        <input type="search" name="search_request" class="input js-search-text" placeholder="Найти ресторан">
+                        <input type="submit" class="submit js-search-button" value="Найти">
+                    </div>
+                </form>
+                <?$APPLICATION->IncludeComponent(
+                    "bitrix:catalog.section.list",
+                    "citySelect",
+                    array(
+                        "ADD_SECTIONS_CHAIN" => "N",
+                        "CACHE_GROUPS" => "N",
+                        "CACHE_TIME" => "36000000",
+                        "CACHE_TYPE" => "N",
+                        "COUNT_ELEMENTS" => "N",
+                        "IBLOCK_ID" => "5",
+                        "IBLOCK_TYPE" => "catalog",
+                        "SECTION_CODE" => "",
+                        "SECTION_FIELDS" => array(
+                            0 => "",
+                            1 => "",
+                        ),
+                        "SECTION_ID" => "",
+                        "SECTION_URL" => "",
+                        "SECTION_USER_FIELDS" => array(
+                            0 => "",
+                            1 => "",
+                        ),
+                        "SHOW_PARENT_NAME" => "Y",
+                        "TOP_DEPTH" => "2",
+                        "VIEW_MODE" => "LINE"
+                    ),
+                    false
+                );?>
+            </div>
+            <div class="header__right flex align-center">
+                <div class="search-btn show-mobile">
+						<span class="icon icon--lg grey">
+							<svg>
+								<use xlink:href="#icon-search"></use>
+							</svg>
+							<svg>
+								<use xlink:href="#icon-close"></use>
+							</svg>
+						</span>
+                </div>
+                <? $APPLICATION->IncludeComponent(
+                    "bitrix:sale.basket.basket.small",
+                    "top_basket",
+                    array(
+                        "PATH_TO_BASKET" => "/personal/cart/",
+                        "PATH_TO_ORDER" => "/personal/order/"
+                    ),
+                    false,
+                    array("HIDE_ICONS" => "Y")
+                ); ?>
+            </div>
+        </div>
+    </header>
+    <!-- header-->
+    <!--main-->
+    <main class="main">
+        <? $APPLICATION->AddChainItem('Главная', '/'); ?>

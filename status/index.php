@@ -1,0 +1,174 @@
+<? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/header.php");
+/**
+ * @var $APPLICATION
+ * @var $USER
+ */
+use Bitrix\Main\Application;
+
+$APPLICATION->SetTitle(GetMessage('STATUS_TITLE') . ' - EATonline.ru');
+
+$session = Application::getInstance()->getSession();
+$orderNumber = empty($session->get('orderNumber')) ? $_REQUEST['orderNumber'] : $session->get('orderNumber');
+
+if (!$orderNumber) {
+    LocalRedirect('/');
+}
+
+$order = COrder::getInstance()->getUserOrderByNumber($orderNumber);
+
+// @todo Сделать по-человечески обработку ошибок, и завернуть все это добро в компонент
+if (!$order) {
+    print_r('Заказ с номером ' . $orderNumber . ' не найден!');
+    die();
+}
+
+// Защита от просмотра чужих заказов
+if ($order->getUserId() !== $USER->getId() && !$USER->isAdmin()) {
+    print_r('Доступ запрещен!');
+    die();
+}
+
+// Получение блюд
+$basket = $order->getBasket();
+foreach ($basket as $basketItem) {
+    $productsIDs[] = $basketItem->getField('PRODUCT_ID');
+}
+
+// Если в заказ каким-то образом не записались блюда
+if (!$productsIDs) {
+    print_r('С Вашим заказом произошла ошибка, блюда не были добавлены. Пожалуйста, свяжитесь с техподдержкой!');
+    die();
+}
+
+$products = CDishes::getInstance()->getDishesByIDs($productsIDs);
+
+// Получение и обработка времени доставки
+$collection = $order->getPropertyCollection();
+$propDeliveryTime = $collection->getItemByOrderPropertyCode('FOR_TIME');
+$propAddress = $collection->getItemByOrderPropertyCode('ADDRESS');
+$propPlace = $collection->getItemByOrderPropertyCode('PLACE');
+$deliveryTimeFrom = $propDeliveryTime->getValue();
+$placeName = $propPlace->getValue();
+$placeFields = CPlaceHelper::getPlaceByName($placeName);
+
+// Добавление 1 часа к доставке
+$newTimestamp = strtotime($deliveryTimeFrom) + 60*60;
+$deliveryTimeTo = date('H:i', $newTimestamp);
+
+$address = $propAddress->getValue();
+$APPLICATION->AddChainItem('Статус заказа', '/checkout/');
+?>
+    <div class="main-content">
+        <div class="container">
+            <? $APPLICATION->IncludeComponent("bitrix:breadcrumb", "", array(
+                    "START_FROM" => "0",
+                    "PATH" => "",
+                    "SITE_ID" => "s1"
+                )
+            ); ?>
+            <div class="main-content-wrapper flex">
+                <div class="status-section flex">
+                    <div class="status__body common-wrapper">
+                        <div class="status__body__head flex justify-between">
+                            <div class="status__head__item">
+                                <span class="h2">Заказ в <?= $placeName ?></span>
+                                <span class="articul"><?= $orderNumber ?></span>
+                            </div>
+                            <div class="status__head__item">
+                                <span class="h2 status-price"><?= $order->getPrice() ?> &#8381</span>
+                                <span class="status"><?= COrder::getInstance()->getOrderStatus($orderNumber) ?></span>
+                            </div>
+                        </div>
+                        <? foreach ($products as $product): ?>
+                            <div class="status-row flex align-center justify-between">
+                                <div class="corf-inner-info flex align-center">
+                                    <div class="corf-inner-img">
+                                        <img src="<?= cropImage($product['DETAIL_PICTURE'], 70, 70) ?>" alt="<?= $product['NAME'] ?>">
+                                    </div>
+                                    <div class="corf-inner-descript">
+                                        <span class="corf-inner-title"><?= $product['NAME'] ?></span>
+                                        <div class="corf-inner-option flex">
+                                            <span class="corf-prod-weight"><?= $product['CATALOG_WEIGHT'] ?> гр</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="status-row-price"><?= $product['CATALOG_PRICE_1'] ?> &#8381</span>
+                            </div>
+                        <? endforeach; ?>
+                    </div>
+                    <div class="status__aside common-wrapper">
+                        <span class="h2">Приедет в <?= $deliveryTimeFrom . '-' . $deliveryTimeTo ?> </span>
+                        <span class="status-date">Создан <?= $order->getField('DATE_INSERT')->toString() ?></span>
+                        <div class="order-prosses flex">
+                            <div class="order-prosses__item flex align-center active">
+                                <div class="prosses-icon-wrap">
+                                    <span class="icon status-icon"><svg><use xlink:href="#icon-status-1"></use></svg></span>
+                                </div>
+                            </div>
+                            <div class="order-prosses__item flex align-center">
+                                <div class="prosses-icon-wrap">
+                                    <span class="icon status-icon"><svg><use xlink:href="#icon-status-2"></use></svg></span>
+                                </div>
+                            </div>
+                            <div class="order-prosses__item flex align-center">
+                                <div class="prosses-icon-wrap">
+                                    <span class="icon status-icon"><svg><use xlink:href="#icon-status-3"></use></svg></span>
+                                </div>
+                            </div>
+                            <div class="order-prosses__item flex align-center">
+                                <div class="prosses-icon-wrap">
+                                    <span class="icon status-icon"><svg><use xlink:href="#icon-status-4"></use></svg></span>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="order-status-text"><b>Заказ <?= COrder::getInstance()->getOrderStatus($orderNumber) ?></b></span>
+                        <p class="order-status-text">Контактные телефоны<br>
+                            <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
+                            <? // @todo при необходимости добавить: $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
+                        </p>
+                        <? /* @todo в перспективе
+                        <div class="btn-row flex justify-between">
+                            <a rel="nofollow" href="#" class="btn btn--light">Связаться с курьером</a>
+                            <a rel="nofollow" href="#" class="btn btn--light">Чат с поддержкой</a>
+                        </div>
+                        */?>
+                        <div class="acc-item status-detail">
+                            <div class="acc__head flex align-center justify-between">
+                                <h1 class="acc__head__text">Детали заказа</h1>
+                                <div class="acc-right-icon">
+                                        <span class="icon icon-arrow-down"><svg>
+                                            <use xlink:href="#icon-arrow-down"></use>
+                                        </svg></span>
+                                </div>
+                            </div>
+                            <div class="acc__body">
+                                <div class="acc__body__item">
+                                    <p>Адрес доставки</p>
+                                    <span><?= $address ?></span>
+                                </div>
+                                <div class="acc__body__item">
+                                    <p>Оплата</p>
+                                    <div class="acc__body__row flex justify-between">
+                                        <span class="detail__text">Стоимость заказ</span>
+                                        <span class="detail__price"><?= $basket->getPrice() ?> &#8381</span>
+                                    </div>
+                                    <div class="acc__body__row flex justify-between">
+                                        <span class="detail__text">Доставка</span>
+                                        <span class="detail__price"><?= $order->getDeliveryPrice() ?> &#8381</span>
+                                    </div>
+                                </div>
+                                <div class="acc__body__item">
+                                    <div class="detail-total-row flex justify-between">
+                                        <span class="h2">Итого</span>
+                                        <span class="h2 detail-total-price"><?= $basket->getPrice() ?> &#8381</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/footer.php");?>

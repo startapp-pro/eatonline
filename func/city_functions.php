@@ -52,7 +52,8 @@ function cityIDbyURL() {
 		$cityCode = getSavedCity();
 		if (!$cityCode) {
 			$cityCode = "anapa";
-			$ipCity = cityNameByIP();
+			// $ipCity = cityNameByIP();
+            $ipCity = NULL;
 			saveDistrict(false);
 			$rs = CIBlockSection::GetList(
 			   array('SECTION'=>'ASC'),

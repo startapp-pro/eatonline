@@ -1,5 +1,7 @@
 <?php
 
+use \Bitrix\Conversion\Internals\MobileDetect;
+
 /**
  * Класс конфигурации и работы с окружением
  *
@@ -13,6 +15,8 @@ class CEnvironment
 	 * @var array
 	 */
 	private static $config = array();
+
+	private static $mobileDetect;
 
 	/**
 	 * Возвращает имя файла с инициализатором конфигурации для конкретного сайта
@@ -66,17 +70,12 @@ class CEnvironment
 	 *
 	 * @return bool
 	 */
-	public static function isMobilePlatformDetected()
+	public static function isMobile()
 	{
-		$mobilePlatforms = array('iphone', 'android', 'blackberry');
-
-		foreach ($mobilePlatforms as $platform) {
-			if (stristr($_SERVER['HTTP_USER_AGENT'], $platform)) {
-				return true;
-			}
-		}
-
-		return false;
+	    if (!self::$mobileDetect) {
+	        self::$mobileDetect = new MobileDetect;
+        }
+        return self::$mobileDetect->isMobile();
 	}
 
 	/**
@@ -113,13 +112,18 @@ class CEnvironment
      * Служебный метод для отладки
      * @param $var
      * @param bool $exit
+     * @param bool $adminOnly
      * @return false
      */
-	public static function dump($var, $exit = true) {
+	public static function dump($var, $exit = true, $adminOnly = true) {
+	    global $USER;
+	    if ($adminOnly && !$USER->isAdmin()) {
+            return false;
+        }
 	    print_r('<pre>');
             var_dump($var);
         print_r('</pre>');
-	    if (!$exit) die();
+	    if ($exit) die();
 	    return false;
     }
 }

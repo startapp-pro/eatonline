@@ -1,0 +1,172 @@
+// Процедура оформления заказа
+function placeAnOrder() {
+    let data = getOrderData();
+    data.action = 'placeAnOrder';
+    $.ajax({
+        url: '/ajax/order.php',
+        method: 'post',
+        dataType: 'json',
+        data: data,
+        success: function(response) {
+            if (response.order) {
+                location.href = encodeURI('/status/' + response.order);
+            } else {
+                console.log(response);
+            }
+        }
+    });
+}
+
+function getCode(phone) {
+    $.ajax({
+        url: '/ajax/order.php',
+        method: 'post',
+        dataType: 'json',
+        data: {
+            action: 'getSMSCode',
+            phone: phone
+        },
+        success: function(response) {
+
+            if (response.status === 'success') {
+                $('.js-wrong-phone-alert').hide();
+                $('.js-phone').html(response.phone);
+                $('.js-sms-popup').addClass('active');
+                $('.popup-overlay').show();
+                $('.js-code:first-child').focus();
+                $('body').addClass('noscroll');
+            } else {
+                $('.js-wrong-phone-alert').show();
+                $('.js-customer-phone').focus();
+            }
+        }
+    });
+}
+
+function getOrderData() {
+
+    let name = $('.js-customer-name'),
+        phone = $('.js-customer-phone'),
+        address = $('.js-customer-address'),
+        comment = $('.js-comment'),
+        deliveryDay = $('input[name="day"]:checked'),
+        deliveryTime = $('input[name="time"]:checked'),
+        orderType = $('input[name="orderType"]:checked'),
+        paymentType = $('input[name="paymentType"]'),
+        persons = $('input[name="persons"]');
+
+    return {
+        name: name.val(),
+        phone: phone.val(),
+        address: address.val(),
+        comment: comment.val(),
+        deliveryDay: deliveryDay.val(),
+        deliveryTime: deliveryTime.val(),
+        orderType: orderType.val(),
+        paymentType: paymentType.val(),
+        persons: persons.val()
+    };
+}
+
+// Селектор +/-
+$(document).ready(function() {
+
+    let phoneMask = new Numbered('.js-customer-phone', {
+        mask: '+7(___)___-__-__',
+        numbered: '_',
+        empty: '_'
+    });
+
+    $('.js-min').click(function () {
+        var $input = $(this).parent().find('input');
+        var count = parseInt($input.val()) - 1;
+        count = count < 1 ? 1 : count;
+        $input.val(count);
+        $input.change();
+        return false;
+    });
+
+    $('.js-max').click(function () {
+        var $input = $(this).parent().find('input');
+        $input.val(parseInt($input.val()) + 1);
+        $input.change();
+        return false;
+    });
+
+    $('.js-check-code').on('click', function (e) {
+        e.preventDefault();
+
+        let code = '';
+        $('.js-code').each(function(index) {
+            code = code + $( this ).val();
+        });
+
+        let data = {
+            action: 'checkCode',
+            code: code,
+        }
+
+        $.ajax({
+            url: '/ajax/order.php',
+            method: 'post',
+            dataType: 'json',
+            data: data,
+            success: function(response) {
+                if (response.status == 'success') {
+                    placeAnOrder()
+                } else {
+                    $('.js-code').each(function() {
+                        $(this).val('');
+                    });
+                    $('.wrong-code').css({"display": "block"});;
+                    $('.js-code:first-child').val('').focus();
+                }
+            }
+        });
+    });
+
+    // валидация полей и запрос SMS кода
+    $('.js-get-code').on('click', function (e) {
+
+        // @todo сделать нормально
+        let name = $('.js-customer-name'),
+            phone = $('.js-customer-phone'),
+            address = $('.js-customer-address');
+
+        if (!name.val()) {
+            name.focus();
+        } else if (!phone.val()) { // !phoneCheck.test(phone)
+            phone.focus();
+        } else if (!address.val()) {
+            address.focus();
+        } else {
+            getCode(phone.val());
+        }
+    });
+
+    $('.js-order-submit').on('click', function (e) {
+        e.preventDefault();
+        placeAnOrder(true);
+        // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
+    });
+
+    $('.js-code').on('keyup', function() {
+        let curTabIndex = parseInt($(this).attr('tabindex'));
+        let nextTabIndex = curTabIndex + 1;
+        $('[tabindex=' + nextTabIndex + ']').val('').focus();
+        // $(this).next('.js-code').val('').focus();
+    });
+
+    $('.js-change-phone').on('click', function(e) {
+        e.preventDefault();
+        $('.popup-overlay').hide();
+        $('.popup-window').removeClass('active');
+        $('body').removeClass('noscroll');
+        $('.js-customer-phone').val('').focus();
+    });
+
+    $('.js-repeat-code').on('click', function(e) {
+        e.preventDefault();
+        getCode($('.js-customer-phone'));
+    });
+});

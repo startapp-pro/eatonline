@@ -1,0 +1,76 @@
+/*Footer*/ 
+.footer{
+    border-top: 1px solid var(--border-color);
+    padding: 15px 0;
+    font-size: max(12px, 1.4rem);
+    position: relative;
+    .footer__body {
+        display: none;
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        border-top: 1px solid var(--border-color);
+        z-index: 20;
+    }
+    a {
+        &:hover {
+            color: var(--main-color)
+        }
+    }
+    &__main {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 5rem 0 10rem;
+        .h3 {
+            margin-bottom: 1.5rem;
+        }
+        &__bottom {
+            padding-bottom: 5rem;
+        }
+    }
+    &__bottom__right {
+        .link {
+            position: relative;
+            display: inline-block;
+            white-space: nowrap;
+            &::after {
+                content: '';
+                width: 10px;
+                height: 10px;
+                background: url('../img/select-arrow.svg') center no-repeat;
+                display: inline-block;
+                vertical-align: middle;
+                margin-left: 0.5em;
+            }
+        }
+    }
+    &.open {
+        .footer__bottom__right {
+            .link {
+                &::after {
+                    transform: rotate(180deg);
+                }
+            }
+        }
+    }
+}
+.store-links {
+    margin-top: 2rem;
+    a{
+        display: inline-block;
+        &:not(:last-child) {
+            margin-right: 1rem;
+        }
+        &:hover {
+            opacity: 0.8;
+        }
+    }
+}
+.footer__bottom__left {
+    br {
+        display: none;
+    }
+}
