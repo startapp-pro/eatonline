@@ -14,7 +14,14 @@ if ($_REQUEST['dishType']) {
     $arFilter['dishType'] = $_REQUEST['dishType'];
     $APPLICATION->AddChainItem('Блюда', '/'. $arFilter['dishType']);
 
-    $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $_REQUEST['dishTypeID']);
+    $section = CIBlockSection::GetList(
+        [],
+        ['IBLOCK_ID' => CDishes::$iBlockId, 'CODE' => $arFilter['dishType']],
+        false,
+        ['ID', 'CODE']
+    )->Fetch();
+
+    $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $section['ID']);
     $IPROPERTY  = $ipropValues->getValues();
 
     if ($IPROPERTY['SECTION_META_TITLE']) {
