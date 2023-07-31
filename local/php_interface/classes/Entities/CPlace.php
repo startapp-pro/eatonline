@@ -11,7 +11,7 @@ class CPlace extends CIBlockRepository
     /**
      * @var self
      */
-    protected static $iBlockId;
+    public static $iBlockId = 5;
 
     /**
      * @return self
@@ -19,9 +19,7 @@ class CPlace extends CIBlockRepository
     public static function getInstance()
     {
         if (is_null(self::$instance)) {
-
             self::$instance = new self();
-            self::$iBlockId = CEnvironment::getParam('restaurantIBlockID');
         }
 
         return self::$instance;

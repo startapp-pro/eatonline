@@ -11,7 +11,7 @@ class CDishes extends CIBlockRepository
     /**
      * @var int
      */
-    public static $iBlockId;
+    public static $iBlockId = 4;
 
     /**
      * Стандартный набор полей для выборки
@@ -28,7 +28,6 @@ class CDishes extends CIBlockRepository
     {
         if (is_null(self::$instance)) {
             self::$instance = new self();
-            self::$iBlockId = CEnvironment::getParam('dishesIBlockID');
         }
 
         return self::$instance;
