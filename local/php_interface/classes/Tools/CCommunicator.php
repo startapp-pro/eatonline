@@ -42,69 +42,6 @@ abstract class CCommunicator
     }
 
     /**
-     * Обрабатывает $_REQUEST
-     *
-     * @return array
-     */
-    public static function getRequest()
-    {
-        $data = [];
-        $outputArray = [];
-
-        empty($_REQUEST) ?: $data = $_REQUEST;
-
-        if (is_array($data) && !empty($data)) {
-            $outputArray = self::bypassingParameters($data);
-        }
-
-        if (!empty($_FILES)) {
-            foreach ($_FILES as $fileName => $file) {
-                $outputArray[$fileName] = $file;
-            }
-        }
-        return $outputArray;
-    }
-
-    /**
-     * Обрабатывает параметр: убирает пробелы, html, проверяет подозрительные символы
-     *
-     * @param string $parameter
-     *
-     * @return bool|string
-     */
-    private static function checkParameter($parameter) {
-
-        $trimmedParam = trim($parameter);
-        $unShieldedParam = stripslashes($trimmedParam);
-        $htmlCarvedParam = htmlspecialchars($unShieldedParam);
-
-        // Если мы обнаружили подозрительные символы, прекращаем работу
-        if (preg_match('/^(\*\<\>)/', $htmlCarvedParam)) return false;
-
-        return $htmlCarvedParam;
-    }
-
-
-    /**
-     * Перебирает массив параметров любой вложенности
-     *
-     * @param array $parameters
-     *
-     * @return array
-     */
-    private static function bypassingParameters($parameters) {
-        $verifiedParameters = [];
-        foreach ($parameters as $parameterName => $parameter) {
-            if(is_array($parameter)) {
-                $verifiedParameters[$parameterName] = self::bypassingParameters($parameter);
-            } else {
-                $verifiedParameters[$parameterName] = self::checkParameter($parameter);
-            }
-        }
-        return $verifiedParameters;
-    }
-
-    /**
      * Отправляет SMS на номер $phone с текстом $message
      * @todo Заглушка
      * @param $phone
