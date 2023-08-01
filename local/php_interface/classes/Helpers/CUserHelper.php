@@ -97,6 +97,11 @@ class CUserHelper
         return self::$currentUserData;
     }
 
+    public function getUserPlace($userID = 0)
+    {
+        return $this->getUserData($userID)['UF_PLACE'];
+    }
+
     /**
      * Проверяет, является ли пользователь админом сайта
      * @return bool
