@@ -173,6 +173,27 @@ class CEnvironment
     }
 
     /**
+     * Геттер куки
+     * @param string $key
+     *
+     * @return string
+     */
+    public static function getCookie(string $key)
+    {
+        return $_COOKIE[$key];
+    }
+
+    /**
+     * Сеттер куки
+     * @param string $key
+     * @param string $value
+     */
+    public static function setCookie(string $key, string $value)
+    {
+        $_COOKIE[$key] = $value;
+    }
+
+    /**
      * Служебный метод для отладки
      * @param $var
      * @param bool $exit
