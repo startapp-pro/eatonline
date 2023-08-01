@@ -4,11 +4,15 @@ $APPLICATION->SetPageProperty("nav_title", "Авторизация");
 $APPLICATION->SetPageProperty("background_image", true);
 $APPLICATION->SetPageProperty("data_page", "authorise");
 
-$tabs = Array();
-$tab1["title"] = "Клиент";
-$tab1["link"] = "tab-client";
-$tab1["active"] = is_null($_REQUEST["courier"]);
-$tabs[] = $tab1;
+$placeLink = $_REQUEST['place'];
+
+if (!$placeLink) {
+    $tabs = Array();
+    $tab1["title"] = "Клиент";
+    $tab1["link"] = "tab-client";
+    $tab1["active"] = is_null($_REQUEST["courier"]);
+    $tabs[] = $tab1;
+}
 
 $tab2["title"] = "Ресторатор";
 $tab2["link"] = "tab-place";
@@ -26,7 +30,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 </div>
 
 <div class="tabs">
-	<div id="tab-client" class="tab active">
+	<div id="tab-client" class="tab<?= $placeLink ? '' : ' active' ?>">
 		<form id="form-login-client">
 			<div class="list-block no-hairlines">
 				<ul>
@@ -51,7 +55,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 			</div>
 		</form>
 	</div>
-	<div id="tab-place" class="tab">
+	<div id="tab-place" class="tab<?= !$placeLink ? '' : ' active' ?>">
 		<form id="form-login-place">
 			<div class="list-block no-hairlines">
 				<ul>
