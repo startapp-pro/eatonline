@@ -72,6 +72,13 @@ $arUrlRewrite=array (
     'PATH' => '/static_pages/cashback.php',
     'SORT' => 100,
   ),
+  11 =>
+  array (
+    'CONDITION' => '#^/crm/#',
+    'RULE' => '',
+    'PATH' => '/crm/index.php',
+    'SORT' => 100,
+  ),
   6 =>
   array (
     'CONDITION' => '#^/about#',
