@@ -110,7 +110,7 @@ class CUserHelper
      * Проверяет, является ли пользователь администратором заведения
      * @return bool
      */
-    public function isUserRestaurantAdmin()
+    public function isUserPlaceAdmin()
     {
         return in_array(self::$groupsOfUsers['placeAdmin'], self::$currentUserGroups);
     }
