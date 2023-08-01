@@ -57,6 +57,6 @@ class additionDebtFieldToPlacesIBlock extends CIBlockMigration
     }
 }
 
-$migration = new additionDebtFieldToPlacesIBlock(CEnvironment::getParam('restaurantIBlockID'));
+$migration = new additionDebtFieldToPlacesIBlock(CEnvironment::getParam('placesIBlockID'));
 
 $migration->up();

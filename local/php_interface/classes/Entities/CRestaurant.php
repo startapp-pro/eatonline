@@ -21,7 +21,7 @@ class CRestaurant extends CIBlockRepository
         if (is_null(self::$instance)) {
 
             self::$instance = new self();
-            self::$iBlockId = CEnvironment::getParam('restaurantIBlockID');
+            self::$iBlockId = CEnvironment::getParam('placesIBlockID');
         }
 
         return self::$instance;

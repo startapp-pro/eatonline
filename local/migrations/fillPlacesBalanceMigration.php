@@ -88,6 +88,6 @@ class fillPlacesBalanceMigration extends CIBlockMigration
     }
 }
 
-$migration = new fillPlacesBalanceMigration(CEnvironment::getParam('restaurantIBlockID'));
+$migration = new fillPlacesBalanceMigration(CEnvironment::getParam('placesIBlockID'));
 
 $migration->up();

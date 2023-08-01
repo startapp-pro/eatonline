@@ -19,7 +19,7 @@ CEnvironment::setConfiguration(
 
         // IBlocks
         'dishesIBlockID'                => 4, // Блюда, товары
-        'restaurantIBlockID'            => 5, // Заведения
+        'placesIBlockID'                => 5, // Заведения
         'cuisineIBlockID'               => 8, // Кухни
         'tablesIBlockID'                => 10, // Столики
         'markersIBlockID'               => 11, // Маркеры

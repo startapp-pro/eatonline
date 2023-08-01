@@ -51,7 +51,7 @@ class addBalanceHLBlock extends CIBlockMigration
                     'ENTITY_ID' => $HLBlockID,
                     'FIELD_NAME' => 'UF_PLACE_ID',
                     'USER_TYPE_ID' => 'iblock_element',
-                    'LINK_IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID'),
+                    'LINK_IBLOCK_ID' => CEnvironment::getParam('placesIBlockID'),
                     'EDIT_IN_LIST' => 'Y',
                     'EDIT_FORM_LABEL' => Array('ru'=>'ID заведения', 'en'=>'Place ID'),
                     'LIST_COLUMN_LABEL' => Array('ru'=>'ID заведения', 'en'=>'Place ID'),
@@ -97,6 +97,6 @@ class addBalanceHLBlock extends CIBlockMigration
     }
 }
 
-$migration = new addBalanceHLBlock(CEnvironment::getParam('restaurantIBlockID'));
+$migration = new addBalanceHLBlock(CEnvironment::getParam('placesIBlockID'));
 
 $migration->up();

@@ -51,7 +51,7 @@ class addDepositsHLBlock extends CIBlockMigration
                     'ENTITY_ID' => $HLBlockID,
                     'FIELD_NAME' => 'UF_PLACE_ID',
                     'USER_TYPE_ID' => 'iblock_element',
-                    'LINK_IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID'),
+                    'LINK_IBLOCK_ID' => CEnvironment::getParam('placesIBlockID'),
                     'EDIT_IN_LIST' => 'N',
                     'EDIT_FORM_LABEL' => Array('ru'=>'ID заведения', 'en'=>'Place ID'),
                     'LIST_COLUMN_LABEL' => Array('ru'=>'ID заведения', 'en'=>'Place ID'),
@@ -141,6 +141,6 @@ class addDepositsHLBlock extends CIBlockMigration
     }
 }
 
-$migration = new addDepositsHLBlock(CEnvironment::getParam('restaurantIBlockID'));
+$migration = new addDepositsHLBlock(CEnvironment::getParam('placesIBlockID'));
 
 $migration->up();

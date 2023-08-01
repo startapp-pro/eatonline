@@ -38,7 +38,7 @@ class CPlaceHelper
     {
         $placeRes = CIBlockElement::GetList(
             [],
-            ['IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID'), 'ID' => $placeID],
+            ['IBLOCK_ID' => CEnvironment::getParam('placesIBlockID'), 'ID' => $placeID],
             false,
             false,
             [
@@ -69,7 +69,7 @@ class CPlaceHelper
     {
         $placeRes = CIBlockElement::GetList(
             [],
-            ['IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID'), 'NAME' => $placeName],
+            ['IBLOCK_ID' => CEnvironment::getParam('placesIBlockID'), 'NAME' => $placeName],
             false,
             false,
             [

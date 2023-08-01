@@ -43,8 +43,8 @@ class CUserHelper
         'clients'                   => 5,
         'operator'                  => 6,
         'dishesEditor'              => 7,
-        'restaurantAdmin'           => 8,
-        'restaurantEditor'          => 10,
+        'placeAdmin'                => 8,
+        'placeEditor'               => 10,
         'promoEditor'               => 11,
     ];
 
@@ -112,7 +112,7 @@ class CUserHelper
      */
     public function isUserRestaurantAdmin()
     {
-        return in_array(self::$groupsOfUsers['restaurantAdmin'], self::$currentUserGroups);
+        return in_array(self::$groupsOfUsers['placeAdmin'], self::$currentUserGroups);
     }
 
     /**
@@ -150,8 +150,8 @@ class CUserHelper
     {
         return in_array(
             self::$groupsOfUsers['admin'] ||
-            self::$groupsOfUsers['restaurantAdmin'] ||
-            self::$groupsOfUsers['restaurantEditor'] ||
+            self::$groupsOfUsers['placeAdmin'] ||
+            self::$groupsOfUsers['placeEditor'] ||
             self::$groupsOfUsers['promoEditor'],
             self::$currentUserGroups);
     }

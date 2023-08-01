@@ -98,7 +98,7 @@ class CCity
     {
         $arResult = [];
         $arFilter = [
-            'IBLOCK_ID' => CEnvironment::getParam('restaurantIBlockID')
+            'IBLOCK_ID' => CEnvironment::getParam('placesIBlockID')
         ];
 
         if ($cityCode) $arFilter['CODE'] = $cityCode;
