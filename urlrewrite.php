@@ -72,6 +72,13 @@ $arUrlRewrite=array (
     'PATH' => '/static_pages/cashback.php',
     'SORT' => 100,
   ),
+  11 =>
+  array (
+    'CONDITION' => '#^/mob/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'placeCode=$1',
+    'PATH' => '/mob/place.php',
+    'SORT' => 100,
+  ),
   6 =>
   array (
     'CONDITION' => '#^/about#',
