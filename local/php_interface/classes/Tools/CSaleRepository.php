@@ -18,7 +18,7 @@ class CSaleRepository
      *
      * @return CIBlockResult
      */
-    public function getElementByID($elementID)
+    public function getElementByID(int $elementID)
     {
         return $this->SaleOrderGateway->GetByID($elementID);
     }
@@ -43,7 +43,7 @@ class CSaleRepository
      * @param array $fields
      * @return mixed bool|int
      */
-    public function addElement($fields)
+    public function addElement(array $fields)
     {
         return $this->SaleOrderGateway->add($fields);
     }
@@ -51,7 +51,7 @@ class CSaleRepository
     /**
      * @param string $elementID
      */
-    public function deleteElement($elementID)
+    public function deleteElement(string $elementID)
     {
         $this->SaleOrderGateway->delete($elementID);
     }

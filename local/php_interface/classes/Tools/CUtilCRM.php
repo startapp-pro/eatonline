@@ -17,7 +17,7 @@ class CUtilCRM
      * @var array
      */
     private static $components = array(
-        'addrest' => 'restraunt.add',
+        'addplace' => 'place.add',
         'orders' => 'orders.list',
         'restaurant' => 'restaurant',
     );
@@ -33,13 +33,14 @@ class CUtilCRM
         if ($componentCode == 'orders') {
             # Нам нужно по-разному выводить заказы - в зависимости от прав, и устройства
             # Полноценный адаптив пока не завезли, соответственно пока обходимся так
-            $template = CEnvironment::isMobilePlatformDetected() ? 'mobile' : 'desktop';
+            $template = CEnvironment::isMobile() ? 'mobile' : 'desktop';
         } else {
             $template = '.default';
         }
 
         return $template;
     }
+
     /**
      * Проверяет наличие компонента в списке $components
      *
@@ -47,7 +48,7 @@ class CUtilCRM
      * @return bool
      */
     public static function isComponentValid($componentCode) {
-        return self::$components[$componentCode] !== NULL ? true : false;
+        return self::$components[$componentCode] !== NULL;
     }
 
     /**
