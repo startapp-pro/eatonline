@@ -117,7 +117,7 @@ if ($_REQUEST["src"]) {
 	$APPLICATION->set_cookie("SOURCE", $_REQUEST["src"], time()+60*60*24*30*12*2, "", $_SERVER['HTTP_HOST']);
 }
 
-$menuAuth["link"] = "/login";
+$menuAuth["link"] = "/mob/auth.php";
 $menuAuth["icon"] = '<i class="material-icons">person</i>';
 $menuAuth["title"] = GetMessage("RM_LOGIN");
 
