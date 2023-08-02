@@ -86,28 +86,6 @@ CEnvironment::setConfiguration(
             'Питьевая вода' => 'Вода',
             'Вок блюда' => 'Вок',
         ],
-
-        // CRM
-        'desktopAdminTabs' => [
-            0 => ['accepted'],
-            1 => ['waiting', 'processing'],
-            2 => ['ready'],
-            3 => ['delivered']
-        ],
-
-        'desktopTabNames' => [
-            'Принятые заказы',
-            'Заказы в приготовлении',
-            'Готовые заказы',
-            'Доставляемые заказы',
-        ],
-
-        'mobileTabNames' => [
-            'Принятые',
-            'Готовятся',
-            'Готовы',
-            'Доставляются'
-        ],
     ]
 );
 
