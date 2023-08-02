@@ -48,4 +48,5 @@ Disallow: /mapi_2/
 Disallow: /upload/
 Disallow: /var/
 Disallow: /local/
+Disallow: /crm/
 Sitemap: https://eatonline.ru/sitemap.xml
