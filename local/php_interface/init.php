@@ -285,14 +285,14 @@ class mail_new {
 
         $placeOrderText = "№".$orderNum."(".$orType."): ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
 
-        $orderMailText = "Заказ №".$orderNum."(".$orType." на " . $day . "):\n\n";
-        $orderMailText.= $emailItemsList;
-        $orderMailText.= "\nОбщая сумма: ".$summaryPrice."р.\n";
-        $orderMailText.= "\nК этому времени: ".$time."\n";
-        $orderMailText.= "\nИмя клиента: ".$name."\n";
-        $orderMailText.= "Телефон: ".$phone."\n";
-        $orderMailText.= "Адрес: ".$adress."\n";
-        $orderMailText.= "\nКомментарии:".$comments;
+        $orderMailText = "Заказ №".$orderNum."(".$orType." на " . $day . "):".PHP_EOL;
+        $orderMailText.= $emailItemsList. PHP_EOL;
+        $orderMailText.= "Общая сумма: ".$summaryPrice."р.".PHP_EOL;
+        $orderMailText.= "К этому времени: ".$time.PHP_EOL;
+        $orderMailText.= "Имя клиента: ".$name.PHP_EOL;
+        $orderMailText.= "Телефон: ".$phone.PHP_EOL;
+        $orderMailText.= "Адрес: ".$adress.PHP_EOL;
+        $orderMailText.= "Комментарии:".$comments.PHP_EOL;
 
         if (strlen($payment) > 0) {
             $orderMailText.= "\nОплата: ".$payment;
