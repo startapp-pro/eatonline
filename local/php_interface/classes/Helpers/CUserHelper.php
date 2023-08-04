@@ -153,11 +153,6 @@ class CUserHelper
      */
     public function checkCRMAccessPermission()
     {
-        return in_array(
-            self::$groupsOfUsers['admin'] ||
-            self::$groupsOfUsers['placeAdmin'] ||
-            self::$groupsOfUsers['placeEditor'] ||
-            self::$groupsOfUsers['promoEditor'],
-            self::$currentUserGroups);
+        return $this->isUserAdmin() || $this->isUserPlaceAdmin() || $this->isUserOperator();
     }
 }
