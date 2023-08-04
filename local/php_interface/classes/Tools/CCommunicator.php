@@ -140,7 +140,8 @@ abstract class CCommunicator
         $clientName = $clientInfo[0];
         $clientPhone = $clientInfo[1];
         $clientAddress = !empty($clientInfo[2]) ? $clientInfo[2] : 'Ќа вынос';
-        $clientTime = !empty($clientInfo[3]) ? $clientInfo[3] : 'как можно быстрее';
+        $clientDay = !empty($clientInfo[3]) ? $clientInfo[3] : 'сегодн€';
+        $clientTime = !empty($clientInfo[4]) ? $clientInfo[4] : 'как можно быстрее';
         $paySystem = CSalePaySystem::GetByID($arOrder['PAY_SYSTEM_ID'])['NAME'];
         $delivery = $arOrderType[CSaleOrderPropsValue::GetList([], ['ORDER_ID' => $orderID, 'ORDER_PROPS_ID' => 11])->Fetch()['VALUE']];
         $comment = !empty($arOrder['USER_DESCRIPTION']) ? $arOrder['USER_DESCRIPTION'] : 'Ќет';
@@ -186,7 +187,7 @@ abstract class CCommunicator
                                 ],
                                 [
                                     'type' => 'text',
-                                    'text' => $clientTime . ' в ресторан ' . $arRes['NAME']
+                                    'text' =>  $clientTime . ', ' . $clientDay. ', в ресторан ' . $arRes['NAME']
                                 ],
                                 [
                                     'type' => 'text',
