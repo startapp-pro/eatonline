@@ -63,11 +63,13 @@ if ($action == 'placeAnOrder') {
 
         $deliveryDay = $_REQUEST['deliveryDay'] == 'today' ? 'Сегодня' : 'Завтра';
         $deliveryTime = $_REQUEST['deliveryTime'] ? $_REQUEST['deliveryTime'] : 'Как можно быстрее';
+        $name = CStringHelper::convertToWin($_REQUEST['name']);
+        $address = CStringHelper::convertToWin($_REQUEST['address']);
 
         $orderInfo = sprintf('%s|%s|%s|%s|%s|%s',
-            $_REQUEST['name'],
+            $name,
             $phone,
-            $_REQUEST['address'],
+            $address,
             $deliveryDay,
             $deliveryTime,
             $_REQUEST['paymentType']
@@ -77,7 +79,7 @@ if ($action == 'placeAnOrder') {
             $userID = $USER->GetID();
         } else {
             $login = trimTelephone($_REQUEST['phone']);
-            $userCreateResult = createUser($login, CStringHelper::convertToWin($_REQUEST['name']));
+            $userCreateResult = createUser($login, $name);
             $rsUser = CUser::GetByLogin($login);
             if ($arUser = $rsUser->Fetch()) {
                 $userID = $arUser['ID'];
@@ -130,9 +132,9 @@ if ($action == 'placeAnOrder') {
         $orderID = CSaleOrder::Add($orderFields);
 
         $arProps = [
-            'CLIENT' => CStringHelper::convertToWin($_REQUEST['name']),
+            'CLIENT' => $name,
             'PHONE' => $phone,
-            'ADDRESS' =>CStringHelper::convertToWin($_REQUEST['address']),
+            'ADDRESS' => $address,
             'PLACE' => CCart::getInstance()->getCurrentPlaceName(),
             'PEOPLE_NUM' => $_REQUEST['persons'],
             'ORDER_TYPE' => $orderType,
