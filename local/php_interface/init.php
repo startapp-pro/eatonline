@@ -257,11 +257,10 @@ class mail_new {
             $day = $tempArr[3];
 
             if (strpos($tempArr[4], ":") !== false) {
-                $time = "к".$tempArr[4]." ";
+                $time = $tempArr[4];
             } elseif ($tempArr[4] > (time()+600)) {
-                $time = "к".date("H:i" , $tempArr[3])." ";
+                $time = date("H:i" , $tempArr[4]);
             }
-
 
             if ($tempArr[5] == "1") {
                 $payment = "оплата картой курьеру";
@@ -276,8 +275,7 @@ class mail_new {
         $phone = str_replace("( ", "(", $phone);
         $phone = str_replace(" )", ")", $phone);
 
-
-        $orderText = $place["NAME"]." №".$orderNum."(".$orType."): ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
+        $orderText = $place["NAME"]." №".$orderNum."(".$orType.") на ". $day .": к ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
         if ($cashback) {
             $orderText = "КЭШБЭК ".$orderText;
         }
