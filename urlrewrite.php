@@ -74,8 +74,8 @@ $arUrlRewrite=array (
   ),
   11 =>
   array (
-    'CONDITION' => '#^/crm/#',
-    'RULE' => '',
+    'CONDITION' => '#^/crm/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'componentCode=$1',
     'PATH' => '/crm/index.php',
     'SORT' => 100,
   ),
