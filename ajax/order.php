@@ -61,8 +61,8 @@ if ($action == 'placeAnOrder') {
             $phone = '+' . $phone;
         }
 
-        $deliveryDay = $_REQUEST['deliveryDay'] == 'today' ? CStringHelper::convertToWin('Сегодня') : CStringHelper::convertToWin('Завтра');
-        $deliveryTime = $_REQUEST['deliveryTime'] ? $_REQUEST['deliveryTime'] : CStringHelper::convertToWin('Как можно быстрее');
+        $deliveryDay = $_REQUEST['deliveryDay'] == 'today' ? 'Сегодня' : 'Завтра';
+        $deliveryTime = $_REQUEST['deliveryTime'] ? $_REQUEST['deliveryTime'] : 'Как можно быстрее';
 
         $orderInfo = sprintf('%s|%s|%s|%s|%s|%s',
             $_REQUEST['name'],
@@ -115,7 +115,7 @@ if ($action == 'placeAnOrder') {
             'TAX_VALUE' => 0.00,
             'AFFILIATE_ID' => $orderType,
             'USER_DESCRIPTION' => CStringHelper::convertToWin($comments),
-            'ADDITIONAL_INFO' => CStringHelper::convertToWin($orderInfo)
+            'ADDITIONAL_INFO' => $orderInfo
         );
 
         $COOKIE_SOURCE = $APPLICATION->get_cookie('SOURCE');
