@@ -21,24 +21,24 @@ interface HLBlockRepository
     /**
      * Добавляет элемент
      *
-     * @param array $fields
+     * @param array $arFields
      *
      * @return mixed(bool|int)
      */
-    public function addElement($fields);
+    public function addElement(array $arFields);
 
     /**
      * Обновляет элемент
      * @param $id
-     * @param $fields
+     * @param $arFields
      * @return mixed
      */
-    public function updateElement($id, $fields);
+    public function updateElement($id, $arFields);
 
     /**
      * Удаляет элемент
      *
-     * @param int $id
+     * @param int $elementID
      */
-    public function deleteElement($id);
+    public function deleteElement(int $elementID);
 }

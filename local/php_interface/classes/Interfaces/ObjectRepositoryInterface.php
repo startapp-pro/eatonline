@@ -22,37 +22,37 @@ interface ObjectRepositoryInterface
 	 */
 	public static function getIBlockID();
 
-	/**
-	 * Добавляет раздел
-	 *
-	 * @param string $name
-	 *
-	 * @return mixed
-	 */
-	public function addSection($name);
+    /**
+     * Добавляет раздел
+     *
+     * @param array $arFields
+     *
+     * @return mixed
+     */
+	public function addSection(array $arFields);
 
-	/**
-	 * Удаляет раздел
-	 *
-	 * @param int $sectionID
-	 *
-	 * @return mixed
-	 */
-	public function deleteSection($sectionID);
-	
-	/**
-	 * Добавляет элемент
-	 *
-	 * @param array $fields
-	 *
-	 * @return mixed(bool|int)
-	 */
-	public function addElement($fields);
+    /**
+     * Удаляет раздел
+     *
+     * @param int $sectionID
+     *
+     * @return mixed
+     */
+	public function deleteSection(int $sectionID);
 
-	/**
-	 * Удаляет элемент
-	 *
-	 * @param int $elementID
-	 */
-    public function deleteElement($elementID);
+    /**
+     * Добавляет элемент
+     *
+     * @param array $arFields
+     *
+     * @return mixed(bool|int)
+     */
+	public function addElement(array $arFields);
+
+    /**
+     * Удаляет элемент
+     *
+     * @param int $elementID
+     */
+    public function deleteElement(int $elementID);
 }

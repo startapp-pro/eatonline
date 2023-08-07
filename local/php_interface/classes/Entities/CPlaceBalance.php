@@ -29,11 +29,11 @@ class CPlaceBalance extends CHLBlockRepository
     }
 
     /**
-     * @param $arFields
+     * @param array $arFields
      * @return bool
      * @throws Exception
      */
-    public function addPlaceToBalanceList($arFields)
+    public function addPlaceToBalanceList(array $arFields)
     {
         return $this->addElement($arFields) ? true : false;
     }

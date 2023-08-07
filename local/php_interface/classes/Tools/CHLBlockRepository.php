@@ -51,11 +51,11 @@ abstract class CHLBlockRepository implements HLBlockRepository
     }
 
     /**
-     * @param array $data
+     * @param array $arFields
      * @return AddResult|mixed
      * @throws Exception
      */
-    public function addElement($data)
+    public function addElement(array $arFields)
     {
         $dataClass = $this->entityDataClass;
         return $dataClass::add($data);
@@ -75,11 +75,11 @@ abstract class CHLBlockRepository implements HLBlockRepository
 
     /**
      * Удаляет элемент
-     * @param int $id
+     * @param int $elementID
      * @return DeleteResult
      * @throws Exception
      */
-    public function deleteElement($id)
+    public function deleteElement(int $elementID)
     {
         $dataClass = $this->entityDataClass;
         return $dataClass::Delete($id);

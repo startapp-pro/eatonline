@@ -32,7 +32,7 @@ class CRestaurant extends CIBlockRepository
      * @param $restaurantID
      * @return array
      */
-    public function getRestaurant($restaurantID)
+    public function getRestaurant(int $restaurantID)
     {
         $arResult = [];
 

@@ -25,6 +25,10 @@ class CPlace extends CIBlockRepository
         return self::$instance;
     }
 
+    /**
+     * @param int $placeID
+     * @return array
+     */
     public function getPlaceByID($placeID)
     {
         $arResult = [];

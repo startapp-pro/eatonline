@@ -5,7 +5,7 @@ use Eatonline\Interfaces\ObjectRepositoryInterface;
 /**
  * Класс для работы с репозиториями
  *
- * Class CRestaurant
+ * Class CIBlockRepository
  *
  * @author id1er <MMV.94@inbox.ru>
  */
@@ -17,12 +17,12 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
     protected static $iBlockId;
 
     /**
-     * @var \CIBlockElement
+     * @var CIBlockElement
      */
     protected $IBlockElementGateway;
 
     /**
-     * @var \CIBlockSection
+     * @var CIBlockSection
      */
     protected $IBlockSectionGateway;
 
@@ -46,9 +46,9 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
     /**
      * @param int $elementID
      *
-     * @return \CIBlockResult
+     * @return CIBlockResult
      */
-    public function getElementByID($elementID)
+    public function getElementByID(int $elementID)
     {
         return $this->IBlockElementGateway->GetByID($elementID);
     }
@@ -80,18 +80,18 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
      *
      * @return CIBlockResult|int
      */
-    public function getSectionsList($arOrder = array("SORT" => "ASC"), $arFilter = [], $arGroupBy = false, $arNavStartParams = false, $arSelectFields = [])
+    public function getSectionsList($arOrder = array("SORT" => "ASC"), $arFilter = [], $arGroupBy = false, $arSelectFields = [], $arNavStartParams = false)
     {
-        return $this->IBlockSectionGateway->GetList($arOrder = array("SORT" => "ASC"), $arFilter,  $arGroupBy = false, $arNavStartParams = false, $arNavStartParams = []);
+        return $this->IBlockSectionGateway->GetList($arOrder, $arFilter,  $arGroupBy, $arSelectFields, $arNavStartParams);
     }
 
     /**
-     * @param array $arSectionFields
+     * @param array $arFields
      * @return mixed bool|int
      */
-    public function addSection($arSectionFields)
+    public function addSection(array $arFields)
     {
-        return $this->IBlockSectionGateway->add($arSectionFields);
+        return $this->IBlockSectionGateway->add($arFields);
     }
 
     /**
@@ -103,28 +103,28 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
     {
         return $this->IBlockSectionGateway->update($id, $arSectionFields);
     }
-    
+
     /**
-     * @param string $sectionID
+     * @param int $sectionID
      */
-    public function deleteSection($sectionID)
+    public function deleteSection(int $sectionID)
     {
         $this->IBlockSectionGateway->delete($sectionID);
     }
 
     /**
-     * @param array $fields
+     * @param array $arFields
      * @return mixed bool|int
      */
-    public function addElement($fields) 
+    public function addElement(array $arFields)
     {
-        return $this->IBlockElementGateway->add($fields);
+        return $this->IBlockElementGateway->add($arFields);
     }
-    
+
     /**
-     * @param string $elementID
+     * @param int $elementID
      */
-    public function deleteElement($elementID)
+    public function deleteElement(int $elementID)
     {
         $this->IBlockElementGateway->delete($elementID);
     }
@@ -164,7 +164,7 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
      * @param int $ID
      * @return array
      */
-    public function getSectionByID($ID)
+    public function getSectionByID(int $ID)
     {
         $arResult = [];
 
