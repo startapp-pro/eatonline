@@ -165,7 +165,7 @@ $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
                                                 <div class="card__content__body">
                                                     <? // @todo ѕри интеграции деталки блюда помен€ть rel="canonical" ?>
                                                     <a rel="nofollow" href="#" class="card__content__title h4 font-700 js-name"><?= $dish['NAME'] ?></a>
-                                                    <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> гр</div>
+                                                    <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> <?= $dish['PROPERTIES']['DISH_BY_UNITS']['VALUE']?></div>
                                                     <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                                 </div>
                                                 <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>

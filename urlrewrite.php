@@ -79,6 +79,13 @@ $arUrlRewrite=array (
     'PATH' => '/crm/index.php',
     'SORT' => 100,
   ),
+  12 =>
+  array (
+    'CONDITION' => '#^/mob/([a-z0-9-_]+)/?(.+)#',
+    'RULE' => 'placeCode=$1',
+    'PATH' => '/mob/place.php',
+    'SORT' => 100,
+  ),
   6 =>
   array (
     'CONDITION' => '#^/about#',

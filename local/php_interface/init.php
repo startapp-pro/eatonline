@@ -1,4 +1,7 @@
 <?
+
+use Bitrix\Main;
+
 $path = $_SERVER['DOCUMENT_ROOT'];
 
 // Bootstrap
@@ -46,16 +49,14 @@ if (isset ($_GET['type'])){
     }
 }
 
-AddEventHandler("sale", "OnSalePayOrder", "orderPayed");
-function orderPayed ($id, $val) {
-    if ($val=='Y') {
-        $arOrder = CSaleOrder::GetByID($id);
-        $notifyText = "Заказ №".$arOrder["ACCOUNT_NUMBER"]." оплачен картой";
-        $notifyText = utf($notifyText);
-        send_sms('79220242417', $notifyText);
-    }
-}
-
+AddEventHandler("sale", "OnSalePayOrder", ['COrder', 'orderPayed']);
+/*
+Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleStatusOrderChange',
+    ['COrder', 'changeTime']
+);
+*/
 AddEventHandler("sale", "OnSaleStatusOrderChange", "orderStatusChangeNotify");
 function orderStatusChangeNotify($order, $val, $oldVal) {
 
@@ -92,10 +93,11 @@ function orderStatusChangeNotify($order, $val, $oldVal) {
         }
     }
 
-    $phone = trimTelephone(getOrderPropValue($ID, 3));
-    if ($phone == "79186651009") {
-        die();
+    if (CUserHelper::getInstance()->isUserAdmin()) {
+        return;
     }
+
+    $phone = trimTelephone(getOrderPropValue($ID, 3));
 
     $operatorPhone = "+".getOperatorPhone();
     $placeName = getOrderPropValue($ID, 9);
@@ -252,18 +254,18 @@ class mail_new {
             $name = $tempArr[0];
             $phone = $tempArr[1];
             $adress = $tempArr[2];
+            $day = $tempArr[3];
 
-            if (strpos($tempArr[3], ":") !== false) {
-                $time = "к".$tempArr[3]." ";
-            } elseif ($tempArr[3] > (time()+600)) {
-                $time = "к".date("H:i" , $tempArr[3])." ";
+            if (strpos($tempArr[4], ":") !== false) {
+                $time = $tempArr[4];
+            } elseif ($tempArr[4] > (time()+600)) {
+                $time = date("H:i" , $tempArr[4]);
             }
 
-
-            if ($tempArr[4] == "1") {
+            if ($tempArr[5] == "1") {
                 $payment = "оплата картой курьеру";
             }
-            if ($tempArr[4] == "2") {
+            if ($tempArr[5] == "2") {
                 $payment = "оплата сбербанк онлайн";
             }
         }
@@ -273,8 +275,7 @@ class mail_new {
         $phone = str_replace("( ", "(", $phone);
         $phone = str_replace(" )", ")", $phone);
 
-
-        $orderText = $place["NAME"]." №".$orderNum."(".$orType."): ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
+        $orderText = $place["NAME"]." №".$orderNum."(".$orType.") на ". $day .": к ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
         if ($cashback) {
             $orderText = "КЭШБЭК ".$orderText;
         }
@@ -284,14 +285,14 @@ class mail_new {
 
         $placeOrderText = "№".$orderNum."(".$orType."): ".$time.$itemsList."итого".$summaryPrice."р. ".$name." ".$phone." ".$adress.$comments;
 
-        $orderMailText = "Заказ №".$orderNum."(".$orType."):\n\n";
-        $orderMailText.= $emailItemsList;
-        $orderMailText.= "\nОбщая сумма: ".$summaryPrice."р.\n";
-        $orderMailText.= "\nК этому времени: ".$time."\n";
-        $orderMailText.= "\nИмя клиента: ".$name."\n";
-        $orderMailText.= "Телефон: ".$phone."\n";
-        $orderMailText.= "Адрес: ".$adress."\n";
-        $orderMailText.= "\nКомментарии:".$comments;
+        $orderMailText = "Заказ №".$orderNum."(".$orType." на " . $day . "):".PHP_EOL;
+        $orderMailText.= $emailItemsList. PHP_EOL;
+        $orderMailText.= "Общая сумма: ".$summaryPrice."р.".PHP_EOL;
+        $orderMailText.= "К этому времени: ".$time.PHP_EOL;
+        $orderMailText.= "Имя клиента: ".$name.PHP_EOL;
+        $orderMailText.= "Телефон: ".$phone.PHP_EOL;
+        $orderMailText.= "Адрес: ".$adress.PHP_EOL;
+        $orderMailText.= "Комментарии:".$comments.PHP_EOL;
 
         if (strlen($payment) > 0) {
             $orderMailText.= "\nОплата: ".$payment;

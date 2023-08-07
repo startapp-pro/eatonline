@@ -40,7 +40,7 @@ $this->setFrameMode(true);
 				?>	
 
 				<li>
-					<a href="/<?=$arItem["CODE"]?>" class="item-link">
+					<a href="/mob/<?=$arItem["CODE"]?>/" class="item-link">
 						<div class="item-content<?
 												if ($todayOutput) echo " output";
 												if ($placeClosed && !$todayOutput) echo " closed";?>">

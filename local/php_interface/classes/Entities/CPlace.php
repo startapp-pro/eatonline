@@ -81,4 +81,22 @@ class CPlace extends CIBlockRepository
         }
         return $arCities;
     }
+
+    public static function getResponsibleUsers($placeID)
+    {
+        $arSpecUser = [];
+
+        $filter = Array(
+            "UF_PLACE" => $placeID,
+            'ACTIVE' => 'Y'
+        );
+
+        $rsUsers = CUser::GetList(($by = "NAME"), ($order = "desc"), $filter);
+
+        while ($arUserotv = $rsUsers->Fetch()) {
+            $arSpecUser[] = $arUserotv;
+        }
+
+        return $arSpecUser;
+    }
 }

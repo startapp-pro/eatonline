@@ -1,6 +1,9 @@
 <?php
 
 
+use Bitrix\Catalog\ProductTable;
+use Bitrix\Main\ArgumentException;
+
 class CDishes extends CIBlockRepository
 {
     /**
@@ -18,7 +21,7 @@ class CDishes extends CIBlockRepository
      * @var int
      */
     public static $defaultArSelect = [
-        'ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'DETAIL_TEXT', 'IBLOCK_SECTION_ID', 'CATALOG_PRICE_1', 'PROPERTY_*'
+        'ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'ACTIVE', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'DETAIL_TEXT', 'IBLOCK_SECTION_ID', 'CATALOG_PRICE_1', 'PROPERTY_*'
     ];
 
     /**
@@ -78,6 +81,10 @@ class CDishes extends CIBlockRepository
 
             $arDish = $res->GetFields();
             $arDish['PROPERTIES'] = $res->GetProperties();
+
+            // @todo если вдруг захочется перейти на выборку штатной единицы измерения
+            // $arMeasure = ProductTable::getCurrentRatioWithMeasure($arDish['ID']);
+            // $arDish['MEASURE'] = $arMeasure[$arDish['ID']]['MEASURE']['SYMBOL_RUS'];
 
             $result[$arDish['IBLOCK_SECTION_ID']][] = $arDish;
         }
@@ -173,5 +180,61 @@ class CDishes extends CIBlockRepository
         }
 
         return $dishesList;
+    }
+
+    /**
+     * Получает блюда по фильтру
+     * @param array $arFilter
+     * @param false $byID
+     * @return array
+     * @throws ArgumentException
+     */
+    public function getDishes($arFilter = [], $byID = false)
+    {
+        $result = [];
+
+        $arFilter['IBLOCK_ID'] = self::$iBlockId;
+
+        $dbResult = $this->IBlockElementGateway->GetList([], $arFilter, false, false, self::$defaultArSelect);
+
+        $i = 0;
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arFields = $res->GetFields();
+            $arProps = $res->GetProperties();
+
+            $arMeasure = ProductTable::getCurrentRatioWithMeasure($arFields['ID']);
+
+            if ($byID) {
+                $result[$arFields['ID']] = $arFields;
+                $result[$arFields['ID']]['MEASURE_NAME'] = $arMeasure[$arFields['ID']]['MEASURE']['SYMBOL_RUS'];
+                $result[$arFields['ID']]['PROPERTIES'] = $arProps;
+            } else {
+                $result[$i] = $arFields;
+                $result[$i]['MEASURE_NAME'] = $arMeasure[$arFields['ID']]['MEASURE']['SYMBOL_RUS'];
+                $result[$i]['PROPERTIES'] = $arProps;
+            }
+
+            $i++;
+        }
+        return $result;
+    }
+
+    /**
+     * Получает только активные блюда из раздела
+     * @param $sectionID
+     * @param bool $byID
+     * @return array
+     */
+    public function getActiveDishesFromSection($sectionID, $byID = false)
+    {
+        return $this->getDishes(
+            [
+                'ACTIVE' => 'Y',
+                'ACTIVE_DATE' => 'Y',
+                'SECTION_ID' => $sectionID
+            ],
+            $byID
+        );
     }
 }

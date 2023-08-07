@@ -7,7 +7,7 @@ $APPLICATION->SetPageProperty("show_basket", true);
 $APPLICATION->SetPageProperty("address_entering", true);
 
 
-$res = CIBlockElement::GetList(Array(), Array('IBLOCK_ID'=> 5, 'ID' => $_REQUEST["ID"]), false, false, Array("NAME", "PROPERTY_PLACE_ZONES_JSON", "PROPERTY_PLACE_ON_MAP", "PROPERTY_PLACE_MAP_MARKER"));
+$res = CIBlockElement::GetList(Array(), Array('IBLOCK_ID'=> 5, 'CODE' => $_REQUEST["placeCode"]), false, false, Array("ID", "NAME", "PROPERTY_PLACE_ZONES_JSON", "PROPERTY_PLACE_ON_MAP", "PROPERTY_PLACE_MAP_MARKER"));
 if($ob = $res->GetNextElement()) {
 	$placeInfo = $ob->GetFields();
 	$zonesJsonLink = CFile::GetPath($placeInfo["PROPERTY_PLACE_ZONES_JSON_VALUE"]);
@@ -20,7 +20,7 @@ $curCity = cityNameMob($GLOBALS["CURRENT_CITY"]);
 
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php");?>
 
-<?if (elementActive($_REQUEST["ID"])) {?>
+<?if (elementActive($placeInfo["ID"])) {?>
 	
 <div id="tab-menu" class="tab active" data-zones_link="<?=$zonesJsonLink?>" data-place_coords="<?=$placeCoordinates?>" data-marker="<?=$markerPath?>" data-name="<?=$placeName?>" data-city="<?=$curCity["parent"]?>">	
 
@@ -30,7 +30,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
 	Array(
 		"IBLOCK_TYPE" => "catalog",
 		"IBLOCK_ID" => "5",
-		"ELEMENT_ID" => $_REQUEST["ID"],
+		"ELEMENT_ID" => $placeInfo["ID"],
 		"ELEMENT_CODE" => "",
 		"CHECK_DATES" => "N",
 		"FIELD_CODE" => array("ID","CODE",""),

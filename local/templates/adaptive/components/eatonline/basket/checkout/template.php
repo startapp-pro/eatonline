@@ -78,6 +78,9 @@
                         </label>
                     </div>
                 </div>
+                <? if (!$arResult['ALLOWED_HOURS']): ?>
+                    <span class="text-colored">Заведение <?= $arResult['PLACE']['NAME'] ?> уже закрыто! Ближайшее время заказа: завтра в <?= date('H:i', mktime($arResult['OPEN_HOUR']+1,00)) ?></span>
+                <?endif; ?>
                 <div class="delivery-time-row">
                     <div class="grid-item">
                         <div class="delivery-select flex align-center">
@@ -106,11 +109,11 @@
                             <div class="time-block">
                                 <div class="time-list-wrap">
                                     <ul class="time-list">
-                                        <? for ($i = $arResult['OPEN_HOUR']; $i <= $arResult['CLOSE_HOUR']; $i++): ?>
+                                        <? for ($i = $arResult['OPEN_HOUR']+1; $i <= $arResult['CLOSE_HOUR']; $i++): ?>
                                         <? $time = date('H:i', mktime($i,00)) ?>
                                         <li class="<?= $arResult['ALLOWED_HOURS'] && $i < $arResult['CURRENT_HOUR'] ? 'js-disabled-today' : '' ?>">
                                             <div class="time-unite">
-                                                <input type="radio" name="time" id="time-<?= $i ?>" value="<?= $time ?>" <?= $i == $arResult['CURRENT_HOUR'] ? ' checked' : '' ?>>
+                                                <input type="radio" name="time" id="time-<?= $i ?>" value="<?= $time ?>" <?= ($i == $arResult['CURRENT_HOUR']) || (is_null($arResult['ALLOWED_HOURS']) && $i == $arResult['OPEN_HOUR']+1)  ? ' checked' : '' ?>>
                                                 <label for="time-<?= $i ?>"><?= $time ?></label>
                                             </div>
                                         </li>
