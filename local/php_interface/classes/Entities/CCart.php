@@ -1,9 +1,13 @@
 <?php
 
 use Bitrix\Main\Application;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\ArgumentTypeException;
 use Bitrix\Main\Loader;
+use Bitrix\Main\LoaderException;
+use Bitrix\Main\NotImplementedException;
+use Bitrix\Main\Diag\Debug;
 
-Loader::includeModule('sale');
 /**
  * Class CCart
  */
@@ -35,12 +39,26 @@ class CCart
 
     public function __construct()
     {
+        try {
+            Loader::includeModule('sale');
+        } catch (LoaderException $e) {
+            CEnvironment::dump($e->getMessage());
+        }
+
         $this->_initCart();
     }
 
     private function _initCart()
     {
-        $this->cart = Bitrix\Sale\Basket::loadItemsForFUser(Bitrix\Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());
+        try {
+            $this->cart = Bitrix\Sale\Basket::loadItemsForFUser(Bitrix\Sale\Fuser::getId(), Bitrix\Main\Context::getCurrent()->getSite());
+        } catch (ArgumentTypeException $e) {
+            Debug::dumpToFile($e->getMessage());
+        } catch (ArgumentException $e) {
+            Debug::dumpToFile($e->getMessage());
+        } catch (NotImplementedException $e) {
+            Debug::dumpToFile($e->getMessage());
+        }
     }
 
     /**
@@ -94,7 +112,7 @@ class CCart
                 );
                 if ($placeProperty = $res->GetNext()) {
                     // ѕолучаем пол€ заведени€ и сохран€ем в сессию
-                    $currentPlace = CPlace::getInstance()->getPlaceByID($placeProperty['VALUE']);
+                    $currentPlace = CPlace::getInstance()->getPlaceByID((int)$placeProperty['VALUE']);
                     $this->_savePlaceToSession($currentPlace['ID'], $currentPlace['CODE'], $currentPlace['NAME']);
                 }
             }

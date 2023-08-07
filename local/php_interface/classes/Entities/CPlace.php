@@ -29,7 +29,7 @@ class CPlace extends CIBlockRepository
      * @param int $placeID
      * @return array
      */
-    public function getPlaceByID($placeID)
+    public function getPlaceByID(int $placeID)
     {
         $arResult = [];
         $dbResult = $this->getElementByID($placeID);
@@ -97,8 +97,8 @@ class CPlace extends CIBlockRepository
 
         $rsUsers = CUser::GetList(($by = "NAME"), ($order = "desc"), $filter);
 
-        while ($arUserotv = $rsUsers->Fetch()) {
-            $arSpecUser[] = $arUserotv;
+        while ($arResponsibleUser = $rsUsers->Fetch()) {
+            $arSpecUser[] = $arResponsibleUser;
         }
 
         return $arSpecUser;
