@@ -82,8 +82,9 @@ class CDishes extends CIBlockRepository
             $arDish = $res->GetFields();
             $arDish['PROPERTIES'] = $res->GetProperties();
 
-            $arMeasure = ProductTable::getCurrentRatioWithMeasure($arDish['ID']);
-            $arDish['MEASURE'] = $arMeasure[$arDish['ID']]['MEASURE']['SYMBOL_RUS'];
+            // @todo если вдруг захочется перейти на выборку штатной единицы измерения
+            // $arMeasure = ProductTable::getCurrentRatioWithMeasure($arDish['ID']);
+            // $arDish['MEASURE'] = $arMeasure[$arDish['ID']]['MEASURE']['SYMBOL_RUS'];
 
             $result[$arDish['IBLOCK_SECTION_ID']][] = $arDish;
         }
