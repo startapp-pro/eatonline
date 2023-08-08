@@ -33,16 +33,6 @@ CEnvironment::setConfiguration(
         'balanceHLBlockID'              => 1,
         'depositsHLBlockID'             => 2,
 
-        // OrdersStatuses
-        'accepted'                => 59, // Принят
-        'waiting'                 => 60, // Ожидает выполнения
-        'processing'              => 61, // Выполняется
-        'ready'                   => 62, // Готов
-        'canceled'                => 63, // Отменен
-        'issued'                  => 64, // Выдан
-        'dontIssued'              => 65, // Не выдан
-        'delivered'               => 150, // Не выдан
-
         // Временное решение для фильтрации заведений по PLACE_TYPE XML_ID
         'placeTypes' => [
             'fastfoods' => 24,
