@@ -54,6 +54,11 @@ class COrder
         3 => ['delivered']
     ];
 
+    public static $historyTabs = [
+        0 => 'F',
+        1 => 'C'
+    ];
+
     public static $desktopTabsNames = [
         'Принятые заказы',
         'Готовятся',
@@ -68,7 +73,7 @@ class COrder
         'Доставляются'
     ];
 
-    public $orderStatuses = [
+    public static $orderStatuses = [
         'N' => 'accepted',
         'C' => 'canceled',
         'W' => 'waiting',
@@ -95,6 +100,16 @@ class COrder
         }
 
         return self::$instance;
+    }
+
+    /**
+     * Конвертирует секунды во время
+     * @param $seconds
+     * @return false|string
+     */
+    private static function _getMin($seconds)
+    {
+        return date("i мин s сек", mktime(0, 0, $seconds));
     }
 
     public function getStatusName($status)
@@ -264,7 +279,7 @@ class COrder
     public function getOrderStatus($number)
     {
         $order = $this->getUserOrderByNumber($number);
-        return $this->orderStatuses[$order->getField('STATUS_ID')];
+        return self::$orderStatuses[$order->getField('STATUS_ID')];
     }
 
     public function setOrderProps($orderID, $arProps)
@@ -283,6 +298,31 @@ class COrder
         $order->save();
     }
 
+    public function getOrders($arFilter)
+    {
+        $orders =[];
+        $dbSales = CSaleOrder::GetList(Array('ID'=>'ASC'), $arFilter, false, false, ['*']);
+
+        while ($arSales = $dbSales->Fetch()) {
+
+            $db_vals = CSaleOrderPropsValue::GetList(
+                [],
+                ['ORDER_ID' => $arSales['ID']]
+            );
+
+            $props = [];
+            while ($arVals = $db_vals->Fetch()) {
+                $props[] = $arVals;
+            }
+
+            $arSales['PROPERTIES'] = $props;
+            $arSales['DISHES'] = $this->getOrderBasket($arSales['ID']);
+
+            $orders[] = $arSales;
+        }
+        return $orders;
+    }
+
     public function getOrdersForPlace($placeName)
     {
         $arFilter = [
@@ -290,7 +330,6 @@ class COrder
             '!STATUS_ID' => ['F', 'C']
         ];
         $dbSales = CSaleOrder::GetList(Array('ID'=>"ASC"), $arFilter, false, false, []); // Array('iNumPage' => $page, 'nPageSize' => 20)
-        $lastPage = $dbSales->NavPageNomer >= (int)$dbSales->NavPageCount;
         $orders = [];
         while ($arSales = $dbSales->Fetch()) {
 
@@ -302,7 +341,7 @@ class COrder
             $order['PAYED'] = $arSales['PAYED'];
             $order['PAY_SYSTEM_NAME'] = Bitrix\Sale\PaySystem\Manager::getObjectById($arSales['PAY_SYSTEM_ID'])->getField('NAME');
             $order['USER_DESCRIPTION'] = $arSales['USER_DESCRIPTION'];
-            $order['STATUS_ID'] = $this->orderStatuses[$arSales['STATUS_ID']];
+            $order['STATUS_ID'] = self::$orderStatuses[$arSales['STATUS_ID']];
             $order['PRICE'] = $arSales['PRICE'];
             $order['DATE_INSERT'] = $arSales['DATE_INSERT'];
             $order['DATE_UPDATE'] = $arSales['DATE_UPDATE'];
@@ -376,6 +415,140 @@ class COrder
             $notifyText = "Заказ №".$arOrder["ACCOUNT_NUMBER"]." оплачен картой";
             $notifyText = utf($notifyText);
             send_sms('79220242417', $notifyText);
+        }
+    }
+
+    public static function getOrdersStatistic($ordersByDate)
+    {
+        $i = 0;
+        $statistics = [];
+
+        foreach ($ordersByDate as $date => $order) {
+
+            $downtime_n = 0;
+            $processing_time = 0;
+            $downtime_r = 0;
+            $dishesAverage = 0;
+            $countOrders = count($ordersByDate[$date]);
+
+            foreach ($order as $k => $item) {
+
+                $downtime_n += $item['PROPERTIES']['DOWNTIME_N']['VALUE'];
+                $processing_time += $item['PROPERTIES']['PROCESSING_TIME']['VALUE'];
+                $downtime_r += $item['PROPERTIES']['DOWNTIME_R']['VALUE'];
+                $dishesAverage += $item['PROPERTIES']['TOTAL_COUNT']['VALUE'];
+            }
+
+            $statistics[$i]['DATE'] = $date;
+            $statistics[$i]['SEC1'] = $downtime_n / $countOrders;
+            $statistics[$i]['SEC2'] = $processing_time / $countOrders;
+            $statistics[$i]['SEC3'] = $downtime_r / $countOrders;
+            $statistics[$i]['TIME1'] = self::_getMin(intval($downtime_n / $countOrders));
+            $statistics[$i]['TIME2'] = self::_getMin(intval($processing_time / $countOrders));
+            $statistics[$i]['TIME3'] = self::_getMin(intval($downtime_r / $countOrders));
+            $statistics[$i]['COL'] = $countOrders;
+            $statistics[$i]['TOV'] = ($dishesAverage / $countOrders);
+
+            $i++;
+        }
+
+        return array_reverse($statistics);
+    }
+
+    /**
+     * Применяет сортировку массива $array по полю $fieldName
+     * @param $array
+     * @param $fieldName
+     */
+    public static function resortArrayByField(&$array, $fieldName)
+    {
+        foreach ($array as $key => $item) {
+            $array[$item[$fieldName]][] = $item;
+            unset($array[$key]);
+        }
+    }
+
+    /**
+     * Применяет сортировку массива $array по полю $fieldName
+     * @param $orders
+     */
+    public static function resortArrayByDates(&$orders)
+    {
+        foreach ($orders as $key => $order) {
+
+            $date = strtotime($order['DATE_INSERT']);
+            $date2 = date('d.m', $date);
+            $date3 = date('m.Y', $date);
+
+            if (COrder::$orderStatuses[$order['STATUS_ID']] == 'finished' || COrder::$orderStatuses[$order['STATUS_ID']] == 'dontIssued') {
+
+                $orders['BY_DAYS'][$date2][] = $order;
+                $orders['BY_MONTHS'][$date3][] = $order;
+            }
+
+            unset($orders[$key]);
+        }
+    }
+
+    public static function generateStatisticsFile($placeName, $result, $dateFrom, $dateTo)
+    {
+        $arOrders = self::getInstance()->getOrders([
+            'PROPERTY_VAL_BY_CODE_PLACE' => $placeName,
+            '>=DATE_CREATE' => $dateFrom,
+            '<=DATE_CREATE' => $dateTo,
+            'ACTIVE_DATE' => 'Y',
+            'ACTIVE' => 'Y'
+        ]);
+
+        self::resortArrayByDates($arOrders);
+
+        $outputOrders = $result == 'month' ? self::getOrdersStatistic($arOrders['BY_MONTHS']) : self::getOrdersStatistic($arOrders['BY_DAYS']);
+
+        if (CModule::IncludeModule("nkhost.phpexcel")) {
+            global $PHPEXCELPATH;
+
+            require_once($PHPEXCELPATH . '/PHPExcel.php');
+            require_once($PHPEXCELPATH . '/PHPExcel/Writer/Excel2007.php');
+
+            foreach ($outputOrders as $index => $item) {
+                $outputOrders[$index]['DATE'] = str_replace('.', '/', $item['DATE']);
+            }
+
+            $objPHPExcel = new PHPExcel();
+
+            $objPHPExcel->setActiveSheetIndex(0)
+                ->setCellValue('A1', 'Дата');
+            $objPHPExcel->setActiveSheetIndex(0)
+                ->setCellValue('B1', 'Заказов за день');
+            $objPHPExcel->setActiveSheetIndex(0)
+                ->setCellValue('C1', 'Ср. время пролёживания поступившего заказа');
+            $objPHPExcel->setActiveSheetIndex(0)
+                ->setCellValue('D1', 'Ср. время приготовления ');
+            $objPHPExcel->setActiveSheetIndex(0)
+                ->setCellValue('E1', 'Ср. время пролёживания готового заказа');
+            $objPHPExcel->setActiveSheetIndex(0)
+                ->setCellValue('F1', 'Среднее количество позиций в заказе');
+            $i = 2;
+            foreach ($outputOrders as $index => $item) {
+
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('A' . $i, $item['DATE']);
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('B' . $i, $item['COL']);
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('C' . $i, $item['TIME1']);
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('D' . $i, $item['TIME2']);
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('E' . $i, $item['TIME3']);
+                $objPHPExcel->setActiveSheetIndex(0)
+                    ->setCellValue('F' . $i, intval($item['TOV']));
+                $i++;
+            }
+
+            $objPHPExcel->getActiveSheet()->setTitle('Simple');
+            $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+            $objWriter->save('php://output');
         }
     }
 
