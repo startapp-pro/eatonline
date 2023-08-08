@@ -22,6 +22,8 @@ class CUtilCRM
         'place'     => 'place',
         'promotion' => 'promotion',
         'analytic'  => 'analytic',
+        'support'   => 'support',
+        'history'   => 'history',
     );
 
     /**
@@ -51,6 +53,11 @@ class CUtilCRM
     public static function isComponentValid($componentCode)
     {
         return self::$components[$componentCode] !== NULL;
+    }
+
+    public static function getCurrentComponent($request)
+    {
+        return self::$components[$request];
     }
 
     /**
