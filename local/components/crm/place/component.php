@@ -200,9 +200,9 @@ $arResult['CATEGORIES'] = CDishes::getInstance()->getCategories(array_keys($arRe
 
 if (!empty($arParams['section'])) {
 
-    $arResult['SECTION'] = CPlace::getInstance()->getSectionByID($arParams['section']);
+    $arResult['SECTION'] = CPlace::getInstance()->getSectionByID((int)$arParams['section']);
 
-    $arResult['DISHES'] = $dishes->getDishes([
+    $arResult['SECTION_ACTIVE_DISHES'] = $dishes->getDishes([
         'ACTIVE' => 'Y',
         'ACTIVE_DATE' => 'Y',
         'SECTION_ID' => $arParams['section'],
@@ -210,15 +210,11 @@ if (!empty($arParams['section'])) {
     ]);
 }
 
-// Если запрошен стоп-лист
-if (!empty($arParams['stop'])) {
-    $arResult['DISHES_NON_ACTIVE'] = $dishes->getDishes([
-        'ACTIVE' => 'N',
-        'ACTIVE_DATE' => 'Y',
-        'SECTION_ID' => $arParams['section'],
-        'PROPERTY_DISH_PLACE' => $placeID
-    ]);
-}
+$arResult['DISHES_NON_ACTIVE'] = $dishes->getDishes([
+    'ACTIVE' => 'N',
+    'ACTIVE_DATE' => 'N',
+    'PROPERTY_DISH_PLACE' => $placeID
+]);
 
 // Подготовка данных
 //$arResult['TYPES_OF_DISHES'] = $restaurant->getDishTypes();

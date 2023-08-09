@@ -120,13 +120,13 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
             </div> -->
             <?}?>
             <h2>Категории</h2>
-            <? if (CUserHelper::getInstance()->isUserPlaceAdmin() || $arResult['PLACE']['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+            <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PLACE']['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
                 <a href="#" class="add-new js-btn" data-id="add-new-cat">
                     Добавить новую категорию +
                 </a>
             <? endif; ?>
             <? foreach ($arResult['CATEGORIES'] as $category) : ?>
-                <? $activeElements = CIBlockSection::GetSectionElementsCount($category['ID'], Array("CNT_ACTIVE" => "Y", 'PROPERTY' => ['DISH_PLACE' => $arResult['PLACE']])); ?>
+                <? $activeElements = count($arResult['DISHES'][$category['ID']]); ?>
                 <?
                     // @todo не реализовано
                     $countDiscount = COrder::DiscountPickupCount($category['ID']);
@@ -140,10 +140,10 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 ?>
                 <div class="category_item_block">
                     <a href="?section=<?= $category['ID'] ?>" class="category-block__item">
-                        <? if (CUserHelper::getInstance()->isUserPlaceAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) { ?>
+                        <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) { ?>
                             [<?= $category['SORT'] ?>]<? } ?> <?= $category['NAME'] ?> (<?= $activeElements ?>)
                     </a>
-                    <? if (CUserHelper::getInstance()->isUserPlaceAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+                    <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
                         <a href="#" class='orange js-btn' data-id="update-category" data-countDiscount="<?=$countDiscount?>" data-discount="<?=$discount?>" data-sort-cuisine="<?=$category['SORT']?>" data-name-cuisine="<?=$category['NAME']?>" data-id-cuisine="<?=$category['ID']?>" style="font-size: 1.4rem; font-weight: 600;">
                             <i style="margin-left: 10px;" class="fa fa-pencil" aria-hidden="true"></i>
                         </a> 
@@ -173,20 +173,9 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 </a>
             <? endif; ?>
 
-            <? if (!empty($arResult['DISHES_NON_ACTIVE'])) : ?>
-                <h2>
-                    Блюда в Стоп-листе <p style="font-family: Open Sans SemiBold;
-font-size: 14px;
-line-height: 19px;
-text-align: center; 
-color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
-                </h2>
-            <? endif; ?>
-
-            <? if ($arParams['section']): ?>
+            <? if ($arParams['section'] && $arParams['section'] !== 'stop'): ?>
             <ul class="dish-list flex flex--wrap">
-                <? foreach ($arResult['DISHES'] as $dish) : ?>
-                    <? if ($dish['ACTIVE'] == 'N') continue; ?>
+                <? foreach ($arResult['SECTION_ACTIVE_DISHES'] as $dish) : ?>
                     <li>
                         <div class="dish__item flex js-btn js-update-dish" data-prid='<?= $dish['ID'] ?>'
                              data-id="edit-product">
@@ -221,9 +210,18 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
                         </div>
                     </li>
                 <? endforeach; ?>
-
+            </ul>
+            <? endif; ?>
+            <? if (!empty($arResult['DISHES_NON_ACTIVE']) && $arParams['section'] == 'stop') : ?>
+                <h2>
+                    Блюда в Стоп-листе <p style="font-family: Open Sans SemiBold;
+font-size: 14px;
+line-height: 19px;
+text-align: center;
+color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
+                </h2>
+                <ul class="dish-list flex flex--wrap">
                 <? foreach ($arResult['DISHES_NON_ACTIVE'] as $dish) : ?>
-                    <? if ($dish['ACTIVE'] == 'Y') continue; ?>
                     <li>
                         <div class="dish__item flex js-btn js-update-dish" data-prid='<?= $dish['ID'] ?>'
                              data-id="edit-product">
@@ -363,7 +361,7 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
         const form = submitAddCat.closest('form');
         const data = {};
         data.type = 'add_sec';
-        data.section_id = <?= CDishes::getInstance()->cuisineSection['ID'] ?>;
+        data.section_id = <?= $arParams['section'] ?>;
         data.name = form.elements['NEW_CAT_NAME'].value;
         data.sort = form.elements['SORT'].value;
         request(data, url);

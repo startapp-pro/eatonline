@@ -185,7 +185,7 @@ class CDishes extends CIBlockRepository
     /**
      * Получает блюда по фильтру
      * @param array $arFilter
-     * @param false $byID
+     * @param bool $byID
      * @return array
      * @throws ArgumentException
      */
