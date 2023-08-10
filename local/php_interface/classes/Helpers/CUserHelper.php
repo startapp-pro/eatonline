@@ -97,7 +97,7 @@ class CUserHelper
         return self::$currentUserData;
     }
 
-    public function getUserPlace($userID = 0)
+    public function getUserPlaceID($userID = 0)
     {
         return $this->getUserData($userID)['UF_PLACE'];
     }
