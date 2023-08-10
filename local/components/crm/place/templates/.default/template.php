@@ -21,91 +21,120 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
 
 <div class="PLACE content flex">
     <aside class="aside flex">
-        <form method="post" action="#" id="form_rest_upd">
+        <form method="post" action="/crm/place/" id="updatePlace">
             <div class="aside__content">
                 <h2 class="title">Информация</h2>
                 <div class="input-wrapper">
-                    <span>Номер телефона</span>
+                    <span><label for="PLACE_MARKER">Тип заведения</label></span>
+                    <select id="PLACE_MARKER" class="input" name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MAP_MARKER']['CODE'] ?>">
+                        <? foreach ($arResult['MARKERS'] as $marker) : ?>
+                            <option style="color: #000" value="<?= $marker['CODE'] ?>"<? if ($marker['ID'] == $arResult['PLACE']['PROPERTIES']['PLACE_MAP_MARKER']['VALUE'])?>><?= $marker['NAME'] ?></option>
+                        <? endforeach; ?>
+                    </select>
+                </div>
+                <div class="input-wrapper">
+                    <span>Адрес заведения</span>
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADRESS']['CODE'] ?>" type="text" class="input"
+                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>">
+                </div>
+                <div class="input-wrapper">
+                    <span>Email администратора</span>
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['CODE'] ?>" type="text" class="input"
+                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['VALUE'] ?>">
+                </div>
+                <div class="input-wrapper">
+                    <span>Телефон администратора</span>
                     <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['CODE'] ?>" type="text" class="input"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
-                    <!--<span>Минимальный заказ(руб.)</span>
-								<input name="<?= $arResult['PLACE']['PROPERTIES']['PRICE_FROM']['CODE'] ?>" type="text" class="input" value="<?= $arResult['PROPERTIES']['PRICE_FROM']['VALUE'] ?>">-->
+                    <span>Телефон после полуночи</span>
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['CODE'] ?>" type="text" class="input"
+                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
-                    <span>Время приготовления (мин.)</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['COOKING_TIME']['CODE'] ?>" type="text" class="input"
-                           value="<?= $arResult['PLACE']['PROPERTIES']['COOKING_TIME']['VALUE'] ?>">
+                    <span>Телефон доставщика</span>
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['CODE'] ?>" type="text" class="input"
+                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['VALUE'] ?>">
+                </div>
+                <div class="input-wrapper">
+                    <span>Минимальный заказ (руб.)</span>
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PRICE_FROM']['CODE'] ?>" type="text" class="input" value="<?= $arResult['PROPERTIES']['PRICE_FROM']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Время доставки</span>
                     <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_TIME']['CODE'] ?>" type="text" class="input"
                         value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_TIME']['VALUE'] ?>">
                 </div>
-                <?if($arResult['PLACE']['PROPERTIES']['PICKUP']['VALUE']){?>
-                    <div class="input-wrapper">
-                        <span>Скидка за самовывоз</span>
-                        <input name="<?= $arResult['PLACE']['PROPERTIES']['DISCOUNT_PICKUP']['CODE'] ?>" type="text" class="input"
-                            value="<?= $arResult['PLACE']['PROPERTIES']['DISCOUNT_PICKUP']['VALUE'] ?>">
-                    </div>
-                <?}?>
+
                 <div class="input-wrapper">
-                    <span>Бонусный процент (в приложении)</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['BONUS_PERCENT']['CODE'] ?>" type="text" class="input"
-                        value="<?= $arResult['PLACE']['PROPERTIES']['BONUS_PERCENT']['VALUE'] ?>">
-                </div>
-                <!-- BONUS_PERCENT -->
-                <div class="dropdown-link">
-                    Часы работы (<a href="#" data-id="work-time">раскрыть</a>)
+                    <div class="dropdown-link">
+                        Часы работы (<a href="#" data-id="work-time">раскрыть</a>)
+                    </div>
+                    <div id="work-time" class="hidden-block">
+                        <div class="input-wrapper">
+                            <span>Час открытия</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['CODE'] ?>" type="text" class="input js-open-hour" value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] ?>">
+                        </div>
+                        <div class="input-wrapper">
+                            <span>Час закрытия</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['CODE'] ?>" type="text" class="input js-close-hour" value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] ?>">
+                        </div>
+                    </div>
                 </div>
 
-                <div id="work-time" class="hidden-block">
-                    <? foreach ($arResult['WEEKLY_SHEDULE'] as $key => $day) :?>
-                        <div class="input-wrapper">
-                            <div class="input-wrapper__top flex">
-                                <span><?=$week[$key]?></span>
-                                <div class="checkbox">
-                                    <input type="checkbox" data-val='day' id="day<?= $key ?>">
-                                    <label for="day<?= $key ?>">Не работает</label>
-                                </div>
-                            </div>
-                            <input name="<?= $arResult['PLACE']['PROPERTIES']['TIME_START_END']['CODE'] . "[" .$key . "]"  ?>"
-                                   type="text"
-                                   class="input time_work"
-                                   value="<?= empty($arResult['PLACE']['PROPERTIES']['TIME_START_END']['VALUE'][$key]) ? '00:00 00:00' : $arResult['PLACE']['PROPERTIES']['TIME_START_END']['VALUE'][$key]; ?>"
-                                   placeholder="<?= $day['TIME_PLACEHOLDER'] ?>">
+                <div class="input-wrapper">
+                    <div class="dropdown-link">
+                        Оплата (<a href="#" data-id="payment">раскрыть</a>)
+                    </div>
+                    <div id="payment" class="hidden-block">
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='payment' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_CASH']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_CASH']['CODE'] ?>">Наличными</label>
                         </div>
-                    <? endforeach; ?>
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='payment' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_CARD']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_CARD']['CODE'] ?>">Курьеру картой</label>
+                        </div>
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='payment' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_SBER_ONLINE']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_SBER_ONLINE']['CODE'] ?>">Сбербанк онлнайн</label>
+                        </div>
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='payment' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ACQUIRING']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ACQUIRING']['CODE'] ?>">Эквайринг</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-wrapper">
+                    <div class="dropdown-link">
+                        Услуги (<a href="#" data-id="services">раскрыть</a>)
+                    </div>
+                    <div id="services" class="hidden-block">
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='service' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY']['CODE'] ?>">Доставка</label>
+                        </div>
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='service' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_TAKEAWAY']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_TAKEAWAY']['CODE'] ?>">На вынос</label>
+                        </div>
+                        <div class="checkbox">
+                            <input type="checkbox" data-val='service' id="<?= $arResult['PLACE']['PROPERTIES']['PLACE_RESERVATION']['CODE'] ?>">
+                            <label for="<?= $arResult['PLACE']['PROPERTIES']['PLACE_RESERVATION']['CODE'] ?>">Бронирование</label>
+                        </div>
+                    </div>
                 </div>
                 <div class="input-wrapper">
                     <span>Доп. информация</span>
-                    <textarea name="PREVIEW_TEXT" class="input"><?= $arResult['PREVIEW_TEXT'] ?></textarea>
-                </div>
-
-                <div class="dropdown-link">
-                    Кухни (<a href="#" data-id="cuisine">раскрыть</a>)
-                </div>
-
-                <div class="cuisine hidden-block" id="cuisine">
-                    <? $i = 1; ?>
-                    <fieldset name="">
-                    <? foreach ($arResult['TYPES_OF_DISHES'] as $k => $type) : ?>
-                        <div class="checkbox">
-                            <input name="<?= $k ?>" value='<?= $type['ID'] ?>'
-                                   <? if (in_array($type['VALUE'], $arResult['PLACE']['PROPERTIES']['TYPES_OF_DISHES']['VALUE'])){
-                                   ?>checked="checked"<? } ?> type="checkbox" id="check<?= $i ?>">
-                            <label for="check<?= $i ?>"><?= $type['VALUE'] ?></label>
-                        </div>
-                        <? $i++; ?>
-                    <? endforeach; ?>
-                    </fieldset>
+                    <textarea name="DETAIL_TEXT" class="input"><?= $arResult['PLACE']['DETAIL_TEXT'] ?></textarea>
                 </div>
             </div>
             <div class="btn-container">
-                <input type="hidden" name="rest" value="<?=$arResult['PLACE']['ID'] ?>"/>
-                <input type="hidden" name="action" value="upd_rest"/>
-                <input type="button" class="btn-orange btn--full" id="rest_upd" value="Сохранить">
+                <input type="hidden" name="place" value="<?=$arResult['PLACE']['ID'] ?>"/>
+                <input type="hidden" name="action" value="updatePlace"/>
+                <input type="submit" class="btn-orange btn--full" value="Сохранить">
             </div>
         </form>
     </aside>
@@ -306,89 +335,3 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
         </div>
     </form>
 </div>
-<script>
-    const url = "/ajax/crm/PLACE.php";
-    const discount = document.getElementById('discount_save');
-    const percent = document.getElementById('discount_percent');
-    const updates = document.querySelectorAll('[data-id="update-category"]');
-    const formUpdates = document.getElementById('update-cat');
-    const submitUpdate = document.getElementById('update_submit');
-    const submitAddCat = document.getElementById('submitAddCat');
-    const updateRest = document.getElementById('rest_upd');
-    // discount.addEventListener('click', (e) => {
-    //     const data = {};
-    //     data.type = 'discount';
-    //     data.percent = percent.value;
-    //     data.PLACE = <?=$arResult['PLACE']['ID']?>;
-    //     request(data, url);
-    // });
-
-    formUpdates.elements['pickup'].addEventListener('click', (e) => {
-        if (e.target.checked) {
-            formUpdates.elements['pickup'].classList.add('all');
-        } else {
-            formUpdates.elements['pickup'].classList.remove('all', 'part', 'no');
-        }
-    });
-
-    updates.forEach(update => {
-        update.addEventListener('click', (e) => {
-            formUpdates.elements['CAT_ID_UPD'].value = update.getAttribute('data-id-cuisine');
-            formUpdates.elements['CAT_NAME_UPD'].value = update.getAttribute('data-name-cuisine');
-            formUpdates.elements['SORT'].value = update.getAttribute('data-sort-cuisine');
-            formUpdates.elements['pickup'].classList.remove('all', 'part', 'no');
-            formUpdates.elements['pickup'].classList.add(update.getAttribute('data-discount'));
-            if(update.getAttribute('data-discount') === 'no') {
-                formUpdates.elements['pickup'].checked = false;
-            } else {
-                formUpdates.elements['pickup'].checked = true;
-            }
-        });
-    });
-
-    submitUpdate.addEventListener('click', (e) => {
-        const form = submitUpdate.closest('form');
-        const data = {};
-        data.type = 'update_sec';
-        data.name = form.elements['CAT_NAME_UPD'].value;
-        data.sort = form.elements['SORT'].value;
-        data.id = form.elements['CAT_ID_UPD'].value;
-        data.pickup = form.elements['pickup'].checked ? 'Y' : 'N';        
-        request(data, url);
-    });
-
-    submitAddCat.addEventListener('click', (e) => {
-        const form = submitAddCat.closest('form');
-        const data = {};
-        data.type = 'add_sec';
-        data.section_id = <?= $arParams['section'] ?>;
-        data.name = form.elements['NEW_CAT_NAME'].value;
-        data.sort = form.elements['SORT'].value;
-        request(data, url);
-    });
-
-    updateRest.addEventListener('click', (e) =>  {
-        e.preventDefault();
-        const form = document.getElementById('form_rest_upd');
-        const fieldset = form.querySelector('fieldset');
-        const types = fieldset.querySelectorAll('input[type=checkbox]:checked');
-        
-        data = {
-            'TYPES_OF_DISHES': {}
-        };
-        [...types].forEach(type => {            
-            data['TYPES_OF_DISHES'][type.name] = type.value;
-        });
-        
-        [...form.elements].forEach(element => {
-            data[element.name] = element.value;
-        });
-        const weekly = []
-        for (let i = 0; i < 7; i++) {
-            weekly.push(form.elements[`TIME_START_END[${i}]`].value);
-        }
-        data['TIME_START_END'] = weekly;
-        request(data, url)
-    });
-    
-</script>
