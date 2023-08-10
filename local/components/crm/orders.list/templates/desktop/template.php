@@ -87,7 +87,7 @@
                                 <div class="order__right__comment">
                                     <div class="order-comment">
                                         <div class="order-comment__title">Комментарий</div>
-                                        <div class="order-comment__value"><?= $order['USER_DESCRIPTION'] ?></div>
+                                        <div class="order-comment__value"><?= $order['USER_DESCRIPTION'] ? $order['USER_DESCRIPTION'] : '—' ?></div>
                                     </div>
                                 </div>
                                 <? endif; ?>
