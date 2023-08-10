@@ -69,10 +69,30 @@ $(document).ready(function () {
 	let mainBlock = $('main');
 	let textarea = $('input,textarea');
 
+	$('.js-open-hour').mask('99');
+	$('.js-close-hour').mask('99');
+
 	setInterval(() => {
 		let dates = new Date();
 		$('.time_now').text(dates.getHours() + ":" + (dates.getMinutes() < 10 ? '0' : '') + dates.getMinutes());
 	}, 1000 * 10);
+
+	$('.js-update-place').on('click',function () {
+		let form = $('#updatePlace').serialize();
+
+		$.ajax({
+			type: "POST",
+			url: '/ajax/crm/place/',
+			data: form,
+			cache: false,
+			success: function(html) {
+				console.log(html);
+			},
+			error: function (data) {
+				console.log(data);
+			}
+		});
+	});
 
 	$('.not-work').on('change',function () {
 		if ($(this).is(':checked')) {
