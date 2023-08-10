@@ -88,6 +88,12 @@ class CUserHelper
      */
     public function getUserData($userID = 0)
     {
+        if ($userID) {
+            $rsUser = CUser::GetByID($userID);
+            $arUser = $rsUser->Fetch();
+            $arUser['GROUPS'] = CUser::GetUserGroup($userID);
+            return $arUser;
+        }
         if (empty(self::$currentUserData)) {
             $userID = empty($userID) ? self::getUserID() : $userID;
             $rsUser = CUser::GetByID($userID);
