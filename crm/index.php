@@ -7,7 +7,7 @@
 use Bitrix\Main\Application;
 $request = Application::getInstance()->getContext()->getRequest();
 
-// РџСЂРѕРІРµСЂРєР° РїСЂР°РІ РґРѕСЃС‚СѓРїР°
+// Проверка прав доступа
 if (CUserHelper::getInstance()->checkCRMAccessPermission()) {
 
     $arParams = [
