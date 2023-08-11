@@ -18,7 +18,7 @@ if(!CModule::IncludeModule("iblock")) {
 $dishes = CDishes::getInstance();
 $arResult['NOTICE'] = [];
 
-// Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ÑˆÐ»Ð¸ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ Ð´Ð»Ñ Ð¿Ñ€Ð¾Ð´ÑƒÐºÑ‚Ð°
+// Åñëè ïðèøëè îáíîâëåíèÿ äëÿ ïðîäóêòà
 if (!empty($arParams['product'])) {
 
     if($arParams['act']!=NULL){
@@ -29,7 +29,7 @@ if (!empty($arParams['product'])) {
         $propertyBasis = [];
         $propertyAddons = [];
 
-        // Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ Ñ€ÐµÐ´Ð°ÐºÑ‚Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ð¸ Ð¾Ð¿Ñ†Ð¸Ð¸ Ð±Ñ‹Ð»Ð¸ ÑƒÐ±Ñ€Ð°Ð½Ñ‹ - ÑƒÐ´Ð°Ð»ÑÐµÐ¼. Ð˜Ð½Ð°Ñ‡Ðµ - Ð·Ð°Ð¿Ð¸ÑÑ‹Ð²Ð°ÐµÐ¼
+        // Åñëè ïðè ðåäàêòèðîâàíèè îïöèè áûëè óáðàíû - óäàëÿåì. Èíà÷å - çàïèñûâàåì
         if ($arParams['deleteOptions'] == 0) {
 
             if (!empty($arParams['basisNames'] && is_array($arParams['basisNames']))) {
@@ -89,17 +89,17 @@ if (!empty($arParams['product'])) {
             "PREVIEW_PICTURE"   => CFile::MakeFileArray($arParams['TEST_NAME_INPUT2']),
         );
 
-        // Ð•ÑÐ»Ð¸ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÑÑ‚ÑŒ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ Ñ‡ÐµÑ€ÐµÐ· update - Ñƒ Ð½ÐµÐ³Ð¾ Ð¾Ð±Ð½Ð¾Ð²ÑÑ‚ÑÑ Ð²ÑÐµ Ð¿Ð¾Ð»Ñ,
-        // Ñ‡Ñ‚Ð¾ Ð² Ñ‚ÐµÐºÑƒÑ‰ÐµÐ¼ ÐºÐ¾Ð½Ñ‚ÐµÐºÑÑ‚Ðµ Ð²Ñ‹Ð·Ñ‹Ð²Ð°ÐµÑ‚ Ð¾Ð±Ð½ÑƒÐ»ÐµÐ½Ð¸Ðµ ÑÐ²Ð¾Ð¹ÑÑ‚Ð²Ð° "Ð°Ð´Ð¼Ð¸Ð½Ð¸ÑÑ‚Ñ€Ð°Ñ‚Ð¾Ñ€ Ñ€ÐµÑÑ‚Ð¾Ñ€Ð°Ð½Ð°"
+        // Åñëè îáíîâëåíèå âûïîëíÿòü òîëüêî ÷åðåç update - ó íåãî îáíîâÿòñÿ âñå ïîëÿ,
+        // ÷òî â òåêóùåì êîíòåêñòå âûçûâàåò îáíóëåíèå ñâîéñòâà "àäìèíèñòðàòîð ðåñòîðàíà"
         $dishes->updateElement($arParams['product'], $arFields);
         $dishes->updateElementProperties($arParams['product'], $arProps);
 
-        $arResult['NOTICE']['TEXT'] = 'Ð‘Ð»ÑŽÐ´Ð¾ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¾';
+        $arResult['NOTICE']['TEXT'] = 'Áëþäî îáíîâëåíî';
         $arResult['NOTICE']['COLOR'] = 'green';
     }
 }
 
-// Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ÑˆÐ»Ð¾ Ð½Ð¾Ð²Ð¾Ðµ Ð±Ð»ÑŽÐ´Ð¾
+// Åñëè ïðèøëî íîâîå áëþäî
 if ($arParams['action'] == 'add') {
 
     $arProps = array(
@@ -126,22 +126,22 @@ if ($arParams['action'] == 'add') {
     );
 
     if ($arResult['NEW_PRODUCT'] = $dishes->addElement($arFields)) {
-        $arResult['NOTICE']['TEXT'] = 'Ð‘Ð»ÑŽÐ´Ð¾ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾!';
+        $arResult['NOTICE']['TEXT'] = 'Áëþäî äîáàâëåíî!';
         $arResult['NOTICE']['COLOR'] = 'green';
     } else {
-        $arResult['NOTICE']['TEXT'] = 'Ð‘Ð»ÑŽÐ´Ð¾ Ð½Ðµ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¾!';
+        $arResult['NOTICE']['TEXT'] = 'Áëþäî íå äîáàâëåíî!';
         $arResult['NOTICE']['COLOR'] = 'red';
     }
 }
 
-// Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ÑˆÐµÐ» Ð·Ð°Ð¿Ñ€Ð¾Ñ Ð½Ð° ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ Ð±Ð»ÑŽÐ´Ð°
+// Åñëè ïðèøåë çàïðîñ íà óäàëåíèå áëþäà
 if ($arParams['deleteProduct'] == 'Y') {
     $dishes->deleteElement($arParams['productId']);
-    $arResult['NOTICE']['TEXT'] = 'Ð‘Ð»ÑŽÐ´Ð¾ ÑƒÐ´Ð°Ð»ÐµÐ½Ð¾';
+    $arResult['NOTICE']['TEXT'] = 'Áëþäî óäàëåíî';
     $arResult['NOTICE']['COLOR'] = 'red';
 }
 
-// Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ÑˆÑˆÐ»Ð° Ð½Ð¾Ð²Ð°Ñ ÐºÑƒÑ…Ð½Ñ (Ñ€Ð°Ð·Ð´ÐµÐ» Ð² Ð˜Ð‘ Ð‘Ð»ÑŽÐ´Ð°)
+// Åñëè ïðèøøëà íîâàÿ êóõíÿ (ðàçäåë â ÈÁ Áëþäà)
 if (!empty($arParams['NEW_CAT_NAME'])) {
 
     $arFields = array(
@@ -154,15 +154,15 @@ if (!empty($arParams['NEW_CAT_NAME'])) {
     );
 
     if ($dishes->addSection($arFields)) {
-        $arResult['NOTICE']['TEXT'] = 'ÐšÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ñ Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð°';
+        $arResult['NOTICE']['TEXT'] = 'Êàòåãîðèÿ äîáàâëåíà';
         $arResult['NOTICE']['COLOR'] = 'green';
     } else {
-        $arResult['NOTICE']['TEXT'] = 'ÐžÑˆÐ¸Ð±ÐºÐ° Ð´Ð¾Ð±Ð°Ð²Ð»ÐµÐ½Ð¸Ñ ÐºÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ð¸';
+        $arResult['NOTICE']['TEXT'] = 'Îøèáêà äîáàâëåíèÿ êàòåãîðèè';
         $arResult['NOTICE']['COLOR'] = 'red';
     }
 }
 
-// Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ÑˆÑˆÐ»Ð¾ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ðµ Ñ€Ð°Ð·Ð´ÐµÐ»Ð°
+// Åñëè ïðèøøëî îáíîâëåíèå ðàçäåëà
 if (!empty($arParams['UPD_CAT_NAME'])) {
 
     $sectionID = $arParams['UPD_CAT_NAME'];
@@ -175,18 +175,18 @@ if (!empty($arParams['UPD_CAT_NAME'])) {
     );
 
     if ($dishes->updateSection($sectionID, $arFields)) {
-        $arResult['NOTICE']['TEXT'] = 'ÐšÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ñ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð°';
+        $arResult['NOTICE']['TEXT'] = 'Êàòåãîðèÿ îáíîâëåíà';
         $arResult['NOTICE']['COLOR'] = 'green';
     } else {
-        $arResult['NOTICE']['TEXT'] = 'ÐžÑˆÐ¸Ð±ÐºÐ° Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ ÐºÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ð¸';
+        $arResult['NOTICE']['TEXT'] = 'Îøèáêà îáíîâëåíèÿ êàòåãîðèè';
         $arResult['NOTICE']['COLOR'] = 'red';
     }
 }
 
-// Ð•ÑÐ»Ð¸ Ð¿Ñ€Ð¸ÑˆÐµÐ» Ð·Ð°Ð¿Ñ€Ð¾Ñ Ð½Ð° ÑƒÐ´Ð°Ð»ÐµÐ½Ð¸Ðµ ÐºÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ð¸
+// Åñëè ïðèøåë çàïðîñ íà óäàëåíèå êàòåãîðèè
 if ($arParams['section'] && $arParams['deleteSection'] == 'Y') {
     $dishes->deleteSection($arParams['section']);
-    $arResult['NOTICE']['TEXT'] = 'ÐšÐ°Ñ‚ÐµÐ³Ð¾Ñ€Ð¸Ñ ÑƒÐ´Ð°Ð»ÐµÐ½Ð°';
+    $arResult['NOTICE']['TEXT'] = 'Êàòåãîðèÿ óäàëåíà';
     $arResult['NOTICE']['COLOR'] = 'green';
 }
 
@@ -196,7 +196,7 @@ $arResult['PLACE'] = CPlace::getInstance()->getPlaceByID($placeID);
 $arResult['DISHES'] = CDishes::getInstance()->getDishesForPlaceBySections($placeID);
 $arResult['CATEGORIES'] = CDishes::getInstance()->getCategories(array_keys($arResult['DISHES']));
 
-// Ð•ÑÐ»Ð¸ Ð²Ñ‹Ð±Ñ€Ð°Ð½ Ñ€Ð°Ð·Ð´ÐµÐ»
+// Åñëè âûáðàí ðàçäåë
 
 if (!empty($arParams['section'])) {
 
@@ -216,7 +216,7 @@ $arResult['DISHES_NON_ACTIVE'] = $dishes->getDishes([
     'PROPERTY_DISH_PLACE' => $placeID
 ]);
 
-// ÐŸÐ¾Ð´Ð³Ð¾Ñ‚Ð¾Ð²ÐºÐ° Ð´Ð°Ð½Ð½Ñ‹Ñ…
+// Ïîäãîòîâêà äàííûõ
 //$arResult['TYPES_OF_DISHES'] = $restaurant->getDishTypes();
 //$arResult['CUISINES'] = $dishes->getCuisines();
 //$arResult['WEEKLY_SHEDULE'] = $restaurant::getWeeklySchedulePlaceholder();
