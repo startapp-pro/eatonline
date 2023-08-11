@@ -26,49 +26,49 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 <h2 class="title">Информация</h2>
                 <div class="input-wrapper">
                     <span><label for="PLACE_MARKER">Тип заведения</label></span>
-                    <select id="PLACE_MARKER" class="input" name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MAP_MARKER']['CODE'] ?>">
+                    <select id="PLACE_MARKER" class="input js-place-marker" name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MAP_MARKER']['CODE'] ?>">
                         <? foreach ($arResult['MARKERS'] as $marker) : ?>
-                            <option style="color: #000" value="<?= $marker['CODE'] ?>"<? if ($marker['ID'] == $arResult['PLACE']['PROPERTIES']['PLACE_MAP_MARKER']['VALUE']) echo ' selected'?>><?= $marker['NAME'] ?></option>
+                            <option style="color: #000" value="<?= $marker['ID'] ?>"<? if ($marker['ID'] == $arResult['PLACE']['PROPERTIES']['PLACE_MAP_MARKER']['VALUE']) echo ' selected'?>><?= $marker['NAME'] ?></option>
                         <? endforeach; ?>
                     </select>
                 </div>
                 <div class="input-wrapper">
                     <span>Адрес заведения</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADRESS']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADRESS']['CODE'] ?>" type="text" class="input js-address"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Email администратора</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['CODE'] ?>" type="text" class="input js-admin-email"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Телефон администратора</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['CODE'] ?>" type="text" class="input js-admin-phone"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Телефон после полуночи</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['CODE'] ?>" type="text" class="input js-midnight-email"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Телефон доставщика</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['CODE'] ?>" type="text" class="input js-courier-phone"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Минимальный заказ (руб.)</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PRICE_FROM']['CODE'] ?>" type="text" class="input" value="<?= $arResult['PROPERTIES']['PRICE_FROM']['VALUE'] ?>">
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PRICE_FROM']['CODE'] ?>" type="text" class="input js-price-from" value="<?= $arResult['PROPERTIES']['PRICE_FROM']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Время доставки</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_TIME']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_TIME']['CODE'] ?>" type="text" class="input js-delivery-time"
                         value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_TIME']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Стоимость доставки (руб.)</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['CODE'] ?>" type="text" class="input"
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['CODE'] ?>" type="text" class="input js-delivery-price"
                         value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
@@ -131,7 +131,7 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 </div>
                 <div class="input-wrapper">
                     <span>Доп. информация</span>
-                    <textarea name="DETAIL_TEXT" class="input"><?= $arResult['PLACE']['DETAIL_TEXT'] ?></textarea>
+                    <textarea name="DETAIL_TEXT" class="input js-addition-info"><?= $arResult['PLACE']['DETAIL_TEXT'] ?></textarea>
                 </div>
             </div>
             <div class="btn-container">
