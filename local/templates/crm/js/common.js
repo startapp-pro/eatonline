@@ -78,12 +78,27 @@ $(document).ready(function () {
 	}, 1000 * 10);
 
 	$('.js-update-place').on('click',function () {
-		let form = $('#updatePlace').serialize();
+
+		let checkboxes = {
+			PLACE_CASH: !!$('.js-payment-cash').is(':checked'),
+			PLACE_COURIER_CARD: !!$('.js-payment-courier').is(':checked'),
+			PLACE_SBER_ONLINE: !!$('.js-payment-sber').is(':checked'),
+			PLACE_ACQUIRING: !!$('.js-payment-acquiring').is(':checked'),
+
+			PLACE_DELIVERY: !!$('.js-service-delivery').is(':checked'),
+			PLACE_TAKEAWAY: !!$('.js-service-takeaway').is(':checked'),
+			PLACE_RESERVATION: !!$('.js-service-reservation').is(':checked'),
+		}
 
 		$.ajax({
-			type: "POST",
-			url: '/ajax/crm/place/',
-			data: form,
+			type: 'POST',
+			url: '/ajax/crm/place.php',
+			data: {
+				action: 'updatePlace',
+				placeID: $(this).data('place-id'),
+				checkboxes: checkboxes,
+				form: $('#updatePlace').serialize()
+			},
 			cache: false,
 			success: function(html) {
 				console.log(html);

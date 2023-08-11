@@ -61,6 +61,16 @@ CEnvironment::setConfiguration(
             'delivery' => 70,
         ],
 
+        // Свойства-чекбоксы у заведений
+        'PLACE_DELIVERY'     => 20,
+        'PLACE_TAKEAWAY'     => 21,
+        'PLACE_RESERVATION'  => 22,
+
+        'PLACE_ACQUIRING'    => 59,
+        'PLACE_COURIER_CARD' => 65,
+        'PLACE_SBER_ONLINE'  => 66,
+        'PLACE_CASH'         => 73,
+
         // Trimmed names of dishes categories
         'trimmedDishesCatNames' => [
             'Первые блюда' => 'Первые',
