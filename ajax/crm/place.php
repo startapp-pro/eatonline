@@ -1,5 +1,7 @@
 <? require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
 
+// header('Content-Type: text/html; charset=UTF-8');
+
 use Bitrix\Main\Application;
 
 define('STOP_STATISTICS', true);
@@ -21,8 +23,6 @@ if ($request->get('action') == 'updatePlace') {
     foreach ($checkboxes as $propertyCode => $propertyValue) {
         $arFields[$propertyCode] = $propertyValue === 'true' ? 1 : 0;
     }
-
-    CEnvironment::dump($arFields);
 
     CIBlockElement::SetPropertyValuesEx($request->get('placeID'), CPlace::$iBlockId, $arFields);
 }
