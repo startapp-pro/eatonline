@@ -35,7 +35,7 @@ if (!empty($arParams['itemID'])) {
             'MODIFIED_BY'       => $USER->GetID(),
             'PROPERTY_VALUES'   => [
                 //'OLD_PRICE'         => $arParams['ChangeDishOldPrice'],
-                'DISH_PLACE'        => CUserHelper::getInstance()->getUserPlace(),
+                'DISH_PLACE'        => CUserHelper::getInstance()->getUserPlaceID(),
                 'DISH_BY_UNITS'     => $arParams['measure'], // Вес у других единицах
                 //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
                 //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
@@ -87,7 +87,7 @@ if (!empty($arParams['itemID'])) {
 if ($arParams['action'] == 'add') {
 
     $arProps = [
-        'DISH_PLACE'         => CUserHelper::getInstance()->getUserPlace(),
+        'DISH_PLACE'         => CUserHelper::getInstance()->getUserPlaceID(),
         'DISH_BY_UNITS'      => $arParams['measure'], // Вес у других единицах
         //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
         //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
