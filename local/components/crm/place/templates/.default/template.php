@@ -183,14 +183,14 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                         <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) { ?>
                             [<?= $category['SORT'] ?>]<? } ?> <?= $category['NAME'] ?> (<?= $activeElements ?>)
                     </a>
-                    <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+                    <? /* if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
                         <a href="#" class='orange js-btn' data-id="update-category" data-countDiscount="<?=$countDiscount?>" data-discount="<?=$discount?>" data-sort-cuisine="<?=$category['SORT']?>" data-name-cuisine="<?=$category['NAME']?>" data-id-cuisine="<?=$category['ID']?>" style="font-size: 1.4rem; font-weight: 600;">
                             <i style="margin-left: 10px;" class="fa fa-pencil" aria-hidden="true"></i>
                         </a> 
                         <a href="/?section=<?= $category['ID'] ?>&deleteSection=Y" onclick='return confirm("Вы уверены, что хотите удалить категорию?")' class='orange'  style="font-size: 1.4rem; font-weight: 600;">
                             <i class="fa fa-trash" style="margin-left: 10px;" aria-hidden="true"></i>
                         </a>
-                    <? endif; ?>
+                    <? endif; */?>
                 </div>
             <? endforeach; ?>
             <? if (!empty($arResult['DISHES_NON_ACTIVE'])) : ?>
