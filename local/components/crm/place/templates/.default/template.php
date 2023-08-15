@@ -48,6 +48,11 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
+                    <span>Whatsapp администратора</span>
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['CODE'] ?>" type="text" class="input js-admin-wa"
+                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE'] ?>">
+                </div>
+                <div class="input-wrapper">
                     <span>Телефон после полуночи</span>
                     <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['CODE'] ?>" type="text" class="input js-midnight-email"
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['VALUE'] ?>">
@@ -135,8 +140,7 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 </div>
             </div>
             <div class="btn-container">
-                <input type="hidden" name="action" value="updatePlace"/>
-                <input type="button" class="btn-orange btn--full js-update-place" data-place-id="<?=$arResult['PLACE']['ID'] ?>" value="Сохранить">
+                <input type="button" class="btn-orange btn--full js-update-place" data-action="updatePlace" data-place-id="<?=$arResult['PLACE']['ID'] ?>" value="Сохранить">
             </div>
         </form>
     </aside>
@@ -338,7 +342,6 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
         </div>
     </form>
 </div>
-
 <div class="popup" id="add-new-product">
     <form method="post">
         <div class="add-new__img ">

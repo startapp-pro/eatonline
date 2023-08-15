@@ -88,6 +88,12 @@ class CUserHelper
      */
     public function getUserData($userID = 0)
     {
+        if ($userID) {
+            $rsUser = CUser::GetByID($userID);
+            $arUser = $rsUser->Fetch();
+            $arUser['GROUPS'] = CUser::GetUserGroup($userID);
+            return $arUser;
+        }
         if (empty(self::$currentUserData)) {
             $userID = empty($userID) ? self::getUserID() : $userID;
             $rsUser = CUser::GetByID($userID);
@@ -97,7 +103,7 @@ class CUserHelper
         return self::$currentUserData;
     }
 
-    public function getUserPlace($userID = 0)
+    public function getUserPlaceID($userID = 0)
     {
         return $this->getUserData($userID)['UF_PLACE'];
     }

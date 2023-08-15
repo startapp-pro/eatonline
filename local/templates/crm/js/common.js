@@ -91,17 +91,20 @@ $(document).ready(function () {
 		}
 
 		$.ajax({
-			type: 'POST',
+			method: 'POST',
+			contentType: "application/x-www-form-urlencoded;charset=win-1251",
 			url: '/ajax/crm/place.php',
+			dataType: 'html',
 			data: {
 				action: 'updatePlace',
 				placeID: $(this).data('place-id'),
+				placeDetailText: $('.js-addition-info').val(),
 				checkboxes: checkboxes,
 				form: $('#updatePlace').serialize()
 			},
 			cache: false,
-			success: function(html) {
-				console.log(html);
+			success: function(data) {
+				console.log(data);
 			},
 			error: function (data) {
 				console.log(data);

@@ -11,7 +11,7 @@ $request = Application::getInstance()->getContext()->getRequest();
 if (CUserHelper::getInstance()->checkCRMAccessPermission()) {
 
     $arParams = [
-        'PLACE' => CUserHelper::getInstance()->getUserPlace(),
+        'PLACE' => CUserHelper::getInstance()->getUserPlaceID(),
         'COMPONENT_CODE' => $request->get('componentCode'),
     ];
 

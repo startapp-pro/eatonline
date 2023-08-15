@@ -3,7 +3,7 @@
  * @var $APPLICATION
  * @var $USER
  */
-$placeID = (int)CUserHelper::getInstance()->getUserPlace();
+$placeID = (int)CUserHelper::getInstance()->getUserPlaceID();
 $place = CPlace::getInstance()->getPlaceByID($placeID);
 ?>
 </main>
@@ -63,7 +63,7 @@ $place = CPlace::getInstance()->getPlaceByID($placeID);
             </div>
         </form>
     </div>
-    <? $responsibleUsers = CPlace::getResponsibleUsers(CUserHelper::getInstance()->getUserPlace()); ?>
+    <? $responsibleUsers = CPlace::getResponsibleUsers(CUserHelper::getInstance()->getUserPlaceID()); ?>
     <div class="popup" id="choose_employee">
         <div class="choose_employee-content">
             <h2>Выберите сотрудника,<br> который будет готовить заказ</h2>
