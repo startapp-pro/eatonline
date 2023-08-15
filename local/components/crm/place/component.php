@@ -19,80 +19,64 @@ $dishes = CDishes::getInstance();
 $arResult['NOTICE'] = [];
 
 // Если пришли обновления для продукта
-if (!empty($arParams['product'])) {
+if (!empty($arParams['itemID'])) {
 
-    if($arParams['act']!=NULL){
+    if($arParams['active']!=NULL) {
         $el = new CIBlockElement;
-        $el->Update($arParams['product'], Array('ACTIVE'=>$arParams['act']));
+        $el->Update($arParams['itemID'], Array('ACTIVE'=>$arParams['active']));
     } else {
 
-        $propertyBasis = [];
-        $propertyAddons = [];
-
-        // Если при редактировании опции были убраны - удаляем. Иначе - записываем
-        if ($arParams['deleteOptions'] == 0) {
-
-            if (!empty($arParams['basisNames'] && is_array($arParams['basisNames']))) {
-                foreach ($arParams['basisNames'] as $key => $basisName) {
-                    $propertyBasis[$key]['DESCRIPTION'] = $basisName;
-                }
-            }
-
-            if (!empty($arParams['basisPrices'] && is_array($arParams['basisPrices']))) {
-                foreach ($arParams['basisPrices'] as $key => $basisPrice) {
-                    $propertyBasis[$key]['VALUE'] = $basisPrice;
-                }
-            }
-
-            if (!empty($arParams['addonsNames'] && is_array($arParams['addonsNames']))) {
-                foreach ($arParams['addonsNames'] as $key => $basisName) {
-                    $propertyAddons[$key]['DESCRIPTION'] = $basisName;
-                }
-            }
-
-            if (!empty($arParams['addonsPrices'] && is_array($arParams['addonsPrices']))) {
-                foreach ($arParams['addonsPrices'] as $key => $basisPrice) {
-                    $propertyAddons[$key]['VALUE'] = $basisPrice;
-                }
-            }
-        }
-        if($arParams['pickupDish']) {
-            $property_enums = CIBlockPropertyEnum::GetList(Array(), Array('IBLOCK_ID'=>CPlace::$iBlockId, "CODE"=>"DISCOUNT_PICKUP", "XML_ID"=>$arParams['pickupDish']));
-            while($enum_fields = $property_enums->GetNext()){
-                $discount = $enum_fields["ID"];
-            }
-        } else {
-            $property_enums = CIBlockPropertyEnum::GetList(Array(), Array("IBLOCK_ID"=>CPlace::$iBlockId, "CODE"=>"DISCOUNT_PICKUP", "XML_ID"=>'N'));
-            while($enum_fields = $property_enums->GetNext()){
-                $discount = $enum_fields["ID"];
-            }
-        }
-
-        $arProps = array(
-            'BASIS'             => $propertyBasis,
-            'ADDONS'            => $propertyAddons,
-            'WEIGHT'            => $arParams['ChangeDishWeight'],
-            'PRICE'             => $arParams['ChangeDishPrice'],
-            'OLD_PRICE'         => $arParams['ChangeDishOldPrice'],
-            'CONSISTANCE'       => str_replace('"', "'", $arParams['two']),
-            'COMPANY'           => $arParams['restid'],
-            'MEASURE'           => $arParams['ml'] ? CEnvironment::idProperty('M', "MEASURE") : CEnvironment::idProperty('G', "MEASURE"),
-            'DISCOUNT_PICKUP'   => $discount
-        );
-
-        $arFields = array(
+        // Обновление элемента инфоблока
+        $arFields = [
+            'IBLOCK_ID'         => $dishes::$iBlockId,
+            'IBLOCK_SECTION_ID' => (int)$arParams['dishCategory'],
+            'ACTIVE'            => 'Y',
             'NAME'              => $arParams['name'],
             'MODIFIED_BY'       => $USER->GetID(),
-            'IBLOCK_SECTION'    => $arParams['section'],
-            'PROPERTY_VALUES'   => $arProps,
-            "DETAIL_PICTURE"    => CFile::MakeFileArray($arParams['TEST_NAME_INPUT2']),
-            "PREVIEW_PICTURE"   => CFile::MakeFileArray($arParams['TEST_NAME_INPUT2']),
-        );
+            'PROPERTY_VALUES'   => [
+                //'OLD_PRICE'         => $arParams['ChangeDishOldPrice'],
+                'DISH_PLACE'        => CUserHelper::getInstance()->getUserPlace(),
+                'DISH_BY_UNITS'     => $arParams['measure'], // Вес у других единицах
+                //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
+                //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
+            ],
+            'DETAIL_PICTURE'    => CFile::MakeFileArray($arParams['TEST_NAME_INPUT2']),
+            'DETAIL_TEXT'       => $arParams['description'],
+            'PREVIEW_PICTURE'   => CFile::MakeFileArray($arParams['TEST_NAME_INPUT2']),
+        ];
 
-        // Если обновление выполнять только через update - у него обновятся все поля,
-        // что в текущем контексте вызывает обнуление свойства "администратор ресторана"
-        $dishes->updateElement($arParams['product'], $arFields);
-        $dishes->updateElementProperties($arParams['product'], $arProps);
+        $dishes->updateElement($arParams['itemID'], $arFields);
+
+        // Обновление товара
+        $arFieldsProduct = [
+            'ID' => $arParams['itemID'],
+            'WEIGHT' => (int)$arParams['weight'],
+            'MEASURE' => $arParams['measure'],
+            'AVAILABLE' => 'Y'
+        ];
+        Bitrix\Catalog\Model\Product::update($arParams['itemID'], $arFieldsProduct);
+
+        // Обновление цены
+        $ppID = false;
+        $allProductPrices = \Bitrix\Catalog\PriceTable::getList([
+            'select' => ['*'],
+            'filter' => [
+                '=PRODUCT_ID' => $arParams['itemID'],
+            ]
+        ])->fetch();
+
+        $ppID = $allProductPrices['ID'];
+
+        $arFieldsPrice =[
+            'CURRENCY'  => 'RUB',
+            'PRICE'     => $arParams['price'],
+        ];
+
+        if ($ppID) {
+            Bitrix\Catalog\Model\Price::update($ppID, $arFieldsPrice);
+        } else {
+            Bitrix\Catalog\Model\Price::add($arFieldsPrice);
+        }
 
         $arResult['NOTICE']['TEXT'] = 'Блюдо обновлено';
         $arResult['NOTICE']['COLOR'] = 'green';
@@ -102,43 +86,60 @@ if (!empty($arParams['product'])) {
 // Если пришло новое блюдо
 if ($arParams['action'] == 'add') {
 
-    $arProps = array(
+    $arProps = [
+        'DISH_PLACE'         => CUserHelper::getInstance()->getUserPlace(),
+        'DISH_BY_UNITS'      => $arParams['measure'], // Вес у других единицах
+        //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
+        //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
         //'BASIS'             => $propertyBasis,
         //'ADDONS'            => $propertyAddons,
-        'WEIGHT'            => $arParams['AddNewDishWeight'],
-        'PRICE'             => $arParams['AddNewDishPrice'],
-        'OLD_PRICE'         => $arParams['AddNewDishOldPrice'],
-        'CONSISTANCE'       => str_replace('"', "'", $arParams['two']),
-        'COMPANY'           => $arParams['restid'],
-        'COMPANY_USER'      => $USER->GetID(),
-        'MEASURE'           => $arParams['ml'] ? CEnvironment::idProperty('M', "MEASURE") : CEnvironment::idProperty('G', "MEASURE")
-    );
+        //'OLD_PRICE'         => $arParams['AddNewDishOldPrice']
+    ];
 
     $arFields = array(
-        "ACTIVE"            => "Y",
+        'ACTIVE'            => 'Y',
         'NAME'              => $arParams['name'],
-        "IBLOCK_ID"         => $dishes->getIBlockID(),
-        "IBLOCK_SECTION_ID" => $arParams['section'],
-        'MODIFIED_BY'       => $USER->GetID(),
-        "DETAIL_PICTURE"    => CFile::MakeFileArray($arParams['TEST_NAME_INPUT']),
-        "PREVIEW_PICTURE"   => CFile::MakeFileArray($arParams['TEST_NAME_INPUT']),
-        'PROPERTY_VALUES'   => $arProps
+        'CODE'              => Cutil::translit($arParams['name'], 'ru', ['replace_space' => '-', 'replace_other' => '-']),
+        'IBLOCK_ID'         => $dishes::$iBlockId,
+        'DETAIL_TEXT'       => $arParams['description'],
+        'IBLOCK_SECTION_ID' => (int)$arParams['category'],
+        'MODIFIED_BY'       => (int)$USER->GetID(),
+        'DETAIL_PICTURE'    => CFile::MakeFileArray($arParams['TEST_NAME_INPUT']),
+        'PROPERTY_VALUES'   => $arProps,
     );
 
-    if ($arResult['NEW_PRODUCT'] = $dishes->addElement($arFields)) {
-        $arResult['NOTICE']['TEXT'] = 'Блюдо добавлено!';
-        $arResult['NOTICE']['COLOR'] = 'green';
+    if ($itemID = $dishes->addElement($arFields)) {
+        $arFieldsProduct = [
+            'ID' => $itemID,
+            'WEIGHT' => (int)$arParams['weight'],
+            'MEASURE' => $arParams['measure'],
+            'AVAILABLE' => 'Y'
+        ];
+        if (Bitrix\Catalog\Model\Product::add($arFieldsProduct)) {
+            $arFieldsPrice = [
+                'PRODUCT_ID' => $itemID,
+                'CATALOG_GROUP_ID' => 1,
+                'PRICE' => (double)$arParams['price'],
+                'CURRENCY' => 'RUB'
+            ];
+            Bitrix\Catalog\Model\Price::add($arFieldsPrice);
+            $arResult['NOTICE']['TEXT'] = 'Блюдо добавлено!';
+            $arResult['NOTICE']['COLOR'] = 'green';
+        } else {
+            $arResult['NOTICE']['TEXT'] = 'Блюдо добавлено, произошла ошибка добавления параметров каталога';
+            $arResult['NOTICE']['COLOR'] = 'red';
+        }
     } else {
-        $arResult['NOTICE']['TEXT'] = 'Блюдо не добавлено!';
+        $arResult['NOTICE']['TEXT'] = $dishes->IBlockElementGateway->LAST_ERROR;
         $arResult['NOTICE']['COLOR'] = 'red';
     }
 }
 
 // Если пришел запрос на удаление блюда
-if ($arParams['deleteProduct'] == 'Y') {
-    $dishes->deleteElement($arParams['productId']);
+if ($arParams['deleteProduct'] == 'Y' && $arParams['itemID']) {
+    $dishes->deleteElement($arParams['itemID']);
     $arResult['NOTICE']['TEXT'] = 'Блюдо удалено';
-    $arResult['NOTICE']['COLOR'] = 'red';
+    $arResult['NOTICE']['COLOR'] = 'green';
 }
 
 // Если пришшла новая кухня (раздел в ИБ Блюда)
@@ -193,9 +194,11 @@ if ($arParams['section'] && $arParams['deleteSection'] == 'Y') {
 $placeID = $arParams['PLACE'];
 
 $arResult['PLACE'] = CPlace::getInstance()->getPlaceByID($placeID);
-$arResult['DISHES'] = CDishes::getInstance()->getDishesForPlaceBySections($placeID);
-$arResult['CATEGORIES'] = CDishes::getInstance()->getCategories(array_keys($arResult['DISHES']));
-
+$arResult['DISHES'] = $dishes->getDishesForPlaceBySections($placeID);
+// @todo разобраться с двойной выборкой категорий!
+$arResult['CATEGORIES'] = $dishes->getCategories(array_keys($arResult['DISHES']));
+$arResult['ALL_CATEGORIES'] = $dishes->getSections();
+$arResult['MEASURE_TYPES'] = CDishes::getMeasureTypes();
 // Если выбран раздел
 
 if (!empty($arParams['section'])) {

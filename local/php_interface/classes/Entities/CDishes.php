@@ -25,6 +25,19 @@ class CDishes extends CIBlockRepository
     ];
 
     /**
+     * Используемые обработки
+     * @var array
+     */
+    public static $availableActions = array(
+        'addElement',
+        'updateElementProperties',
+        'deleteElement',
+        'addSection',
+        'updateSection',
+        'deleteSection',
+    );
+
+    /**
      * @return self
      */
     public static function getInstance()
@@ -63,6 +76,30 @@ class CDishes extends CIBlockRepository
         }
 
         return $arResult;
+    }
+
+    public function getSections($arFilter = [], $allFields = false)
+    {
+        $arFilter['IBLOCK_ID'] = self::$iBlockId;
+        $arItems = [];
+        $arSelect = $allFields ? ['*'] : ['ID', 'NAME', 'CODE'];
+        try {
+            $dbItems = \Bitrix\Iblock\SectionTable::getList([
+                'select' => $arSelect,
+                'filter' => $arFilter
+            ]);
+        } catch (\Bitrix\Main\ObjectPropertyException $e) {
+            CEnvironment::dump($e->getMessage());
+        } catch (ArgumentException $e) {
+            CEnvironment::dump($e->getMessage());
+        } catch (\Bitrix\Main\SystemException $e) {
+            CEnvironment::dump($e->getMessage());
+        }
+
+        while ($arItem = $dbItems->fetch()) {
+            $arItems[] = $arItem;
+        }
+        return $arItems;
     }
 
     public function getDishesForPlaceBySections($placeID)
@@ -182,6 +219,12 @@ class CDishes extends CIBlockRepository
         return $dishesList;
     }
 
+    public function GetDishByID($ID)
+    {
+        $arDish = $this->getDishes(['ID' => $ID]);
+        return array_shift($arDish);
+    }
+
     /**
      * Получает блюда по фильтру
      * @param array $arFilter
@@ -218,6 +261,16 @@ class CDishes extends CIBlockRepository
             $i++;
         }
         return $result;
+    }
+
+    public static function getMeasureTypes()
+    {
+        $measureTypes = [];
+        $dbMeasure = CIBlockPropertyEnum::GetList(Array('DEF'=>'DESC', 'SORT'=>'ASC'), Array('IBLOCK_ID'=>self::$iBlockId, 'CODE'=>'DISH_BY_UNITS'));
+        while ($measureType = $dbMeasure->Fetch()) {
+            $measureTypes[] = $measureType;
+        }
+        return $measureTypes;
     }
 
     /**

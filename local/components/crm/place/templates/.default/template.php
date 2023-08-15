@@ -59,7 +59,7 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 </div>
                 <div class="input-wrapper">
                     <span>Минимальный заказ (руб.)</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PRICE_FROM']['CODE'] ?>" type="text" class="input js-price-from" value="<?= $arResult['PROPERTIES']['PRICE_FROM']['VALUE'] ?>">
+                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIN_ORDER']['CODE'] ?>" type="text" class="input js-price-from" value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
                     <span>Время доставки</span>
@@ -151,9 +151,14 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
             </div> -->
             <?}?>
             <h2>Категории</h2>
-            <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PLACE']['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+            <? if (false) : ?>
                 <a href="#" class="add-new js-btn" data-id="add-new-cat">
                     Добавить новую категорию +
+                </a>
+            <? endif; ?>
+            <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PLACE']['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+                <a href="#" class="add-new js-btn" data-id="add-new-product">
+                    Добавить новое блюдо +
                 </a>
             <? endif; ?>
             <? foreach ($arResult['CATEGORIES'] as $category) : ?>
@@ -198,10 +203,6 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                 <h2>
                     Блюда в категории <span class="orange" data-id="upd-new-cat">«<?= $arResult['SECTION']['NAME'] ?>»</span>
                 </h2>
-
-                <a href="#" class="add-new js-btn" data-id="add-new-product">
-                    Добавить новое блюдо +
-                </a>
             <? endif; ?>
 
             <? if ($arParams['section'] && $arParams['section'] !== 'stop'): ?>
@@ -336,4 +337,113 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
             </div>
         </div>
     </form>
+</div>
+
+<div class="popup" id="add-new-product">
+    <form method="post">
+        <div class="add-new__img ">
+            <img class="addimg2" src="img/product.png" alt="">
+            <div class="file file--orange">
+                <input onclick="upl(); return false;" type="button" id="file1">
+                <label for="file1" class="btn-orange btn--lt">
+                    Добавить фото
+                </label>
+            </div>
+        </div>
+        <div class="popup-product__title">
+            <div class="edit-container">
+                <div class="edit-field edit-element">
+                    <input name="name" type="text" placeholder="Название" autocomplete="off" required>
+                </div>
+            </div>
+        </div>
+        <div class="popup-product__composition">
+            <div class="edit-container">
+                <div class="edit-field edit-element">
+                    <textarea name="description" type="text" placeholder="Список ингредиентов или описание блюда" autocomplete="off"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="popup-product__composition">
+            <div class="edit-container">
+                <div class="edit-field js-focus-sender">
+                    <span style="margin: 40px 0;
+                font-weight: 600;
+                font-size: 14px;
+                line-height: 19px;
+                color: #A6A6A6;">Категория:
+                        <label>
+                            <select class="selector js-focus-receiver" name="category">
+                            <? foreach ($arResult['ALL_CATEGORIES'] as $category): ?>
+                                <option value="<?= $category['ID'] ?>"><?= $category['NAME'] ?></option>
+                            <? endforeach; ?>
+                            </select>
+                        v</label>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="popup-product__options flex flex--between">
+            <div class="edit-container">
+                <div class="edit-field js-focus-sender">
+                    <div class="weight edit-element">
+                        <input maxlength='12' class="js-focus-receiver" name="weight" type="text" value="">
+                    </div>
+                </div>
+            </div>
+            <div class="edit-container">
+                <div class="edit-container">
+                    <div class="edit-field js-focus-sender">
+                        <div class="weight edit-element">
+                            <label for="selectMeasure"></label>
+                            <select name="measure" id="selectMeasure" class="measure">
+                                <? foreach ($arResult['MEASURE_TYPES'] as $measureType): ?>
+                                    <option value="<?= $measureType['ID'] ?>"><?= $measureType['VALUE'] ?></option>
+                                <? endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="edit-container">
+                <div class="edit-field js-focus-sender">
+                    <div class="price edit-element">
+                        <input class="js-focus-receiver" maxlength='5' name="price" required type="text" value="">
+                    </div>
+                </div>
+            </div>
+            <button class="btn-orange" type="submit">Готово</button>
+        </div>
+        <input type="hidden" name="section" value="<?= $_GET['section'] ?>"/>
+        <input type="hidden" name="action" value="add"/>
+        <div class="addimg" style="display: none;">
+            <? $APPLICATION->IncludeComponent("bitrix:main.file.input", "drag_n_drop",
+                [
+                    "INPUT_NAME" => "TEST_NAME_INPUT",
+                    "MULTIPLE" => "N",
+                    "MODULE_ID" => "main",
+                    "MAX_FILE_SIZE" => "",
+                    "ALLOW_UPLOAD" => "A",
+                    "ALLOW_UPLOAD_EXT" => ""
+                ],
+                false
+            ); ?>
+        </div>
+    </form>
+</div>
+
+<div class="popup" id="edit-product">
+    <div class="popup-product flex flex--between upd">
+        <? $APPLICATION->IncludeComponent("bitrix:main.file.input", "drag_n_drop",
+            [
+                "INPUT_NAME" => "TEST_NAME_INPUT2",
+                "MULTIPLE" => "N",
+                "MODULE_ID" => "main",
+                "MAX_FILE_SIZE" => "",
+                "ALLOW_UPLOAD" => "A",
+                "ALLOW_UPLOAD_EXT" => ""
+            ],
+            false
+        ); ?>
+    </div>
 </div>

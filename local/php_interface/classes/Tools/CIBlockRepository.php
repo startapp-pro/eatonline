@@ -19,12 +19,12 @@ abstract class CIBlockRepository implements ObjectRepositoryInterface
     /**
      * @var CIBlockElement
      */
-    protected $IBlockElementGateway;
+    public $IBlockElementGateway;
 
     /**
      * @var CIBlockSection
      */
-    protected $IBlockSectionGateway;
+    public $IBlockSectionGateway;
 
     /**
      * CIBlockRepository constructor.
