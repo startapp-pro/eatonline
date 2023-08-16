@@ -78,15 +78,12 @@ class CDateTimeHelper
      * @return mixed string|DateInterval
      */
     public static function getDefaultWeekArray() {
-        return [
-            'пн.' => '09:00-21:00',
-            'вт.' => '09:00-21:00',
-            'ср.' => '09:00-21:00',
-            'чт.' => '09:00-21:00',
-            'пт.' => '09:00-21:00',
-            'сб.' => 'N',
-            'вс.' => 'N'
-        ];
+        $week = [];
+        foreach (self::$weekDays as $key => $weekDay) {
+            $week[$key]['VALUE'] = '08:00-20:00';
+            $week[$key]['DESCRIPTION'] = $weekDay;
+        }
+        return $week;
     }
 
     public static function getWeekDay($key)
