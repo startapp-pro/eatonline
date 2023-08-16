@@ -199,8 +199,15 @@ $arResult['DISHES'] = $dishes->getDishesForPlaceBySections($placeID);
 $arResult['CATEGORIES'] = $dishes->getCategories(array_keys($arResult['DISHES']));
 $arResult['ALL_CATEGORIES'] = $dishes->getSections();
 $arResult['MEASURE_TYPES'] = CDishes::getMeasureTypes();
-// Если выбран раздел
+if ($arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE']) {
+    foreach ($arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['PROPERTY_VALUE_ID'] as $key => $propValue) {
+        $arResult['PLACE']['WEEKLY_SCHEDULE'][$key]['PROP_VALUE'] = $propValue;
+        $arResult['PLACE']['WEEKLY_SCHEDULE'][$key]['VALUE'] = $arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE'][$key];
+        $arResult['PLACE']['WEEKLY_SCHEDULE'][$key]['DESCRIPTION'] = $arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['DESCRIPTION'][$key];
+    }
+}
 
+// Если выбран раздел
 if (!empty($arParams['section'])) {
 
     $arResult['SECTION'] = CPlace::getInstance()->getSectionByID((int)$arParams['section']);

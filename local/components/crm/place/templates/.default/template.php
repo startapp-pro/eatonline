@@ -76,22 +76,27 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                     <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['CODE'] ?>" type="text" class="input js-delivery-price"
                         value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['VALUE'] ?>">
                 </div>
-                <div class="input-wrapper">
-                    <div class="dropdown-link">
-                        Часы работы (<a href="#" data-id="work-time">раскрыть</a>)
-                    </div>
-                    <div id="work-time" class="hidden-block">
-                        <div class="input-wrapper">
-                            <span>Час открытия</span>
-                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['CODE'] ?>" type="text" class="input js-open-hour" value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] ?>">
-                        </div>
-                        <div class="input-wrapper">
-                            <span>Час закрытия</span>
-                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['CODE'] ?>" type="text" class="input js-close-hour" value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] ?>">
-                        </div>
-                    </div>
+                <div class="dropdown-link">
+                    Часы работы (<a href="#" data-id="work-time">раскрыть</a>)
                 </div>
-
+                <div id="work-time" class="hidden-block">
+                    <? foreach ($arResult['PLACE']['WEEKLY_SCHEDULE'] as $key => $day) :?>
+                        <div class="input-wrapper js-week-day">
+                            <div class="input-wrapper__top flex">
+                                <span><?=$day['DESCRIPTION']?></span>
+                                <div class="checkbox">
+                                    <input class="js-not-work" type="checkbox" data-val='day' id="day<?= $key ?>" <? if ($day['VALUE'] == 'N') echo ' checked'?>>
+                                    <label for="day<?= $key ?>">Не работает</label>
+                                </div>
+                            </div>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['CODE'] . "[" .$key . "]"  ?>"
+                                   type="text"
+                                   class="input js-time-work"
+                                   value="<?= $day['VALUE'] == 'N' ? 'Не работает' : $day['VALUE'] ?>"
+                                   placeholder="08:00-20:00">
+                        </div>
+                    <? endforeach; ?>
+                </div>
                 <div class="input-wrapper">
                     <div class="dropdown-link">
                         Оплата (<a href="#" data-id="payment">раскрыть</a>)

@@ -79,6 +79,14 @@ $(document).ready(function () {
 
 	$('.js-update-place').on('click',function () {
 
+		const form = document.getElementById('updatePlace');
+
+		let schedule = []
+		// @todo Не нравится костыльная проверка "Не работает". Придумать способ получше
+		$('.js-time-work').each(function () {
+			schedule.push($(this).val() === 'Не работает' ? 'N' : $(this).val())
+		});
+
 		let checkboxes = {
 			PLACE_CASH: !!$('.js-payment-cash').is(':checked'),
 			PLACE_COURIER_CARD: !!$('.js-payment-courier').is(':checked'),
@@ -100,6 +108,7 @@ $(document).ready(function () {
 				placeID: $(this).data('place-id'),
 				placeDetailText: $('.js-addition-info').val(),
 				checkboxes: checkboxes,
+				schedule: JSON.stringify(schedule),
 				form: $('#updatePlace').serialize()
 			},
 			cache: false,
@@ -112,11 +121,11 @@ $(document).ready(function () {
 		});
 	});
 
-	$('.not-work').on('change',function () {
+	$('.js-not-work').on('change',function () {
 		if ($(this).is(':checked')) {
-			$(this).siblings('.inputtext').val('Не работает');
+			$(this).closest('.js-week-day').find('.js-time-work').val('Не работает')
 		} else {
-			$(this).siblings('.inputtext').val('');
+			$(this).closest('.js-week-day').find('.js-time-work').val('')
 		}
 	});
 
@@ -522,14 +531,14 @@ $(document).ready(function () {
 		$('.popup').removeClass("active");
 	});
 
-	let timeWork = $('.time_work');
+	let timeWork = $('.js-time-work');
 
 	// Создание маски для времени
 	$.mask.definitions['H'] = "[0-2]";
 	$.mask.definitions['h'] = "[0-9]";
 	$.mask.definitions['M'] = "[0-5]";
 	$.mask.definitions['m'] = "[0-9]";
-	timeWork.mask("Hh:Mm Hh:Mm", {
+	timeWork.mask("Hh:Mm-Hh:Mm", {
 		completed: function() {
 			const currentMasks = $(this).val().split(' ');
 			const rightTime = [];

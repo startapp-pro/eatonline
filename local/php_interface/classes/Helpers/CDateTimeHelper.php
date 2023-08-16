@@ -7,6 +7,18 @@ class CDateTimeHelper
      * @var self
      */
     protected static $instance = null;
+    /**
+     * @var self
+     */
+    public static $weekDays = [
+        0 => 'пн.',
+        1 => 'вт.',
+        2 => 'ср.',
+        3 => 'чт.',
+        4 => 'пт.',
+        5 => 'сб.',
+        6 => 'вс.'
+    ];
 
     public $currentDate;
 
@@ -65,16 +77,26 @@ class CDateTimeHelper
      *
      * @return mixed string|DateInterval
      */
-    public static function getWeekArray() {
-        return array(
-            'пн',
-            'вт',
-            'ср',
-            'чт',
-            'пт',
-            'сб',
-            'вск',
-        );
+    public static function getDefaultWeekArray() {
+        return [
+            'пн.' => '09:00-21:00',
+            'вт.' => '09:00-21:00',
+            'ср.' => '09:00-21:00',
+            'чт.' => '09:00-21:00',
+            'пт.' => '09:00-21:00',
+            'сб.' => 'N',
+            'вс.' => 'N'
+        ];
+    }
+
+    public static function getWeekDay($key)
+    {
+        return self::$weekDays[$key];
+    }
+
+    public static function getCurrentWeekDay()
+    {
+        return date('N');
     }
 
     public function currentHour()
