@@ -125,7 +125,7 @@ $(document).ready(function () {
 		if ($(this).is(':checked')) {
 			$(this).closest('.js-week-day').find('.js-time-work').val('Не работает')
 		} else {
-			$(this).closest('.js-week-day').find('.js-time-work').val('')
+			$(this).closest('.js-week-day').find('.js-time-work').val('08:00-20:00')
 		}
 	});
 
