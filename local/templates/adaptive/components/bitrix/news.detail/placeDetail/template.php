@@ -25,8 +25,7 @@ $APPLICATION->SetPageProperty("description", strip_tags($arResult["DETAIL_TEXT"]
 
 $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_EDIT"));
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
-
-$placeClosed = (CPlaceHelper::isPlaceClosed($arResult["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arResult["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"]));
+$placeClosed = (CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']));
 $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
 ?>
 

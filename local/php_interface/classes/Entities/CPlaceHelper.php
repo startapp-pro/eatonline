@@ -7,16 +7,28 @@ class CPlaceHelper
      * Заведение открыто?
      * @param $openHour
      * @param $closeHour
+     * @param array $placeSchedule
      * @return bool
      */
-    public static function isPlaceOpen($openHour, $closeHour)
+    public static function isPlaceOpen($openHour, $closeHour, $placeSchedule = [])
     {
-        $curHour = date("G");
+        $currentHour = date('G');
+
+        $currentDay = date('N');
+        // [$currentDay - 1] потому что date(N) возвращает текущий день, а в расписании отсчет с 0
+        $placeScheduleToday = $placeSchedule[$currentDay - 1];
+
+        // @todo Для заведений, у которых выставлено расписание
+        if (count($placeSchedule) > 0 && $placeScheduleToday !== 'N') {
+            preg_match("/^([0-9]{2}):([0-9]{2})-([0-9]{2}):([0-9]{2})/", $placeScheduleToday, $matches);
+            $openHour = (int)$matches[1];
+            $closeHour = (int)$matches[3];
+        }
 
         if ($openHour < $closeHour) { // закрытие до полуночи
-            $isPlaceOpen = ($openHour <= $curHour) && ($curHour < $closeHour);
+            $isPlaceOpen = ($openHour <= $currentHour) && ($currentHour < $closeHour);
         } elseif ($openHour > $closeHour) { // закрытие после полуночи
-            $isPlaceOpen = ($openHour <= $curHour) || ($curHour < $closeHour);
+            $isPlaceOpen = ($openHour <= $currentHour) || ($currentHour < $closeHour);
         } else { // работает круглосуточно
             $isPlaceOpen = true;
         }
@@ -29,9 +41,9 @@ class CPlaceHelper
      * @param $closeHour
      * @return bool
      */
-    public static function isPlaceClosed($openHour, $closeHour)
+    public static function isPlaceClosed($openHour, $closeHour, $placeSchedule = [])
     {
-        return !self::isPlaceOpen($openHour, $closeHour);
+        return !self::isPlaceOpen($openHour, $closeHour, $placeSchedule);
     }
 
     public static function getPlaceByID($placeID)

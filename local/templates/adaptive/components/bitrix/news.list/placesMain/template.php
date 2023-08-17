@@ -126,7 +126,9 @@ $markersMap = allSvgMarkers();
         $placeOutput = false;
         if ($arItem["PROPERTIES"]["PLACE_OUTPUTS"]["VALUE"]) $placeOutput = checkOutputDays($arItem["PROPERTIES"]["PLACE_OUTPUTS"]["VALUE"]);
         $placeSoon = $arItem["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"] ? true : false;
-        $placeClosed = CPlaceHelper::isPlaceClosed($arItem["PROPERTIES"]["PLACE_OPEN_HOUR"]["VALUE"], $arItem["PROPERTIES"]["PLACE_CLOSE_HOUR"]["VALUE"]);
+        if ($placeClosed = CPlaceHelper::isPlaceClosed($arItem['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arItem['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'])) {
+            $placeWorkTime = $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'][CDateTimeHelper::getCurrentWeekDay()-1] ?: $placeWorkTime = $arItem["PROPERTIES"]["PLACE_WORK_TIME_TEXT"]["VALUE"];
+        }
         ?>
     <div id="<?=$arItem["ID"]?>" data-name="<?= $arItem["NAME"] ?>" class="item js-item<?= empty($placeSoon || $placeOutput || $placeClosed) ? '' : ' closed';?>" data-id="<?=$arItem["ID"]?>">
         <div class="item-badges flex align-center">
@@ -171,9 +173,9 @@ $markersMap = allSvgMarkers();
                                     </svg>
                                 </span>
                                 <? if ($placeClosed) : ?>
-                                    <? echo $arItem["PROPERTIES"]["PLACE_WORK_TIME_TEXT"]["VALUE"] ?>
+                                    <?= $placeWorkTime ?>
                                 <? else : ?>
-                                    <? echo GetMessage("PLACE_DELIVERY_TIME") . $arItem["PROPERTIES"]["PLACE_DELIVERY_TIME"]["VALUE"] ?>
+                                    <?= GetMessage("PLACE_DELIVERY_TIME") . $arItem["PROPERTIES"]["PLACE_DELIVERY_TIME"]["VALUE"] ?>
                                 <? endif; ?>
                             </div>
                             <div class="item__card__options__item">
