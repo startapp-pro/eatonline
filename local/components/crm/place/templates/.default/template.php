@@ -38,31 +38,6 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                            value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>">
                 </div>
                 <div class="input-wrapper">
-                    <span>Email администратора</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['CODE'] ?>" type="text" class="input js-admin-email"
-                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['VALUE'] ?>">
-                </div>
-                <div class="input-wrapper">
-                    <span>Телефон администратора</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['CODE'] ?>" type="text" class="input js-admin-phone"
-                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>">
-                </div>
-                <div class="input-wrapper">
-                    <span>Whatsapp администратора</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['CODE'] ?>" type="text" class="input js-admin-wa"
-                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE'] ?>">
-                </div>
-                <div class="input-wrapper">
-                    <span>Телефон после полуночи</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['CODE'] ?>" type="text" class="input js-midnight-email"
-                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['VALUE'] ?>">
-                </div>
-                <div class="input-wrapper">
-                    <span>Телефон доставщика</span>
-                    <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['CODE'] ?>" type="text" class="input js-courier-phone"
-                           value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['VALUE'] ?>">
-                </div>
-                <div class="input-wrapper">
                     <span>Минимальный заказ (руб.)</span>
                     <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIN_ORDER']['CODE'] ?>" type="text" class="input js-price-from" value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>">
                 </div>
@@ -75,6 +50,38 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                     <span>Стоимость доставки (руб.)</span>
                     <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['CODE'] ?>" type="text" class="input js-delivery-price"
                         value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_DELIVERY_PRICE']['VALUE'] ?>">
+                </div>
+                <div class="input-wrapper">
+                    <div class="dropdown-link">
+                        Контактная информация (<a href="#" data-id="contacts">раскрыть</a>)
+                    </div>
+                    <div id="contacts" class="hidden-block">
+                        <div class="input-wrapper">
+                            <span>Email администратора</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['CODE'] ?>" type="text" class="input js-admin-email"
+                                   value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_EMAIL']['VALUE'] ?>">
+                        </div>
+                        <div class="input-wrapper">
+                            <span>Телефон администратора</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['CODE'] ?>" type="text" class="input js-admin-phone"
+                                   value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>">
+                        </div>
+                        <div class="input-wrapper">
+                            <span>Whatsapp администратора</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['CODE'] ?>" type="text" class="input js-admin-wa"
+                                   value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE'] ?>">
+                        </div>
+                        <div class="input-wrapper">
+                            <span>Телефон после полуночи</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['CODE'] ?>" type="text" class="input js-midnight-email"
+                                   value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIDNIGHT_PHONE']['VALUE'] ?>">
+                        </div>
+                        <div class="input-wrapper">
+                            <span>Телефон доставщика</span>
+                            <input name="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['CODE'] ?>" type="text" class="input js-courier-phone"
+                                   value="<?= $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_PHONE']['VALUE'] ?>">
+                        </div>
+                    </div>
                 </div>
                 <div class="dropdown-link">
                     Часы работы (<a href="#" data-id="work-time">раскрыть</a>)
