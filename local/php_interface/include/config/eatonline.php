@@ -7,6 +7,7 @@ CEnvironment::setConfiguration(
 	[
 	    // General
         'siteLink'                      => 'eatonline.ru',
+        'fullSiteLink'                  => 'https://eatonline.ru',
 
         // Debug Variables
         'UserDebug'                     => 1,

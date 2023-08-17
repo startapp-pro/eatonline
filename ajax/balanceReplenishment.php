@@ -57,10 +57,10 @@ if ($_REQUEST['cratePayment'] && $_REQUEST['placeID']) {
             $session->remove('orderID');
         }
         $session->set('successPayment', true);
-        header('Location: ' . CEnvironment::getParam('siteLink'));
+        header(sprintf('Location: %s/crm/', CEnvironment::getParam('fullSiteLink')));
     }
 
 } elseif ($_REQUEST['failed']) {
     $session->set('successPayment', false);
-    header('Location: ' . CEnvironment::getParam('siteLink'));
+    header(sprintf('Location: %s/crm/', CEnvironment::getParam('fullSiteLink')));
 }
