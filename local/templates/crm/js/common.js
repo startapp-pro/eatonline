@@ -531,6 +531,24 @@ $(document).ready(function () {
 		$('.popup').removeClass("active");
 	});
 
+	$('.js-balance-replenishment').on('click', function(e) {
+		$.post("/ajax/balanceReplenishment.php", {
+				placeID: $(this).data("place"),
+				amount: $('.js-amount').val(),
+				cratePayment: true,
+				dataType: 'json'
+			}, function(request) {
+				let data = JSON.parse(request);
+				if (data.paymentStatus === true) {
+					window.location.href = data.paymentURL;
+				}
+				if (data.wrongAmount) {
+					alert('you did not specify the amount correctly!');
+				}
+			}
+		);
+	});
+
 	let timeWork = $('.js-time-work');
 
 	// Создание маски для времени

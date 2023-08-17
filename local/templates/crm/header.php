@@ -4,6 +4,9 @@ global $APPLICATION;
 global $USER;
 $arUser = CUserHelper::getInstance()->getUserData();
 $arPlace = CPlace::getInstance()->getPlaceByID((int)$arUser['UF_PLACE']);
+$CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+$placeBalance =  $CPlaceBalance->getPlaceBalance($arPlace['ID']);
+$debt = $placeBalance < 0;
 ?>
 <!DOCTYPE html>
 <html lang="ru">
@@ -47,6 +50,12 @@ $arPlace = CPlace::getInstance()->getPlaceByID((int)$arUser['UF_PLACE']);
         </nav>
 
         <div class="place-name"><?= $arPlace['NAME'] ?></div>
+        <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
+            <div class="place-balance"<?= $debt ? ' style="color: red"' : '' ?>>
+                <span><?= $debt ? sprintf('Задолженность: %s р.', $placeBalance) : sprintf("Баланс: %s р.", $placeBalance) ?></span>
+                <a class="js-btn" data-id="balanceReplenishment" href="#"><b><?= $debt ? 'Оплатить' : 'Пополнить' ?></b></a>
+            </div>
+        <? endif; ?>
 
         <ul class="menu flex">
             <li>

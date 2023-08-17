@@ -1,5 +1,7 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 /**
+ * @var $placeBalance
+ * @var $debt
  * @var $APPLICATION
  * @var $USER
  */
@@ -35,6 +37,46 @@ $place = CPlace::getInstance()->getPlaceByID($placeID);
     </div>
     <div id="overlay"></div>
 
+    <div class="popup" id="add-new-member">
+        <form method="post">
+            <div class="new-member__content">
+                <h2>Добавить сотрудника</h2>
+                <p>
+                    Введите e-mail нового сотрудника. На него придёт ссылка на регистрацию.
+                </p>
+                <div class="input-wrapper">
+                    <span>E-mail</span>
+                    <input name="email" type="text" class="input" placeholder="andrey@yandex.ru" required>
+                </div>
+
+                <div class="popup-notice">
+                    <div class="change-type">
+                        <input name="GROUP" type="checkbox" id="type" value="9" checked="checked">
+                        <label for="type">
+                            Группа: <b><span class="type-active">Касса</span> (<span class="orange">изменить на <span class="type-disable">Кухню</span></span>)</b>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btn-row flex flex--between">
+                    <button class="btn-orange" type="submit">Отправить</button>
+                    <button class="btn-black" type="reset">Отмена</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="popup" id="balanceReplenishment">
+        <div class="new-member__content">
+            <div class="input-wrapper">
+                <span><label for="balance">Введите сумму:</label></span>
+                <input id="balance" class="js-amount" type="number" value="<?= $debt ? -$placeBalance : 100 ?>" required>
+            </div>
+            <div class="btn-row flex flex--between">
+                <button class="btn-orange js-balance-replenishment" type="button" data-place="<?= $placeID ?>">Оплатить</button>
+                <a href="" class="btn-black" style="margin-left: 10px;" >Отмена</a>
+            </div>
+        </div>
+    </div>
     <div class="popup" id="add-new-member">
         <form method="post">
             <div class="new-member__content">

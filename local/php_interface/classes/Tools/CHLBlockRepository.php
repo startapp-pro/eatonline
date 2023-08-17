@@ -58,7 +58,7 @@ abstract class CHLBlockRepository implements HLBlockRepository
     public function addElement(array $arFields)
     {
         $dataClass = $this->entityDataClass;
-        return $dataClass::add($data);
+        return $dataClass::add($arFields);
     }
 
     /**
@@ -82,7 +82,7 @@ abstract class CHLBlockRepository implements HLBlockRepository
     public function deleteElement(int $elementID)
     {
         $dataClass = $this->entityDataClass;
-        return $dataClass::Delete($id);
+        return $dataClass::Delete($elementID);
     }
 
     /**
