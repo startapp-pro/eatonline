@@ -31,7 +31,7 @@ $debt = $placeBalance < 0;
                 <li>
                     <a href="/crm/" <? if ($_SERVER['REQUEST_URI'] == '/crm/') { ?> class="active"<? } ?>>Заказы</a>
                 </li>
-                <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
+                <? if (CUserHelper::getInstance()->isUserAdmin() || CUserHelper::getInstance()->isUserPlaceAdmin()): ?>
                 <li>
                     <a href="/crm/place/" <? if (strpos($_SERVER['REQUEST_URI'], 'crm/place/') > 0) { ?> class="active"<? } ?>>Заведение</a>
                 </li>
@@ -50,7 +50,7 @@ $debt = $placeBalance < 0;
         </nav>
 
         <div class="place-name"><?= $arPlace['NAME'] ?></div>
-        <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
+        <? if (CUserHelper::getInstance()->isUserAdmin() || CUserHelper::getInstance()->isUserPlaceAdmin()): ?>
             <div class="place-balance"<?= $debt ? ' style="color: red"' : '' ?>>
                 <span><?= $debt ? sprintf('Задолженность: %s р.', $placeBalance) : sprintf("Баланс: %s р.", $placeBalance) ?></span>
                 <a class="js-btn" data-id="balanceReplenishment" href="#"><b><?= $debt ? 'Оплатить' : 'Пополнить' ?></b></a>
