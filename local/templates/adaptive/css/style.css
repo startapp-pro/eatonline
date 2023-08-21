@@ -1233,7 +1233,8 @@ b, strong {
   border-top: 1px solid var(--border-color);
   padding: 15px 0;
   font-size: max(12px, 1.4rem);
-  position: relative;
+  position: sticky;
+  bottom: 0;
   background: #fff;
 }
 .footer .footer__body {
