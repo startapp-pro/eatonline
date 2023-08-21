@@ -59,7 +59,7 @@
             </div>
         </div>
     </footer>
-    <div id="overlay"></div>
+    <div id="overlay" class="hidden"></div>
     </div>
     <!-- Yandex.Metrika informer -->
 	<a href="https://metrika.yandex.ru/stat/?id=31773131&amp;from=informer" target="_blank" rel="nofollow" id="yametrika">
