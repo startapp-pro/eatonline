@@ -21,9 +21,9 @@ global $USER;
         <div class="contents">
             <div class="block-one">
                 <div class="block-one_left">
-                    <p class="p1">Eatonline - каталог сотен ресторанов<br> в вашем смартфоне.</p>
+                    <p class="p1">—отни ресторанов с доставкой<br> в вашем смартфоне.</p>
                     <p class="p2">«аказывайте еду в приложении<br><span class="ws"> и забирайте ее по пути, мину€ очереди.</span></p>
-                    <p class="p2_mobile">«аказывайте еду в приложении<br><span class="ws"> и забирайте ее по пути, мину€<br> очереди.</span></p>
+                    <p class="p2_mobile">«аказывайте еду на сайте<br><span class="ws"> или в приложении</span></p>
                     <div class="block-one_left_mobile_se">
                         <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_one_mobile_se.png" alt="iphone_one_mobile_se">
                     </div>

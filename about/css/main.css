@@ -150,11 +150,11 @@ body {
         transition: 0.2s;
         text-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72); }
       .containers .header_links .partner i {
-        color: #FF6B00; }
+        color: #f24c4c; }
       .containers .header_links .partner a {
         align-self: center;
         padding-left: 10px;
-        color: #FF6B00;
+        color: #f24c4c;
         font-weight: bold;
         font-size: 14px;
         text-decoration: none; }
@@ -169,7 +169,7 @@ body {
       cursor: pointer; }
       .containers .header_links .come_in i:hover {
         transition: 0.2s;
-        color: #FF6B00;
+        color: #f24c4c;
          }
       .containers .header_links .come_in a:hover {
         transition: 0.2s;
@@ -178,7 +178,7 @@ body {
       .containers .header_links .come_in a {
         align-self: center;
         padding-left: 10px;
-        color: #FF6B00;
+        color: #f24c4c;
         
         font-size: 14px;
         text-decoration: none; }
@@ -189,7 +189,7 @@ body {
         }
 
         #userName:hover {
-          color: #FF6B00;
+          color: #f24c4c;
         }
 
 
@@ -270,7 +270,7 @@ body {
         .user-registr__dropdown__list li a{
           font-size: 14px;
           font-weight: 600;
-          color:  #FF6B00;
+          color:  #f24c4c;
           display: -webkit-flex;
           display: -moz-flex;
           display: -ms-flex;
@@ -290,7 +290,7 @@ body {
           width: 15px;
           height: 14px;
           margin-right: 10px;
-          fill: #FF6B00;
+          fill: #f24c4c;
         }
         
         .user__option .user{
@@ -306,10 +306,10 @@ body {
           text-transform: capitalize;
         }
         .user__option  .user:hover{
-          color: #FF6B00;
+          color: #f24c4c;
         }
         .user__option  .user:hover svg path{
-          fill: #FF6B00;
+          fill: #f24c4c;
         }
         .user__option .user svg{
           flex: none;
@@ -917,7 +917,7 @@ textarea.popup__input{
           transition: 0.2s;
           text-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72); }
         .containers .block-one_left .lh .p3 {
-          color: #FF6B00;
+          color: #f24c4c;
           text-decoration: none;
           font-weight: bold;
           font-size: 14px; }
@@ -1025,8 +1025,8 @@ textarea.popup__input{
           top: 280px;
           width: 10px;
           height: 10px;
-          border-bottom: 3px solid #FF6B00;
-          border-right: 3px solid #FF6B00;
+          border-bottom: 3px solid #f24c4c;
+          border-right: 3px solid #f24c4c;
           transform: rotate(-45deg); }
         .containers .block-two .block .block_cards .card_one .a_mobile_one {
           display: none; }
@@ -1055,8 +1055,8 @@ textarea.popup__input{
           top: 280px;
           width: 10px;
           height: 10px;
-          border-bottom: 3px solid #FF6B00;
-          border-right: 3px solid #FF6B00;
+          border-bottom: 3px solid #f24c4c;
+          border-right: 3px solid #f24c4c;
           transform: rotate(-45deg); }
         .containers .block-two .block .block_cards .card_two .a_mobile_two {
           display: none; }
@@ -1123,7 +1123,8 @@ textarea.popup__input{
     text-align: center; }
   .containers .block-three_content {
     position: relative;
-    flex-wrap: nowrap; }
+
+    flex-wrap: nowrap;}
     .containers .block-three_content_left .bold {
       margin-left: 95px;
       font-weight: 600;
@@ -1150,7 +1151,7 @@ textarea.popup__input{
         margin-bottom: 0px;
         cursor: pointer; }
       .containers .block-three_content_right .wrap1 .norm1_color {
-        color: #FF6B00; }
+        color: #f24c4c; }
       .containers .block-three_content_right .wrap1 .ital1 {
         display: none;
         font-size: 18px;
@@ -1163,12 +1164,12 @@ textarea.popup__input{
       .containers .block-three_content_right .wrap1 .faq_string1 {
         width: 85%;
         padding: 2px;
-        border-bottom: 2px dashed #FF6B00; }
+        border-bottom: 2px dashed #f24c4c; }
       .containers .block-three_content_right .wrap1 .faq_string1_none {
         display: none; }
       .containers .block-three_content_right .wrap1:hover .norm1 {
         transition: 0.2s;
-        color: #FF6B00; }
+        color: #f24c4c; }
       .containers .block-three_content_right .wrap2 .norm2 {
         font-size: 18px;
         margin-bottom: 0px;
@@ -1185,12 +1186,12 @@ textarea.popup__input{
       .containers .block-three_content_right .wrap2 .faq_string2 {
         width: 85%;
         padding: 2px;
-        border-bottom: 2px dashed #FF6B00; }
+        border-bottom: 2px dashed #f24c4c; }
       .containers .block-three_content_right .wrap2 .faq_string2_none {
         display: none; }
       .containers .block-three_content_right .wrap2:hover .norm2 {
         transition: 0.2s;
-        color: #FF6B00; }
+        color: #f24c4c; }
       .containers .block-three_content_right .wrap3 .norm3 {
         font-size: 18px;
         margin-bottom: 0px;
@@ -1207,12 +1208,12 @@ textarea.popup__input{
       .containers .block-three_content_right .wrap3 .faq_string3 {
         width: 85%;
         padding: 2px;
-        border-bottom: 2px dashed #FF6B00; }
+        border-bottom: 2px dashed #f24c4c; }
       .containers .block-three_content_right .wrap3 .faq_string3_none {
         display: none; }
       .containers .block-three_content_right .wrap3:hover .norm3 {
         transition: 0.2s;
-        color: #FF6B00; }
+        color: #f24c4c; }
       .containers .block-three_content_right .wrap4 .norm4 {
         font-size: 18px;
         margin-bottom: 0px;
@@ -1222,7 +1223,7 @@ textarea.popup__input{
         font-size: 18px;
         font-style: italic; }
         .containers .block-three_content_right .wrap4 .ital4 a {
-          color: #FF6B00; }
+          color: #f24c4c; }
       .containers .block-three_content_right .wrap4 .ital4_active {
         display: block;
         font-size: 18px;
@@ -1231,19 +1232,19 @@ textarea.popup__input{
       .containers .block-three_content_right .wrap4 .faq_string4 {
         width: 85%;
         padding: 2px;
-        border-bottom: 2px dashed #FF6B00; }
+        border-bottom: 2px dashed #f24c4c; }
       .containers .block-three_content_right .wrap4 .faq_string4_none {
         display: none; }
       .containers .block-three_content_right .wrap4:hover .norm4 {
         transition: 0.2s;
-        color: #FF6B00; }
+        color: #f24c4c; }
     .containers .block-three_content .button {
       position: absolute;
       top: 507px;
       right: 43px; }
       .containers .block-three_content .button .comp {
         display: block;
-        color: #FF6B00;
+        color: #f24c4c;
         font-weight: bold;
         font-size: 14px;
         text-decoration: none;
@@ -1296,11 +1297,11 @@ textarea.popup__input{
           transition: 0.2s;
           text-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72); }
         .containers .footer_left .partner i {
-          color: #FF6B00; }
+          color: #f24c4c; }
         .containers .footer_left .partner a {
           align-self: center;
           padding-left: 10px;
-          color: #FF6B00;
+          color: #f24c4c;
           font-weight: bold;
           font-size: 14px;
           text-decoration: none; }
@@ -1323,7 +1324,7 @@ textarea.popup__input{
           text-align: right; }
           .containers .footer_right .logo_footer a:hover {
             transition: 0.2s;
-            color: #FF6B00; }
+            color: #f24c4c; }
   .containers .footer_mobile {
     display: none; }
 
@@ -1424,7 +1425,7 @@ textarea.popup__input{
       }
     
       .support__popup .popup__subtitle a {
-        color: #FF6B00;
+        color: #f24c4c;
       }
     
       .support__popup .popup__input {
@@ -1782,7 +1783,7 @@ textarea.popup__input{
   content: '';
   width: 3px;
   height: 20px;
-  background-color: #ff6b00;
+  background-color: #f24c4c;
   position: absolute;
   top: 0;
   left: -11px;
@@ -1792,7 +1793,7 @@ textarea.popup__input{
   transition: opacity .2s;
 }
 .order__popup__name-order:hover{
-  color:#ff6b00;
+  color:#f24c4c;
   border-bottom-color: transparent;
 }
 .order__popup__name-order.active{
@@ -1812,7 +1813,7 @@ textarea.popup__input{
 }
 .order__popup__link{
   font-size: 14px;
-  color:#ff6b00;
+  color:#f24c4c;
   padding: 0 7px;
 }
 .order__popup__link:hover{
@@ -2027,7 +2028,7 @@ textarea.popup__input{
             font-weight: 600;
             font-size: 12px; }
             body .containers .block-one_left .lh_mobile .p3 {
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none; }
         body .containers .block-one_right {
           display: none; }
@@ -2088,8 +2089,8 @@ textarea.popup__input{
               top: 280px;
               width: 10px;
               height: 10px;
-              border-bottom: 3px solid #FF6B00;
-              border-right: 3px solid #FF6B00;
+              border-bottom: 3px solid #f24c4c;
+              border-right: 3px solid #f24c4c;
               transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_one .a_mobile_one {
               display: inline-block;
@@ -2098,7 +2099,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none; }
               body .containers .wrappers .block-two .block .block_cards .card_one .a_mobile_one::after {
                 content: "";
@@ -2108,8 +2109,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_one .head {
               margin: 23px 0;
@@ -2138,8 +2139,8 @@ textarea.popup__input{
               top: 280px;
               width: 10px;
               height: 10px;
-              border-bottom: 3px solid #FF6B00;
-              border-right: 3px solid #FF6B00;
+              border-bottom: 3px solid #f24c4c;
+              border-right: 3px solid #f24c4c;
               transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two {
               position: relative;
@@ -2147,7 +2148,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two::after {
@@ -2158,8 +2159,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two_active {
               position: relative;
@@ -2167,7 +2168,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two_active::after {
@@ -2178,8 +2179,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(135deg); }
             body .containers .wrappers .block-two .block .block_cards .card_two .head {
               margin: 23px 0;
@@ -2205,7 +2206,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block .block_cards .card_three .a_mobile_three::after {
@@ -2216,8 +2217,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(135deg); }
             body .containers .wrappers .block-two .block .block_cards .card_three .head {
               margin: 23px 0;
@@ -2324,7 +2325,7 @@ textarea.popup__input{
               margin-right: 35px; }
               body .containers .wrappers .block-three_content .block-three_content_mobile .button_mobile .comp {
                 display: none;
-                color: #FF6B00;
+                color: #f24c4c;
                 font-weight: bold;
                 font-size: 14px;
                 text-decoration: none;
@@ -2363,7 +2364,7 @@ textarea.popup__input{
               margin-bottom: 0px;
               cursor: pointer; }
             body .containers .wrappers .block-three_content .faq .wrap1 .norm1_color {
-              color: #FF6B00; }
+              color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap1 .ital1 {
               display: none;
               font-size: 12px;
@@ -2376,11 +2377,11 @@ textarea.popup__input{
             body .containers .wrappers .block-three_content .faq .wrap1 .faq_string1 {
               width: 67%;
               padding: 2px;
-              border-bottom: 2px dashed #FF6B00; }
+              border-bottom: 2px dashed #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap1 .faq_string1_none {
               display: none; }
             body .containers .wrappers .block-three_content .faq .wrap1:hover .norm1 {
-              color: #FF6B00; }
+              color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap2 .norm2 {
               font-size: 12px;
               margin-bottom: 0px;
@@ -2397,11 +2398,11 @@ textarea.popup__input{
             body .containers .wrappers .block-three_content .faq .wrap2 .faq_string2 {
               width: 67%;
               padding: 2px;
-              border-bottom: 2px dashed #FF6B00; }
+              border-bottom: 2px dashed #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap2 .faq_string2_none {
               display: none; }
             body .containers .wrappers .block-three_content .faq .wrap2:hover .norm2 {
-              color: #FF6B00; }
+              color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap3 .norm3 {
               font-size: 12px;
               margin-bottom: 0px;
@@ -2418,11 +2419,11 @@ textarea.popup__input{
             body .containers .wrappers .block-three_content .faq .wrap3 .faq_string3 {
               width: 67%;
               padding: 2px;
-              border-bottom: 2px dashed #FF6B00; }
+              border-bottom: 2px dashed #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap3 .faq_string3_none {
               display: none; }
             body .containers .wrappers .block-three_content .faq .wrap3:hover .norm3 {
-              color: #FF6B00; }
+              color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap4 .norm4 {
               font-size: 12px;
               margin-bottom: 0px;
@@ -2432,7 +2433,7 @@ textarea.popup__input{
               font-size: 12px;
               font-style: italic; }
               body .containers .wrappers .block-three_content .faq .wrap4 .ital4 a {
-                color: #FF6B00; }
+                color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap4 .ital4_active {
               display: block;
               font-size: 12px;
@@ -2441,11 +2442,11 @@ textarea.popup__input{
             body .containers .wrappers .block-three_content .faq .wrap4 .faq_string4 {
               width: 62%;
               padding: 2px;
-              border-bottom: 2px dashed #FF6B00; }
+              border-bottom: 2px dashed #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap4 .faq_string4_none {
               display: none; }
             body .containers .wrappers .block-three_content .faq .wrap4:hover .norm4 {
-              color: #FF6B00; }
+              color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .img-wrap_se {
               display: block;
               margin-top: 40px;
@@ -2495,7 +2496,7 @@ textarea.popup__input{
           margin-right: 0px; }
           body .containers .footer_mobile .button_footer_mobile .comp {
             display: none;
-            color: #FF6B00;
+            color: #f24c4c;
             font-weight: bold;
             font-size: 14px;
             text-decoration: none;
@@ -2529,7 +2530,7 @@ textarea.popup__input{
           line-height: 33px;
           text-align: center; }
           body .containers .footer_mobile .links_footer_mobile a:hover {
-            color: #FF6B00; }
+            color: #f24c4c; }
       body .containers .footer {
         display: none; } }
 @media (max-width: 414px) and (min-width: 320px) {
@@ -2610,7 +2611,7 @@ textarea.popup__input{
             font-weight: 600;
             font-size: 12px; }
             body .containers .block-one_left .lh_mobile .p3 {
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none; }
         body .containers .block-one_right {
           display: none; }
@@ -2671,8 +2672,8 @@ textarea.popup__input{
               top: 280px;
               width: 10px;
               height: 10px;
-              border-bottom: 3px solid #FF6B00;
-              border-right: 3px solid #FF6B00;
+              border-bottom: 3px solid #f24c4c;
+              border-right: 3px solid #f24c4c;
               transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_one .a_mobile_one {
               display: inline-block;
@@ -2681,7 +2682,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none; }
               body .containers .wrappers .block-two .block .block_cards .card_one .a_mobile_one::after {
                 content: "";
@@ -2691,8 +2692,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_one .head {
               margin: 23px 0;
@@ -2721,8 +2722,8 @@ textarea.popup__input{
               top: 280px;
               width: 10px;
               height: 10px;
-              border-bottom: 3px solid #FF6B00;
-              border-right: 3px solid #FF6B00;
+              border-bottom: 3px solid #f24c4c;
+              border-right: 3px solid #f24c4c;
               transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two {
               position: relative;
@@ -2730,7 +2731,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two::after {
@@ -2741,8 +2742,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two_active {
               position: relative;
@@ -2750,7 +2751,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block .block_cards .card_two .a_mobile_two_active::after {
@@ -2761,8 +2762,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(135deg); }
             body .containers .wrappers .block-two .block .block_cards .card_two .head {
               margin: 23px 0;
@@ -2788,7 +2789,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block .block_cards .card_three .a_mobile_three::after {
@@ -2799,8 +2800,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(135deg); }
             body .containers .wrappers .block-two .block .block_cards .card_three .head {
               margin: 23px 0;
@@ -2904,7 +2905,7 @@ textarea.popup__input{
               right: 0px; }
               body .containers .wrappers .block-three_content .block-three_content_mobile .button_mobile .comp {
                 display: none;
-                color: #FF6B00;
+                color: #f24c4c;
                 font-weight: bold;
                 font-size: 14px;
                 text-decoration: none;
@@ -2946,7 +2947,7 @@ textarea.popup__input{
                 margin-bottom: 0px;
                 cursor: pointer; }
               body .containers .wrappers .block-three_content .faq .wrap1 .norm1_color {
-                color: #FF6B00; }
+                color: #f24c4c; }
               body .containers .wrappers .block-three_content .faq .wrap1 .ital1 {
                 display: none;
                 font-size: 12px;
@@ -2959,11 +2960,11 @@ textarea.popup__input{
               body .containers .wrappers .block-three_content .faq .wrap1 .faq_string1 {
                 width: 98%;
                 padding: 2px;
-                border-bottom: 2px dashed #FF6B00; }
+                border-bottom: 2px dashed #f24c4c; }
               body .containers .wrappers .block-three_content .faq .wrap1 .faq_string1_none {
                 display: none; }
               body .containers .wrappers .block-three_content .faq .wrap1:hover .norm1 {
-                color: #FF6B00; }
+                color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap2 {
               width: 204px; }
               body .containers .wrappers .block-three_content .faq .wrap2 .norm2 {
@@ -2982,11 +2983,11 @@ textarea.popup__input{
               body .containers .wrappers .block-three_content .faq .wrap2 .faq_string2 {
                 width: 98%;
                 padding: 2px;
-                border-bottom: 2px dashed #FF6B00; }
+                border-bottom: 2px dashed #f24c4c; }
               body .containers .wrappers .block-three_content .faq .wrap2 .faq_string2_none {
                 display: none; }
               body .containers .wrappers .block-three_content .faq .wrap2:hover .norm2 {
-                color: #FF6B00; }
+                color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap3 {
               width: 204px; }
               body .containers .wrappers .block-three_content .faq .wrap3 .norm3 {
@@ -3005,11 +3006,11 @@ textarea.popup__input{
               body .containers .wrappers .block-three_content .faq .wrap3 .faq_string3 {
                 width: 98%;
                 padding: 2px;
-                border-bottom: 2px dashed #FF6B00; }
+                border-bottom: 2px dashed #f24c4c; }
               body .containers .wrappers .block-three_content .faq .wrap3 .faq_string3_none {
                 display: none; }
               body .containers .wrappers .block-three_content .faq .wrap3:hover .norm3 {
-                color: #FF6B00; }
+                color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .wrap4 {
               width: 204px; }
               body .containers .wrappers .block-three_content .faq .wrap4 .norm4 {
@@ -3021,7 +3022,7 @@ textarea.popup__input{
                 font-size: 12px;
                 font-style: italic; }
                 body .containers .wrappers .block-three_content .faq .wrap4 .ital4 a {
-                  color: #FF6B00; }
+                  color: #f24c4c; }
               body .containers .wrappers .block-three_content .faq .wrap4 .ital4_active {
                 display: block;
                 font-size: 12px;
@@ -3030,11 +3031,11 @@ textarea.popup__input{
               body .containers .wrappers .block-three_content .faq .wrap4 .faq_string4 {
                 width: 98%;
                 padding: 2px;
-                border-bottom: 2px dashed #FF6B00; }
+                border-bottom: 2px dashed #f24c4c; }
               body .containers .wrappers .block-three_content .faq .wrap4 .faq_string4_none {
                 display: none; }
               body .containers .wrappers .block-three_content .faq .wrap4:hover .norm4 {
-                color: #FF6B00; }
+                color: #f24c4c; }
             body .containers .wrappers .block-three_content .faq .img-wrap_se {
               display: block;
               margin-top: 40px;
@@ -3084,7 +3085,7 @@ textarea.popup__input{
           margin-right: 0px; }
           body .containers .footer_mobile .button_footer_mobile .comp {
             display: none;
-            color: #FF6B00;
+            color: #f24c4c;
             font-weight: bold;
             font-size: 14px;
             text-decoration: none;
@@ -3118,7 +3119,7 @@ textarea.popup__input{
           line-height: 33px;
           text-align: center; }
           body .containers .footer_mobile .links_footer_mobile a:hover {
-            color: #FF6B00; }
+            color: #f24c4c; }
       body .containers .footer {
         display: none; } 
       
@@ -3205,7 +3206,7 @@ textarea.popup__input{
             font-weight: 600;
             font-size: 12px; }
             body .containers .block-one_left .lh_mobile .p3 {
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none; }
         body .containers .block-one_right {
           display: none; }
@@ -3266,8 +3267,8 @@ textarea.popup__input{
               top: 280px;
               width: 10px;
               height: 10px;
-              border-bottom: 3px solid #FF6B00;
-              border-right: 3px solid #FF6B00;
+              border-bottom: 3px solid #f24c4c;
+              border-right: 3px solid #f24c4c;
               transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block_cards .card_one .a_mobile_one {
               display: inline-block;
@@ -3276,7 +3277,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none; }
               body .containers .wrappers .block-two .block_cards .card_one .a_mobile_one::after {
                 content: "";
@@ -3286,8 +3287,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block_cards .card_one .head {
               margin: 23px 0;
@@ -3316,8 +3317,8 @@ textarea.popup__input{
               top: 280px;
               width: 10px;
               height: 10px;
-              border-bottom: 3px solid #FF6B00;
-              border-right: 3px solid #FF6B00;
+              border-bottom: 3px solid #f24c4c;
+              border-right: 3px solid #f24c4c;
               transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block_cards .card_two .a_mobile_two {
               position: relative;
@@ -3325,7 +3326,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block_cards .card_two .a_mobile_two::after {
@@ -3336,8 +3337,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(-45deg); }
             body .containers .wrappers .block-two .block_cards .card_two .a_mobile_two_active {
               position: relative;
@@ -3345,7 +3346,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block_cards .card_two .a_mobile_two_active::after {
@@ -3356,8 +3357,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(135deg); }
             body .containers .wrappers .block-two .block_cards .card_two .head {
               margin: 23px 0;
@@ -3383,7 +3384,7 @@ textarea.popup__input{
               top: -4px;
               font-weight: 600;
               font-size: 14px;
-              color: #FF6B00;
+              color: #f24c4c;
               text-decoration: none;
               display: inline-block; }
               body .containers .wrappers .block-two .block_cards .card_three .a_mobile_three::after {
@@ -3394,8 +3395,8 @@ textarea.popup__input{
                 top: 3px;
                 width: 10px;
                 height: 10px;
-                border-bottom: 3px solid #FF6B00;
-                border-right: 3px solid #FF6B00;
+                border-bottom: 3px solid #f24c4c;
+                border-right: 3px solid #f24c4c;
                 transform: rotate(135deg); }
             body .containers .wrappers .block-two .block_cards .card_three .head {
               margin: 23px 0;
@@ -3517,7 +3518,7 @@ textarea.popup__input{
               text-align: center; }
               body .containers .wrappers .block-three_content .block-three_content_mobile .button_mobile .comp {
                 display: none;
-                color: #FF6B00;
+                color: #f24c4c;
                 font-weight: bold;
                 font-size: 14px;
                 text-decoration: none;
@@ -3562,7 +3563,7 @@ textarea.popup__input{
                   margin-bottom: 0px;
                   cursor: pointer; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap1 .norm1_color {
-                  color: #FF6B00; }
+                  color: #f24c4c; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap1 .ital1 {
                   display: none;
                   font-size: 12px;
@@ -3575,11 +3576,11 @@ textarea.popup__input{
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap1 .faq_string1 {
                   width: 96%;
                   padding: 2px;
-                  border-bottom: 2px dashed #FF6B00; }
+                  border-bottom: 2px dashed #f24c4c; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap1 .faq_string1_none {
                   display: none; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap1:hover .norm1 {
-                  color: #FF6B00; }
+                  color: #f24c4c; }
               body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap2 {
                 width: 204px;
                 margin-left: 0px; }
@@ -3599,11 +3600,11 @@ textarea.popup__input{
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap2 .faq_string2 {
                   width: 96%;
                   padding: 2px;
-                  border-bottom: 2px dashed #FF6B00; }
+                  border-bottom: 2px dashed #f24c4c; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap2 .faq_string2_none {
                   display: none; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap2:hover .norm2 {
-                  color: #FF6B00; }
+                  color: #f24c4c; }
               body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap3 {
                 width: 204px;
                 margin-left: 0px; }
@@ -3623,11 +3624,11 @@ textarea.popup__input{
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap3 .faq_string3 {
                   width: 96%;
                   padding: 2px;
-                  border-bottom: 2px dashed #FF6B00; }
+                  border-bottom: 2px dashed #f24c4c; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap3 .faq_string3_none {
                   display: none; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap3:hover .norm3 {
-                  color: #FF6B00; }
+                  color: #f24c4c; }
               body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4 {
                 width: 204px; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4 .norm4 {
@@ -3640,7 +3641,7 @@ textarea.popup__input{
                   font-size: 12px;
                   font-style: italic; }
                   body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4 .ital4 a {
-                    color: #FF6B00; }
+                    color: #f24c4c; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4 .ital4_active {
                   display: block;
                   font-size: 12px;
@@ -3649,11 +3650,11 @@ textarea.popup__input{
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4 .faq_string4 {
                   width: 96%;
                   padding: 2px;
-                  border-bottom: 2px dashed #FF6B00; }
+                  border-bottom: 2px dashed #f24c4c; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4 .faq_string4_none {
                   display: none; }
                 body .containers .wrappers .block-three_content .block-three_content_mobile .faq .wrap4:hover .norm4 {
-                  color: #FF6B00; }
+                  color: #f24c4c; }
             body .containers .wrappers .block-three_content .block-three_content_mobile .img-wrap_se {
               display: none; }
             body .containers .wrappers .block-three_content .block-three_content_mobile .img-wrap_8p {
@@ -3703,7 +3704,7 @@ textarea.popup__input{
           margin-right: 0px; }
           body .containers .footer_mobile .button_footer_mobile .comp {
             display: none;
-            color: #FF6B00;
+            color: #f24c4c;
             font-weight: bold;
             font-size: 14px;
             text-decoration: none;
@@ -3737,7 +3738,7 @@ textarea.popup__input{
           line-height: 33px;
           text-align: center; }
           body .containers .footer_mobile .links_footer_mobile a:hover {
-            color: #FF6B00; }
+            color: #f24c4c; }
       body .containers .footer {
         display: none; } }
 @media (max-width: 1140px) and (min-width: 414px) {
