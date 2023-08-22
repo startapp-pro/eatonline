@@ -1236,6 +1236,7 @@ b, strong {
   position: sticky;
   bottom: 0;
   background: #fff;
+  z-index: 3;
 }
 .footer .footer__body {
   display: none;
