@@ -272,21 +272,4 @@ new WOW().init();
         });
     });
 </script>
-<?php
-    $APPLICATION->IncludeComponent(
-        'kr:auth',
-        '.default',
-        array(
-        ),
-        false
-    );
-    $APPLICATION->IncludeComponent(
-        'kr:review',
-        '.default',
-        array(
-
-        ),
-        false
-    );
-require($_SERVER['DOCUMENT_ROOT'].'/bitrix/footer.php');
-?>
+<? require($_SERVER['DOCUMENT_ROOT'].'/bitrix/footer.php'); ?>
