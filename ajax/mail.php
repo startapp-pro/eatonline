@@ -10,7 +10,7 @@ define('NO_AGENT_CHECK', true);
 $request = Application::getInstance()->getContext()->getRequest()->getValues();
 
 $result = mail(
-    'admin@eatonline.ru',
+    'boost@bk.ru',
     'Новая заявка',
     sprintf(
 "Имя: %s\n
