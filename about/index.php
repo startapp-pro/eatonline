@@ -229,26 +229,4 @@ global $USER;
         });
     });
 </script>
-<?php
-    $APPLICATION->IncludeComponent(
-        'kr:auth',
-        '.default',
-        array(
-        ),
-        false
-    );
-?>
-<!-- /Авторизация -->
-
-<!-- REVIEW -->
-<?php
-    $APPLICATION->IncludeComponent(
-        'kr:review',
-        '.default',
-        array(
-
-        ),
-        false
-    );
-
-require($_SERVER['DOCUMENT_ROOT'].'/bitrix/footer.php'); ?>
+<? require($_SERVER['DOCUMENT_ROOT'].'/bitrix/footer.php'); ?>
