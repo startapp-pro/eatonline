@@ -101,7 +101,6 @@
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.magnific-popup.min.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.cookie.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/numbered.js"></script>
-    <script src="<?=SITE_TEMPLATE_PATH?>/js/main.js"></script>
     <?checkBanners();?>
     <? $APPLICATION->IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
 </body>

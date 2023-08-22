@@ -1123,13 +1123,7 @@ textarea.popup__input{
     text-align: center; }
   .containers .block-three_content {
     position: relative;
-    display: -webkit-box;
-    display: -moz-box;
-    display: -ms-flexbox;
-    display: -webkit-flex;
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between; }
+    flex-wrap: nowrap; }
     .containers .block-three_content_left .bold {
       margin-left: 95px;
       font-weight: 600;

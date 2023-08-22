@@ -12,7 +12,7 @@ Asset::getInstance()->addString('<link rel="apple-touch-icon" sizes="114x114" hr
 Asset::getInstance()->addString('<meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0">');
 Asset::getInstance()->addString('<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">');
 $APPLICATION->SetAdditionalCSS('/css/bootstrap.min.css');
-$APPLICATION->SetAdditionalCSS(SITE_TEMPLATE_PATH.'/css/custom_style.css');
+$APPLICATION->SetAdditionalCSS('/css/custom_style.css');
 $APPLICATION->SetAdditionalCSS('/about/css/animate.css');
 $APPLICATION->SetAdditionalCSS('/about/css/main.css');
 global $USER;
@@ -90,7 +90,7 @@ global $USER;
                         <p class="head">ѕочему Eatonline</p>
                         <p class="mid">—ервис дл€ тех, кто живет в темпе города</p>
                     </div>
-                    <div class="block-three_content">
+                    <div class="block-three_content flex">
                         <div class="block-three_content_left">
                             <p class="bold">ќткрывай новое</p>
                             <p class="norm">¬ы сами выбираете, где поесть. «ахватить с собой<br> перекус во врем€ прогулки, обед на работу или<br> ужин по пути домой Ч Eatonline найдет тыс€чи<br> вариантов по любому поводу и на любой вкус.</p>
