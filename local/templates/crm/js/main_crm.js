@@ -509,13 +509,13 @@ jQuery(document).ready(function($) {
 			});
 			$(this).siblings('input').prop('checked',true);
 			$(this).parent().find('.byYes').css({
-				color: '#FF6B00'
+				color: '#F24C4C'
 			});	
 			} else {
 			$(this).trigger('off.switch');
 			$(this).siblings('input').prop('checked',false);
 			$(this).parent().find('.byNo').css({
-				color: '#FF6B00'
+				color: '#F24C4C'
 			});
 			$(this).parent().find('.byYes').css({
 				color: '#494949'
@@ -528,7 +528,7 @@ jQuery(document).ready(function($) {
 		$(this).siblings('input').prop('checked',true);
 		if ($(this).parent().find('.cosgetSwitchSettings').hasClass('cosgetSwitchSettingsOn')) {
 			$(this).css({
-				color: '#FF6B00'
+				color: '#F24C4C'
 			});
 			$(this).parent().find('.byNo').css({
 				color: '#494949'
@@ -538,7 +538,7 @@ jQuery(document).ready(function($) {
 				color: '#494949'
 			});
 			$(this).parent().find('.byNo').css({
-				color: '#FF6B00'
+				color: '#F24C4C'
 			});
 			} 		
 	});
@@ -547,7 +547,7 @@ jQuery(document).ready(function($) {
 	
 	$(this).siblings('input').prop('checked',false);
 		$(this).css({
-				color: '#FF6B00'
+				color: '#F24C4C'
 			});
 		$(this).parent().find('.byYes').css({
 				color: '#494949'
@@ -600,14 +600,14 @@ jQuery(document).ready(function($) {
 		$('.cosgetSwitch').on('off.switch', function () {
 			$($('.dayTable').css('display', 'table'));
 			$($('.mounthTable').css('display', 'none'));
-			$($('.byDay').css('color', '#FF6B00'));
+			$($('.byDay').css('color', '#F24C4C'));
 			$($('.byMounth').css('color', '#494949'));
 		});
 		$('.cosgetSwitch').on('on.switch', function () {
 			$($('.mounthTable').css('display', 'table'));
 			$($('.dayTable').css('display', 'none'));
 			$($('.byDay').css('color', '#494949'));
-			$($('.byMounth').css('color', '#FF6B00'));
+			$($('.byMounth').css('color', '#F24C4C'));
 		}); 
 		$('.byMounth').click(function(event) {
 			$('.cosgetSwitch').toggleClass('cosgetSwitchOn');
