@@ -6,7 +6,12 @@ function onAjaxSuccess2(data) {
 	$('.upd').html(data);
 }
 
-function upl() {
+function onAjaxSuccess(data) {
+	$('.addimg2').attr('src', data);
+	$('.im1').remove();
+}
+
+function uploadImg() {
 
 	let addimg = $('.addimg');
 
@@ -20,15 +25,9 @@ function upl() {
 				"/ajax/get_img.php",
 				{
 					pic: img,
-
 				},
 				onAjaxSuccess
 			);
-
-			function onAjaxSuccess(data) {
-				$('.addimg2').attr('src', data);
-				$('.im1').remove();
-			}
 
 			clearInterval(interv);
 		}
