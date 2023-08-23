@@ -133,7 +133,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  content: "•";
+  content: "ï¿½";
   width: 20px;
   height: 20px;
   font-family: "slick";
@@ -146,6 +146,6 @@
   -moz-osx-font-smoothing: grayscale;
 }
 .slick-dots li.slick-active button:before {
-  color: #FF6B00;
+  color: #F24C4C;
   opacity: 0.75;
 }
