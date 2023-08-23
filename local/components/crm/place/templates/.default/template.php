@@ -12,7 +12,7 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
 
 <? if (!empty($arResult['NOTICE'] && is_array($arResult['NOTICE']))) : ?>
     <div id="overlay" style="display: block;"></div>
-    <div class="popup active">
+    <div class="popup js-popup active">
             <i style="float: right; right: 0.9em; top: 1em; position: fixed;" class="fa fa-times close"
                aria-hidden="true"></i>
         <div style="color: <?= $arResult['NOTICE']['COLOR'] ?>; font-size: medium;"><?= $arResult['NOTICE']['TEXT'] ?></div>
@@ -172,39 +172,43 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                     Добавить новую категорию +
                 </a>
             <? endif; ?>
-            <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PLACE']['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+            <? if (CUserHelper::getInstance()->isUserAdmin() || CUserHelper::getInstance()->isUserPlaceAdmin()) : ?>
                 <a href="#" class="add-new js-btn" data-id="add-new-product">
                     Добавить новое блюдо +
                 </a>
             <? endif; ?>
-            <? foreach ($arResult['CATEGORIES'] as $category) : ?>
-                <? $activeElements = count($arResult['DISHES'][$category['ID']]); ?>
-                <?
-                    // @todo не реализовано
-                    $countDiscount = COrder::DiscountPickupCount($category['ID']);
-                    if($countDiscount == $activeElements && $activeElements > 0) {
-                        $discount = 'all';
-                    } elseif ($countDiscount > 0) {
-                        $discount = 'part';
-                    } else {
-                        $discount = 'no';
-                    }
-                ?>
-                <div class="category_item_block">
-                    <a href="?section=<?= $category['ID'] ?>" class="category-block__item">
-                        <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) { ?>
-                            [<?= $category['SORT'] ?>]<? } ?> <?= $category['NAME'] ?> (<?= $activeElements ?>)
-                    </a>
-                    <? /* if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
-                        <a href="#" class='orange js-btn' data-id="update-category" data-countDiscount="<?=$countDiscount?>" data-discount="<?=$discount?>" data-sort-cuisine="<?=$category['SORT']?>" data-name-cuisine="<?=$category['NAME']?>" data-id-cuisine="<?=$category['ID']?>" style="font-size: 1.4rem; font-weight: 600;">
-                            <i style="margin-left: 10px;" class="fa fa-pencil" aria-hidden="true"></i>
-                        </a> 
-                        <a href="/?section=<?= $category['ID'] ?>&deleteSection=Y" onclick='return confirm("Вы уверены, что хотите удалить категорию?")' class='orange'  style="font-size: 1.4rem; font-weight: 600;">
-                            <i class="fa fa-trash" style="margin-left: 10px;" aria-hidden="true"></i>
+            <? if ($arResult['CATEGORIES']): ?>
+                <? foreach ($arResult['CATEGORIES'] as $category) : ?>
+                    <? $activeElements = count($arResult['DISHES'][$category['ID']]); ?>
+                    <?
+                        // @todo не реализовано
+                        $countDiscount = COrder::DiscountPickupCount($category['ID']);
+                        if($countDiscount == $activeElements && $activeElements > 0) {
+                            $discount = 'all';
+                        } elseif ($countDiscount > 0) {
+                            $discount = 'part';
+                        } else {
+                            $discount = 'no';
+                        }
+                    ?>
+                    <div class="category_item_block">
+                        <a href="?section=<?= $category['ID'] ?>" class="category-block__item">
+                            <? if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) { ?>
+                                [<?= $category['SORT'] ?>]<? } ?> <?= $category['NAME'] ?> (<?= $activeElements ?>)
                         </a>
-                    <? endif; */?>
-                </div>
-            <? endforeach; ?>
+                        <? /* if (CUserHelper::getInstance()->isUserAdmin() || $arResult['PROPERTIES']['COMPANY_USER']['VALUE'] == $USER->GetID()) : ?>
+                            <a href="#" class='orange js-btn' data-id="update-category" data-countDiscount="<?=$countDiscount?>" data-discount="<?=$discount?>" data-sort-cuisine="<?=$category['SORT']?>" data-name-cuisine="<?=$category['NAME']?>" data-id-cuisine="<?=$category['ID']?>" style="font-size: 1.4rem; font-weight: 600;">
+                                <i style="margin-left: 10px;" class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                            <a href="/?section=<?= $category['ID'] ?>&deleteSection=Y" onclick='return confirm("Вы уверены, что хотите удалить категорию?")' class='orange'  style="font-size: 1.4rem; font-weight: 600;">
+                                <i class="fa fa-trash" style="margin-left: 10px;" aria-hidden="true"></i>
+                            </a>
+                        <? endif; */?>
+                    </div>
+                <? endforeach; ?>
+            <? else: ?>
+                <span>Список блюд пуст!</span>
+            <? endif; ?>
             <? if (!empty($arResult['DISHES_NON_ACTIVE'])) : ?>
                 <div class="category_item_block">
                     <a href="?section=stop" class="category-block__item"> <i class="fa fa-eye-slash" style="display: inline-block; margin-right: .4em;" aria-hidden="true"></i>
@@ -355,11 +359,11 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
     </form>
 </div>
 <div class="popup" id="add-new-product">
-    <form method="post">
-        <div class="add-new__img ">
+    <form method="post" class="js-add-dish-form">
+        <div class="add-new__img">
             <img class="addimg2" src="img/product.png" alt="">
             <div class="file file--orange">
-                <input onclick="upl(); return false;" type="button" id="file1">
+                <input onclick="uploadImg(); return false;" type="button" id="file1">
                 <label for="file1" class="btn-orange btn--lt">
                     Добавить фото
                 </label>
@@ -427,14 +431,13 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
                     </div>
                 </div>
             </div>
-            <button class="btn-orange" type="submit">Готово</button>
+            <button class="btn-orange js-add-dish" type="submit">Готово</button>
         </div>
-        <input type="hidden" name="section" value="<?= $_GET['section'] ?>"/>
         <input type="hidden" name="action" value="add"/>
         <div class="addimg" style="display: none;">
             <? $APPLICATION->IncludeComponent("bitrix:main.file.input", "drag_n_drop",
                 [
-                    "INPUT_NAME" => "TEST_NAME_INPUT",
+                    "INPUT_NAME" => "DISH_PICTURE",
                     "MULTIPLE" => "N",
                     "MODULE_ID" => "main",
                     "MAX_FILE_SIZE" => "",

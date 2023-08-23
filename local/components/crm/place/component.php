@@ -104,7 +104,7 @@ if ($arParams['action'] == 'add') {
         'DETAIL_TEXT'       => $arParams['description'],
         'IBLOCK_SECTION_ID' => (int)$arParams['category'],
         'MODIFIED_BY'       => (int)$USER->GetID(),
-        'DETAIL_PICTURE'    => CFile::MakeFileArray($arParams['TEST_NAME_INPUT']),
+        'DETAIL_PICTURE'    => CFile::MakeFileArray($arParams['DISH_PICTURE']),
         'PROPERTY_VALUES'   => $arProps,
     );
 
@@ -196,7 +196,7 @@ $placeID = $arParams['PLACE'];
 $arResult['PLACE'] = CPlace::getInstance()->getPlaceByID($placeID);
 $arResult['DISHES'] = $dishes->getDishesForPlaceBySections($placeID);
 // @todo разобраться с двойной выборкой категорий!
-$arResult['CATEGORIES'] = $dishes->getCategories(array_keys($arResult['DISHES']));
+$arResult['CATEGORIES'] = $arResult['DISHES'] ? $dishes->getCategories(array_keys($arResult['DISHES'])) : [];
 $arResult['ALL_CATEGORIES'] = $dishes->getSections();
 $arResult['MEASURE_TYPES'] = CDishes::getMeasureTypes();
 if ($arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE']) {

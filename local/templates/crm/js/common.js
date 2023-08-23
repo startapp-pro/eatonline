@@ -6,7 +6,12 @@ function onAjaxSuccess2(data) {
 	$('.upd').html(data);
 }
 
-function upl() {
+function onAjaxSuccess(data) {
+	$('.addimg2').attr('src', data);
+	$('.im1').remove();
+}
+
+function uploadImg() {
 
 	let addimg = $('.addimg');
 
@@ -14,21 +19,15 @@ function upl() {
 	addimg.find('.file-fileUploader').click();
 
 	let interv = setInterval(function () {
-		if ($('input[name="TEST_NAME_INPUT"]').length) {
-			let img = $('input[name="TEST_NAME_INPUT"]').val();
+		if ($('input[name="DISH_PICTURE"]').length) {
+			let img = $('input[name="DISH_PICTURE"]').val();
 			$.post(
 				"/ajax/get_img.php",
 				{
 					pic: img,
-
 				},
 				onAjaxSuccess
 			);
-
-			function onAjaxSuccess(data) {
-				$('.addimg2').attr('src', data);
-				$('.im1').remove();
-			}
 
 			clearInterval(interv);
 		}
@@ -127,6 +126,23 @@ $(document).ready(function () {
 		} else {
 			$(this).closest('.js-week-day').find('.js-time-work').val('08:00-20:00')
 		}
+	});
+
+	$('.js-add-dish').on('click',function () {
+
+		let data = $('.js-add-dish-form').serializeArray();
+
+		$.post(
+			"/ajax/crm/dishesEditor.php",
+			data,
+			function (response) {
+				$('#overlay').show();
+				let popup = $('.js-popup');
+				popup.addClass('active');
+				popup.find('.js-popup-content').css('color', response.notice.color);
+				popup.find('.js-popup-content').html(response.notice.text);
+			}
+		);
 	});
 
 	$('.js-custom-checkbox').on('click',function () {
