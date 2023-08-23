@@ -12,7 +12,7 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
 
 <? if (!empty($arResult['NOTICE'] && is_array($arResult['NOTICE']))) : ?>
     <div id="overlay" style="display: block;"></div>
-    <div class="popup active">
+    <div class="popup js-popup active">
             <i style="float: right; right: 0.9em; top: 1em; position: fixed;" class="fa fa-times close"
                aria-hidden="true"></i>
         <div style="color: <?= $arResult['NOTICE']['COLOR'] ?>; font-size: medium;"><?= $arResult['NOTICE']['TEXT'] ?></div>
@@ -359,7 +359,7 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
     </form>
 </div>
 <div class="popup" id="add-new-product">
-    <form method="post">
+    <form method="post" class="js-add-dish-form">
         <div class="add-new__img">
             <img class="addimg2" src="img/product.png" alt="">
             <div class="file file--orange">
@@ -431,14 +431,13 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
                     </div>
                 </div>
             </div>
-            <button class="btn-orange" type="submit">Готово</button>
+            <button class="btn-orange js-add-dish" type="submit">Готово</button>
         </div>
-        <input type="hidden" name="section" value="<?= $_GET['section'] ?>"/>
         <input type="hidden" name="action" value="add"/>
         <div class="addimg" style="display: none;">
             <? $APPLICATION->IncludeComponent("bitrix:main.file.input", "drag_n_drop",
                 [
-                    "INPUT_NAME" => "TEST_NAME_INPUT",
+                    "INPUT_NAME" => "DISH_PICTURE",
                     "MULTIPLE" => "N",
                     "MODULE_ID" => "main",
                     "MAX_FILE_SIZE" => "",
