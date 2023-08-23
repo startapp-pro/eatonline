@@ -49,8 +49,10 @@
         <div class="footer__bottom">
             <div class="container flex align-center justify-between">
                 <div class="footer__bottom__left">
-                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">Х ѕолитика конфиденциальности</a> <a rel="nofollow"
-                            href="httpgit //eatonline.ru/agreement" target="_blank">Х ”слови€ использовани€</a> <a rel="nofollow" href="#" target="_blank">Х ѕублична€
+                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">Х ѕолитика конфиденциальности</a> <a
+                            rel="nofollow"
+                            href="http://eatonline.ru/agreement" target="_blank">Х ”слови€ использовани€</a> <a
+                            rel="nofollow" href="#" target="_blank">Х ѕублична€
                         оферта</a>
                 </div>
                 <div class="footer__bottom__right">
