@@ -104,7 +104,7 @@ if ($arParams['action'] == 'add') {
         'DETAIL_TEXT'       => $arParams['description'],
         'IBLOCK_SECTION_ID' => (int)$arParams['category'],
         'MODIFIED_BY'       => (int)$USER->GetID(),
-        'DETAIL_PICTURE'    => CFile::MakeFileArray($arParams['TEST_NAME_INPUT']),
+        'DETAIL_PICTURE'    => CFile::MakeFileArray($arParams['DISH_PICTURE']),
         'PROPERTY_VALUES'   => $arProps,
     );
 

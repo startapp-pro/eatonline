@@ -20,7 +20,7 @@ function uploadImg() {
 
 	let interv = setInterval(function () {
 		if ($('input[name="DISH_PICTURE"]').length) {
-			let img = $('input[name="TEST_NAME_INPUT"]').val();
+			let img = $('input[name="DISH_PICTURE"]').val();
 			$.post(
 				"/ajax/get_img.php",
 				{
