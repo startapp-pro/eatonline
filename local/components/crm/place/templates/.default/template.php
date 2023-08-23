@@ -360,10 +360,10 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
 </div>
 <div class="popup" id="add-new-product">
     <form method="post">
-        <div class="add-new__img ">
+        <div class="add-new__img">
             <img class="addimg2" src="img/product.png" alt="">
             <div class="file file--orange">
-                <input onclick="uploadImg(); return false;" type="buttongit  id="file1">
+                <input onclick="uploadImg(); return false;" type="button" id="file1">
                 <label for="file1" class="btn-orange btn--lt">
                     Добавить фото
                 </label>
