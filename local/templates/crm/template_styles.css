@@ -118,11 +118,11 @@ END RESETT CSS
 
 :root {
   --black: #494949;
-  --orange-gradient: linear-gradient(82.7deg, #FF8200 3.82%, #FFA900 99.52%);
-  --orange: #FF8200;
+  --orange-gradient: linear-gradient(82.7deg, #F24C4C 3.82%, #F25C5C 99.52%);
+  --orange: #F24C4C;
   --dark-red: #871919;
   --light-grey: #F6F6F6;
-  --orange-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72);
+  --orange-shadow: 2px 6px 20px rgba(242, 76, 76, 0.72);
   --grey-shadow: 1px 1px 30px rgba(30, 30, 30, 0.22); }
 
 html, body {
@@ -236,8 +236,8 @@ a {
           appearance: none;
   cursor: pointer; }
   .btn-orange:hover {
-    -webkit-box-shadow: 2px 6px 20px rgba(255, 107, 0, 0.52);
-            box-shadow: 2px 6px 20px rgba(255, 107, 0, 0.52);
+    -webkit-box-shadow: 2px 6px 20px rgba(242, 76, 76, 0.52);
+            box-shadow: 2px 6px 20px rgba(242, 76, 76, 0.52);
     opacity: .8; }
   .btn-orange--center {
     margin-left: auto;
@@ -432,7 +432,7 @@ textarea.input {
       background-color: #EEEEEE;
       border-radius: 3px;
       margin-left: 1em;
-      color: #FF8200;
+      color: #F24C4C;
       position: relative;
       -webkit-transition: all .2s;
       transition: all .2s; }
@@ -491,9 +491,9 @@ textarea.input {
       width: 1.3571em;
       height: 1.3571em;
       border-radius: 50%;
-      background: linear-gradient(87.73deg, #FF8200 3.82%, #FFA900 99.52%);
-      -webkit-box-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72);
-              box-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72);
+      background: linear-gradient(87.73deg, #F24C4C 3.82%, #F25C5C 99.52%);
+      -webkit-box-shadow: 2px 6px 20px rgba(242, 76, 76, 0.72);
+              box-shadow: 2px 6px 20px rgba(242, 76, 76, 0.72);
       position: absolute;
       right: -.25em;
       top: -.23em;
@@ -2394,7 +2394,7 @@ a.ui-button:active,
   }
 
 .order-item.delivery {
-  border: 2px solid #FF8200;
+  border: 2px solid #F24C4C;
 }
 
 .order-item.delivery .order__right {
@@ -2630,7 +2630,7 @@ a.ui-button:active,
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: linear-gradient(82.7deg, #FF8200 3.82%, #FFA900 99.52%);
+    background: linear-gradient(82.7deg, #F24C4C 3.82%, #F25C5C 99.52%);
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -3446,7 +3446,7 @@ a.ui-button:active,
 .frame {
   width: 25px;
   height: 25px;
-  border: 1px solid #FF8200;
+  border: 1px solid #F24C4C;
   border-radius: 4px;
   margin-right: 5px;
 }

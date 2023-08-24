@@ -18,7 +18,7 @@
 }
 
 .promo_card .titles {
-    color: #ff8200;
+    color: #F24C4C;
     text-align: center;
     border-bottom: 1px solid #aaa;
     padding-bottom: 9px;
@@ -93,7 +93,7 @@
 }
 
 .promo_card .sum span {
-    color: #ff8200;
+    color: #F24C4C;
 }
 
 .promo_card .buttons {
@@ -146,7 +146,7 @@
 }
 
 .promo_popup #close:hover {
-    color: #ff8200;
+    color: #F24C4C;
     cursor: pointer;
 }
 
@@ -231,7 +231,7 @@
 
 .promo_new .removeString:hover {
     cursor: pointer;
-    color: #ff8200;
+    color: #F24C4C;
 }
 
 .promo_new input, .promo_new select, .promo_new button {
@@ -261,7 +261,7 @@
 
 .links-block .checkbox {
     margin-bottom: 8px;
-    color: #ff8200;
+    color: #F24C4C;
     margin-left: 21px;
     width: 200px;
 }
@@ -388,7 +388,7 @@
     background-color: #EEEEEE;
     border-radius: 3px;
     margin-right: 1em;
-    color: #FF8200;
+    color: #F24C4C;
     position: relative;
     -webkit-transition: all .2s;
     transition: all .2s;

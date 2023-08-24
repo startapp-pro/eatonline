@@ -55,11 +55,11 @@ input:-webkit-autofill:active,
     font-size: 14px;
     font-weight: 400;
     line-height: 19px;
-    box-shadow: 2px 6px 20px rgba(255, 107, 0, 0.72);
+    box-shadow: 2px 6px 20px rgba(242, 76, 76, 0.72);
     border-radius: 20px;
     margin-top: 10px;
     margin-bottom: 10px;
-    background: linear-gradient(76.1deg, #FF8200 3.82%, #FFA900 99.52%);
+    background: linear-gradient(76.1deg, #F24C4C 3.82%, #F25C5C 99.52%);
     -webkit-transition: opacity .2s ;
     -o-transition: opacity .2s ;
     transition: opacity .2s ;
@@ -80,18 +80,18 @@ main .crmEnterContainer .returnToTheSite:hover{
 	text-align: center;
 }
 .supportConnection a{
-	color: #FF6B00;
+	color: #F24C4C;
 }
 
 .returnToTheSite{
 	display: block;
 	text-align: center;
-	color: #FF6B00;
+	color: #F24C4C;
 	font-size: 14px;
 	font-weight: 600;
 }
 .forgotPassword{
-	color: #FF6B00;
+	color: #F24C4C;
 	font-size: 13px;
 	line-height: 18px;
 	font-weight: 600;

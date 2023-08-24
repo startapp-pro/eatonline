@@ -422,6 +422,9 @@
   .badge--lg {
     height: 25px;
   }
+  .footer {
+    position: relative;
+  }
   .footer__bottom__left {
     font-size: 12px;
     color: rgba(26, 24, 31, 0.5);

@@ -20,13 +20,13 @@
                     <div class="footer__main__item">
                         <div class="h3 font-700">Основное</div>
                         <p>
-                            <a rel="canonical" href="https://eatonline.ru/about">О нас</a>
+                            <a rel="author" href="<?= CEnvironment::getParam('fullSiteLink') ?>/about/">О нас</a>
                         </p>
                         <p>
-                            <a rel="canonical" href="https://eatonline.ru/status/">Что с моим заказом?</a>
+                            <a rel="nofollow" href="<?= CEnvironment::getParam('fullSiteLink') ?>/status/">Что с моим заказом?</a>
                         </p>
                         <p>
-                            <a rel="canonical" href="https://eatonline.ru/partners">Информация для партнеров</a>
+                            <a rel="canonical" href="<?= CEnvironment::getParam('fullSiteLink') ?>/partner/">Информация для партнеров</a>
                         </p>
                     </div>
                     <div class="footer__main__item">
@@ -49,9 +49,11 @@
         <div class="footer__bottom">
             <div class="container flex align-center justify-between">
                 <div class="footer__bottom__left">
-                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">• Политика конфиденциальности</a> <a rel="nofollow"
-                            href="https://eatonline.ru/agreement" target="_blank">• Условия использования</a> <a rel="nofollow" href="#" target="_blank">• Публичная
-                        офрта</a>
+                    ©2012-2023, eatonline.ru<br> <a href="#" target="_blank">• Политика конфиденциальности</a> <a
+                            rel="nofollow"
+                            href="http://eatonline.ru/agreement" target="_blank">• Условия использования</a> <a
+                            rel="nofollow" href="#" target="_blank">• Публичная
+                        оферта</a>
                 </div>
                 <div class="footer__bottom__right">
                     <a rel="nofollow" href="#" class="link">Показать больше</a>
@@ -59,7 +61,7 @@
             </div>
         </div>
     </footer>
-    <div id="overlay"></div>
+    <div id="overlay" class="hidden"></div>
     </div>
     <!-- Yandex.Metrika informer -->
 	<a href="https://metrika.yandex.ru/stat/?id=31773131&amp;from=informer" target="_blank" rel="nofollow" id="yametrika">
@@ -101,7 +103,6 @@
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.magnific-popup.min.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.cookie.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/numbered.js"></script>
-    <script src="<?=SITE_TEMPLATE_PATH?>/js/main.js"></script>
     <?checkBanners();?>
     <? $APPLICATION->IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
 </body>
