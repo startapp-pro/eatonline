@@ -1,111 +1,15 @@
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure,
-footer, header, hgroup, menu, nav, section {
-  display: block; }
-
-body {
-  line-height: 1; }
-
-ol, ul, li {
-  list-style: none; }
-
-p {
-  line-height: normal !important;}
-
-blockquote, q {
-  quotes: none; }
-
-blockquote:before, blockquote:after,
-q:before, q:after {
-  content: '';
-  content: none; }
-
-table {
-  border-collapse: collapse;
-  border-spacing: 0; }
-
-a,
-a:hover {
-  text-decoration: none; }
-
-* {
-  box-sizing: border-box;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box; }
-
-.clear:before,
-.clear:after {
-  content: '';
-  display: table; }
-
-.clear:after {
-  clear: both; }
-
-a {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  -webkit-tap-highlight-color: transparent;
-  outline: none !important; }
-
-body {
-  -webkit-text-size-adjust: none;
-  -webkit-overflow-scrolling: touch; }
-
-input, button, select {
-  border: none;
-  outline: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none; }
-input[type="reset"]{
-  background-color: transparent;
-}
-input[disabled]{
-  opacity: .5;
-}
-select::ms-expand {
-  display: none; }
-
-input::-ms-clear {
-  display: none; }
-
-/**************
-END RESETT CSS
-****************/
-
-@font-face {
-  font-family: "Open Sans";
-  src: local("Open Sans");
-  src: url("../fonts/OpenSans-Regular.ttf") format("opentype");
-  font-style: normal;
-  font-weight: normal; }
-@font-face {
-  font-family: "Open Sans";
-  src: local("Open Sans");
-  src: url("../fonts/OpenSans-Bold.ttf") format("opentype");
-  font-style: normal;
-  font-weight: bold; }
-@font-face {
-  font-family: "Open Sans";
-  src: local("Open Sans");
-  src: url("../fonts/OpenSans-Italic.ttf") format("opentype");
-  font-style: italic;
-  font-weight: normal; }
-@font-face {
-  font-family: "Open Sans";
-  src: local("Open Sans");
-  src: url("../fonts/OpenSans-SemiBold.ttf") format("opentype");
-  font-style: normal;
-  font-weight: 600; }
-
 * {
   box-sizing: content-box;
 }
+
 body {
   margin: 0;
-  color: #494949;
-  font-family: "Open Sans", sans-serif;
-  font-size: 24px;
-  min-width: 1140px; }
+}
+
+/* Костыль для хедера из шаблона adaptive! */
+.container--full {
+  max-width: -webkit-fill-available !important;
+}
 
 .containers {
   margin: auto;

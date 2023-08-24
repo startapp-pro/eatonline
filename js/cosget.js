@@ -1,25 +1,22 @@
-jQuery(document).ready(function($) {
-	var norm1 = $('.norm1');
-	var ital1 = $('.ital1');
-	var norm2 = $('.norm2');
-	var ital2 = $('.ital2');
-	var norm3 = $('.norm3');
-	var ital3 = $('.ital3');
-	var norm4 = $('.norm4');
-	var ital4 = $('.ital4');
-	var string1 = $('.faq_string1');
-	var string2 = $('.faq_string2');
-	var string3 = $('.faq_string3');
-	var string4 = $('.faq_string4');
-	var more = $('.more_btn');
-	var card1 = $('.card_one');
-	var card2 = $('.card_two');
-	var card3 = $('.card_three');
-	var bc1 = $('.a_mobile_one');
-	var bc2 = $('.a_mobile_two');
-	var bc3 = $('.a_mobile_three');
-	var bc2a = $('.a_mobile_two_active');
-
+$(document).ready(function($) {
+	let norm1 = $('.norm1');
+	let ital1 = $('.ital1');
+	let norm2 = $('.norm2');
+	let ital2 = $('.ital2');
+	let norm3 = $('.norm3');
+	let ital3 = $('.ital3');
+	let norm4 = $('.norm4');
+	let ital4 = $('.ital4');
+	let string1 = $('.faq_string1');
+	let string2 = $('.faq_string2');
+	let string3 = $('.faq_string3');
+	let string4 = $('.faq_string4');
+	let more = $('.more_btn');
+	let card1 = $('.card_one');
+	let card2 = $('.card_two');
+	let card3 = $('.card_three');
+	let bc2 = $('.a_mobile_two');
+	let bc2a = $('.a_mobile_two_active');
 
 	norm1.on('click', function(event) {
 		event.preventDefault();
@@ -122,7 +119,7 @@ jQuery(document).ready(function($) {
 	});
 	 more.on("click", function (event) {
         event.preventDefault();
-        var id  = $(this).attr('href'),
+        let id  = $(this).attr('href'),
             top = $(id).offset().top;
         $('body,html').animate({scrollTop: top}, 800);
     });
@@ -130,7 +127,7 @@ jQuery(document).ready(function($) {
 
 $(window).scroll(function() {
 
-	var st = $(this).scrollTop();
+	let st = $(this).scrollTop();
 	$('.bowl').css({
 		"transform" : "translateY(" + st/40 + "%" 
 	});

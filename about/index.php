@@ -1,5 +1,6 @@
 <? require($_SERVER['DOCUMENT_ROOT'].'/bitrix/header.php');
 /**
+ * @var $USER
  * @var $APPLICATION
  */
 
@@ -10,11 +11,9 @@ Asset::getInstance()->addString('<link rel="apple-touch-icon" sizes="72x72" href
 Asset::getInstance()->addString('<link rel="apple-touch-icon" sizes="114x114" href="'.SITE_TEMPLATE_PATH.'/img/favicon/apple-touch-icon-114x114.png">');
 Asset::getInstance()->addString('<meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0">');
 Asset::getInstance()->addString('<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">');
-$APPLICATION->SetAdditionalCSS('/css/bootstrap.min.css');
 $APPLICATION->SetAdditionalCSS('/css/custom_style.css');
 $APPLICATION->SetAdditionalCSS('/about/css/animate.css');
 $APPLICATION->SetAdditionalCSS('/about/css/main.css');
-global $USER;
 ?>
     <div class="containers">
         <div class="contents">
@@ -171,41 +170,8 @@ global $USER;
             </div>
         </div>
     </div>
-<div id="support__popup" class="popup order__popup support__popup hidden"><a href="#" class="close"></a>
-    <div class="popup__title">Написать в поддержку «Eatonline»</div>
-		<p class="popup__subtitle">Либо напишите нам на <a href="mailto:support@eatonline.ru">admin@eatonline.ru</a></p>
-		<form action="" method="POST" id="support-form">
-			<div class="popup-wrap-input">
-				<div class="popup-input-container flex flex--center flex--between">
-					<div class="input_container">
-						<div class="div_check">
-							<span class="check" id="name_support_check"></span>
-						</div>
-						<input type="text" class="input" name="name_support" id="name_support" placeholder="Имя" required>
-					</div>
-					<div class="input_container">
-						<div class="div_check">
-							<span class="check" id="email_support_check"></span>
-						</div>
-						<input type="email" class="input" name="email_support" id="email_support" placeholder="Email" required>
-					</div>
-
-				</div>
-			</div>
-			<div class="popup-wrap-input">
-				<div class="popup-input-container">
-					<textarea class="popup__input" name="text_support" placeholder="Обращение" id="text_support" required></textarea>
-				</div>
-			</div>
-			<div id="result_form"></div>
-			<div class="popup-btns flex flex--center flex--around">
-					<div class="g-recaptcha" data-size="compact" data-sitekey="6LdraaQUAAAAAGP9JsfbbbQT7W_2cEQtYElvZ5Hf"></div>
-				<input type="button" class="btn btn-send-code" id="btn_support"  value="Отправить" disabled>
-			</div>
-		</form>
-</div>
-<script src="/about/js/main.js"></script>
-<script src="/about/js/wow.min.js"></script>
+<script src="/js/cosget.js"></script>
+<script src="/js/wow.min.js"></script>
 <script>
     new WOW().init();
     $(function() {
@@ -215,16 +181,6 @@ global $USER;
             } else {
                 $('#backtotop').fadeOut();
             }
-        });
-        $('body').delegate('.js-support-popup', 'click',function (e) {
-            e.preventDefault();
-            $('#overlay').removeClass("hidden");
-            $('.support__popup').removeClass("hidden");
-        });
-
-        $('.support__popup').delegate('.close', 'click',function (e) {
-            $('#overlay').addClass("hidden");
-            $('.support__popup').addClass("hidden");
         });
     });
 </script>
