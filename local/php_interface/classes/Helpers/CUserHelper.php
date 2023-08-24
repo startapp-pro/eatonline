@@ -103,6 +103,23 @@ class CUserHelper
         return self::$currentUserData;
     }
 
+    public function getPlaceUsers($placeID)
+    {
+        $placeUsers = [];
+        $filter = ['UF_PLACE' => $placeID,'ACTIVE'=>'Y'];
+        $rsUsers = CUser::GetList(($by = 'NAME'), ($order = 'desc'), $filter);
+        $i=0;
+
+        while ($arUser = $rsUsers->Fetch()) {
+            $rsUserus = CUser::GetByID($arUser['ID']);
+            $arGroups = CUser::GetUserGroup($arUser['ID']);
+            $placeUsers[$i] =  $rsUserus->Fetch();
+            $placeUsers[$i]['GROUPS']=$arGroups;
+            $i++;
+        }
+        return $placeUsers;
+    }
+
     public function getUserPlaceID($userID = 0)
     {
         return $this->getUserData($userID)['UF_PLACE'];
@@ -119,11 +136,13 @@ class CUserHelper
 
     /**
      * Проверяет, является ли пользователь администратором заведения
+     * @param int $userID
      * @return bool
      */
-    public function isUserPlaceAdmin()
+    public function isUserPlaceAdmin($userID = 0)
     {
-        return in_array(self::$groupsOfUsers['placeAdmin'], self::$currentUserGroups);
+        $userGroups = $userID ? $this->getUserData($userID)['GROUPS'] : self::$currentUserGroups;
+        return in_array(self::$groupsOfUsers['placeAdmin'], $userGroups);
     }
 
     /**

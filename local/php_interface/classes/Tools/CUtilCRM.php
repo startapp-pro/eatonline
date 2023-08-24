@@ -24,6 +24,8 @@ class CUtilCRM
         'analytic'  => 'analytic',
         'support'   => 'support',
         'history'   => 'history',
+        'settings'  => 'settings',
+        'change'    => 'system.auth.changepasswd',
     );
 
     /**

@@ -59,10 +59,10 @@ $debt = $placeBalance < 0;
 
         <ul class="menu flex">
             <li>
-                <a href="/crm/support/" <? if ($_SERVER['PHP_SELF'] == '/crm/support/') { ?> class="active"<? } ?> >Поддержка</a>
+                <a href="/crm/support/" <? if (strpos($_SERVER['REQUEST_URI'],  'crm/support/') > 0) { ?> class="active"<? } ?> >Поддержка</a>
             </li>
             <li>
-                <a href="/crm/settings/" <? if ($_SERVER['PHP_SELF'] == '/crm/settings/') { ?> class="active"<? } ?>>
+                <a href="/crm/settings/" <? if (strpos($_SERVER['REQUEST_URI'],  'crm/settings/') || strpos($_SERVER['REQUEST_URI'],  'crm/change/') > 0) { ?> class="active"<? } ?>>
                     <span class="fa fa-user"></span>
                     <span class="user_data">
 						<span class="user_name"><?= $arUser['NAME'] ?></span>

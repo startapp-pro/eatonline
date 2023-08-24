@@ -31,8 +31,8 @@ $place = CPlace::getInstance()->getPlaceByID($placeID);
         </a>
         <a href="/place/<?= $place['CODE'] ?>/" class="orange" target="_blank">Перейти на страницу ресторана</a>
         <ul class="footer-menu">
-            <li><a href="https://cosget.com/agreement/" target="_blank">Пользовательское соглашение</a></li>
-            <li><a href="https://cosget.com/crm/support/">Обратная связь</a></li>
+            <li><a href="<?= CEnvironment::getParam('fullSiteLink') ?>/agreement/" target="_blank">Пользовательское соглашение</a></li>
+            <li><a href="<?= CEnvironment::getParam('fullSiteLink') ?>/crm/support/">Обратная связь</a></li>
         </ul>
     </div>
     <div id="overlay"></div>
