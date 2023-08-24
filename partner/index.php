@@ -14,6 +14,8 @@ $APPLICATION->SetAdditionalCSS('/about/css/animate.css');
 $APPLICATION->SetAdditionalCSS('/about/css/main.css');
 $APPLICATION->SetAdditionalCSS('/partner/css/animate.css');
 $APPLICATION->SetAdditionalCSS('/partner/css/main_partner.css');
+$APPLICATION->SetAdditionalCSS('/partner/slick/slick.css');
+$APPLICATION->SetAdditionalCSS('/partner/slick/slick-theme.css');
 global $USER;
 ?>
 <div class="containers">
