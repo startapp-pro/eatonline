@@ -20,13 +20,13 @@
                     <div class="footer__main__item">
                         <div class="h3 font-700">Основное</div>
                         <p>
-                            <a rel="canonical" href="https://eatonline.ru/about">О нас</a>
+                            <a rel="canonical" href="<?= CEnvironment::getParam('fullSiteLink') ?>/about/">О нас</a>
                         </p>
                         <p>
-                            <a rel="canonical" href="https://eatonline.ru/status/">Что с моим заказом?</a>
+                            <a rel="canonical" href="<?= CEnvironment::getParam('fullSiteLink') ?>/status/">Что с моим заказом?</a>
                         </p>
                         <p>
-                            <a rel="canonical" href="https://eatonline.ru/partners">Информация для партнеров</a>
+                            <a rel="canonical" href="<?= CEnvironment::getParam('fullSiteLink') ?>/partner/">Информация для партнеров</a>
                         </p>
                     </div>
                     <div class="footer__main__item">
