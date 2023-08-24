@@ -11,7 +11,6 @@ Asset::getInstance()->addString('<link rel="apple-touch-icon" sizes="72x72" href
 Asset::getInstance()->addString('<link rel="apple-touch-icon" sizes="114x114" href="'.SITE_TEMPLATE_PATH.'/img/favicon/apple-touch-icon-114x114.png">');
 Asset::getInstance()->addString('<meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0">');
 Asset::getInstance()->addString('<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">');
-$APPLICATION->SetAdditionalCSS('/css/custom_style.css');
 $APPLICATION->SetAdditionalCSS('/about/css/animate.css');
 $APPLICATION->SetAdditionalCSS('/about/css/main.css');
 ?>
