@@ -59,7 +59,7 @@ input:-webkit-autofill:active,
     border-radius: 20px;
     margin-top: 10px;
     margin-bottom: 10px;
-    background: linear-gradient(76.1deg, #F24C4C 3.82%, #FFA900 99.52%);
+    background: linear-gradient(76.1deg, #F24C4C 3.82%, #F25C5C 99.52%);
     -webkit-transition: opacity .2s ;
     -o-transition: opacity .2s ;
     transition: opacity .2s ;
