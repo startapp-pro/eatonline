@@ -9,7 +9,7 @@ $placeID = (int)CUserHelper::getInstance()->getUserPlaceID();
 $place = CPlace::getInstance()->getPlaceByID($placeID);
 ?>
 </main>
-<? if ($APPLICATION->GetCurPage() == "/crm/"): ?>
+<? if ($APPLICATION->GetCurPage() == '/crm/' && $USER->IsAuthorized()): ?>
     <div class="legend__time">
         <span class="time_now"></span>
         <span class="delivery__legend">
