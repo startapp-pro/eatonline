@@ -48,6 +48,7 @@ CJSCore::Init(array("fx"));
     $APPLICATION->ShowHeadScripts();
 
     if (!strpos($_SERVER['REQUEST_URI'], 'partner/') && !strpos($_SERVER['REQUEST_URI'], 'about/')) {
+        Asset::getInstance()->addCss(sprintf('%s/css/slick.css', SITE_TEMPLATE_PATH));
         Asset::getInstance()->addCss(sprintf('%s/css/global.css', SITE_TEMPLATE_PATH));
     }
 
