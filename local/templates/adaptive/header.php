@@ -47,6 +47,10 @@ CJSCore::Init(array("fx"));
     $APPLICATION->ShowHeadStrings();
     $APPLICATION->ShowHeadScripts();
 
+    if (!strpos($_SERVER['REQUEST_URI'], 'partner/') && !strpos($_SERVER['REQUEST_URI'], 'about/')) {
+        Asset::getInstance()->addCss(sprintf('%s/css/global.css', SITE_TEMPLATE_PATH));
+    }
+
     CJSCore::Init(['jquery']);
     Asset::getInstance()->addJs(sprintf('%s/js/libs.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/slick.min.js', SITE_TEMPLATE_PATH));

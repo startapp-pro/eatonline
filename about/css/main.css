@@ -947,6 +947,7 @@ textarea.popup__input{
         position: absolute;
         top: 153%;
         right: 49.5%;
+        margin-top: -20px;
         width: 12px;
         height: 12px;
         border-bottom: 2px solid #a6a6a6;
