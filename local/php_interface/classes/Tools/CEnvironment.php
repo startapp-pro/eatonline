@@ -193,6 +193,14 @@ class CEnvironment
         $_COOKIE[$key] = $value;
     }
 
+    public static function redirect301($link = null)
+    {
+        $link = $link ? $link : self::getParam('fullSiteLink');
+        header('HTTP/1.1 301 Moved Permanently');
+        header('Location: ' . $link);
+        exit();
+    }
+
     /**
      * Служебный метод для отладки
      * @param $var

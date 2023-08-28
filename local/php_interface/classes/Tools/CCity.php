@@ -11,40 +11,62 @@ class CCity
 
     private $currentCity;
     private $defaultCityCode = 'anapa';
-    private $cityCodeFromURL;
 
     public function __construct()
     {
+        $this->init();
+    }
+
+    public function init()
+    {
         $this->currentCity = $this->_getCityFromSession();
-        $this->cityCodeFromURL = $this->_getCityCodeFromURL();
+        $cityCodeFromURL = $this->_getCityCodeFromURL();
 
-        if ($this->currentCity) { // Если есть сохраненный город
+        // Если есть сохраненный город, и город в субдомене отличается от сохраненного - сохраняем новый
+        if ($this->currentCity) {
+            if ($cityCodeFromURL && $cityCodeFromURL !== $this->getCurrentCityCode()) {
 
-            if ($this->cityCodeFromURL) { // Проверяем, есть ли в субдомене
-
-                if ($this->cityCodeFromURL !== $this->getCurrentCityCode()) { // Если город из субдомена не соответствует - сохраняем новый город из субдомена
-                    $this->setCurrentCity($this->cityCodeFromURL);
+                if ($city = $this->searchCity($cityCodeFromURL)) { // Проверяем, есть ли город в БД
+                    $this->setCurrentCity($cityCodeFromURL);
+                } else { // Если нет - сохраняем дефолтный и редиректим с неправильного субоддомена
+                    $city = self::getCityList($this->defaultCityCode);
+                    if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
+                    CEnvironment::redirect301();
                 }
             }
         } else { // Если город не установлен
-            if ($this->cityCodeFromURL) { // Проверяем, есть ли в субдомене
-                $this->setCurrentCity($this->cityCodeFromURL);
+            if ($cityCodeFromURL) { // Проверяем, есть ли в субдомене
+                $this->setCurrentCity($cityCodeFromURL);
             } elseif ($cityNameByIP = CStringHelper::convertToWin($this->_getCityNameByIP())) { // Если получается определить город по IP
 
-                $cityList = self::getCityList();
-
-                foreach ($cityList as $city) { // Ищем среди существующих городов по названию
-                    if ($cityNameByIP == $city['NAME']) {
-                        $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
-                    }
+                if ($city = $this->searchCity($cityNameByIP)) {
+                    $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
                 }
             }
             // Если ничего не помогло, сохраняем дефолтный в $this->defaultCityCode
             if (!$this->getCurrentCity()) {
                 $city = self::getCityList($this->defaultCityCode);
                 if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
+                CEnvironment::redirect301();
             }
         }
+    }
+
+    /**
+     * Ищет город по параметру (Имя/код/ID)
+     * @param $parameter
+     * @return false|mixed
+     */
+    public function searchCity($parameter)
+    {
+        $cityList = self::getCityList();
+
+        foreach ($cityList as $city) { // Ищем среди существующих городов по названию
+            if ($parameter == $city['NAME'] || $parameter == $city['CODE'] || $parameter == $city['ID'] ) {
+                return $city;
+            }
+        }
+        return false;
     }
 
     public static function getInstance()
