@@ -5,6 +5,7 @@ Allow: /bitrix/cache/
 Allow: /bitrix/js/
 Allow: /bitrix/templates/
 Allow: /bitrix/panel/
+Sitemap: https://eatonline.ru/sitemap.xml
 Disallow: */index.php
 Disallow: /bitrix/
 Disallow: /*show_include_exec_time=
@@ -50,4 +51,4 @@ Disallow: /var/
 Disallow: /local/
 Disallow: /crm/
 Disallow: /mob/
-Sitemap: https://eatonline.ru/sitemap.xml
+Disallow: /dev.php
