@@ -11,7 +11,7 @@ $this->setFrameMode(true);
             <ul class="submenu">
                 <? foreach ($arResult['SECTIONS'] as $arSection): ?>
                     <li>
-                        <a rel="nofollow" href="https://<?= $arSection['CODE'] ?>.<?= CEnvironment::getParam('siteLink') ?>" data-district-flag="<?= ($arSection['DEPTH_LEVEL'] > 1) ? "1" : "0" ?>" data-city-code="<?= $arSection['CODE'] ?>"><? echo ($arSection['DEPTH_LEVEL'] > 1) ? " - " : "" ?><?= $arSection['NAME'] ?></a>
+                        <a rel="nofollow" href="https://<?= $arSection['CODE'] ?>.<?= CEnvironment::getParam('domainName') ?>" data-district-flag="<?= ($arSection['DEPTH_LEVEL'] > 1) ? "1" : "0" ?>" data-city-code="<?= $arSection['CODE'] ?>"><? echo ($arSection['DEPTH_LEVEL'] > 1) ? " - " : "" ?><?= $arSection['NAME'] ?></a>
                     </li>
                 <? endforeach; ?>
             </ul>
