@@ -22,7 +22,7 @@ global $USER;
     <div class="contents">
         <div class="block-one">
             <div class="block-one_left">
-                <p class="p1">Eatonline - первый в –оссии сервис<br> самовывоза.</p>
+                <p class="p1">Eatonline - это сервис заказа готовых блюд из кафе и ресторанов.</p>
                 <p class="p2">ƒополнительный канал продаж<br>дл€ вашего бизнеса.</p>
                 <div class="button">
                     <a href="#block-four" class="btn more_btn btn-primary">ќставить за€вку</a>
@@ -47,10 +47,10 @@ global $USER;
                         <p class="small"> лиент делает заказ через<br> сервис Eatonline</p>
                     </div>
                     <div class="card_two">
-                        <p class="small">ћы пересылаем его вам<br> через нашу систему<br> управлени€, либо по SMS</p>
+                        <p class="small">ћы пересылаем его вам<br> через нашу систему<br> управлени€, либо по SMS или через бота telegram/whatspapp</p>
                     </div>
                     <div class="card_three">
-                        <p class="small">¬ы готовите заказ и<br> выдаете его после оплаты</p>
+                        <p class="small">¬ы готовите заказ,<br> доставл€ете и выдаете его после оплаты</p>
                     </div>
                 </div>
                 <div class="head">
@@ -135,7 +135,7 @@ global $USER;
     <div class="content-mobile">
         <div class="block-wrap">
             <div class="HeadWrap">
-                <p class="h1">Eatonline - первый в –оссии сервис самовывоза.</p>
+                <p class="h1">Eatonline - это сервис заказа готовых блюд из кафе и ресторанов.</p>
                 <p class="h2">ƒополнительный канал продаж <br>дл€ вашего бизнеса.</p>
             </div>
             <div class="wrapImg-ipad">
@@ -154,15 +154,15 @@ global $USER;
             <div class="howItWorks">
                 <div class="lineOne">
                     <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/1.png" alt="1">
-                    <p> лиент делает заказ через сервис Eatonline и оплачивает его онлайн</p>
+                    <p> лиент делает заказ через сервис Eatonline</p>
                 </div>
                 <div class="lineTwo">
                     <img class="fadeIn wow" data-wow-duration="1.5s" data-wow-delay="0.2s" src="img/2.png" alt="2">
-                    <p>ћы пересылаем его вам через <br>нашу систему управлени€, либо по SMS</p>
+                    <p>ћы пересылаем его вам через <br>нашу систему управлени€, либо по SMS или специального бота whatsapp/telegram</p>
                 </div>
                 <div class="lineThree">
                     <img class="fadeIn wow" data-wow-duration="2s" data-wow-delay="0.3s" src="img/3.png" alt="3">
-                    <p>¬ы готовите заказ и выдаете его клиенту</p>
+                    <p>¬ы готовите заказ, доставл€ете и выдаете его после оплаты</p>
                 </div>
             </div>
             <div class="excell">
