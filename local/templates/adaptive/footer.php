@@ -103,6 +103,7 @@
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.magnific-popup.min.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.cookie.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/numbered.js"></script>
+    <script src="<?=SITE_TEMPLATE_PATH?>/js/lazysizes.min.js" async></script>
     <?checkBanners();?>
     <? $APPLICATION->IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
 </body>
