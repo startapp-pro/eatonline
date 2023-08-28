@@ -975,7 +975,6 @@ textarea.popup__input{
     background-position: 50% 100%;
     background-size: 100% 1px; }
   .containers .string3 {
-    position: relative;
     top: -120px;
     z-index: -1;
     margin-bottom: 40px;
@@ -1143,8 +1142,7 @@ textarea.popup__input{
         height: auto;
         width: 100%; }
     .containers .block-three_content_right {
-      margin-right: 60px;
-      min-width: 345px; }
+        width: 440px; }
       .containers .block-three_content_right .bold_quest {
         font-weight: 600;
         font-size: 18px; }
@@ -1241,9 +1239,9 @@ textarea.popup__input{
         transition: 0.2s;
         color: #f24c4c; }
     .containers .block-three_content .button {
-      position: absolute;
-      top: 507px;
-      right: 43px; }
+      position: relative;
+      top: 100px;
+      right: 0; }
       .containers .block-three_content .button .comp {
         display: block;
         color: #f24c4c;
