@@ -288,10 +288,11 @@ $markersMap = allSvgMarkers();
         </div>
         <div class="item__bottom flex align-center justify-between">
             <div class="categories">
-                <div class="badge badge--lg badge--grey">&#129386 Сэндвичи</div>
-                <div class="badge badge--lg badge--grey">&#129360 Выпечка</div>
-                <div class="badge badge--lg badge--grey">&#127831 Курица</div>
-                <div class="badge badge--lg badge--grey">&#129473 Десерты</div>
+                <? foreach ($arItem['PROPERTIES']['TYPES_OF_DISHES']['VALUE'] as $sectionID): ?>
+                    <? if ($icon = $arResult['CATEGORIES'][$sectionID]['UF_HTML_ICON']): ?>
+                        <div class="badge badge--lg badge--grey"><?= $icon ?> <?= $arResult['CATEGORIES'][$sectionID]['NAME'] ?></div>
+                    <? endif; ?>
+                <? endforeach; ?>
             </div>
             <div class="info-block">
                 <div class="info">

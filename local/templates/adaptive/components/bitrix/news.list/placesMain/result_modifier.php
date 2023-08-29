@@ -73,3 +73,18 @@ foreach ($arResult['ITEMS'] as $item) {
 }
 
 $arResult['ITEMS'] = array_merge($arOpenPlaces, $arClosedPlaces);
+
+$categories = [];
+
+$entity = \Bitrix\Iblock\Model\Section::compileEntityByIblock(CDishes::$iBlockId);
+
+$dbCategories = $entity::getList([
+    'select' => ['ID', 'NAME', 'CODE', 'UF_HTML_ICON'],
+    'filter' => ['IBLOCK_ID' => CDishes::$iBlockId]
+]);
+
+while ($arItem = $dbCategories->fetch()) {
+    $categories[$arItem['ID']] = $arItem;
+}
+
+$arResult['CATEGORIES'] = $categories;
