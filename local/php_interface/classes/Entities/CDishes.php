@@ -78,28 +78,24 @@ class CDishes extends CIBlockRepository
         return $arResult;
     }
 
-    public function getSections($arFilter = [], $allFields = false)
+    public function getSections($arFilter = [], $arSelect = [])
     {
-        $arFilter['IBLOCK_ID'] = self::$iBlockId;
-        $arItems = [];
-        $arSelect = $allFields ? ['*'] : ['ID', 'NAME', 'CODE'];
-        try {
-            $dbItems = \Bitrix\Iblock\SectionTable::getList([
-                'select' => $arSelect,
-                'filter' => $arFilter
-            ]);
-        } catch (\Bitrix\Main\ObjectPropertyException $e) {
-            CEnvironment::dump($e->getMessage());
-        } catch (ArgumentException $e) {
-            CEnvironment::dump($e->getMessage());
-        } catch (\Bitrix\Main\SystemException $e) {
-            CEnvironment::dump($e->getMessage());
+        $categories = [];
+        $arFilter['IBLOCK_ID'] = CDishes::$iBlockId;
+        $arSelect = $arSelect ? $arSelect : ['ID', 'NAME', 'CODE'];
+
+        $entity = \Bitrix\Iblock\Model\Section::compileEntityByIblock(CDishes::$iBlockId);
+
+        $dbCategories = $entity::getList([
+            'select' => $arSelect,
+            'filter' => $arFilter
+        ]);
+
+        while ($arItem = $dbCategories->fetch()) {
+            $categories[$arItem['ID']] = $arItem;
         }
 
-        while ($arItem = $dbItems->fetch()) {
-            $arItems[] = $arItem;
-        }
-        return $arItems;
+        return $categories;
     }
 
     public function getDishesForPlaceBySections($placeID)

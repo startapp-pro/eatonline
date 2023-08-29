@@ -147,6 +147,23 @@ $week = array('Пн.', 'Вт.', 'Ср.', 'Чт.', 'Пт.', 'Сб.', 'Вс.');
                     </div>
                 </div>
                 <div class="input-wrapper">
+                    <div class="dropdown-link">
+                        Типы блюд (<a href="#" data-id="cuisines">раскрыть</a>)
+                    </div>
+                    <div id="cuisines" class="hidden-block">
+                        <? $i = 0 ?>
+                        <? foreach ($arResult['CATEGORIES'] as $categoryID => $placeCategory): ?>
+                            <span><label for="TYPES_OF_DISHES[<?= $i ?>]">Тег <?= $i ?></label></span>
+                            <select class="input" name="TYPES_OF_DISHES[<?= $i ?>]" id="TYPES_OF_DISHES[<?= $i ?>]">
+                                <? foreach ($arResult['ALL_CATEGORIES'] as $category): ?>
+                                    <option style="color: #000" <? if ($category['ID'] == $placeCategory['ID']) echo ' selected'?> value="<?= $category['ID'] ?>"><?= $category['UF_HTML_ICON'] ?> <?= $category['NAME'] ?></option>
+                                <? endforeach; ?>
+                            </select>
+                            <? $i++; ?>
+                        <? endforeach; ?>
+                    </div>
+                </div>
+                <div class="input-wrapper">
                     <span>Доп. информация</span>
                     <textarea name="DETAIL_TEXT" class="input js-addition-info"><?= $arResult['PLACE']['DETAIL_TEXT'] ?></textarea>
                 </div>

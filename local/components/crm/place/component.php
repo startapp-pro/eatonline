@@ -197,7 +197,7 @@ $arResult['PLACE'] = CPlace::getInstance()->getPlaceByID($placeID);
 $arResult['DISHES'] = $dishes->getDishesForPlaceBySections($placeID);
 // @todo разобраться с двойной выборкой категорий!
 $arResult['CATEGORIES'] = $arResult['DISHES'] ? $dishes->getCategories(array_keys($arResult['DISHES'])) : [];
-$arResult['ALL_CATEGORIES'] = $dishes->getSections();
+$arResult['ALL_CATEGORIES'] = $dishes->getSections([], ['ID', 'NAME', 'CODE', 'UF_HTML_ICON']);
 $arResult['MEASURE_TYPES'] = CDishes::getMeasureTypes();
 if ($arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE']) {
     foreach ($arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['PROPERTY_VALUE_ID'] as $key => $propValue) {
