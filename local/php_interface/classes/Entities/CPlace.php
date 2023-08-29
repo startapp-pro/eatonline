@@ -46,9 +46,10 @@ class CPlace extends CIBlockRepository
         return $arResult;
     }
 
-    public function getPlaces($arFilter)
+    public function getPlaces($arFilter = [])
     {
         $arResult = [];
+        $arFilter['IBLOCK_ID'] = self::$iBlockId;
 
         $dbResult = $this->getList(['SORT' => 'ASC'], $arFilter);
 
