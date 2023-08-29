@@ -41,7 +41,14 @@ if ($request->get('action') == 'updatePlace') {
         $arSchedule[$key]['DESCRIPTION'] = CDateTimeHelper::getWeekDay($key);
     }
 
+    // Подготовка данных для записи тегов категорий блюд заведения
+    $arTags = [];
+    foreach ($arFields['PROPERTY_VALUES']['TYPES_OF_DISHES'] as $key => $category) {
+        $arTags[$key]['VALUE'] = empty($category) ? '' : $category;
+    }
+
     $arProps['PLACE_WORK_TIME'] = $arSchedule;
+    $arProps['TYPES_OF_DISHES'] = $arTags;
 
     // CIBlockElement::SetPropertyValueCode($placeID, 'PLACE_WORK_TIME', $arSchedule);
     CPlace::getInstance()->updateElement($placeID, ['DETAIL_TEXT' => $arFields['DETAIL_TEXT']]);
