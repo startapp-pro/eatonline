@@ -93,4 +93,10 @@ $arUrlRewrite=array (
     'PATH' => '/static_pages/about.php',
     'SORT' => 100,
   ),
+  13 =>
+  array (
+    'CONDITION' => '#^/api/telegram/)#',
+      'PATH' => '/api/telegram/index.php',
+      'SORT' => 100,
+  ),
 );
