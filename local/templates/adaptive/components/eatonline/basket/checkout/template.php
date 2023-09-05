@@ -176,7 +176,10 @@
         </div>
     </div>
 </div>
-<div class="sidebar-pay">
+<div class="sidebar-pay js-cart-sidebar"
+     data-min-order="<?= $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] ?>"
+     data-current-order="<?= $arResult['ORDER_PRICE'] ?>"
+     data-cart-place-id="<?= CCart::getInstance()->getCurrentPlaceID() ?>">
     <div class="sidebar-pay-block common-wrapper">
         <span class="h2">Оплата</span>
         <div class="select pay-type-select">
@@ -210,7 +213,8 @@
                 <span class="h2">Итого</span>
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
-            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?>">Заказать</a>
+            <span class="sidebar-total-title hidden js-min-order-notify">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
+            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE']) echo ' inactive' ?>">Заказать</a>
             <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>
     </div>

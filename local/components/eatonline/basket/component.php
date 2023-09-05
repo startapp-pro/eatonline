@@ -37,6 +37,7 @@ if ($CART->getCart()->getPrice() > 0) {
         'PLACE' => $CART->getCurrentPlaceFields(),
         'ITEMS' => $arBasketItems
     );
+    if ($arResult['ORDER_PRICE'] < $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE']) $arResult['NEED_TO_COMPLETE'] = (double)$arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] - (double)$arResult['ORDER_PRICE'];
 }
 
 $this->IncludeComponentTemplate();

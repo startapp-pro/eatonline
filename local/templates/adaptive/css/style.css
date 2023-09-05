@@ -1286,6 +1286,10 @@ b, strong {
   font-weight: 700;
   font-size: 1.8rem;
 }
+.inactive {
+  background: #292D32;
+  opacity: 0.1;
+}
 .aside-wrapper, .sidebar-wrapper {
   padding-bottom: 3rem;
 }

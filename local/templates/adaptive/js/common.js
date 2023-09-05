@@ -1,4 +1,3 @@
-
 function sendRequest(data) {
     if (typeof data.dataType === undefined) data.dataType = 'json';
     $.ajax({
@@ -17,6 +16,7 @@ function sendRequest(data) {
                 } else {
                     $('#' + data.itemID).remove();
                 }
+
                 if (data.total < 1) {
 
                     if (location.pathname == 'checkout') {
@@ -30,11 +30,21 @@ function sendRequest(data) {
 
                 let placeIDBox = $('.js-cart-sidebar');
 
+                $('.js-cart-sidebar').attr('data-current-order', data.total);
+
+                if ($('.js-cart-sidebar').attr('data-min-order') > $('.js-cart-sidebar').attr('data-current-order')) {
+                    $('.js-order-link').attr('href', '#').addClass('inactive');
+                    $('.js-min-order-notify').removeClass('hidden');
+                    $('.js-order-submit').addClass('inactive');
+                } else {
+                    $('.js-order-submit').removeClass('inactive');
+                    $('.js-min-order-notify').addClass('hidden');
+                    $('.js-order-link').attr('href', '/checkout/').removeClass('inactive');
+                }
+
                 if (placeIDBox.data('cart-place-id') !== undefined) {
                     placeIDBox.data('cart-place-id', data.placeID)
                 }
-
-                console.log(placeIDBox.data('cart-place-id'));
             }
         }
     });
@@ -55,7 +65,7 @@ function search(searchText) {
 $(document).ready(function() {
 
     // CitySelect
-        $('.js-city-select').on('click', function (e) {
+    $('.js-city-select').on('click', function (e) {
         e.preventDefault();
         $.ajax({
             url: '/ajax/city.php',

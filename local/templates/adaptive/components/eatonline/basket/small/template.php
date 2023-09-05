@@ -5,7 +5,10 @@
  */
 ?>
 
-<div class="sidebar-wrapper js-cart-sidebar" data-cart-place-id="<?= CCart::getInstance()->getCurrentPlaceID() ?>">
+<div class="sidebar-wrapper js-cart-sidebar"
+     data-min-order="<?= $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] ?>"
+     data-current-order="<?= $arResult['ORDER_PRICE'] ?>"
+     data-cart-place-id="<?= CCart::getInstance()->getCurrentPlaceID() ?>">
     <div class="corf-head flex align-center justify-between">
         <span class="h2"><b>Корзина <?= (!$arResult['ITEMS']) ? ' пуста' : ''?></b></span>
         <? if ($arResult['ITEMS']): ?>
@@ -38,10 +41,8 @@
             </div>
         <? endforeach; ?>
         <div class="sidebar-total">
-            <? if ($arResult['ORDER_PRICE'] < $arResult['PROPERTY_PLACE_MIN_ORDER_VALUE']): ?>
-                <span class="sidebar-total-title">До минимального заказа ещё <b><?= $arResult['PROPERTY_PLACE_MIN_ORDER_VALUE'] - $arResult['ORDER_PRICE'] ?> &#8381</b></span>
-            <? endif; ?>
-            <a rel="canonical" href="/checkout/" class="sidebar-total-price flex align-center justify-between">
+            <span class="sidebar-total-title <? if (!$arResult['NEED_TO_COMPLETE']) echo ' hidden' ?> js-min-order-notify">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
+            <a rel="canonical" href="<?= $arResult['NEED_TO_COMPLETE'] ? '#' : '/checkout/' ?>" class="sidebar-total-price<? if ($arResult['NEED_TO_COMPLETE']) echo ' inactive' ?> flex align-center justify-between js-order-link">
                 <span class="stp-text">К оплате</span>
                 <span class="total-price"><span class="js-order-total"><?= $arResult['ORDER_PRICE'] ?></span> рублей</span>
             </a>

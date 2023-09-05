@@ -127,6 +127,7 @@ $(document).ready(function() {
 
     // валидация полей и запрос SMS кода
     $('.js-get-code').on('click', function (e) {
+        if ($(this).hasClass('js-get-code')) return;
 
         // @todo сделать нормально
         let name = $('.js-customer-name'),
@@ -146,7 +147,7 @@ $(document).ready(function() {
 
     $('.js-order-submit').on('click', function (e) {
         e.preventDefault();
-        placeAnOrder(true);
+        if (!$(this).hasClass('inactive')) placeAnOrder(true);
         // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
     });
 
