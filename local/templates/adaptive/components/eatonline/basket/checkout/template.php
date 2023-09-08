@@ -214,7 +214,10 @@
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
             <span class="sidebar-total-title hidden js-min-order-notify">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
-            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE']) echo ' inactive' ?>">Заказать</a>
+            <? if ($arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE']): ?>
+                <span class="sidebar-total-title">Заведение еще не открылось!</span>
+            <? endif; ?>
+            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE']) echo ' inactive' ?>">Заказать</a>
             <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>
     </div>
