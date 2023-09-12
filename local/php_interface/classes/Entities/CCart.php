@@ -113,17 +113,17 @@ class CCart
                 if ($placeProperty = $res->GetNext()) {
                     // ѕолучаем пол€ заведени€ и сохран€ем в сессию
                     $currentPlace = CPlace::getInstance()->getPlaceByID((int)$placeProperty['VALUE']);
-                    $this->_savePlaceToSession($currentPlace['ID'], $currentPlace['CODE'], $currentPlace['NAME']);
+                    $this->_savePlaceToSession($currentPlace['ID'], $currentPlace['CODE'], $currentPlace['NAME'], $currentPlace['PROPERTIES']['PLACE_MIN_ORDER']['VALUE']);
                 }
             }
         }
         return $session->get('currentPlace');
     }
 
-    private function _savePlaceToSession($placeID, $placeCode, $placeName)
+    private function _savePlaceToSession($placeID, $placeCode, $placeName, $placeMinOrder)
     {
         $session = Application::getInstance()->getSession();
-        $session->set('currentPlace', ['ID' => $placeID, 'CODE' => $placeCode, 'NAME' => $placeName]);
+        $session->set('currentPlace', ['ID' => $placeID, 'CODE' => $placeCode, 'NAME' => $placeName, 'MIN_ORDER' => $placeMinOrder]);
     }
 
     public function getCurrentPlaceID()
@@ -139,6 +139,11 @@ class CCart
     public function getCurrentPlaceName()
     {
         return $this->getCurrentPlace()['NAME'];
+    }
+
+    public function getCurrentPlaceMinOrder()
+    {
+        return $this->getCurrentPlace()['MIN_ORDER'];
     }
 
     public function getCurrentPlaceFields()
