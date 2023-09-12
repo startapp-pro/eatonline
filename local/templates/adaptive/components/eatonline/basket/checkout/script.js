@@ -127,7 +127,7 @@ $(document).ready(function() {
 
     // валидация полей и запрос SMS кода
     $('.js-get-code').on('click', function (e) {
-        if ($(this).hasClass('js-get-code')) return;
+        if ($(this).hasClass('inactive')) return;
 
         // @todo сделать нормально
         let name = $('.js-customer-name'),
