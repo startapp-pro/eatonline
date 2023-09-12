@@ -36,14 +36,15 @@ function sendRequest(data) {
                     $('.js-order-link').attr('href', '#').addClass('inactive');
                     $('.js-min-order-notify').removeClass('hidden');
                     $('.js-order-submit').addClass('inactive');
+                    $('.js-min-order-notify b').html($('.js-cart-sidebar').attr('data-min-order') - $('.js-cart-sidebar').attr('data-current-order'));
                 } else {
                     $('.js-order-submit').removeClass('inactive');
                     $('.js-min-order-notify').addClass('hidden');
                     $('.js-order-link').attr('href', '/checkout/').removeClass('inactive');
                 }
 
-                if (placeIDBox.data('cart-place-id') !== undefined) {
-                    placeIDBox.data('cart-place-id', data.placeID)
+                if (placeIDBox.attr('data-cart-place-id') !== undefined) {
+                    placeIDBox.attr('data-cart-place-id', data.placeID)
                 }
             }
         }
