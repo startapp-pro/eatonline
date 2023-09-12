@@ -41,7 +41,7 @@
             </div>
         <? endforeach; ?>
         <div class="sidebar-total">
-            <span class="sidebar-total-title <? if (!$arResult['NEED_TO_COMPLETE']) echo ' hidden' ?> js-min-order-notify">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
+            <span class="sidebar-total-title <? if (!$arResult['NEED_TO_COMPLETE']) echo ' hidden' ?> js-min-order-notify" data-min-order="<?= CCart::getInstance()->getCurrentPlaceMinOrder() ?>">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
             <a rel="canonical" href="<?= $arResult['NEED_TO_COMPLETE'] ? '#' : '/checkout/' ?>" class="sidebar-total-price<? if ($arResult['NEED_TO_COMPLETE']) echo ' inactive' ?> flex align-center justify-between js-order-link">
                 <span class="stp-text">К оплате</span>
                 <span class="total-price"><span class="js-order-total"><?= $arResult['ORDER_PRICE'] ?></span> рублей</span>

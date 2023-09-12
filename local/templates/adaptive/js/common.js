@@ -35,10 +35,10 @@ function sendRequest(data) {
                 if ($('.js-cart-sidebar').attr('data-min-order') > $('.js-cart-sidebar').attr('data-current-order')) {
                     $('.js-order-link').attr('href', '#').addClass('inactive');
                     $('.js-min-order-notify').removeClass('hidden');
-                    $('.js-order-submit').addClass('inactive');
+                    $('.js-get-code').addClass('inactive');
                     $('.js-min-order-notify b').html($('.js-cart-sidebar').attr('data-min-order') - $('.js-cart-sidebar').attr('data-current-order'));
                 } else {
-                    $('.js-order-submit').removeClass('inactive');
+                    $('.js-get-code').removeClass('inactive');
                     $('.js-min-order-notify').addClass('hidden');
                     $('.js-order-link').attr('href', '/checkout/').removeClass('inactive');
                 }

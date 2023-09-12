@@ -213,7 +213,7 @@
                 <span class="h2">Итого</span>
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
-            <span class="sidebar-total-title hidden js-min-order-notify" data-min-order="<?= CCart::getInstance()->getCurrentPlaceMinOrder() ?>">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
+            <span class="sidebar-total-title js-min-order-notify<? if (!$arResult['NEED_TO_COMPLETE']) echo ' hidden' ?>" data-min-order="<?= CCart::getInstance()->getCurrentPlaceMinOrder() ?>">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
             <? if ($arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE']): ?>
                 <span class="sidebar-total-title">Заведение еще не открылось!</span>
             <? endif; ?>
