@@ -220,4 +220,15 @@ class CEnvironment
         if ($exit) die();
         return false;
     }
+
+    /**
+     * Делает лог в файл
+     * @param $tag - краткое описание
+     * @param $string - данные
+     */
+    public static function log($tag, $string)
+    {
+        define("LOG_FILENAME", $_SERVER["DOCUMENT_ROOT"]."/CEnvironmentLog.txt");
+        AddMessage2Log($string, $tag);
+    }
 }
