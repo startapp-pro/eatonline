@@ -21,6 +21,7 @@ $place = CPlace::getInstance()->getPlaceByID($placeID);
             <i class="blackB dot"></i> Часа
             <i class="redB dot"></i> 20 минут
         </span>
+        <a href="https://telegram.me/eatonlinebot?start=<?= $USER->getId() ?>" class="btn-white" target="_blank">Перейти к боту</a>
         <a href="/crm/history/" class="btn-white">История</a>
     </div>
 <? endif; ?>
