@@ -30,15 +30,15 @@ function sendRequest(data) {
 
                 let placeIDBox = $('.js-cart-sidebar');
 
-                $('.js-cart-sidebar').attr('data-current-order', data.total);
-
-                if ($('.js-cart-sidebar').attr('data-min-order') > $('.js-cart-sidebar').attr('data-current-order')) {
+                if (placeIDBox.attr('data-min-order') > data.total) {
                     $('.js-order-link').attr('href', '#').addClass('inactive');
                     $('.js-min-order-notify').removeClass('hidden');
                     $('.js-get-code').addClass('inactive');
-                    $('.js-min-order-notify b').html($('.js-cart-sidebar').attr('data-min-order') - $('.js-cart-sidebar').attr('data-current-order'));
+                    $('.js-order-submit').addClass('inactive');
+                    $('.js-min-order-notify b').html($('.js-cart-sidebar').attr('data-min-order') - data.total);
                 } else {
                     $('.js-get-code').removeClass('inactive');
+                    $('.js-order-submit').removeClass('inactive');
                     $('.js-min-order-notify').addClass('hidden');
                     $('.js-order-link').attr('href', '/checkout/').removeClass('inactive');
                 }
