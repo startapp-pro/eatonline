@@ -27,6 +27,7 @@ $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayB
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
 $placeClosed = (CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']));
 $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
+$otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !== CCart::getInstance()->getCurrentPlaceID();
 ?>
 
 <div class="main-content">
@@ -419,10 +420,6 @@ $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
             </div>
         </div>
         */?>
-        <div class="hidden js-other-place-alert">У вас есть товары, добавленные из другого заведения. Они будут удалены!
-            <a rel="nofollow" href="/checkout/" style="color: #a00">вернуться к оформлению.</a>
-            <input class="js-other-place" type="hidden" value="0">
-        </div>
         <div class="addition-product-row flex align-center justify-between">
             <div class="addition-product flex">
                 <a rel="nofollow" href="#" class="btn js-item-id js-add-to-cart">Добавить</a>
@@ -439,6 +436,23 @@ $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
         </div>
     </div>
 </div>
+<? if ($otherPlaceFlag): ?>
+<? // Дубль попапа, не очень хорошо. По клику стирает корзину и перезагружает корзину ?>
+<div class="popup-overlay js-clear-cart" style="display: block;"></div>
+<div class="popup-window new-place-alert addition-product active">
+    <div class="popup__content">
+        <span class="h2">У вас остались товары в корзине заведения:<br>
+            <a><?= CCart::getInstance()->getCurrentPlaceName() ?></a></span>
+        <p>Если хотите продолжить - корзина с товарами будет очищена!</p>
+        <div class="addition-product-row flex align-center justify-center">
+            <div class="addition-product flex">
+                <a rel="nofollow" href="/place/<?= CCart::getInstance()->getCurrentPlaceCode() ?>/" class="btn">Перейти</a>
+                <a rel="nofollow" href="#" class="btn js-clear-cart">Остаться</a>
+            </div>
+        </div>
+    </div>
+</div>
+<? endif; ?>
 <div class="fixed-price-wrapper js-min-order-alert<?= $arResult['orderPrice'] > $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ? '' : ' hidden' ?>" data-min-price="<?= $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>">
     <a rel="nofollow" href="#" class="fixed-price-info flex align-center justify-between">
         <p>До минимального заказа <br>ещё <b><span class="js-min-price"><?= $arResult['orderPrice'] - $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?></span> &#8381</b></p>

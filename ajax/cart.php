@@ -13,7 +13,6 @@ $itemIndex = ($request->get('itemIndex') || $request->get('itemIndex') == 0) ? $
 $action = $request->get('action') ? $request->get('action') : NULL;
 $itemID = $request->get('itemID') ? $request->get('itemID') : NULL;
 $quantity = $request->get('quantity') ? (int)$request->get('quantity') : NULL;
-$newPlace = $request->get('newPlace') ? (int)$request->get('newPlace') : NULL;
 
 $response = [];
 
@@ -22,9 +21,6 @@ $CART = CCart::getInstance();
 // Добавление нового товара в корзину
 if ($itemID && $action == 'addNewItem') {
 
-    if ($newPlace) {
-        $CART->clearCart();
-    }
 
     $additionQuantity = $quantity ? $quantity : 1;
 

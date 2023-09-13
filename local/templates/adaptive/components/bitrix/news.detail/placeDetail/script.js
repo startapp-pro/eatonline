@@ -26,16 +26,6 @@ document.addEventListener("DOMContentLoaded", function () {
     $('.js-product-preselection').on('click', function (e) {
         e.preventDefault();
 
-        if ($('.js-cart-sidebar').data('cart-place-id')) {
-            if ($('.js-cart-sidebar').data('cart-place-id') !== $('.js-place-card').data('place-id')) {
-                $additionModal.find('.js-other-place-alert').removeClass('hidden');
-                $additionModal.find('.js-other-place').val(1);
-            } else {
-                $additionModal.find('.js-other-place-alert').addClass('hidden');
-                $additionModal.find('.js-other-place').val(0);
-            }
-        }
-
         let card = $(this).closest('.js-card'),
             id = card.data('id'),
             name =  card.find('.js-name').text(),
@@ -64,7 +54,6 @@ document.addEventListener("DOMContentLoaded", function () {
             data: {
                 itemID: $(this).data('id'),
                 quantity: $countInput.val(),
-                newPlace: $additionModal.find('.js-other-place').val(),
                 getView: true,
                 action: 'addNewItem'
             },
