@@ -28,6 +28,9 @@ if ($order->getUserId() !== $USER->getId() && !$USER->isAdmin()) {
     die();
 }
 
+$orderStatusCode = COrder::getInstance()->getOrderStatus($orderNumber);
+$orderStatusName = COrder::$statusNames[$orderStatusCode];
+
 // Получение блюд
 $basket = $order->getBasket();
 foreach ($basket as $basketItem) {
@@ -76,7 +79,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                             </div>
                             <div class="status__head__item">
                                 <span class="h2 status-price"><?= $order->getPrice() ?> &#8381</span>
-                                <span class="status"><?= COrder::getInstance()->getOrderStatus($orderNumber) ?></span>
+                                <span class="status"><?= $orderStatusName ?></span>
                             </div>
                         </div>
                         <? foreach ($products as $product): ?>
@@ -121,15 +124,14 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                                 </div>
                             </div>
                         </div>
-                        <span class="order-status-text"><b>Заказ <?= COrder::getInstance()->getOrderStatus($orderNumber) ?></b></span>
+                        <span class="order-status-text"><b>Заказ <?= $orderStatusName ?></b></span>
                         <p class="order-status-text">Контактные телефоны<br>
                             <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
                             <? // @todo при необходимости добавить: $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
                         </p>
                         <? /* @todo в перспективе
                         <div class="btn-row flex justify-between">
-                            <a rel="nofollow" href="#" class="btn btn--light">Связаться с курьером</a>
-                            <a rel="nofollow" href="#" class="btn btn--light">Чат с поддержкой</a>
+                            <a rel="nofollow" href="#" class="btn btn--light">Отслеживание в telegram</a>
                         </div>
                         */?>
                         <div class="acc-item status-detail">
