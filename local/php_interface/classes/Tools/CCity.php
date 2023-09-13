@@ -47,7 +47,6 @@ class CCity
             if (!$this->getCurrentCity()) {
                 $city = self::getCityList($this->defaultCityCode);
                 if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
-                CEnvironment::redirect301();
             }
         }
     }
