@@ -102,7 +102,6 @@ class CTelegramAPI
                         ['text' => 'Управление заказом'],
                         ['text' => 'Помощь']
                     ]]);
-
                 } else {
                     $justKeyboard = $this->getKeyBoard([[
                         ['text' => 'Параметры'],
@@ -113,8 +112,6 @@ class CTelegramAPI
                 $sendData['text'] = self::MESSAGE_GREETINGS;
                 $sendData['reply_markup'] = $justKeyboard;
                 $this->requestToTelegram($sendData, 'sendMessage');
-
-                if (COrder::getInstance()->get)
                 break;
             case 'S':
                 $sendData['text'] = self::MESSAGE_INPUT_ORDER_NUMBER;
@@ -208,37 +205,6 @@ class CTelegramAPI
         }
 
         return $response;
-    }
-
-    public function askAboutFinishOrder(\Bitrix\Sale\Order $order)
-    {
-        $collection = $order->getPropertyCollection();
-        $propPlace = $collection->getItemByOrderPropertyCode('PLACE');
-        $placeFields = CPlaceHelper::getPlaceByName($propPlace->getValue());
-        $placeAdmin = CUserHelper::getInstance()->getUserData($placeFields['PROPERTY_PLACE_ADMIN_VALUE']);
-
-        // Если у заведения зарегистрирован ID чата телеграмм - отправляем уведомление о новом заказе
-        if ($telegramChatID = $placeAdmin['UF_TELEGRAM_CHAT_ID']) {
-
-            $message = sprintf(
-                'Добрый день! В %s поступил заказ №%s.',
-                $placeFields['NAME'],
-                $order->getField('ACCOUNT_NUMBER')
-            );
-
-            $inlineKeyboard = $this->getInlineKeyBoard([[
-                ['text' => 'Принять', 'callback_data' => sprintf('answer_%s_yes', $order->getId())],
-                ['text' => 'Отменить', 'callback_data' => printf('answer_%s_nop', $order->getId())]
-            ]]);
-
-            $sendData = [
-                'chat_id' => $telegramChatID,
-                'text' => $message,
-                'reply_markup' => $inlineKeyboard,
-            ];
-
-            $this->requestToTelegram($sendData, "sendMessage");
-        }
     }
 
     public function askAboutNewOrder(\Bitrix\Sale\Order $order)
@@ -340,7 +306,7 @@ class CTelegramAPI
     }
 
     /**
-     * Кнопки под строкой ввода
+     * Кнопки в сообщении
      * @param $data
      * @return string
      */
@@ -348,12 +314,13 @@ class CTelegramAPI
     {
         $inlineKeyboard = array(
             "inline_keyboard" => $data,
+            "one_time_keyboard" => true
         );
         return json_encode($inlineKeyboard);
     }
 
     /**
-     * Кнопки в сообщении
+     * Кнопки под строкой ввода
      * @param $data
      * @return string
      */
@@ -361,7 +328,6 @@ class CTelegramAPI
     {
         $keyboard = array(
             "keyboard" => $data,
-            "one_time_keyboard" => false,
             "resize_keyboard" => true
         );
         return json_encode($keyboard);
