@@ -131,7 +131,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                         </p>
                         <? if ($USER->isAdmin()): ?>
                         <div class="btn-row flex justify-between">
-                            <a rel="nofollow" href="https://telegram.me/eatonlinebot?start=<?= $USER->getId() ?>" class="btn btn--light">Отслеживание в telegram</a>
+                            <a rel="nofollow" href="https://telegram.me/eatonlinebot?start=<?= base64_encode($USER->getId()) ?>" class="btn btn--light">Отслеживание в telegram</a>
                         </div>
                         <? endif; ?>
                         <div class="acc-item status-detail">
