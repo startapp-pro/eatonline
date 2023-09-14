@@ -57,6 +57,7 @@ class CPlaceHelper
                 'ID',
                 'NAME',
                 'CODE',
+                'PROPERTY_PLACE_COMINGSOON',
                 'PROPERTY_PLACE_OPEN_HOUR',
                 'PROPERTY_PLACE_CLOSE_HOUR',
                 'PROPERTY_PLACE_DELIVERY',

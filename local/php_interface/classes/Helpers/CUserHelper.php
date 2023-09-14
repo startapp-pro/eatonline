@@ -1,5 +1,10 @@
 <?php
 
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
+use Bitrix\Main\UserTable;
+
 /**
  * Хелпер для работы с пользователями
  *
@@ -70,6 +75,61 @@ class CUserHelper
         }
 
         return self::$instance;
+    }
+
+    /**
+     * Сохраняет ID чата Telegram для пользователя
+     * @param $userID
+     * @param $chatID
+     * @return string
+     */
+    public static function saveUserChatID($userID, $chatID)
+    {
+        $user = new CUser;
+        $fields = [
+            'UF_TELEGRAM_CHAT_ID' => $chatID
+        ];
+        $user->Update($userID, $fields);
+        return $user->LAST_ERROR;
+    }
+
+    /**
+     * Получает пользователя по ID чата Telegram
+     * @param $chatID
+     * @return array|false
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    public static function getUserByChatID($chatID)
+    {
+        return UserTable::getList(array(
+            'filter' => array(
+                '=UF_TELEGRAM_CHAT_ID' => $chatID,
+            ),
+            'limit' => 1,
+            'select' => array('*', 'UF_TELEGRAM_CHAT_ID'),
+        ))->fetch();
+    }
+
+    /**
+     * Получает ID чата Telegram для пользователя $userID
+     * @param $userID
+     * @return false|mixed
+     */
+    public static function getUserChatID($userID)
+    {
+        $chatID = false;
+        $arRes = CUser::GetList(
+            $by,
+            $desc,
+            ['ID' => $userID],
+            ['SELECT' => ['UF_TELEGRAM_CHAT_ID']]
+        );
+        if ($res = $arRes->Fetch()) {
+            $chatID = $res['UF_TELEGRAM_CHAT_ID'];
+        }
+        return $chatID;
     }
 
     /**
