@@ -58,6 +58,12 @@ $arUrlRewrite=array (
     'PATH' => '/mob/place.php',
     'SORT' => 100,
   ),
+  13 => 
+  array (
+    'CONDITION' => '#^/api/telegram/?(.+)#',
+    'PATH' => '/api/telegram/index.php',
+    'SORT' => 100,
+  ),
   7 => 
   array (
     'CONDITION' => '#^/agreement#',
@@ -92,11 +98,5 @@ $arUrlRewrite=array (
     'RULE' => '',
     'PATH' => '/static_pages/about.php',
     'SORT' => 100,
-  ),
-  13 =>
-  array (
-    'CONDITION' => '#^/api/telegram/?(.+)#',
-      'PATH' => '/api/telegram/index.php',
-      'SORT' => 100,
   ),
 );
