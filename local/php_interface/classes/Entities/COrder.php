@@ -130,21 +130,27 @@ class COrder
         $order = Order::load($orderID);
         $order->setField('STATUS_ID', 'C');
         $order->save();
+
+        $this->_sendStatusToTelegram($order);
     }
 
     /**
-     * Устанавливает статус заказа "Оформлен"
+     * Устанавливает статус заказа "Оформлен", отправляет уведомление в telegram
      * @param $orderID
      * @throws Main\ArgumentException
      * @throws Main\ArgumentNullException
      * @throws Main\ArgumentOutOfRangeException
      * @throws Main\NotImplementedException
+     * @throws Main\ObjectPropertyException
+     * @throws Main\SystemException
      */
     public function acceptState($orderID)
     {
         $order = Order::load($orderID);
         $order->setField('STATUS_ID', 'N');
         $order->save();
+
+        CTelegramAPI::getInstance()->askAboutNewOrder($order);
     }
 
     /**
@@ -161,6 +167,8 @@ class COrder
         $order = $this->_changeTime($order, 'N');
         $order->setField('STATUS_ID', 'P');
         $order->save();
+
+        $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -189,6 +197,8 @@ class COrder
                 CEnvironment::dump($result->getErrorMessages());
             }
         }
+
+        $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -205,6 +215,8 @@ class COrder
         $order = $this->_changeTime($order, 'R');
         $order->setField('STATUS_ID', 'D');
         $order->save();
+
+        $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -218,6 +230,15 @@ class COrder
     public function finishState($orderID)
     {
         $order = Order::load($orderID);
+
+        $userID = $order->getField('USER_ID');
+
+        // Если у пользователя имеется ID чата телеграмм - отправляем уведомление
+        if ($telegramChatID = CUserHelper::getInstance()->getUserData($userID)['UF_TELEGRAM_CHAT_ID']) {
+
+            CTelegramAPI::getInstance()->askQuestion($telegramChatID, 'Вы получили заказ?');
+        }
+
         $order = $this->_changeTime($order, 'D');
         $order->setField('STATUS_ID', 'F');
 
@@ -232,6 +253,24 @@ class COrder
             } else {
                 CEnvironment::dump($result->getErrorMessages());
             }
+        }
+    }
+
+    /**
+     * Отправить статус заказа в телеграм
+     * @param $order
+     */
+    private function _sendStatusToTelegram($order)
+    {
+        $userID = $order->getField('USER_ID');
+
+        // Если у пользователя имеется ID чата телеграмм - отправляем уведомление
+        if ($telegramChatID = CUserHelper::getInstance()->getUserData($userID)['UF_TELEGRAM_CHAT_ID']) {
+
+            $statusCode = self::$orderStatuses[$order->getField('STATUS_ID')];
+            $statusName = self::$statusNames[$statusCode];
+            $message = sprintf('Ваш заказ №%s %s.', $order->getField('ACCOUNT_NUMBER'), $statusName);
+            CTelegramAPI::getInstance()->sendMessage($telegramChatID, $message);
         }
     }
 
