@@ -301,6 +301,28 @@ class COrder
     }
 
     /**
+     * ¬озвращает последний заказ пользовател€
+     * @param $userID
+     * @return false|mixed
+     * @throws Main\ArgumentException
+     */
+    public function getLastUserOrder($userID)
+    {
+        $lastOrderId = false;
+        $orderData = Order::getList([
+            'select' => ['ID'],
+            'filter' => ['=USER_ID' => $userID],
+            'order' => ['ID' => 'DESC'],
+            'limit' => 1
+        ]);
+        if ($order = $orderData->fetch())
+        {
+            $lastOrderId = $order['ID'];
+        }
+        return $lastOrderId;
+    }
+
+    /**
      * @param $number
      * @return mixed|null
      * @throws Main\ArgumentException
