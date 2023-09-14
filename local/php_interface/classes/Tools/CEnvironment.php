@@ -223,12 +223,13 @@ class CEnvironment
 
     /**
      * Делает лог в файл
-     * @param $tag - краткое описание
-     * @param $string - данные
+     * @param $tag
+     * @param $string
+     * @param $filename
      */
-    public static function log($tag, $string)
+    public static function log($tag, $string, $filename = '/CEnvironmentLog.txt')
     {
-        define("LOG_FILENAME", $_SERVER["DOCUMENT_ROOT"]."/CEnvironmentLog.txt");
+        define("LOG_FILENAME", $_SERVER["DOCUMENT_ROOT"] . $filename);
         AddMessage2Log($string, $tag);
     }
 }
