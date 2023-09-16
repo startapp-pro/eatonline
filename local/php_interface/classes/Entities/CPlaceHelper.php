@@ -14,15 +14,20 @@ class CPlaceHelper
     {
         $currentHour = date('G');
 
-        $currentDay = date('N');
-        // [$currentDay - 1] потому что date(N) возвращает текущий день, а в расписании отсчет с 0
-        $placeScheduleToday = $placeSchedule[$currentDay - 1];
-
         // @todo Для заведений, у которых выставлено расписание
-        if (count($placeSchedule) > 0 && $placeScheduleToday !== 'N') {
-            preg_match("/^([0-9]{2}):([0-9]{2})-([0-9]{2}):([0-9]{2})/", $placeScheduleToday, $matches);
-            $openHour = (int)$matches[1];
-            $closeHour = (int)$matches[3];
+        if (count($placeSchedule) > 0) {
+            
+            $currentDay = date('N');
+            // [$currentDay - 1] потому что date(N) возвращает текущий день, а в расписании отсчет с 0
+            $placeScheduleToday = $placeSchedule[$currentDay - 1];
+
+            if ($placeScheduleToday !== 'N') {
+                preg_match("/^([0-9]{2}):([0-9]{2})-([0-9]{2}):([0-9]{2})/", $placeScheduleToday, $matches);
+                $openHour = (int)$matches[1];
+                $closeHour = (int)$matches[3];
+            } else {
+                return $isPlaceOpen = false;
+            }
         }
 
         if ($openHour < $closeHour) { // закрытие до полуночи
@@ -32,6 +37,7 @@ class CPlaceHelper
         } else { // работает круглосуточно
             $isPlaceOpen = true;
         }
+
         return $isPlaceOpen;
     }
 
