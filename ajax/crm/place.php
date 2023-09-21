@@ -27,11 +27,11 @@ if ($request->get('action') == 'updatePlace') {
     }
     $schedule = json_decode($request->get('schedule'));
 
-    $arFields['DETAIL_TEXT'] = CStringHelper::convertToWin($request->get('placeDetailText'));
+    $arFields['DETAIL_TEXT'] = CStringHelper::toWin($request->get('placeDetailText'));
     $arFields['PROPERTY_VALUES'] = $arProps;
 
     foreach ($arProps as $code => $value) {
-        $arProps[$code] = CStringHelper::convertToWin($value);
+        $arProps[$code] = CStringHelper::toWin($value);
     }
 
     // $times - начало и конец рабочего дня

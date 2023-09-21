@@ -21,14 +21,14 @@ $result = mail(
 Электронная почта: %s\n
 Адрес заведения: %s\n
 Комментарий: %s\n",
-$request['name'] ? CStringHelper::convertToWin($request['name']) : 'не указано',
-$request['placeName'] ? CStringHelper::convertToWin($request['placeName']) : 'не указано',
-$request['placePage'] ? CStringHelper::convertToWin($request['placePage']) : 'не указан',
+$request['name'] ? CStringHelper::toWin($request['name']) : 'не указано',
+$request['placeName'] ? CStringHelper::toWin($request['placeName']) : 'не указано',
+$request['placePage'] ? CStringHelper::toWin($request['placePage']) : 'не указан',
 $request['phone'] ? $request['phone'] : 'не указан',
-$request['city'] ? CStringHelper::convertToWin($request['city']) : 'не указан',
-$request['email'] ? CStringHelper::convertToWin($request['email']) : 'не указана',
-$request['placeAddress'] ? CStringHelper::convertToWin($request['placeAddress']) : 'не указан',
-$request['comment'] ? CStringHelper::convertToWin($request['comment']) : 'не указан'
+$request['city'] ? CStringHelper::toWin($request['city']) : 'не указан',
+$request['email'] ? CStringHelper::toWin($request['email']) : 'не указана',
+$request['placeAddress'] ? CStringHelper::toWin($request['placeAddress']) : 'не указан',
+$request['comment'] ? CStringHelper::toWin($request['comment']) : 'не указан'
 ));
 
 echo json_encode(['success' => $result]);

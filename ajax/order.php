@@ -63,8 +63,8 @@ if ($action == 'placeAnOrder') {
 
         $deliveryDay = $_REQUEST['deliveryDay'] == 'today' ? 'сегодня' : 'завтра';
         $deliveryTime = $_REQUEST['deliveryTime'] ? $_REQUEST['deliveryTime'] : 'Как можно быстрее';
-        $name = CStringHelper::convertToWin($_REQUEST['name']);
-        $address = CStringHelper::convertToWin($_REQUEST['address']);
+        $name = CStringHelper::toWin($_REQUEST['name']);
+        $address = CStringHelper::toWin($_REQUEST['address']);
 
         $orderInfo = sprintf('%s|%s|%s|%s|%s|%s',
             $name,
@@ -116,7 +116,7 @@ if ($action == 'placeAnOrder') {
             'DISCOUNT_VALUE' => 0.00,
             'TAX_VALUE' => 0.00,
             'AFFILIATE_ID' => $orderType,
-            'USER_DESCRIPTION' => CStringHelper::convertToWin($comments),
+            'USER_DESCRIPTION' => CStringHelper::toWin($comments),
             'ADDITIONAL_INFO' => $orderInfo
         );
 

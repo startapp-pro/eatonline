@@ -323,13 +323,13 @@ class mail_new {
 
         $placeBalance->updatePlaceBalance($place['ID'], -$summaryPrice * 0.1);
 
-        CCommunicator::sendEmail('operator@eatonline.ru','EATonline', CStringHelper::convertToWin($orderText));
-        CCommunicator::sendEmail('eatonline.anapa@yandex.ru','EATonline', CStringHelper::convertToWin($orderText));
+        CCommunicator::sendEmail('operator@eatonline.ru','EATonline', CStringHelper::toWin($orderText));
+        CCommunicator::sendEmail('eatonline.anapa@yandex.ru','EATonline', CStringHelper::toWin($orderText));
 
         if ($place["EMAIL"]) {
-            CCommunicator::sendEmail($place["EMAIL"],'Заказ с EatOnline.ru', CStringHelper::convertToWin($orderMailText));
+            CCommunicator::sendEmail($place["EMAIL"],'Заказ с EatOnline.ru', CStringHelper::toWin($orderMailText));
             if ($place["ID"] == 69399) { // Пример отправки на дополнительный email заведения
-                CCommunicator::sendEmail("corsica24rabo@mail.ru",'Заказ с EatOnline.ru', CStringHelper::convertToWin($orderMailText));
+                CCommunicator::sendEmail("corsica24rabo@mail.ru",'Заказ с EatOnline.ru', CStringHelper::toWin($orderMailText));
             }
         }
 

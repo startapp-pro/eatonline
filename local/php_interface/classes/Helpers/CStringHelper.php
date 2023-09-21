@@ -8,9 +8,23 @@ abstract class CStringHelper
      * @param $string
      * @return false|string
      */
-    public static function convertToWin($string)
+    public static function toWin($string)
     {
-        return iconv('UTF-8', 'WINDOWS-1251', $string);
+        $stringEncoding = mb_detect_encoding($string);
+        if ($stringEncoding == 'UTF-8') $string = iconv('UTF-8', 'WINDOWS-1251', $string);
+        return $string;
+    }
+    /**
+     * Конвертирует строку из WIN-1251 в UTF-8
+     * @param $string
+     * @return false|string
+     */
+    public static function toUTF($string)
+    {
+        $stringEncoding = mb_detect_encoding($string);
+        if ($stringEncoding == 'WINDOWS-1251') $string = iconv('WINDOWS-1251', 'UTF-8', $string);
+        if ($stringEncoding == 'ASCII') $string = iconv('ASCII', 'UTF-8', $string);
+        return $string;
     }
 
     /**
