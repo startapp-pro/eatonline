@@ -28,5 +28,6 @@ $arResult['CURRENT_HOUR'] = $currentHour;
 $arResult['OPEN_HOUR'] = $openHour;
 $arResult['CLOSE_HOUR'] = $closeHour;
 $arResult['ALLOWED_HOURS'] = ($currentHour < $closeHour) ? $closeHour - $currentHour : NULL;
+$arResult['IS_PLACE_CLOSED'] = CPlaceHelper::isPlaceClosed($arResult['PLACE']['PROPERTY_PLACE_OPEN_HOUR_VALUE'], $arResult['PLACE']['PROPERTY_PLACE_CLOSE_HOUR_VALUE']);
 
 if ($arResult['ORDER_PRICE'] < $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE']) $arResult['NEED_TO_COMPLETE'] = (double)$arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] - (double)$arResult['ORDER_PRICE'];

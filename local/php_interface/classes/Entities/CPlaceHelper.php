@@ -66,6 +66,7 @@ class CPlaceHelper
                 'PROPERTY_PLACE_COMINGSOON',
                 'PROPERTY_PLACE_OPEN_HOUR',
                 'PROPERTY_PLACE_CLOSE_HOUR',
+                'PROPERTY_PLACE_WORK_TIME',
                 'PROPERTY_PLACE_DELIVERY',
                 'PROPERTY_PLACE_MIN_ORDER',
                 'PROPERTY_PLACE_ZONES_SID',

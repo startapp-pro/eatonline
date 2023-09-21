@@ -78,9 +78,6 @@
                         </label>
                     </div>
                 </div>
-                <? if (!$arResult['ALLOWED_HOURS']): ?>
-                    <span class="text-colored">Заведение <?= $arResult['PLACE']['NAME'] ?> уже закрыто! Ближайшее время заказа: завтра в <?= date('H:i', mktime($arResult['OPEN_HOUR']+1,00)) ?></span>
-                <?endif; ?>
                 <div class="delivery-time-row">
                     <div class="grid-item">
                         <div class="delivery-select flex align-center">
@@ -88,12 +85,6 @@
                                 <input type="radio" name="day" id="today" value="today" <?= $arResult['ALLOWED_HOURS'] ? 'checked' : 'disabled' ?>>
                                 <label for="today">
                                     Сегодня
-                                </label>
-                            </div>
-                            <div class="delivery-select__item">
-                                <input type="radio" name="day" id="tomorrow" value="tomorrow" <?= $arResult['ALLOWED_HOURS'] ? '' : 'checked' ?>>
-                                <label for="tomorrow">
-                                    Завтра
                                 </label>
                             </div>
                         </div>
@@ -217,7 +208,11 @@
             <? if ($arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE']): ?>
                 <span class="sidebar-total-title">Заведение еще не открылось!</span>
             <? endif; ?>
-            <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE']) echo ' inactive' ?>">Заказать</a>
+            <? if ($arResult['IS_PLACE_CLOSED']): ?>
+                <span class="sidebar-total-title">Завдение уже закрыто!</span>
+            <? else: ?>
+                <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE'] || $arResult['IS_PLACE_CLOSED']) echo ' inactive' ?>">Заказать</a>
+            <? endif; ?>
             <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>
     </div>
