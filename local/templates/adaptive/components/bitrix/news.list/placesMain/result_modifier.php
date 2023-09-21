@@ -74,6 +74,12 @@ foreach ($arResult['ITEMS'] as $item) {
 
 $arResult['ITEMS'] = array_merge($arOpenPlaces, $arClosedPlaces);
 
+$arResult['BANNER'] = [
+    'SRC' => '/local/templates/adaptive/img/meat.jpg',
+    'NAME' => 'NAME',
+    'LINK' => ''
+];
+
 $categories = [];
 
 $entity = \Bitrix\Iblock\Model\Section::compileEntityByIblock(CDishes::$iBlockId);

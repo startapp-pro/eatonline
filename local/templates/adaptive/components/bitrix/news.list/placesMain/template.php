@@ -22,6 +22,11 @@ $markersMap = allSvgMarkers();
 <div class="top-row flex align-center justify-between">
     <div class="total-count grey"><span class="hide-on-mobile">Найдено </span><?= CStringHelper::getPlaceTermination(count($arResult['ITEMS'])) ?>
     </div>
+    <? if ($arResult['BANNER']['LINK']): ?>
+    <div class="banner">
+        <a href="<? $arResult['BANNER']['LINK'] ?>"><img src="<?= $arResult['BANNER']['SRC'] ?>" alt="<?= $arResult['BANNER']['NAME'] ?>"></a>
+    </div>
+    <? endif; ?>
     <div class="sort-block flex align-center">
         <div class="filter dropdown show-mobile">
             <div class="dropdown__title">
