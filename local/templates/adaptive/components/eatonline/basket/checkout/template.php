@@ -168,7 +168,7 @@
     </div>
 </div>
 <div class="sidebar-pay js-cart-sidebar"
-     data-min-order="<?= $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] ?>"
+     data-min-order="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>"
      data-current-order="<?= $arResult['ORDER_PRICE'] ?>"
      data-cart-place-id="<?= CCart::getInstance()->getCurrentPlaceID() ?>">
     <div class="sidebar-pay-block common-wrapper">
@@ -205,13 +205,13 @@
                 <span class="h2 summ-price"><span class="js-cart-total"><?= $arResult['ORDER_PRICE'] ?></span> &#8381</span>
             </div>
             <span class="sidebar-total-title js-min-order-notify<? if (!$arResult['NEED_TO_COMPLETE']) echo ' hidden' ?>" data-min-order="<?= CCart::getInstance()->getCurrentPlaceMinOrder() ?>">До минимального заказа ещё <b><?= $arResult['NEED_TO_COMPLETE'] ?></b> &#8381</span>
-            <? if ($arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE']): ?>
+            <? if ($arResult['PLACE']['PROPERTIES']['PLACE_COMINGSOON_VALUE']['VALUE']): ?>
                 <span class="sidebar-total-title">Заведение еще не открылось!</span>
             <? endif; ?>
             <? if ($arResult['IS_PLACE_CLOSED']): ?>
                 <span class="sidebar-total-title">Завдение уже закрыто!</span>
             <? else: ?>
-                <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTY_PLACE_COMINGSOON_VALUE'] || $arResult['IS_PLACE_CLOSED']) echo ' inactive' ?>">Заказать</a>
+                <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTIES']['PLACE_COMINGSOON']['VALUE'] || $arResult['IS_PLACE_CLOSED']) echo ' inactive' ?>">Заказать</a>
             <? endif; ?>
             <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>

@@ -34,7 +34,7 @@ if ($CART->getCart()->getPrice() > 0) {
 
     $arResult = array(
         'ORDER_PRICE' => $CART->getCart()->getPrice(),
-        'PLACE' => $CART->getCurrentPlaceFields(),
+        'PLACE' => CPlace::getInstance()->getPlaceByID($CART->getCurrentPlaceID()),
         'ITEMS' => $arBasketItems
     );
     if ($arResult['ORDER_PRICE'] < $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE']) $arResult['NEED_TO_COMPLETE'] = (double)$arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] - (double)$arResult['ORDER_PRICE'];

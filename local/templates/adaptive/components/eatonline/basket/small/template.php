@@ -6,7 +6,7 @@
 ?>
 
 <div class="sidebar-wrapper js-cart-sidebar"
-     data-min-order="<?= $arResult['PLACE']['PROPERTY_PLACE_MIN_ORDER_VALUE'] ?>"
+     data-min-order="<?= $arResult['PLACE']['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>"
      data-current-order="<?= $arResult['ORDER_PRICE'] ?>"
      data-cart-place-id="<?= CCart::getInstance()->getCurrentPlaceID() ?>">
     <div class="corf-head flex align-center justify-between">
