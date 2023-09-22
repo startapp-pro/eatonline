@@ -81,7 +81,7 @@
                 <div class="delivery-time-row">
                     <div class="grid-item">
                         <div class="delivery-select flex align-center">
-                            <div class="delivery-select__item">
+                            <div class="delivery-select__item" style="width: 100%">
                                 <input type="radio" name="day" id="today" value="today" <?= $arResult['ALLOWED_HOURS'] ? 'checked' : 'disabled' ?>>
                                 <label for="today">
                                     Сегодня
@@ -209,7 +209,7 @@
                 <span class="sidebar-total-title">Заведение еще не открылось!</span>
             <? endif; ?>
             <? if ($arResult['IS_PLACE_CLOSED']): ?>
-                <span class="sidebar-total-title">Завдение уже закрыто!</span>
+                <span class="sidebar-total-title js-place-closed">Завдение закрыто!</span>
             <? else: ?>
                 <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTIES']['PLACE_COMINGSOON']['VALUE'] || $arResult['IS_PLACE_CLOSED']) echo ' inactive' ?>">Заказать</a>
             <? endif; ?>
@@ -217,4 +217,18 @@
         </div>
     </div>
     </form>
+</div>
+
+<div class="popup-overlay js-place-timeout-overlay"></div>
+<div class="popup-window js-place-timeout-alert addition-product">
+    <div class="popup__content">
+    <span class="h2">Произошла ошибка оформления заказа в <a><?= CCart::getInstance()->getCurrentPlaceName() ?></a>!</span>
+        <p class="js-place-timeout-text">Заведение закрыто!</p>
+        <div class="addition-product-row flex align-center justify-center">
+            <div class="addition-product flex">
+                <a rel="nofollow" href="/place/<?= CCart::getInstance()->getCurrentPlaceCode() ?>/" class="btn">К заведению</a>
+                <a rel="nofollow" href="http://<?= $_SERVER['HTTP_HOST'] ?>" class="btn">К городу</a>
+            </div>
+        </div>
+    </div>
 </div>
