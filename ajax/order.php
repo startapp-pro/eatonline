@@ -10,6 +10,7 @@ $action = $_REQUEST['action'] ? $_REQUEST['action'] : NULL;
 $phone = $_REQUEST['phone'] ? $_REQUEST['phone'] : NULL;
 $code = $_REQUEST['code'] ? $_REQUEST['code'] : NULL;
 $response = [];
+$result = [];
 
 // Запрос SMS кода
 if ($action == 'getSMSCode' && $phone) {
@@ -40,7 +41,7 @@ if ($action == 'checkCode' && $code) {
     }
 }
 
-// Офромление заказа @todo проверить коректность
+// Офромление заказа
 if ($action == 'placeAnOrder') {
 
     $code = $_REQUEST['code'];
@@ -90,10 +91,7 @@ if ($action == 'placeAnOrder') {
         $hash = $USER->GetSessionHash();
         $login = $USER->GetLogin();
 
-        $platform = 'desktop';
-        if ($_REQUEST['platform'] == 'mobile') {
-            $platform = $_REQUEST['platform'];
-        }
+        $platform = $_REQUEST['platform'] == 'mobile' ? 'mobile' : 'desktop';
 
         $comments = $_REQUEST['comment'];
         if ($_REQUEST['change']) {
@@ -122,6 +120,7 @@ if ($action == 'placeAnOrder') {
 
         $COOKIE_SOURCE = $APPLICATION->get_cookie('SOURCE');
 
+        $source = false;
         if ($_SESSION['SOURCE']) {
             $source = $_SESSION['SOURCE'];
         } elseif ($COOKIE_SOURCE) {
@@ -129,46 +128,55 @@ if ($action == 'placeAnOrder') {
             $APPLICATION->set_cookie('SOURCE', false, time() + 60 * 60 * 24 * 30 * 12 * 2, '', $_SERVER['HTTP_HOST']);
         }
 
-        $orderID = CSaleOrder::Add($orderFields);
+        $place = CPlace::getInstance()->getPlaceByID(CCart::getInstance()->getCurrentPlaceID());
 
-        $arProps = [
-            'CLIENT' => $name,
-            'PHONE' => $phone,
-            'ADDRESS' => $address,
-            'PLACE' => CCart::getInstance()->getCurrentPlaceName(),
-            'PEOPLE_NUM' => $_REQUEST['persons'],
-            'ORDER_TYPE' => $orderType,
-            'FOR_TIME' => $deliveryTime,
-            'DEVICE' => $platform,
-            'SOURCE' => $source
-        ];
+        $isPlaceOpen = CPlaceHelper::isPlaceOpen($place['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $place['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $place['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
 
-        COrder::getInstance()->setOrderProps($orderID, $arProps);
+        if ($isPlaceOpen) {
 
-        CSaleBasket::OrderBasket($orderID, false, SITE_ID);
-        $db_order = CSaleOrder::GetList(
-            array('DATE_UPDATE' => 'DESC'),
-            array('ID' => $orderID)
-        );
+            $orderID = CSaleOrder::Add($orderFields);
 
-        if ($isOperator) {
-            writeToOperatorLog('CREATE ORDER', $orderID);
-        }
+            $arProps = [
+                'CLIENT' => $name,
+                'PHONE' => $phone,
+                'ADDRESS' => $address,
+                'PLACE' => $place['NAME'],
+                'PEOPLE_NUM' => $_REQUEST['persons'],
+                'ORDER_TYPE' => $orderType,
+                'FOR_TIME' => $deliveryTime,
+                'DEVICE' => $platform,
+                'SOURCE' => $source
+            ];
 
-        if ($arOrder = $db_order->Fetch()) {
+            COrder::getInstance()->setOrderProps($orderID, $arProps);
 
-            $session = Application::getInstance()->getSession();
-            $session->set('orderNumber', $arOrder['ACCOUNT_NUMBER']);
+            CSaleBasket::OrderBasket($orderID, false, SITE_ID);
+            $db_order = CSaleOrder::GetList(
+                array('DATE_UPDATE' => 'DESC'),
+                array('ID' => $orderID)
+            );
 
-            CCommunicator::sendToWhatsApp($orderID);
-            // COrder::getInstance()->acceptState($orderID);
+            if ($isOperator) {
+                writeToOperatorLog('CREATE ORDER', $orderID);
+            }
 
-            $response = ['order' => $arOrder['ACCOUNT_NUMBER'], 'hash' => $hash, 'login' => $login];
+            if ($arOrder = $db_order->Fetch()) {
+
+                $session = Application::getInstance()->getSession();
+                $session->set('orderNumber', $arOrder['ACCOUNT_NUMBER']);
+
+                CCommunicator::sendToWhatsApp($orderID);
+                // COrder::getInstance()->acceptState($orderID);
+
+                $response = ['order' => $arOrder['ACCOUNT_NUMBER'], 'hash' => $hash, 'login' => $login];
+            } else {
+                $response['ERROR'] = '001';
+            }
         } else {
-            $response['ERROR'] = 'error of creating order!';
+            $response['ERROR'] = '002';
         }
     } else {
-        $response['ERROR'] = 'wrong checking code';
+        $response['ERROR'] = '003';
     }
 }
 

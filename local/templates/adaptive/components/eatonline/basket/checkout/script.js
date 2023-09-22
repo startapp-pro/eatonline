@@ -11,7 +11,23 @@ function placeAnOrder() {
             if (response.order) {
                 location.href = encodeURI('/status/' + response.order);
             } else {
-                console.log(response);
+                let error;
+                switch (response.ERROR) {
+                    case '001':
+                        error = 'Непредвиденная ошибка. Обратитесь в техподдержку!'
+                        break
+                    case '002':
+                        error = 'Заведение закрыто!'
+                        break
+                    case '003':
+                        error = 'Неправильно введен проверочный код!'
+                        break
+                    default:
+                        error = 'Непредвиденная ошибка. Обратитесь в техподдержку!'
+                }
+                $('.js-place-timeout-overlay').show();
+                $('.js-place-timeout-alert').addClass('active');
+                $('.js-place-timeout-text').html(error);
             }
         }
     });
@@ -169,5 +185,11 @@ $(document).ready(function() {
     $('.js-repeat-code').on('click', function(e) {
         e.preventDefault();
         getCode($('.js-customer-phone'));
+    });
+
+    $('.js-place-timeout-overlay').on('click', function (e) {
+        e.preventDefault();
+        $(this).hide();
+        $('.js-place-timeout-alert').removeClass('active');
     });
 });
