@@ -87,16 +87,16 @@ function placeAquiring ($placeID) {
 function isPlaceOpened ($openHour, $closeHour) {
 	$curHour = date("G");
 	if ($openHour < $closeHour) { // закрытие до полуночи
-		if (($openHour <= $curHour) && ($curHour < $closeHour)) 
+		if (($openHour <= $curHour) && ($curHour < $closeHour))
 			return true;
-		else 
+		else
 			return false;
 	} elseif ($openHour > $closeHour) { // закрытие после полуночи
-		if (($openHour <= $curHour) || ($curHour < $closeHour)) 
+		if (($openHour <= $curHour) || ($curHour < $closeHour))
 			return true;
-		else 
+		else
 			return false;
-	} else {							// работает круглосуточно
+	} else { // работает круглосуточно
 		return true;	
 	}
 }
@@ -250,6 +250,13 @@ function getPlaceProperties($placeID) {
 	$plSql = "SELECT * FROM b_iblock_element_property WHERE IBLOCK_ELEMENT_ID = ".$placeID;	
 	$plRes = $DB->Query($plSql);
 	unset($placeProps);
+
+	$obElement = CIBlockElement::GetByID($placeID);
+	if($arEl = $obElement->GetNext()) {
+		$placeProps["about"] = $arEl["DETAIL_TEXT"];
+		$back = CFile::GetPath($arEl["DETAIL_PICTURE"]);
+		$placeProps["detail_image"] = $back;
+	}
 	
 	while($arProperties = $plRes->GetNext()) {
 		switch ($arProperties['IBLOCK_PROPERTY_ID']){
@@ -316,6 +323,9 @@ function getPlaceProperties($placeID) {
 			break;
 			case "110":
 				if ($arProperties['VALUE'])	$placeProps["sber_payment"] = 1;
+			case "112":
+				$placeProps["delivery_time"] = $arProperties['VALUE'];
+				break;
 			case "114":
 				if (strlen($arProperties['VALUE']) == 10) {
 					$premiumFrom = DateTime::createFromFormat("Y-m-d", $arProperties['VALUE']);
@@ -353,5 +363,6 @@ function getPlaceProperties($placeID) {
 		return false;
 	}
 }
+
 
 ?>

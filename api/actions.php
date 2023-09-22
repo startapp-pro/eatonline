@@ -57,6 +57,8 @@ while($arElement = $res->GetNext()) {
 		if ($actionCityID == $currentCity && !$placeDisabled) {
 			$action["id"] = (int)$arElement["ID"];
 			$action["title"] = utf($arElement["NAME"]);
+			$action["terms"] = utf($arElement["PREVIEW_TEXT"]);
+			$action["activeTo"] = utf($arElement["ACTIVE_TO"]);
 			$action["type"] = (int)$actionType;
 			$action["place"] = (int)$actionPlace;
 			$action["on_main"] = $onMain;
