@@ -91,7 +91,7 @@ if ($action == 'placeAnOrder') {
         $hash = $USER->GetSessionHash();
         $login = $USER->GetLogin();
 
-        $platform = $_REQUEST['platform'] == 'mobile' ? 'mobile' : 'desktop';
+        $platform = CEnvironment::isMobile() ? 'mobile' : 'desktop';
 
         $comments = $_REQUEST['comment'];
         if ($_REQUEST['change']) {
