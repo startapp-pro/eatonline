@@ -177,11 +177,13 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                     </div>
                 <? endforeach; ?>
             </div>
+            <? if (!CEnvironment::isMobile()): ?>
             <div id="js-cart-view" class="sidebar-corf js-cart-view">
                 <?
                     CCart::getInstance()->getView('small');
                 ?>
             </div>
+            <? endif; ?>
         </div>
     </div>
     <? /*
@@ -453,12 +455,6 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
     </div>
 </div>
 <? endif; ?>
-<div class="fixed-price-wrapper js-min-order-alert<?= $arResult['orderPrice'] > $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ? '' : ' hidden' ?>" data-min-price="<?= $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?>">
-    <a rel="nofollow" href="#" class="fixed-price-info flex align-center justify-between">
-        <p>До минимального заказа <br>ещё <b><span class="js-min-price"><?= $arResult['orderPrice'] - $arResult['PROPERTIES']['PLACE_MIN_ORDER']['VALUE'] ?></span> &#8381</b></p>
-        <div class="fixed-price-col flex align-center justify-between">
-            <span class="fixed-price-text">К заказу</span>
-            <span class="fixed-price-text">640 &#8381 <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span></span>
-        </div>
-    </a>
-</div>
+<? if (CEnvironment::isMobile()) {
+    CCart::getInstance()->getView('eatonline:basket', 'mobile');
+} ?>

@@ -1,8 +1,9 @@
-<?php
+<? require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
+/**
+ * @var $APPLICATION
+ */
 use Bitrix\Main\Application;
-
-require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
 
 CModule::IncludeModule("sale");
 CModule::IncludeModule("catalog");
@@ -76,8 +77,28 @@ if ($action == 'clearCart') {
     $CART->clearCart();
 }
 
+// @todo организовать целевой шлюз и перенести туда
+if ($action == 'refreshComponent') {
+
+    $APPLICATION->IncludeComponent(
+        'bitrix:sale.basket.basket.small',
+        $request->get('componentName')
+    );
+    exit;
+}
+
 if ($_REQUEST['getView']) {
-    $CART->getView('small');
+    if (CEnvironment::isMobile()) {
+        $APPLICATION->IncludeComponent(
+            'eatonline:basket',
+            'mobile'
+        );
+    } else {
+        $APPLICATION->IncludeComponent(
+            'eatonline:basket',
+            'small'
+        );
+    }
 } else {
     echo json_encode($response);
 }

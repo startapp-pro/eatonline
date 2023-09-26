@@ -51,6 +51,21 @@ function sendRequest(data) {
     });
 }
 
+function refreshComponent(selector, componentName) {
+    $.ajax({
+        url: '/ajax/cart.php',
+        method: 'post',
+        dataType: 'html',
+        data: {
+            action: 'refreshComponent',
+            componentName: componentName
+        },
+        success: function (response) {
+            $('.' + selector).html(response);
+        }
+    })
+}
+
 function search(searchText) {
     $('.js-item').each(function () {
         let item = $(this);
@@ -338,5 +353,14 @@ $(document).ready(function() {
         $('.popup-overlay').hide();
         $('.popup-window').removeClass('active');
         $('body').removeClass('noscroll');
-    })
+    });
+
+    // Переключение попапа корзины на мобилке
+    $('.js-top-cart').on('click', function (e) {
+        e.preventDefault();
+        if (!$(this).hasClass('header-cart--not-empty')) return;
+        $('.js-cart-popup').toggleClass('active');
+        $('.popup-overlay').show();
+        $('body').addClass('noscroll');
+    });
 });

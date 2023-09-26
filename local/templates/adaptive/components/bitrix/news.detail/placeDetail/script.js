@@ -57,8 +57,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 getView: true,
                 action: 'addNewItem'
             },
-            success: function(cartView){
+            success: function(cartView) {
+
                 $('.js-cart-view').html(cartView);
+
+                // @todo ликвидировать второй запрос
+                refreshComponent('js-cart-small', 'top_basket');
                 closeModal();
             }
         });

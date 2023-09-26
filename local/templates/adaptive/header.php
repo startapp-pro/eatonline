@@ -138,6 +138,7 @@ if ($_REQUEST["src"]) {
 							</svg>
 						</span>
                 </div>
+                <div class="js-cart-small">
                 <? $APPLICATION->IncludeComponent(
                     "bitrix:sale.basket.basket.small",
                     "top_basket",
@@ -148,6 +149,7 @@ if ($_REQUEST["src"]) {
                     false,
                     array("HIDE_ICONS" => "Y")
                 ); ?>
+                </div>
             </div>
         </div>
     </header>

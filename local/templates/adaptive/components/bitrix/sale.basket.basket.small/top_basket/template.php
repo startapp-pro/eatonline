@@ -4,7 +4,7 @@
  */
 ?>
 
-<a rel="nofollow" href="/checkout/" class="header-cart <?= $arResult['SUMMARY'] < 1 ? '' : 'header-cart--not-empty'?> js-top-cart" title="Перейти в корзину">
+<a rel="nofollow" href="#" class="header-cart <?= $arResult['SUMMARY'] < 1 ? '' : 'header-cart--not-empty'?> js-top-cart" title="Перейти в корзину">
     <span class="icon icon--lg">
         <svg>
             <use xlink:href="#icon-cart"></use>
