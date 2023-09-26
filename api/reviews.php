@@ -4,8 +4,7 @@ header('Content-type: application/json; charset=utf-8');
 
 switch ($_REQUEST["req"]){	
 	case "list":
-		//echo json_encode(getPlaceReviews($_REQUEST['place']));
-		echo json_encode(getLastReviews());
+		echo json_encode(getAllReviews($_REQUEST['location']));
 		break;	
 	case "add":
 		echo createReview($_REQUEST['order'], $_REQUEST['place'], $_REQUEST['text'], empty($_REQUEST['negative']));
