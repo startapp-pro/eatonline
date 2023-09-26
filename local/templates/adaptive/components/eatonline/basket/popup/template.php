@@ -23,7 +23,7 @@
         </div>
         <div class="corf-inner-wrap">
             <? foreach ($arResult['ITEMS'] as $itemID => $item): ?>
-                <div id="<?= $item['ID'] ?>" class="corf-inner flex align-center justify-between js-cart-item">
+                <div data-cart-id="<?= $item['ID'] ?>" class="corf-inner flex align-center justify-between js-cart-item">
                     <div class="corf-inner-info flex align-center">
                         <div class="corf-inner-img">
                             <? $picture = cropImage($item['DETAIL_PICTURE'], 70, 70) ?>
