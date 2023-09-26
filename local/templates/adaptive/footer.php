@@ -62,7 +62,9 @@
         </div>
     </footer>
     <div id="overlay" class="hidden"></div>
+    <div class="js-top-cart-view">
     <? CCart::getInstance()->getView('popup'); ?>
+    </div>
     </div>
     <!-- Yandex.Metrika informer -->
 	<a href="https://metrika.yandex.ru/stat/?id=31773131&amp;from=informer" target="_blank" rel="nofollow" id="yametrika">

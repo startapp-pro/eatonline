@@ -81,8 +81,8 @@ if ($action == 'clearCart') {
 if ($action == 'refreshComponent') {
 
     $APPLICATION->IncludeComponent(
-        'bitrix:sale.basket.basket.small',
-        $request->get('componentName')
+        $request->get('componentName'),
+        $request->get('componentTemplate')
     );
     exit;
 }
@@ -91,7 +91,7 @@ if ($_REQUEST['getView']) {
     if (CEnvironment::isMobile()) {
         $APPLICATION->IncludeComponent(
             'eatonline:basket',
-            'mobile'
+            'popup'
         );
     } else {
         $APPLICATION->IncludeComponent(

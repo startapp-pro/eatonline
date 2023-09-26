@@ -455,6 +455,8 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
     </div>
 </div>
 <? endif; ?>
+<div class="js-bottom-order-panel">
 <? if (CEnvironment::isMobile()) {
     CCart::getInstance()->getView('mobile');
 } ?>
+</div>

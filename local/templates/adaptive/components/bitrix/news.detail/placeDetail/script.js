@@ -61,8 +61,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 $('.js-cart-view').html(cartView);
 
-                // @todo ликвидировать второй запрос
-                refreshComponent('js-cart-small', 'top_basket');
+                // @todo ликвидировать повторные запросы
+                refreshComponent('js-top-cart-view', 'eatonline:basket', 'popup');
+                refreshComponent('js-cart-small', 'bitrix:sale.basket.basket.small', 'top_basket');
+                refreshComponent('js-bottom-order-panel', 'eatonline:basket', 'mobile')
                 closeModal();
             }
         });

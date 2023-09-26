@@ -12,9 +12,9 @@ function sendRequest(data) {
             } else {
 
                 if (data.quantity > 0) {
-                    $('#' + data.itemID).find('input').val(data.quantity);
+                    $("div[data-cart-id='" + data.itemID +"']").find('input').val(data.quantity);
                 } else {
-                    $('#' + data.itemID).remove();
+                    $("div[data-cart-id='" + data.itemID +"']").remove();
                 }
 
                 if (data.total < 1) {
@@ -51,14 +51,15 @@ function sendRequest(data) {
     });
 }
 
-function refreshComponent(selector, componentName) {
+function refreshComponent(selector, componentName, componentTemplate) {
     $.ajax({
         url: '/ajax/cart.php',
         method: 'post',
         dataType: 'html',
         data: {
             action: 'refreshComponent',
-            componentName: componentName
+            componentName: componentName,
+            componentTemplate: componentTemplate
         },
         success: function (response) {
             $('.' + selector).html(response);
@@ -284,7 +285,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-addNewItem', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemID = cartItem.attr('id');
+        let itemID = cartItem.data('cart-id');
         sendRequest({
             itemID: itemID,
             quantity: 1,
@@ -296,7 +297,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-deleteItem', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemID = cartItem.attr('id');
+        let itemID = cartItem.data('cart-id');
         sendRequest({
             itemID: itemID,
             action: 'deleteItem',
@@ -307,7 +308,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-add', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemID = cartItem.attr('id');
+        let itemID = cartItem.data('cart-id');
         sendRequest({
             itemID: itemID,
             quantity: 1,
@@ -317,7 +318,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-del', function () {
         let cartItem = $(this).closest('.js-cart-item');
-        let itemID = cartItem.attr('id');
+        let itemID = cartItem.data('cart-id');
         sendRequest({
             itemID: itemID,
             action: 'deleteItem'
