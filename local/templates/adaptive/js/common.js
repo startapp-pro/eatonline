@@ -356,7 +356,7 @@ $(document).ready(function() {
     });
 
     // Переключение попапа корзины на мобилке
-    $('.js-top-cart').on('click', function (e) {
+    $(document).on('click', '.js-top-cart', function(e) {
         e.preventDefault();
         if (!$(this).hasClass('header-cart--not-empty')) return;
         $('.js-cart-popup').toggleClass('active');
