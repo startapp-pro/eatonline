@@ -456,5 +456,5 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 </div>
 <? endif; ?>
 <? if (CEnvironment::isMobile()) {
-    CCart::getInstance()->getView('eatonline:basket', 'mobile');
+    CCart::getInstance()->getView('mobile');
 } ?>
