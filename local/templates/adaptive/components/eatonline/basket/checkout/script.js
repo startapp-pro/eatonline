@@ -34,6 +34,13 @@ function placeAnOrder() {
 }
 
 function getCode(phone) {
+
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)) {
+        yaCounter31773131.reachGoal('Zakazmob');
+    } else {
+        yaCounter31773131.reachGoal('Zakaz');
+    }
+    
     $.ajax({
         url: '/ajax/order.php',
         method: 'post',

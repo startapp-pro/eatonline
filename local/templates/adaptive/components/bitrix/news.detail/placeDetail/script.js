@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     $('.js-add-to-cart').on('click', function (e) {
         e.preventDefault();
+        yaCounter31773131.reachGoal('addfood');
 
         $.ajax({
             url: '/ajax/cart.php',
