@@ -2,8 +2,8 @@
 
 use Bitrix\Main;
 
+ini_set('session.cookie_domain', '.eatonline.ru' );
 $path = $_SERVER['DOCUMENT_ROOT'];
-
 // Bootstrap
 require_once __DIR__ . '/bootstrap.php';
 
@@ -340,6 +340,5 @@ class mail_new {
         acceptOrderWithNumber($orderNum);
     }
 }
-
 
 $GLOBALS["CURRENT_CITY"] = currentCity();
