@@ -150,6 +150,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                         <span class="h1"><?= $arResult['CATEGORIES'][$categoryID]['NAME'] ?></span>
                         <div class="product-pack-row">
                             <? foreach ($dishes as $dish) : ?>
+                                <? $dish['MEASURE'] = empty($dish['PROPERTIES']['DISH_BY_UNITS']['VALUE']) ? GetMessage('GR') : $dish['PROPERTIES']['DISH_BY_UNITS']['VALUE'] ?>
                                 <div class="grid-item">
                                     <div class="card js-card" data-id="<?= $dish['ID'] ?>">
                                         <a rel="nofollow" href="#" class="card__img">
@@ -164,7 +165,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                             <div class="card__content__body">
                                                 <? // @todo ѕри интеграции деталки блюда помен€ть rel="canonical" ?>
                                                 <a rel="nofollow" href="#" class="card__content__title h4 font-700 js-name"><?= $dish['NAME'] ?></a>
-                                                <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> <?= $dish['PROPERTIES']['DISH_BY_UNITS']['VALUE']?></div>
+                                                <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> <?= $dish['MEASURE'] ?></div>
                                                 <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                             </div>
                                             <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
