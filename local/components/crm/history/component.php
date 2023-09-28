@@ -46,6 +46,6 @@ if ($request->get('action') !== NULL) {
 $arResult['STATUSES'] = COrder::$historyTabs;
 $arResult['ORDERS'] = COrder::getInstance()->getOrders($arFilter);
 
-COrder::resortArrayByField($arResult['ORDERS'], 'STATUS_ID');
+CArrayHelper::resortArrayByField($arResult['ORDERS'], 'STATUS_ID');
 
 $this->IncludeComponentTemplate();

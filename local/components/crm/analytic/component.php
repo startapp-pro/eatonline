@@ -26,7 +26,7 @@ $arResult['ORDERS'] = COrder::getInstance()->getOrders([
 
 $i = 0;
 
-COrder::resortArrayByDates($arResult['ORDERS']);
+CArrayHelper::resortArrayByDates($arResult['ORDERS']);
 
 $arResult['RESUSTAT'] = COrder::getOrdersStatistic($arResult['ORDERS']['BY_DAYS']);
 $arResult['RESUTSTATMONTH'] = COrder::getOrdersStatistic($arResult['ORDERS']['BY_MONTHS']);

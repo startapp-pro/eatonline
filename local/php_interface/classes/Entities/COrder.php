@@ -516,41 +516,6 @@ class COrder
         return array_reverse($statistics);
     }
 
-    /**
-     * ѕримен€ет сортировку массива $array по полю $fieldName
-     * @param $array
-     * @param $fieldName
-     */
-    public static function resortArrayByField(&$array, $fieldName)
-    {
-        foreach ($array as $key => $item) {
-            $array[$item[$fieldName]][] = $item;
-            unset($array[$key]);
-        }
-    }
-
-    /**
-     * ѕримен€ет сортировку массива $array по полю $fieldName
-     * @param $orders
-     */
-    public static function resortArrayByDates(&$orders)
-    {
-        foreach ($orders as $key => $order) {
-
-            $date = strtotime($order['DATE_INSERT']);
-            $date2 = date('d.m', $date);
-            $date3 = date('m.Y', $date);
-
-            if (COrder::$orderStatuses[$order['STATUS_ID']] == 'finished' || COrder::$orderStatuses[$order['STATUS_ID']] == 'dontIssued') {
-
-                $orders['BY_DAYS'][$date2][] = $order;
-                $orders['BY_MONTHS'][$date3][] = $order;
-            }
-
-            unset($orders[$key]);
-        }
-    }
-
     public static function generateStatisticsFile($placeName, $result, $dateFrom, $dateTo)
     {
         $arOrders = self::getInstance()->getOrders([
@@ -561,7 +526,7 @@ class COrder
             'ACTIVE' => 'Y'
         ]);
 
-        self::resortArrayByDates($arOrders);
+        CArrayHelper::resortArrayByDates($arOrders);
 
         $outputOrders = $result == 'month' ? self::getOrdersStatistic($arOrders['BY_MONTHS']) : self::getOrdersStatistic($arOrders['BY_DAYS']);
 

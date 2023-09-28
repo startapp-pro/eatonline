@@ -10,7 +10,7 @@ $APPLICATION->SetPageProperty("keywords", "Страница не найдена");
 $APPLICATION->SetPageProperty("description", "Страница не найдена");
 
 $allPlacesByCities = CPlace::getInstance()->getPlaces();
-COrder::resortArrayByField($allPlacesByCities, 'IBLOCK_SECTION_ID');
+CArrayHelper::resortArrayByField($allPlacesByCities, 'IBLOCK_SECTION_ID');
 array_keys($allPlacesByCities);
 ?>
 <div class="container">
