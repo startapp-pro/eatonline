@@ -126,7 +126,7 @@
             <a rel="nofollow" href="#" class="clear-order js-clear-cart">Очистить</a>
         </div>
         <? foreach ($arResult['ITEMS'] as $itemIndex => $item) : ?>
-            <div id="<?= $itemIndex ?>" class="corf-inner flex align-center justify-between js-cart-item" data-price="<?= $item['CATALOG_PRICE_1'] ?>">
+            <div data-cart-id="<?= $itemIndex ?>" class="corf-inner flex align-center justify-between js-cart-item" data-price="<?= $item['CATALOG_PRICE_1'] ?>">
                 <div class="corf-inner-info flex align-center">
                     <div class="corf-inner-img">
                         <? $picture = cropImage($item['DETAIL_PICTURE'], 70, 70) ?>

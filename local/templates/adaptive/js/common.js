@@ -25,7 +25,7 @@ function sendRequest(data) {
                 }
 
                 $('.js-order-total').html(data.total);
-                $('#' + data.itemID).find('.js-item-total').html(data.positionTotal);
+                $("div[data-cart-id='" + data.itemID +"']").find('.js-item-total').html(data.positionTotal);
                 $('.js-cart-total').html(data.total);
 
                 let placeIDBox = $('.js-cart-sidebar');
