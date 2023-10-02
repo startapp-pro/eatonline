@@ -233,6 +233,15 @@ class CUserHelper
     }
 
     /**
+     * Проверяет, является ли пользователь клиентом
+     * @return bool
+     */
+    public function isUserClient()
+    {
+        return in_array(self::$groupsOfUsers['clients'], self::$currentUserGroups);
+    }
+
+    /**
      * Проверяет, имеет ли пользователь право доступа в CRM
      * @return bool
      */
