@@ -191,7 +191,7 @@ $(document).ready(function() {
 
     $('.js-repeat-code').on('click', function(e) {
         e.preventDefault();
-        getCode($('.js-customer-phone'));
+        getCode($('.js-customer-phone').val());
     });
 
     $('.js-place-timeout-overlay').on('click', function (e) {
