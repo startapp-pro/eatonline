@@ -9,7 +9,7 @@ function placeAnOrder() {
         data: data,
         success: function(response) {
             if (response.order) {
-                location.href = encodeURI('/status/' + response.order);
+                location.href = encodeURI('/status/' + response.order + '/');
             } else {
                 let error;
                 switch (response.ERROR) {

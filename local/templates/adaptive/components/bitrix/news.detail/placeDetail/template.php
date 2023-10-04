@@ -82,7 +82,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 
                         <div class="main-img-content">
                             <div class="main-img-mobile-content flex align-center justify-between">
-                                <a rel="tag" href="#" class="common-link flex align-center">
+                                <a rel="tag" href="/" class="common-link flex align-center">
                                     <div class="common-link-icon">
                                         <span class="icon icon--sm"><svg><use xlink:href="#icon-arrow"></use></svg></span>
                                     </div>
