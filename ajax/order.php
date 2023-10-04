@@ -4,11 +4,23 @@
  * @var $USER
  */
 
-use Bitrix\Main\Application;
+define("NO_KEEP_STATISTIC", "Y");
+define("NO_AGENT_STATISTIC","Y");
+define("NOT_CHECK_PERMISSIONS", true);
 
-$action = $_REQUEST['action'] ? $_REQUEST['action'] : NULL;
-$phone = $_REQUEST['phone'] ? $_REQUEST['phone'] : NULL;
-$code = $_REQUEST['code'] ? $_REQUEST['code'] : NULL;
+use Bitrix\Currency\CurrencyManager;
+use Bitrix\Main\Application;
+use Bitrix\Sale\Basket;
+use Bitrix\Sale\Fuser;
+use Bitrix\Sale\Order;
+use \Bitrix\Main\Context;
+
+$request = Application::getInstance()->getContext()->getRequest();
+
+$action = $request->get('action') ? $request->get('action') : NULL;
+$phone  = $request->get('phone')  ? $request->get('phone')  : NULL;
+$code   = $request->get('code')   ? $request->get('code')   : NULL;
+
 $response = [];
 $result = [];
 
@@ -44,12 +56,9 @@ if ($action == 'checkCode' && $code) {
 // Офромление заказа
 if ($action == 'placeAnOrder') {
 
-    $code = $_REQUEST['code'];
-
-    $arGroups = $USER->GetUserGroupArray();
-    $isAdmin = in_array(1, $arGroups);
-    $isOperator = in_array(6, $arGroups);
-    $isClient = in_array(5, $arGroups);
+    $isAdmin = CUserHelper::getInstance()->isUserAdmin();
+    $isOperator = CUserHelper::getInstance()->isUserOperator();
+    $isClient = CUserHelper::getInstance()->isUserClient();
 
     if (!$isAdmin && !$isOperator && !$isClient) {
         $result = checkCode($phone, $code);
@@ -57,29 +66,21 @@ if ($action == 'placeAnOrder') {
 
     if ($result['result'] || $isAdmin || $isOperator || $isClient) {
 
-        $phone = $_REQUEST['phone'];
-        if (strpos($phone, '+') === false) {
-            $phone = '+' . $phone;
-        }
-
-        $deliveryDay = $_REQUEST['deliveryDay'] == 'today' ? 'сегодня' : 'завтра';
-        $deliveryTime = $_REQUEST['deliveryTime'] ? $_REQUEST['deliveryTime'] : 'Как можно быстрее';
-        $name = CStringHelper::toWin($_REQUEST['name']);
-        $address = CStringHelper::toWin($_REQUEST['address']);
-
-        $orderInfo = sprintf('%s|%s|%s|%s|%s|%s',
-            $name,
-            $phone,
-            $address,
-            $deliveryDay,
-            $deliveryTime,
-            $_REQUEST['paymentType']
-        );
+        $name = CStringHelper::toWin($request->get('name'));
+        $address = CStringHelper::toWin($request->get('address'));
+        $deliveryDay = $request->get('deliveryDay') == 'today' ? 'сегодня' : 'завтра';
+        $deliveryTime = $request->get('deliveryTime') ? $request->get('deliveryTime') : 'Как можно быстрее';
+        $paymentType = intval($request->get('paymentType'));
+        $comments = strval($request->get('comment'));
+        $platform = CEnvironment::isMobile() ? 'mobile' : 'desktop';
+        $orderType = $request->get('orderType') == 'delivery' ? 0 : 1;
+        $persons = $request->get('persons');
 
         if ($USER->IsAuthorized()) {
             $userID = $USER->GetID();
+            $login = $USER->GetLogin();
         } else {
-            $login = trimTelephone($_REQUEST['phone']);
+            $login = trimTelephone($phone);
             $userCreateResult = createUser($login, $name);
             $rsUser = CUser::GetByLogin($login);
             if ($arUser = $rsUser->Fetch()) {
@@ -88,17 +89,18 @@ if ($action == 'placeAnOrder') {
             }
         }
 
-        $hash = $USER->GetSessionHash();
-        $login = $USER->GetLogin();
-
-        $platform = CEnvironment::isMobile() ? 'mobile' : 'desktop';
-
-        $comments = $_REQUEST['comment'];
-        if ($_REQUEST['change']) {
-            $comments = 'сдача ' . $_REQUEST['change'] . ', ' . $comments;
+        if (strpos($phone, '+') === false) {
+            $phone = '+' . $phone;
         }
 
-        $orderType = ($_REQUEST['orderType'] == 'delivery') ? 0 : 1;
+        $orderInfo = sprintf('%s|%s|%s|%s|%s|%s',
+            $name,
+            $phone,
+            $address,
+            $deliveryDay,
+            $deliveryTime,
+            $paymentType
+        );
 
         $orderFields = array(
             'LID' => SITE_ID,
@@ -136,47 +138,42 @@ if ($action == 'placeAnOrder') {
 
             $orderID = CSaleOrder::Add($orderFields);
 
-            $arProps = [
-                'CLIENT' => $name,
-                'PHONE' => $phone,
-                'ADDRESS' => $address,
-                'PLACE' => $place['NAME'],
-                'PEOPLE_NUM' => $_REQUEST['persons'],
-                'ORDER_TYPE' => $orderType,
-                'FOR_TIME' => $deliveryTime,
-                'DEVICE' => $platform,
-                'SOURCE' => $source
-            ];
+            if ($order = Order::load($orderID)) {
 
-            COrder::getInstance()->setOrderProps($orderID, $arProps);
+                $arProps = [
+                    'CLIENT' => $name,
+                    'PHONE' => $phone,
+                    'ADDRESS' => $address,
+                    'PLACE' => $place['NAME'],
+                    'PEOPLE_NUM' => $persons,
+                    'ORDER_TYPE' => $orderType,
+                    'FOR_TIME' => $deliveryTime,
+                    'DEVICE' => $platform,
+                    'SOURCE' => $source
+                ];
 
-            CSaleBasket::OrderBasket($orderID, false, SITE_ID);
-            $db_order = CSaleOrder::GetList(
-                array('DATE_UPDATE' => 'DESC'),
-                array('ID' => $orderID)
-            );
+                COrder::getInstance()->setOrderProps($order, $arProps);
+                CSaleBasket::OrderBasket($orderID, false, SITE_ID);
 
-            if ($isOperator) {
-                writeToOperatorLog('CREATE ORDER', $orderID);
-            }
-
-            if ($arOrder = $db_order->Fetch()) {
+                if ($isOperator) {
+                    writeToOperatorLog('CREATE ORDER', $orderID);
+                }
 
                 $session = Application::getInstance()->getSession();
-                $session->set('orderNumber', $arOrder['ACCOUNT_NUMBER']);
+                $session->set('orderNumber', $order->getField('ACCOUNT_NUMBER'));
 
                 CCommunicator::sendToWhatsApp($orderID);
                 // COrder::getInstance()->acceptState($orderID);
 
-                $response = ['order' => $arOrder['ACCOUNT_NUMBER'], 'hash' => $hash, 'login' => $login];
+                $response = ['order' => $order->getField('ACCOUNT_NUMBER'), 'login' => $login];
             } else {
-                $response['ERROR'] = '001';
+                $response['ERROR'] = '001'; // Ошибка оформления
             }
         } else {
-            $response['ERROR'] = '002';
+            $response['ERROR'] = '002'; // Заведение закрыто
         }
     } else {
-        $response['ERROR'] = '003';
+        $response['ERROR'] = '003'; // Неправильно введен SMS код
     }
 }
 

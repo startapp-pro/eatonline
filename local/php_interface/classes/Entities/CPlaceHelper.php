@@ -75,7 +75,12 @@ class CPlaceHelper
                 'PROPERTY_PLACE_ACQUIRING',
                 'PROPERTY_PLACE_CASH',
                 'PROPERTY_PLACE_COURIER_CARD',
-                'PROPERTY_PLACE_SBER_ONLINE'
+                'PROPERTY_PLACE_SBER_ONLINE',
+                'PROPERTY_PLACE_ADMIN_PHONES',
+                'PROPERTY_PLACE_ADMIN_WHATSAPP',
+                'PROPERTY_PLACE_COURIER_PHONE',
+                'PROPERTY_PLACE_ADMIN_EMAIL',
+                'PROPERTY_PLACE_MIDNIGHT_PHONE'
             ]);
         $placeFields = $placeRes->GetNext();
         return $placeFields;

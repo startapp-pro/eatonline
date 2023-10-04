@@ -43,4 +43,14 @@ abstract class CStringHelper
 
         return $number . ' заведени' . $term;
     }
+
+    /**
+     * Режет лишние символы из номара телефона
+     * @param $phone
+     * @return string|string[]
+     */
+    public static function trimTelephone($phone)
+    {
+        return preg_replace('![^0-9]+!', '', $phone);
+    }
 }

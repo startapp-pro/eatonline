@@ -4,7 +4,6 @@ use Bitrix\Sale\Order;
 
 /**
  * Класс для работы с заказами
- *
  * Class CCity
  */
 class COrder
@@ -343,10 +342,8 @@ class COrder
         return self::$orderStatuses[$order->getField('STATUS_ID')];
     }
 
-    public function setOrderProps($orderID, $arProps)
+    public function setOrderProps(Bitrix\Sale\Order $order, $arProps)
     {
-        $order = Order::load($orderID);
-
         $propertyCollection = $order->getPropertyCollection();
         foreach ($propertyCollection as $propertyObj) {
             foreach ($arProps as $code => $value) {
@@ -355,7 +352,7 @@ class COrder
                 }
             }
         }
-        
+
         $order->save();
     }
 
@@ -582,23 +579,245 @@ class COrder
     {
         return false;
     }
-    /*
-    public function changeTime(Main\Event $event)
-    {
-        $order = $event->getParameter('ENTITY');
-        $oldStatus = $order->getField('STATUS_ID');
 
-        if (array_key_exists($oldStatus, self::$fixTimeStatusesFields)) {
-            $time = CDateTimeHelper::getOrderTimeDifferenceObject($order->getField('DATE_UPDATE'));
-            $collection = $order->getPropertyCollection();
-            $timeProperty = $collection->getItemByOrderPropertyCode(self::$fixTimeStatusesFields[$oldStatus]);
-            $timeProperty->setValue($time->format('%h:%I:%S'));
+    /**
+     *
+     * @param Order $order
+     * @param array|string $val
+     * @return array|string
+     * @throws Main\ArgumentException
+     * @throws Main\NotImplementedException
+     * @throws Main\ObjectPropertyException
+     * @throws Main\SystemException
+     */
+    public function getPropertyValue(Bitrix\Sale\Order $order, $val)
+    {
+        $collection = $order->getPropertyCollection();
+        if (is_array($val)) {
+            $result = [];
+            foreach ($val as $valueName) {
+                $propertyValue = $collection->getItemByOrderPropertyCode($valueName);
+                $result[] = $propertyValue->getValue();
+            }
+        } else {
+            $propertyValue = $collection->getItemByOrderPropertyCode($val);
+            $result = $propertyValue->getValue();
         }
-        $event->addResult(
-            new Main\EventResult(
-                Main\EventResult::SUCCESS, $order
-            )
-        );
+        return $result;
     }
-    */
+
+    /**
+     * Отправляет email при создании заказа (Вызов в init.php)
+     * @param $orderID
+     * @param $val
+     */
+    public static function sendMail($orderID, $val)
+    {
+        $db_order = CSaleOrder::GetList(
+            array("DATE_UPDATE" => "DESC"),
+            array("ID" => $orderID)
+        );
+
+        if ($arOrder = $db_order->Fetch()) {
+
+            $comments = " " . $arOrder['USER_DESCRIPTION'];
+            $mobType = $arOrder['AFFILIATE_ID'];
+            $additionalInfo = $arOrder['ADDITIONAL_INFO'];
+            $orderNum = $arOrder["ACCOUNT_NUMBER"];
+        }
+
+        $itemsList = "";
+        $emailItemsList = "";
+        $summaryPrice = 0;
+
+        foreach(CCart::getInstance()->getCart() as $item) {
+
+            $dishName = str_replace("&quot;", "\"", $item->getField('NAME'));
+            $itemsList .= $dishName . " x" . floor($item->getQuantity()) . ", ";
+            $emailItemsList .= $dishName . " x" . floor($item->getQuantity()) . "\n";
+            $summaryPrice += (int)$item->getQuantity() * $item->getPrice();
+        }
+
+        $place = CCart::getInstance()->getCurrentPlaceFields();
+
+        $name = $_POST['ORDER_PROP_1'];
+        $phone = $_POST['ORDER_PROP_3'];
+        $address = $_POST['ORDER_PROP_7'];
+
+        if ($_POST['ORDER_PROP_12']) {
+            $time = " к" . $_POST['ORDER_PROP_12'] . " ";
+        }
+
+        if ($_POST['ORDER_PROP_11'] == 0 || $mobType == 0) {
+            $orType = "дост.";
+        }
+
+        if ($_POST['ORDER_PROP_11'] == 1 || $mobType == 1) {
+            $orType = "на вынос";
+            $address = "";
+        }
+
+        if ($_POST['ORDER_PROP_11'] == 2 || $mobType == 2) {
+            $orType = "столик";
+            $address = "";
+        }
+
+        $_POST['ORDER_PROP_9'] = $place["NAME"];
+
+        $payment = "";
+        if (strlen($additionalInfo) > 0) {
+
+            $tempArr = explode("|", $additionalInfo);
+            $name = $tempArr[0];
+            $phone = $tempArr[1];
+            $address = $tempArr[2];
+            $day = $tempArr[3];
+
+            if (strpos($tempArr[4], ":") !== false) {
+                $time = $tempArr[4];
+            } elseif ($tempArr[4] > (time() + 600)) {
+                $time = date("H:i", $tempArr[4]);
+            }
+
+            if ($tempArr[5] == "1") {
+                $payment = "оплата картой курьеру";
+            }
+            if ($tempArr[5] == "2") {
+                $payment = "оплата сбербанк онлайн";
+            }
+        }
+
+        $phone = str_replace("+ 7", "+7", $phone);
+        $phone = str_replace("( ", "(", $phone);
+        $phone = str_replace(" )", ")", $phone);
+
+        $orderText = $place["NAME"] . " №" . $orderNum . "(" . $orType . ") на " . $day . ": к " . $time . ' ' . $itemsList . "итого: " . $summaryPrice . "р. " . $name . " " . $phone . " " . $address . $comments;
+
+        if ($place["PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE"]) {
+            $orderText = "WHATSAPP " . $orderText;
+        }
+
+        $placeOrderText = "№" . $orderNum . "(" . $orType . "): " . $time . $itemsList . "итого" . $summaryPrice . "р. " . $name . " " . $phone . " " . $address . $comments;
+
+        $orderMailText = "Заказ №" . $orderNum . "(" . $orType . " на " . $day . "):" . PHP_EOL;
+        $orderMailText .= $emailItemsList . PHP_EOL;
+        $orderMailText .= "Общая сумма: " . $summaryPrice . "р." . PHP_EOL;
+        $orderMailText .= "К этому времени: " . $time . PHP_EOL;
+        $orderMailText .= "Имя клиента: " . $name . PHP_EOL;
+        $orderMailText .= "Телефон: " . $phone . PHP_EOL;
+        $orderMailText .= "Адрес: " . $address . PHP_EOL;
+        $orderMailText .= "Комментарии:" . $comments . PHP_EOL;
+
+        if (strlen($payment) > 0) {
+            $orderMailText .= "\nОплата: " . $payment;
+            $orderText .= ", " . $payment;
+            $placeOrderText .= ", " . $payment;
+        }
+
+        $placeOrderText = str_replace("спайси", "спаиси", $placeOrderText);
+        $orderText = utf($orderText);
+        $placeOrderText = utf($placeOrderText);
+        $orderMailText = utf($orderMailText);
+
+        $deliveryText = "Заказ (" . $orType . ") в " . $place["NAME"] . " №" . $orderNum . " за" . $summaryPrice . "р." . $time . $name . " " . $phone . " " . $address;
+        if (!$phone) $deliveryText = "Заказ (" . $orType . ") в " . $place["NAME"] . " №" . $orderNum . " за" . $summaryPrice . "р. " . $additionalInfo . $comments;
+        $deliveryText = utf($deliveryText);
+
+        if ($place["ID"] != 348) {
+            if ($place["PROPERTY_PLACE_ADMIN_PHONES_VALUE"]) {
+                send_sms($place["PROPERTY_PLACE_ADMIN_PHONES_VALUE"], $placeOrderText); // оповещение заведения
+            }
+        }
+
+        CCommunicator::sendEmail('operator@eatonline.ru', 'EATonline', CStringHelper::toWin($orderText));
+        CCommunicator::sendEmail('eatonline.anapa@yandex.ru', 'EATonline', CStringHelper::toWin($orderText));
+
+        if ($place["PROPERTY_PLACE_ADMIN_EMAIL_VALUE"]) {
+            CCommunicator::sendEmail($place["PROPERTY_PLACE_ADMIN_EMAIL_VALUE"], 'Заказ с EatOnline.ru', CStringHelper::toWin($orderMailText));
+            if ($place["ID"] == 69399) { // Пример отправки на дополнительный email заведения
+                CCommunicator::sendEmail("corsica24rabo@mail.ru", 'Заказ с EatOnline.ru', CStringHelper::toWin($orderMailText));
+            }
+        }
+
+        if ($_POST['ORDER_PROP_11'] == 0 && $place["PROPERTY_PLACE_COURIER_PHONE_VALUE"]) {  // оповещение доставщика, можно тоже прописать
+            send_sms($place["PROPERTY_PLACE_COURIER_PHONE_VALUE"], $deliveryText);
+        }
+    }
+
+    /**
+     * Рассылает уведомления при изменении статуса заказа (Вызов в init.php)
+     * @param Order $order
+     * @param $val
+     * @param $oldVal
+     * @throws Main\SystemException
+     */
+    public static function orderStatusChangeNotify(Bitrix\Sale\Order $order, $val, $oldVal)
+    {
+        $orderNum = $order->getField('ACCOUNT_NUMBER');
+        $deviceToken = $order->getField('COMMENTS');
+
+        // @todo Как это должно работать?
+        if ($order->getField('USER_ID') == "35") {
+            $deviceType = 'ios';
+        } elseif ($order->getField('USER_ID') == "34") {
+            $deviceType = 'android';
+        }
+
+        $phone = CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE'));
+
+        $operatorPhone = "+".getOperatorPhone();
+        $place = CCart::getInstance()->getCurrentPlaceFields();
+        $placeID = CCart::getInstance()->getCurrentPlaceID();
+
+        if ($val == "P" && $oldVal == "N") {
+
+            $notifyText = "Ваш заказ №".$orderNum." принят. Горячая линия ".$operatorPhone." (WhatsApp)";
+
+            $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+            $placeBalance->updatePlaceBalance($placeID, -CCart::getInstance()->getCart()->getPrice() * 0.1);
+
+            if ($placeID) {
+                $placeMidnightPhone = $place['PROPERTY_PLACE_MIDNIGHT_PHONE_VALUE'];
+                $currentHour = (int)date("G");
+                if ($placeMidnightPhone && $currentHour < 10) {
+                    $notifyText = "Ваш заказ №".$orderNum." принят. Телефон для справок: ".$placeMidnightPhone;
+                }
+            }
+
+            $notifyText = utf($notifyText);
+
+            if (strlen($deviceToken) > 160) {
+                $arrNotification= array();
+                $arrNotification["body"] = $notifyText;
+                $arrNotification["type"] = "order_processed";
+                $arrNotification["orderId"] = $orderNum;
+                sendFirebasePush($deviceToken, $arrNotification);
+            } elseif (strlen($deviceToken) > 0 && $deviceType == "ios") {
+                sendPush($deviceType, "", $notifyText, $deviceToken);
+            } else {
+                send_sms($phone, $notifyText);
+            }
+        }
+
+        if ($val == "C" && $oldVal != "C") {
+
+            $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+            $placeBalance->updatePlaceBalance($placeID, CCart::getInstance()->getCart()->getPrice() * 0.1);
+
+            $notifyText = "Заказ №".$orderNum." отменен. Горячая линия ".$operatorPhone." (WhatsApp)";
+            $notifyText = utf($notifyText);
+
+            if (strlen($deviceToken) > 160) {
+                $arrNotification= array();
+                $arrNotification["body"] = $notifyText;
+                $arrNotification["type"] = "order_canceled";
+                $arrNotification["orderId"] = $orderNum;
+                sendFirebasePush($deviceToken, $arrNotification);
+            } elseif (strlen($deviceToken) > 0) {
+                sendPush($deviceType, "", $notifyText, $deviceToken);
+            } else {
+                send_sms($phone, $notifyText);
+            }
+        }
+    }
 }
