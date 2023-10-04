@@ -25,7 +25,8 @@ $APPLICATION->SetPageProperty("description", strip_tags($arResult["DETAIL_TEXT"]
 
 $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_EDIT"));
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
-$placeClosed = CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']) || $arResult["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"];
+$placeClosed = CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
+$placeComingSoon = $arResult["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"];
 $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
 $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !== CCart::getInstance()->getCurrentPlaceID();
 ?>
@@ -73,7 +74,9 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                             <? if ($arResult["PROPERTIES"]["PLACE_MIN_ORDER"]["VALUE"]) : ?>
                                 <div class="badge badge--outline"><?echo GetMessage("MIN_ORDER")." ".round($arResult["PROPERTIES"]["PLACE_MIN_ORDER"]["VALUE"])." &#x20bd;"?></div>
                             <? endif; ?>
-                            <? if ($placeClosed) : ?>
+                            <? if ($placeComingSoon): ?>
+                                <div class="badge badge--wait">Скоро на eatonline.ru</div>
+                            <? elseif (($placeClosed)): ?>
                                 <div class="badge badge--warn">Закрыто</div>
                             <? else : ?>
                                 <div class="badge badge--outline"><? echo GetMessage("PLACE_DELIVERY_TIME") . $arResult["PROPERTIES"]["PLACE_DELIVERY_TIME"]["VALUE"] ?></div>
@@ -169,7 +172,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                                 <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                             </div>
                                             <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
-                                            <? if (!$placeClosed): ?>
+                                            <? if (!$placeClosed && !$placeComingSoon): ?>
                                             <a rel="nofollow" href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
                                             <? endif; ?>
                                         </div>
