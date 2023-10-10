@@ -207,23 +207,15 @@ $markersMap = allSvgMarkers();
                                 <?= GetMessage("PAYMENT") . " " . $payment; ?>
                             </div>
                             <? if ($arItem["PROPERTIES"]["PLACE_DELIVERY"]["VALUE"]) : ?>
-                                <?
-                                $delivery = GetMessage("IS_FREE");
-                                if ($arItem["PROPERTIES"]["PLACE_DELIVERY_PRICE"]["VALUE"] > 0) {
-                                    $delivery = GetMessage("FROM") . " " . round($arItem["PROPERTIES"]["PLACE_DELIVERY_PRICE"]["VALUE"]) . GetMessage("RUB");
-                                } else {
-                                    if ($arItem["PROPERTIES"]["PLACE_FREE_DELIVERY_FROM"]["VALUE"] > 0) {
-                                        $delivery .= GetMessage("FREE_FROM") . " " . round($arItem["PROPERTIES"]["PLACE_FREE_DELIVERY_FROM"]["VALUE"]) . GetMessage("RUB");
-                                    }
-                                }
-                                ?>
                                 <div class="item__card__options__item">
                                     <span class="icon icon--sm">
                                         <svg>
                                             <use xlink:href="#icon-delivery"></use>
                                         </svg>
                                     </span>
-                                    <?= GetMessage("DELIVERY") . " " . $delivery; ?>
+                                    <?= GetMessage("DELIVERY"); ?>
+                                    <? if ($arItem["PROPERTIES"]["PLACE_DELIVERY_PRICE"]["VALUE"]) echo sprintf('îò %s %s', round($arItem["PROPERTIES"]["PLACE_DELIVERY_PRICE"]["VALUE"]), GetMessage("RUB")) ?>
+                                    <? if ($arItem["PROPERTIES"]["PLACE_FREE_DELIVERY_FROM"]["VALUE"]) echo sprintf('<br>Ïðè çàêàçå îò %s %s - ÁÅÑÏËÀÒÍÎ', round($arItem["PROPERTIES"]["PLACE_FREE_DELIVERY_FROM"]["VALUE"]), GetMessage("RUB")) ?>
                                 </div>
                             <? endif; ?>
                         </div>
