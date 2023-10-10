@@ -48,8 +48,8 @@ class CArrayHelper
     {
         $priorityCategory = $array[$elementID];
         unset($array[$elementID]);
-        $array = array_reverse($array);
+        $array = array_reverse($array, true);
         $array[$elementID] = $priorityCategory;
-        $array = array_reverse($array);
+        $array = array_reverse($array, true);
     }
 }
