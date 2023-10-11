@@ -1,5 +1,11 @@
 // Процедура оформления заказа
 function placeAnOrder() {
+
+    $('.js-order-delay-overlay').show();
+    $('.js-order-preloader').removeClass('hidden');
+    $('.js-order-submit').addClass('inactive');
+    $('.js-order-waiting').addClass('active');
+
     let data = getOrderData();
     data.action = 'placeAnOrder';
     $.ajax({
@@ -136,6 +142,7 @@ $(document).ready(function() {
             data: data,
             success: function(response) {
                 if (response.status == 'success') {
+                    $('.js-sms-popup').removeClass('active');
                     placeAnOrder()
                 } else {
                     $('.js-code').each(function() {
