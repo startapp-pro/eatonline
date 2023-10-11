@@ -232,3 +232,11 @@
         </div>
     </div>
 </div>
+
+<div class="popup-overlay js-order-delay-overlay"></div>
+<div class="popup-window js-order-waiting addition-product">
+    <div class="popup__content">
+        <span class="h2" style="text-align: center;">ќформл€ем, пожалуйста подождите!</span>
+        <div class="order-preloader js-order-preloader"></div>
+    </div>
+</div>

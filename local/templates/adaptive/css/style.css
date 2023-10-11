@@ -2394,3 +2394,11 @@ b, strong {
   width: 100%;
   max-height: 150px;
 }
+.order-preloader {
+  height: 200px;
+  width: auto;
+  background-image: url('/local/templates/adaptive/img/preloader.gif');
+  background-repeat: no-repeat;
+  background-position: 50%;
+  background-size: contain;
+}
