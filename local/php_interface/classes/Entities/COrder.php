@@ -772,13 +772,15 @@ class COrder
 
         if ($val == "P" && $oldVal == "N") {
 
-            CPlaceBalance::getInstance()->updatePlaceBalance($place['ID'], -$order->getPrice() * 0.1);
+            $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+            $placeBalance->updatePlaceBalance($place['ID'], -$order->getPrice() * 0.1);
             self::acceptNotify($order, $place, $deviceType);
         }
 
         if ($val == "C" && $oldVal != "C") {
 
-            CPlaceBalance::getInstance()->updatePlaceBalance($place['ID'], $order->getPrice() * 0.1);
+            $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
+            $placeBalance->updatePlaceBalance($place['ID'], $order->getPrice() * 0.1);
             self::cancelNotify($order, $place, $deviceType);
         }
     }
