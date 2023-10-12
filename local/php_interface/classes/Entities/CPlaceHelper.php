@@ -15,7 +15,7 @@ class CPlaceHelper
         $currentHour = date('G');
 
         // @todo Для заведений, у которых выставлено расписание
-        if (count($placeSchedule) > 0) {
+        if ($placeSchedule && count($placeSchedule) > 0) {
             
             $currentDay = date('N');
             // [$currentDay - 1] потому что date(N) возвращает текущий день, а в расписании отсчет с 0
