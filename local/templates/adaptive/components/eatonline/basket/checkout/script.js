@@ -17,6 +17,12 @@ function placeAnOrder() {
             if (response.order) {
                 location.href = encodeURI('/status/' + response.order + '/');
             } else {
+
+                $('.js-order-delay-overlay').hide();
+                $('.js-order-preloader').addClass('hidden');
+                $('.js-order-submit').removeClass('inactive');
+                $('.js-order-waiting').removeClass('active');
+
                 let error;
                 switch (response.ERROR) {
                     case '001':
