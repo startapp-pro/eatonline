@@ -83,6 +83,17 @@ function placeAquiring ($placeID) {
 	return false;
 }
 
+function placeZonesJson ($placeID) {
+	$db_props = CIBlockElement::GetProperty(5, $placeID, "sort", "asc", Array("CODE"=>"PLACE_ZONES_JSON"));
+	if($arEl = $db_props->GetNext()) {
+		if ($arEl["VALUE"]) {
+			$path = CFile::GetPath($arEl["VALUE"]);
+			return CMain::GetFileContent($_SERVER["DOCUMENT_ROOT"].$path);//file_get_contents($path);
+		}
+	}
+	return "{}";
+}
+
 
 function isPlaceOpened ($openHour, $closeHour) {
 	$curHour = date("G");

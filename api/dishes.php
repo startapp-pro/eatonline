@@ -5,7 +5,7 @@ CModule::IncludeModule("iblock");
 switch ($_REQUEST["req"]){
 	
 case "types":
-	$res = CIBlockSection::GetList(Array("left_margin"=>"asc"), array('IBLOCK_ID' => 4), false, Array("UF_TYPE_ICON", "UF_DTYPE_COL_ICON", "UF_DTYPE_CATEGORY"));
+	$res = CIBlockSection::GetList(Array("left_margin"=>"asc"), array('IBLOCK_ID' => 4), false, Array("UF_TYPE_ICON", "UF_DTYPE_COL_ICON", "UF_DTYPE_CATEGORY", "UF_HTML_ICON"));
 	$dishTypes = Array();
 	
 	while ($arSection = $res->Fetch()) {
@@ -13,6 +13,7 @@ case "types":
 		$dishType["id"] = (int)$arSection["ID"];
 		$dishType["name"] = utf($arSection["NAME"]);
 		$dishType["sort"] = $arSection["SORT"];
+		$dishType["emoji"] = $arSection["UF_HTML_ICON"];
 		if ($arSection["DEPTH_LEVEL"] == 1) {					
 			$dishType["icon"] = CFile::GetPath($arSection["UF_TYPE_ICON"]);
 			if ($arSection["UF_DTYPE_COL_ICON"]) {

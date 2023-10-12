@@ -7,13 +7,13 @@ if($ob = $res->GetNextElement()) {
 	$placeName = $placeInfo["NAME"];
 	$placeAddress = $placeInfo["PROPERTY_PLACE_ADRESS_VALUE"];
 	$zonesJsonLink = CFile::GetPath($placeInfo["PROPERTY_PLACE_ZONES_JSON_VALUE"]);
+	$zonesJson = CMain::GetFileContent($_SERVER["DOCUMENT_ROOT"].$zonesJsonLink);
 	$coordinates = explode(",", $placeInfo["PROPERTY_PLACE_ON_MAP_VALUE"]);
 	$markersMap = allSvgMarkers();
 	$iconPath = $markersMap[$placeInfo["PROPERTY_PLACE_MAP_MARKER_VALUE"]];
 }
 
 ?>
-
 <html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <script type="text/javascript" src="https://api-maps.yandex.ru/2.1.72/?apikey=dbeee137-f1da-4ad4-85b6-9056f9062283&lang=ru_RU&amp;coordorder=longlat"></script>
@@ -28,6 +28,7 @@ var userCoords;
 var iconPath = '<?=$iconPath?>';
 var zoom = 13;
 var zonesLink = "../<?=$zonesJsonLink?>";
+var zonesJson = '<?=$zonesJson?>';
 var myPlacemark;
 var deliveryZones;
 var myMap;
@@ -123,12 +124,15 @@ function init () {
 			showMyMarker(userCoords);
 		}
 	}
+
 	
+	/*
 	$.ajax({
 		url: zonesLink,
 		dataType: 'json',
 		success: onZonesLoad
-	});
+	});*/
+	onZonesLoad(zonesJson);
 }
 
 ymaps.ready(init);

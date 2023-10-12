@@ -45,7 +45,7 @@ function getLastReviews() {
 }
 
 function getAllReviews($locationId) {
-	$props = Array("ID", "NAME", "PREVIEW_TEXT", "DETAIL_TEXT", "PROPERTY_REVIEW_RATE", "PROPERTY_REVIEW_AUTHOR", "PROPERTY_REVIEW_PLACE");
+	$props = Array("ID", "NAME", "PREVIEW_TEXT", "DETAIL_TEXT", "PROPERTY_REVIEW_RATE", "PROPERTY_REVIEW_AUTHOR", "PROPERTY_REVIEW_PLACE", "CREATED_DATE");
 	$res = CIBlockElement::GetList(Array(), Array('IBLOCK_ID' => 15), false, false, $props);
 	$reviews = Array();
 	while($reviewData = $res->Fetch()) {
@@ -58,6 +58,7 @@ function getAllReviews($locationId) {
 			$review["rate"] = (int)$reviewData["PROPERTY_REVIEW_RATE_VALUE"];
 			$review["name"] = utf($reviewData["PROPERTY_REVIEW_AUTHOR_VALUE"]);
 			$review["place"] = $placeId;
+			$review["date"] = $reviewData["CREATED_DATE"];
 			$reviews[] = $review;
 		}	
 	}
