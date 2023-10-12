@@ -391,13 +391,15 @@ class COrder
         $orders = [];
         while ($arSales = $dbSales->Fetch()) {
 
+            $paySystem = Bitrix\Sale\PaySystem\Manager::getObjectById($arSales['PAY_SYSTEM_ID']);
+
             $order['ID'] = $arSales['ID'];
             $order['ACCOUNT_NUMBER'] = $arSales['ACCOUNT_NUMBER'];
             $order['DATE_INSERT'] = $arSales['DATE_INSERT'];
             $order['USER_ID'] = $arSales['USER_ID'];
             $order['DISCOUNT_VALUE'] = $arSales['DISCOUNT_VALUE'];
             $order['PAYED'] = $arSales['PAYED'];
-            $order['PAY_SYSTEM_NAME'] = Bitrix\Sale\PaySystem\Manager::getObjectById($arSales['PAY_SYSTEM_ID'])->getField('NAME');
+            $order['PAY_SYSTEM_NAME'] = $paySystem ? $paySystem->getField('NAME') : 'ERROR';
             $order['USER_DESCRIPTION'] = $arSales['USER_DESCRIPTION'];
             $order['STATUS_ID'] = self::$orderStatuses[$arSales['STATUS_ID']];
             $order['PRICE'] = $arSales['PRICE'];
