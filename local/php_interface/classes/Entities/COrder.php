@@ -808,8 +808,6 @@ class COrder
             }
         }
 
-        $notifyText = utf($notifyText);
-
         $deviceToken = $order->getField('COMMENTS');
 
         self::sendNotify(
@@ -817,7 +815,7 @@ class COrder
             $deviceType,
             $order->getField('ACCOUNT_NUMBER'),
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
-            CStringHelper::toUTF($notifyText)
+            utf($notifyText)
         );
     }
 
@@ -843,7 +841,7 @@ class COrder
             $deviceType,
             $order->getField('ACCOUNT_NUMBER'),
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
-            CStringHelper::toUTF($notifyText)
+            utf($notifyText)
         );
     }
 
