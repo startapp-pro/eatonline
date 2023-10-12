@@ -19,7 +19,7 @@ include_once($path."/func/order_email.php");
 include_once($path."/func/reviews.php");
 
 AddEventHandler('sale', 'OnSalePayOrder', ['COrder', 'orderPayed']);
-AddEventHandler('sale', 'OnSaleStatusOrderChange', ['COrder', 'orderStatusChangeNotify']);
+AddEventHandler('sale', 'OnSaleStatusOrderChange', ['COrder', 'onOrderStatusChanged']);
 AddEventHandler('sale', 'OnOrderAdd', ['COrder', 'sendMail']);
 
 // @todo проверить

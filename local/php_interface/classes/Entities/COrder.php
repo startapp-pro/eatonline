@@ -149,7 +149,8 @@ class COrder
         $order->setField('STATUS_ID', 'N');
         $order->save();
 
-        CTelegramAPI::getInstance()->askAboutNewOrder($order);
+        // @todo подключить после доработки бота telegram
+        // CTelegramAPI::getInstance()->askAboutNewOrder($order);
     }
 
     /**
@@ -167,7 +168,8 @@ class COrder
         $order->setField('STATUS_ID', 'P');
         $order->save();
 
-        $this->_sendStatusToTelegram($order);
+        // @todo подключить после доработки бота telegram
+        // $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -197,7 +199,8 @@ class COrder
             }
         }
 
-        $this->_sendStatusToTelegram($order);
+        // @todo подключить после доработки бота telegram
+        // $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -215,7 +218,8 @@ class COrder
         $order->setField('STATUS_ID', 'D');
         $order->save();
 
-        $this->_sendStatusToTelegram($order);
+        // @todo подключить после доработки бота telegram
+        // $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -744,82 +748,125 @@ class COrder
         if ($_POST['ORDER_PROP_11'] == 0 && $place["PROPERTY_PLACE_COURIER_PHONE_VALUE"]) {  // оповещение доставщика, можно тоже прописать
             send_sms($place["PROPERTY_PLACE_COURIER_PHONE_VALUE"], $deliveryText);
         }
+
+        self::getInstance()->processState($orderID);
     }
 
     /**
-     * Рассылает уведомления при изменении статуса заказа (Вызов в init.php)
+     * Осуществляет действия при изменении статуса заваза (Вызов в init.php)
      * @param Order $order
      * @param $val
      * @param $oldVal
      * @throws Main\SystemException
      */
-    public static function orderStatusChangeNotify(Bitrix\Sale\Order $order, $val, $oldVal)
+    public static function onOrderStatusChanged(Bitrix\Sale\Order $order, $val, $oldVal)
     {
-        $orderNum = $order->getField('ACCOUNT_NUMBER');
-        $deviceToken = $order->getField('COMMENTS');
-
-        // @todo Как это должно работать?
         if ($order->getField('USER_ID') == "35") {
             $deviceType = 'ios';
         } elseif ($order->getField('USER_ID') == "34") {
             $deviceType = 'android';
+        } else {
+            $deviceType = 'unknown';
         }
 
-        $phone = CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE'));
-
-        $operatorPhone = "+".getOperatorPhone();
-        $place = CCart::getInstance()->getCurrentPlaceFields();
-        $placeID = CCart::getInstance()->getCurrentPlaceID();
+        $placeName = COrder::getInstance()->getPropertyValue($order, 'PLACE');
+        $place = CPlaceHelper::getPlaceByName($placeName);
 
         if ($val == "P" && $oldVal == "N") {
 
-            $notifyText = "Ваш заказ №".$orderNum." принят. Горячая линия ".$operatorPhone." (WhatsApp)";
-
-            $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
-            $placeBalance->updatePlaceBalance($placeID, -CCart::getInstance()->getCart()->getPrice() * 0.1);
-
-            if ($placeID) {
-                $placeMidnightPhone = $place['PROPERTY_PLACE_MIDNIGHT_PHONE_VALUE'];
-                $currentHour = (int)date("G");
-                if ($placeMidnightPhone && $currentHour < 10) {
-                    $notifyText = "Ваш заказ №".$orderNum." принят. Телефон для справок: ".$placeMidnightPhone;
-                }
-            }
-
-            $notifyText = utf($notifyText);
-
-            if (strlen($deviceToken) > 160) {
-                $arrNotification= array();
-                $arrNotification["body"] = $notifyText;
-                $arrNotification["type"] = "order_processed";
-                $arrNotification["orderId"] = $orderNum;
-                sendFirebasePush($deviceToken, $arrNotification);
-            } elseif (strlen($deviceToken) > 0 && $deviceType == "ios") {
-                sendPush($deviceType, "", $notifyText, $deviceToken);
-            } else {
-                send_sms($phone, $notifyText);
-            }
+            CPlaceBalance::getInstance()->updatePlaceBalance($place['ID'], -$order->getPrice() * 0.1);
+            self::acceptNotify($order, $place, $deviceType);
         }
 
         if ($val == "C" && $oldVal != "C") {
 
-            $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
-            $placeBalance->updatePlaceBalance($placeID, CCart::getInstance()->getCart()->getPrice() * 0.1);
+            CPlaceBalance::getInstance()->updatePlaceBalance($place['ID'], $order->getPrice() * 0.1);
+            self::cancelNotify($order, $place, $deviceType);
+        }
+    }
 
-            $notifyText = "Заказ №".$orderNum." отменен. Горячая линия ".$operatorPhone." (WhatsApp)";
-            $notifyText = utf($notifyText);
+    /**
+     * Отправка уведомления о принятии заказа
+     * @param Order $order
+     * @param array $place
+     * @param string $deviceType
+     * @throws Main\ArgumentException
+     * @throws Main\NotImplementedException
+     * @throws Main\ObjectPropertyException
+     * @throws Main\SystemException
+     */
+    public static function acceptNotify(Bitrix\Sale\Order $order, array $place, string $deviceType)
+    {
+        $operatorPhone = "+".getOperatorPhone();
+        $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят. Горячая линия ".$operatorPhone." (WhatsApp)";
 
-            if (strlen($deviceToken) > 160) {
-                $arrNotification= array();
-                $arrNotification["body"] = $notifyText;
-                $arrNotification["type"] = "order_canceled";
-                $arrNotification["orderId"] = $orderNum;
-                sendFirebasePush($deviceToken, $arrNotification);
-            } elseif (strlen($deviceToken) > 0) {
-                sendPush($deviceType, "", $notifyText, $deviceToken);
-            } else {
-                send_sms($phone, $notifyText);
+        if ($order->getId()) {
+            $placeMidnightPhone = $place['PROPERTY_PLACE_MIDNIGHT_PHONE_VALUE'];
+            $currentHour = (int)date("G");
+            if ($placeMidnightPhone && $currentHour < 10) {
+                $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят. Телефон для справок: ".$placeMidnightPhone;
             }
+        }
+
+        $notifyText = utf($notifyText);
+
+        $deviceToken = $order->getField('COMMENTS');
+
+        self::sendNotify(
+            $deviceToken,
+            $deviceType,
+            $order->getField('ACCOUNT_NUMBER'),
+            CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
+            CStringHelper::toUTF($notifyText)
+        );
+    }
+
+    /**
+     * Уведомление об отмене заказа
+     * @param Order $order
+     * @param array $place
+     * @param string $deviceType
+     * @throws Main\ArgumentException
+     * @throws Main\NotImplementedException
+     * @throws Main\ObjectPropertyException
+     * @throws Main\SystemException
+     */
+    public static function cancelNotify(Bitrix\Sale\Order $order, array $place, string $deviceType)
+    {
+        $operatorPhone = "+".getOperatorPhone();
+        $notifyText = "Заказ №".$order->getField('ACCOUNT_NUMBER')." отменен. Горячая линия ".$operatorPhone." (WhatsApp)";
+
+        $deviceToken = $order->getField('COMMENTS'); // @todo  <- Неочевидно, по возможности переделать
+
+        self::sendNotify(
+            $deviceToken,
+            $deviceType,
+            $order->getField('ACCOUNT_NUMBER'),
+            CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
+            CStringHelper::toUTF($notifyText)
+        );
+    }
+
+    /**
+     * Отправляет уведомление о заказе (Пуш/СМС)
+     * @param $deviceToken
+     * @param $deviceType
+     * @param $orderNumber
+     * @param $phone
+     * @param $text
+     */
+    public static function sendNotify($deviceToken, $deviceType, $orderNumber, $phone, $text)
+    {
+        if (strlen($deviceToken) > 160) {
+            $arrNotification= [];
+            $arrNotification["body"] = $text;
+            $arrNotification["type"] = "order_canceled";
+            $arrNotification["orderId"] = $orderNumber;
+            sendFirebasePush($deviceToken, $arrNotification);
+        } elseif (strlen($deviceToken) > 0) {
+            sendPush($deviceType, "", $text, $deviceToken);
+        } else {
+            send_sms($phone, $text);
         }
     }
 }
