@@ -163,7 +163,7 @@ if ($action == 'placeAnOrder') {
                 $session->set('orderNumber', $order->getField('ACCOUNT_NUMBER'));
 
                 CCommunicator::sendToWhatsApp($orderID);
-                // COrder::getInstance()->acceptState($orderID);
+                COrder::getInstance()->processState($orderID);
 
                 $response = ['order' => $order->getField('ACCOUNT_NUMBER'), 'login' => $login];
             } else {

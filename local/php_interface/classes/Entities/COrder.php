@@ -748,8 +748,6 @@ class COrder
         if ($_POST['ORDER_PROP_11'] == 0 && $place["PROPERTY_PLACE_COURIER_PHONE_VALUE"]) {  // оповещение доставщика, можно тоже прописать
             send_sms($place["PROPERTY_PLACE_COURIER_PHONE_VALUE"], $deliveryText);
         }
-
-        self::getInstance()->processState($orderID);
     }
 
     /**
