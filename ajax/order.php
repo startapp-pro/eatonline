@@ -172,7 +172,7 @@ if ($action == 'placeAnOrder') {
                     $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
                 }
 
-                $dishes = CDishes::getInstance()->getDishesByIDs($dishesIDs);
+                $dishes = CDishes::getInstance()->getDishes(['ID' => $dishesIDs]);
 
                 CDishes::getInstance()->increaseDishesRating($dishes);
 
