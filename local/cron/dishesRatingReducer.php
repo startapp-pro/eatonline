@@ -11,7 +11,8 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
  * —крипт дл€ регул€рного уменьшени€ рейтинга блюд
  */
 
-$ratingValue = intval(isset($argv) && is_array($argv) ? $argv[1] : 0);
+parse_str($argv[1], $params);
+$ratingValue = (int)$params['ratingValue'];
 
 if ($ratingValue && $ratingValue <> 0) {
 
