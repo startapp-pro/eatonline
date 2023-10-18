@@ -797,10 +797,15 @@ class COrder
      */
     public static function acceptNotify(Bitrix\Sale\Order $order, array $place, string $deviceType)
     {
-        $operatorPhone = "+".getOperatorPhone();
-        $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят. Горячая линия ".$operatorPhone." (WhatsApp)";
+        $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят.";
 
         if ($order->getId()) {
+
+            $placeWhatsappPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE'];
+            if ($placeWhatsappPhone) {
+                $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят. Телефон для справок: ".$placeWhatsappPhone.'(WhatsApp)';
+            }
+
             $placeMidnightPhone = $place['PROPERTY_PLACE_MIDNIGHT_PHONE_VALUE'];
             $currentHour = (int)date("G");
             if ($placeMidnightPhone && $currentHour < 10) {
