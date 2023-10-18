@@ -4,7 +4,7 @@ CModule::IncludeModule("iblock");
 CModule::IncludeModule('highloadblock');
 
 switch ($_REQUEST["type"]){
-case "settings":
+case "settings": // old
 	$settings["operator"] = getOperatorPhone();
 	$settings["owner"] = getAdminPhone();
 	$settings["hotline"] = "88002009113";
@@ -23,11 +23,39 @@ case "settings":
 	
 	echo json_encode($settings);
 	break;
+case "about_pages": // old
+	$settings["operator"] = getOperatorPhone();
+	$settings["owner"] = getAdminPhone();
+	
+	$aboutPage = Array("name"=>"О нас", "path" => "/about", "endpoint" => "/config.php?type=about");
+	$settings["info_pages"][] = $aboutPage;
+	
+	$agreementPage = Array("name"=>"Пользовательское соглашение", "path" => "/agreement", "endpoint" => "/config.php?type=agreement");
+	$settings["info_pages"][] = $agreementPage;
+
+	$partnersPage = Array("name"=>"О сервисе", "path" => "/service", "endpoint" => "/config.php?type=service");
+	$settings["info_pages"][] = $partnersPage;
+	
+	$partnersPage = Array("name"=>"Для партнеров", "path" => "/partners", "endpoint" => "/config.php?type=partnership");
+	$settings["info_pages"][] = $partnersPage;
+	
+	echo json_encode($settings);
+	break;
 case "about":
 	$pathToFile = $_SERVER['DOCUMENT_ROOT']."/include/about_page.php";
 	if (file_exists($pathToFile)) {
 	    $fileContent = utf(file_get_contents($pathToFile));
 	    echo json_encode(Array("text" => $fileContent));
+	} else {
+		echo json_encode(Array("error" => "no file"));
+	}
+	break;
+
+case "service":
+	$pathToFile = $_SERVER['DOCUMENT_ROOT']."/include/about_service.php";
+	if (file_exists($pathToFile)) {
+		$fileContent = utf(file_get_contents($pathToFile));
+		echo json_encode(Array("text" => $fileContent));
 	} else {
 		echo json_encode(Array("error" => "no file"));
 	}
