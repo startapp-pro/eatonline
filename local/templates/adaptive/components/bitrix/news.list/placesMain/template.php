@@ -229,7 +229,7 @@ $markersMap = allSvgMarkers();
                         <div class="product-slider__item">
                             <a rel="nofollow" href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="card">
                                 <div class="card__img">
-                                    <? if (!empty($topCondition)) : ?>
+                                    <? if ($DISH['PROPERTY_DISH_RATING_VALUE']) : ?>
                                         <div class="card__img__badges">
                                             <div class="badge badge--outline"><?= GetMessage('TOP')?></div>
                                         </div>

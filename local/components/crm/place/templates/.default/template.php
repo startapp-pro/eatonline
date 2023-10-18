@@ -418,6 +418,13 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
                 </div>
             </div>
         </div>
+        <div class="popup-product__title">
+            <div class="edit-container">
+                <div class="edit-field edit-element">
+                    <input name="rating" type="number" min="0" maxlength="3" placeholder="Рейтинг (не обязательно, 0 - 100)">
+                </div>
+            </div>
+        </div>
         <div class="popup-product__options flex flex--between">
             <div class="edit-container">
                 <div class="edit-field js-focus-sender">

@@ -26,6 +26,11 @@ if (!empty($arParams['itemID'])) {
         $el->Update($arParams['itemID'], Array('ACTIVE'=>$arParams['active']));
     } else {
 
+        // рейтинг не может быть ниже 0 или выше 100
+        $rating = $arParams['rating'];
+        $rating = $rating < 0 ? 0 : $rating;
+        $rating = $rating < 100 ? $rating : 100;
+
         // Обновление элемента инфоблока
         $arFields = [
             'IBLOCK_ID'         => $dishes::$iBlockId,
@@ -37,6 +42,7 @@ if (!empty($arParams['itemID'])) {
                 //'OLD_PRICE'         => $arParams['ChangeDishOldPrice'],
                 'DISH_PLACE'        => CUserHelper::getInstance()->getUserPlaceID(),
                 'DISH_BY_UNITS'     => $arParams['measure'], // Вес у других единицах
+                'DISH_RATING'       => $rating,  // Рейтинг блюда
                 //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
                 //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
             ],
@@ -86,9 +92,15 @@ if (!empty($arParams['itemID'])) {
 // Если пришло новое блюдо
 if ($arParams['action'] == 'add') {
 
+    // рейтинг не может быть ниже 0 или выше 100
+    $rating = $arParams['rating'];
+    $rating = $rating < 0 ? 0 : $rating;
+    $rating = $rating < 100 ? $rating : 100;
+
     $arProps = [
         'DISH_PLACE'         => CUserHelper::getInstance()->getUserPlaceID(),
         'DISH_BY_UNITS'      => $arParams['measure'], // Вес у других единицах
+        'DISH_RATING'        => $rating,  // Рейтинг блюда
         //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
         //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
         //'BASIS'             => $propertyBasis,

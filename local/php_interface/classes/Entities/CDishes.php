@@ -164,6 +164,10 @@ class CDishes extends CIBlockRepository
     {
         $dishesList = [];
 
+        $arOrder = [
+            'PROPERTY_DISH_RATING' => 'DESC'
+        ];
+
         $arFilter =
             [
                 'IBLOCK_ID' => CEnvironment::getParam('dishesIBlockID'),
@@ -177,11 +181,11 @@ class CDishes extends CIBlockRepository
         if (!empty($count)) $nTopCount = ['nTopCount' => $count];
 
         $dbDishes = $this->getList(
-            ['SORT' => 'RAND'],
+            $arOrder,
             $arFilter,
             false,
             $nTopCount,
-            ['ID', 'NAME', 'DETAIL_PICTURE', 'CATALOG_PRICE_1', 'CATALOG_GROUP_1', 'PROPERTY_DISH_DET_WEIGHT', 'PROPERTY_DISH_BY_UNITS']
+            ['ID', 'NAME', 'DETAIL_PICTURE', 'CATALOG_PRICE_1', 'CATALOG_GROUP_1', 'PROPERTY_DISH_DET_WEIGHT', 'PROPERTY_DISH_BY_UNITS', 'PROPERTY_DISH_RATING']
         );
 
         while ($arDishes = $dbDishes->GetNext()) {
@@ -215,7 +219,7 @@ class CDishes extends CIBlockRepository
         return $dishesList;
     }
 
-    public function GetDishByID($ID)
+    public function getDishByID($ID)
     {
         $arDish = $this->getDishes(['ID' => $ID]);
         return array_shift($arDish);
@@ -267,6 +271,77 @@ class CDishes extends CIBlockRepository
             $measureTypes[] = $measureType;
         }
         return $measureTypes;
+    }
+
+    public function getDishesByRating($placeID, $count = false)
+    {
+        $dishes =[];
+
+        $arOrder = [
+            'PROPERTY_DISH_RATING' => 'DESC'
+        ];
+
+        $arFilter = [
+            'PROPERTY_DISH_PLACE' => $placeID,
+            'ACTIVE' => 'Y'
+        ];
+
+        $nTopCount = $count ? ['nTopCount' => $count] : false;
+
+        $dbDishes = CDishes::getInstance()->getList(
+            $arOrder,
+            $arFilter,
+            false,
+            $nTopCount,
+            ['*']
+        );
+
+        while ($arDish = $dbDishes->GetNextElement()) {
+            $dish = $arDish->GetFields();
+            $dish['PROPERTIES'] = $arDish->GetProperties();
+            $dishes[] = $dish;
+        }
+        return $dishes;
+    }
+
+    /**
+     * Изменяет рейтинг блюда $dish на величину $count
+     * Положительное $count - увеличивает, отрицательное - уменьшает
+     * @param $dish
+     * @param $count
+     */
+    public function changeDishRating($dish, $count)
+    {
+        $currentRating = $dish['PROPERTIES']['DISH_RATING']['VALUE'] ? $dish['PROPERTIES']['DISH_RATING']['VALUE'] : $dish['PROPERTY_DISH_RATING_VALUE'];
+        $this->updateElementProperties($dish['ID'], ['DISH_RATING' => $currentRating + $count]);
+    }
+
+    /**
+     * Уменьшает рейтинг блюд на 1
+     * @param $arDishes
+     * @param int $count
+     */
+    public function reduceDishesRating($arDishes, $count = -1)
+    {
+        foreach ($arDishes as $arDish) {
+            if ($arDish['PROPERTY_DISH_RATING_VALUE'] > 0 || $arDish['PROPERTIES']['DISH_RATING']['VALUE'] > 0) {
+                $this->changeDishRating($arDish, $count);
+            }
+        }
+    }
+
+    /**
+     * Увеличивает у блюд рейтинг
+     * @param $arDishes
+     * @param int $count
+     */
+    public function increaseDishesRating($arDishes, $count = 1)
+    {
+        foreach ($arDishes as $arDish) {
+            if ($arDish['PROPERTY_DISH_RATING_VALUE'] < 100 || $arDish['PROPERTIES']['DISH_RATING']['VALUE'] < 100) {
+                $this->changeDishRating($arDish, $count);
+            }
+        }
     }
 
     /**

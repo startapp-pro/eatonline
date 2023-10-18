@@ -165,6 +165,17 @@ if ($action == 'placeAnOrder') {
                 CCommunicator::sendToWhatsApp($orderID);
                 COrder::getInstance()->processState($orderID);
 
+                // Повышение рейтинга заказанных блюд
+                $basket = $order->getBasket();
+                $dishesIDs = [];
+                foreach ($basket as $basketItem) {
+                    $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
+                }
+
+                $dishes = CDishes::getInstance()->getDishesByIDs($dishesIDs);
+
+                CDishes::getInstance()->increaseDishesRating($dishes);
+
                 $response = ['order' => $order->getField('ACCOUNT_NUMBER'), 'login' => $login];
             } else {
                 $response['ERROR'] = '001'; // Ошибка оформления

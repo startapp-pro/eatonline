@@ -112,25 +112,33 @@ $categories = CDishes::getInstance()->getSections();
             <button type="submit" class="btn-orange">Сохранить</button>
             <a href="" class="btn-black" style="width: 100%;" type="reset">Отмена</a>
             <span style="
-
-
-
-  float:left;
-  margin: 40px 0;
-    font-family: Open Sans;
+    float:left;
+    margin: 15px 0;
     font-style: normal;
     font-weight: 600;
     font-size: 14px;
     line-height: 19px;
-
-
-
-"><span style="color: #A6A6A6;">Категория:</span>
+    width: 100%;"><span style="color: #A6A6A6;">Категория:</span>
                 <select name="dishCategory">
                 <? foreach ($categories as $category): ?>
                     <option value="<?= $category['ID'] ?>" <? if ($category['ID'] == $dish['IBLOCK_SECTION_ID']) echo ' selected'?>><?= $category['NAME'] ?></option>
                 <? endforeach; ?>
                 </select>
+            </span>
+            <span style="
+    float:left;
+    margin: 15px 0;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    width: 100%;"><span style="color: #A6A6A6;">Рейтинг блюда:</span>
+    <span style="cursor: pointer" title="На главной странице выводится 10 блюд.&#10Чем выше рейтинг - тем раньше данное блюдо будет выведено&#10Рейтинг автоматически меняется в зависимости от частоты заказов&#10Можно оставить пустым">?</span>
+                <div class="edit-container">
+                    <div class="edit-field edit-element">
+                        <input name="rating" type="text" max="100" min="0" placeholder="от 0 до 100" value="<?= $dish['PROPERTIES']['DISH_RATING']['VALUE'] ?>" />
+                    </div>
+                </div>
             </span>
             <input type="hidden" name="itemID" value="<?= $dish['ID'] ?>"/>
             <input type="hidden" name="category" value="<?= $dish['IBLOCK_SECTION_ID'] ?>"/>
