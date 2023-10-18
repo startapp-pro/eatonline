@@ -11,3 +11,12 @@ if ($priorityCategoryID && !is_null($arResult['DISHES'][$priorityCategoryID])) {
     CArrayHelper::makePriorityElement($arResult['DISHES'], $priorityCategoryID);
     CArrayHelper::makePriorityElement($arResult['CATEGORIES'], $priorityCategoryID);
 }
+
+// ѕроверка - рабочий ли сейчас день у заведени€
+$arResult['IS_PLACE_CLOSED'] = checkOutputDays($arResult['PROPERTIES']['PLACE_OUTPUTS']['VALUE']);
+if (!$arResult['IS_PLACE_CLOSED']) {
+    // ≈сли рабочий - провер€ем расписание и часы работы
+    $arResult['IS_PLACE_CLOSED'] = CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
+}
+
+$arResult['IS_PLACE_COMING_SOON'] = $arResult["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"];
