@@ -136,6 +136,12 @@ if ($action == 'placeAnOrder') {
 
         if ($isPlaceOpen) {
 
+            $basket = CCart::getInstance()->getCart();
+            $dishesIDs = [];
+            foreach ($basket as $basketItem) {
+                $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
+            }
+
             $orderID = CSaleOrder::Add($orderFields);
 
             if ($order = Order::load($orderID)) {
@@ -164,13 +170,6 @@ if ($action == 'placeAnOrder') {
 
                 CCommunicator::sendToWhatsApp($orderID);
                 COrder::getInstance()->processState($orderID);
-
-                // ѕовышение рейтинга заказанных блюд
-                $basket = $order->getBasket();
-                $dishesIDs = [];
-                foreach ($basket as $basketItem) {
-                    $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
-                }
 
                 $dishes = CDishes::getInstance()->getDishes(['ID' => $dishesIDs]);
 
