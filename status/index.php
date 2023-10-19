@@ -54,6 +54,9 @@ $deliveryTimeFrom = $propDeliveryTime->getValue();
 $placeName = $propPlace->getValue();
 $placeFields = CPlaceHelper::getPlaceByName($placeName);
 
+$placeAdmin = CUserHelper::getInstance()->getUserData($placeFields['PROPERTY_PLACE_ADMIN_VALUE']);
+$telegramChatID = $placeAdmin['UF_TELEGRAM_CHAT_ID'] ? $placeAdmin['UF_TELEGRAM_CHAT_ID'] : false;
+
 // Добавление 1 часа к доставке
 $newTimestamp = strtotime($deliveryTimeFrom) + 60*60;
 $deliveryTimeTo = date('H:i', $newTimestamp);
@@ -129,7 +132,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                             <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
                             <? // @todo при необходимости добавить: $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
                         </p>
-                        <? if ($USER->isAdmin()): ?>
+                        <? if ($telegramChatID): ?>
                         <div class="btn-row flex justify-between">
                             <a rel="nofollow" href="https://telegram.me/eatonlinebot?start=<?= base64_encode($USER->getId()) ?>" class="btn btn--light">Отслеживание в telegram</a>
                         </div>

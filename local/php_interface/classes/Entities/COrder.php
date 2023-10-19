@@ -148,9 +148,6 @@ class COrder
         $order = Order::load($orderID);
         $order->setField('STATUS_ID', 'N');
         $order->save();
-
-        // @todo подключить после доработки бота telegram
-        // CTelegramAPI::getInstance()->askAboutNewOrder($order);
     }
 
     /**
@@ -168,8 +165,7 @@ class COrder
         $order->setField('STATUS_ID', 'P');
         $order->save();
 
-        // @todo подключить после доработки бота telegram
-        // $this->_sendStatusToTelegram($order);
+        $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -199,8 +195,7 @@ class COrder
             }
         }
 
-        // @todo подключить после доработки бота telegram
-        // $this->_sendStatusToTelegram($order);
+        $this->_sendStatusToTelegram($order);
     }
 
     /**
@@ -218,8 +213,7 @@ class COrder
         $order->setField('STATUS_ID', 'D');
         $order->save();
 
-        // @todo подключить после доработки бота telegram
-        // $this->_sendStatusToTelegram($order);
+        $this->_sendStatusToTelegram($order);
     }
 
     /**

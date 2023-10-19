@@ -8,12 +8,8 @@ define("NO_KEEP_STATISTIC", "Y");
 define("NO_AGENT_STATISTIC","Y");
 define("NOT_CHECK_PERMISSIONS", true);
 
-use Bitrix\Currency\CurrencyManager;
 use Bitrix\Main\Application;
-use Bitrix\Sale\Basket;
-use Bitrix\Sale\Fuser;
 use Bitrix\Sale\Order;
-use \Bitrix\Main\Context;
 
 $request = Application::getInstance()->getContext()->getRequest();
 
@@ -75,6 +71,8 @@ if ($action == 'placeAnOrder') {
         $platform = CEnvironment::isMobile() ? 'mobile' : 'desktop';
         $orderType = $request->get('orderType') == 'delivery' ? 0 : 1;
         $persons = $request->get('persons');
+        $orderPrice = CCart::getInstance()->getCart()->getPrice();
+        $paySystemID = 1;
 
         if ($USER->IsAuthorized()) {
             $userID = $USER->GetID();
@@ -108,10 +106,10 @@ if ($action == 'placeAnOrder') {
             'PAYED' => 'N',
             'CANCELED' => 'N',
             'STATUS_ID' => 'N',
-            'PRICE' => CCart::getInstance()->getCart()->getPrice(),
+            'PRICE' => $orderPrice,
             'CURRENCY' => 'RUB',
             'USER_ID' => $userID,
-            'PAY_SYSTEM_ID' => 1,
+            'PAY_SYSTEM_ID' => $paySystemID,
             'PRICE_DELIVERY' => 0.00,
             'DISCOUNT_VALUE' => 0.00,
             'TAX_VALUE' => 0.00,
@@ -137,10 +135,9 @@ if ($action == 'placeAnOrder') {
         if ($isPlaceOpen) {
 
             $basket = CCart::getInstance()->getCart();
+
             $dishesIDs = [];
-            foreach ($basket as $basketItem) {
-                $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
-            }
+            $dishesString = '';
 
             $orderID = CSaleOrder::Add($orderFields);
 
@@ -168,11 +165,39 @@ if ($action == 'placeAnOrder') {
                 $session = Application::getInstance()->getSession();
                 $session->set('orderNumber', $order->getField('ACCOUNT_NUMBER'));
 
-                CCommunicator::sendToWhatsApp($orderID);
-                COrder::getInstance()->processState($orderID);
+                $i = 0;
+                foreach ($basket as $basketItem) {
+                    $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
+                    // ‘ормирование строки с названи€ми дл€ сообщени€ в whatsapp:
+                    $isLastDish = count($basket) == $i; // ≈сли блюдо последнее - ставим точку, иначе зап€тую
+                    $dishesString .= sprintf('%s x%s%s', $basketItem->getField('NAME'), intval($basketItem->getQuantity()), $isLastDish ? '.' : ', ');
+                    $i++;
+                }
 
+                $messageFields = [
+                    'PLACE_NAME'     => $place['NAME'],
+                    'ORDER_TYPE'     => $orderType,
+                    'CLIENT_TIME'    => $deliveryTime,
+                    'CLIENT_DAY'     => $deliveryDay,
+                    'DISHES'         => $dishesString,
+                    'PRICE'          => $orderPrice,
+                    'PAY_SYSTEM'     => CSalePaySystem::GetByID($paySystemID)['NAME'], // @todo разобратьс€ с системами оплаты
+                    'CLIENT_NAME'    => $name,
+                    'CLIENT_PHONE'   => $phone,
+                    'CLIENT_ADDRESS' => $address,
+                    'COMMENT'        => $orderFields['USER_DESCRIPTION'],
+                ];
+
+                // ѕробуем отправить сообщение в telegram
+                $telegramResponse = CTelegramAPI::getInstance()->askAboutNewOrder($order, $messageFields);
+
+                if (!$telegramResponse['ok']) {
+                    // ≈сли в telegram не улетело - пишем в whatsapp
+                    CWhatsappAPI::sendOrderMessage($order, $messageFields);
+                }
+
+                // ”величение рейтинга заказанных товаров
                 $dishes = CDishes::getInstance()->getDishes(['ID' => $dishesIDs]);
-
                 CDishes::getInstance()->increaseDishesRating($dishes);
 
                 $response = ['order' => $order->getField('ACCOUNT_NUMBER'), 'login' => $login];

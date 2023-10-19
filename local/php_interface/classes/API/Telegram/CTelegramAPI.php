@@ -5,7 +5,7 @@ use Bitrix\Main\ObjectPropertyException;
 use Bitrix\Main\SystemException;
 
 /**
- * РљР°СЃС‚РѕРјРЅР°СЏ Api РґР»СЏ СЂР°Р±РѕС‚С‹ СЃ Р±РѕС‚РѕРј telegram
+ * Кастомная Api для работы с ботом telegram
  * Class CTelegramAPI
  */
 class CTelegramAPI
@@ -14,28 +14,28 @@ class CTelegramAPI
     private const apiUrl = 'https://api.telegram.org/bot';
 
     public const adminChatID = '-950181096';
-    public const MESSAGE_GREETINGS = 'Р Р°РґС‹ РїСЂРёРІРµС‚СЃС‚РІРѕРІР°С‚СЊ РІ СЃРёСЃС‚РµРјРµ Eatonline!';
-    public const MESSAGE_INPUT_ORDER_NUMBER = 'Р’РІРµРґРёС‚Рµ РЅРѕРјРµСЂ Р·Р°РєР°Р·Р°.';
-    public const MESSAGE_ORDER_ASK = 'Р’Р°Рј РїСЂРёС€РµР» Р·Р°РєР°Р·?';
-    public const MESSAGE_NEW_ORDER = 'РЈ РІР°СЃ РЅРѕРІС‹Р№ Р·Р°РєР°Р·, РїСЂРёСЃС‚СѓРїРёР»Рё Рє РїСЂРёРіРѕС‚РѕРІР»РµРЅРёСЋ!';
-    public const MESSAGE_ORDER_DELIVERING = 'Р’Р°С€ Р·Р°РєР°Р· РїРµСЂРµРґР°РЅ СЃР»СѓР¶Р±Рµ РґРѕСЃС‚Р°РІРєРё, Рё СЃРєРѕСЂРѕ Р±СѓРґРµС‚ Сѓ РІР°СЃ!';
-    public const MESSAGE_ORDER_ASKING = 'Р’С‹ РїРѕР»СѓС‡РёР»Рё Р·Р°РєР°Р·?';
-    public const MESSAGE_HELP = 'РџРѕРјРѕС‰СЊ.';
-    public const MESSAGE_DEFAULT = 'РќРµРёР·РІРµСЃС‚РЅР°СЏ РєРѕРјР°РЅРґР°';
-    public const MESSAGE_ACCESS_DENIED = 'Р”РѕСЃС‚СѓРї Рє РґР°РЅРЅС‹Рј Р·Р°РєР°Р·Р° Р·Р°РїСЂРµС‰РµРЅ';
-    public const MESSAGE_ORDER_NOT_FOUND = 'Р—Р°РєР°Р· РЅРµ РЅР°Р№РґРµРЅ';
-    public const MESSAGE_NOT_REGISTERED_CHAT_ID = 'РќРµ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅ ID С‡Р°С‚Р°, РѕР±СЂР°С‚РёС‚РµСЃСЊ РІ РїРѕРґРґРµСЂР¶РєСѓ';
+    public const MESSAGE_GREETINGS = 'Рады приветствовать в системе Eatonline!';
+    public const MESSAGE_INPUT_ORDER_NUMBER = 'Введите номер заказа.';
+    public const MESSAGE_ORDER_ASK = 'Вам пришел заказ?';
+    public const MESSAGE_NEW_ORDER = 'У вас новый заказ, приступили к приготовлению!';
+    public const MESSAGE_ORDER_DELIVERING = 'Ваш заказ передан службе доставки, и скоро будет у вас!';
+    public const MESSAGE_ORDER_ASKING = 'Вы получили заказ?';
+    public const MESSAGE_HELP = 'Помощь.';
+    public const MESSAGE_DEFAULT = 'Неизвестная команда';
+    public const MESSAGE_ACCESS_DENIED = 'Доступ к данным заказа запрещен';
+    public const MESSAGE_ORDER_NOT_FOUND = 'Заказ не найден';
+    public const MESSAGE_NOT_REGISTERED_CHAT_ID = 'Не зарегистрирован ID чата, обратитесь в поддержку';
 
-    public const MESSAGE_ORDER_ACCEPTED = 'Р—Р°РєР°Р· РїСЂРёРЅСЏС‚ РІ СЂР°Р±РѕС‚Сѓ, СѓРІРµРґРѕРјР»РµРЅРёРµ РѕС‚РїСЂР°РІР»РµРЅРѕ РєР»РёРµРЅС‚Сѓ.';
-    public const MESSAGE_ORDER_CANCELED = 'Р—Р°РєР°Р· РѕС‚РјРµРЅРµРЅ, СѓРІРµРґРѕРјР»РµРЅРёРµ РѕС‚РїСЂР°РІР»РµРЅРѕ РєР»РёРµРЅС‚Сѓ.';
+    public const MESSAGE_ORDER_ACCEPTED = 'Заказ принят в работу, уведомление отправлено клиенту.';
+    public const MESSAGE_ORDER_CANCELED = 'Заказ отменен, уведомление отправлено клиенту.';
 
     private static $commands = [
 
-        // РљРѕРјР°РЅРґС‹ РїРѕР»СѓС‡РµРЅРёСЏ СЃС‚Р°С‚СѓСЃР° Р·Р°РєР°Р·Р°
-        'СЃС‚Р°С‚СѓСЃ Р·Р°РєР°Р·Р°' => 'getOrderStatus',
+        // Команды получения статуса заказа
+        'статус заказа' => 'getOrderStatus',
         'getStatus' => 'getOrderStatus',
 
-        // РљРѕРјР°РЅРґС‹ РёР·РјРµРЅРµРЅРёСЏ СЃС‚Р°С‚СѓСЃР° Р·Р°РєР°Р·Р°
+        // Команды изменения статуса заказа
         'accept'    => 'acceptState',
         'waiting'   => 'waitingState',
         'process'   => 'processState',
@@ -44,7 +44,7 @@ class CTelegramAPI
         'delivery'  => 'deliveryState',
         'finish'    => 'finishState',
 
-        // РљРѕРјР°РЅРґС‹ РЅР° СѓСЃС‚Р°РЅРѕРІР»РµРЅРёРµ Р·Р°РєР°Р·Р° "РѕРїР»Р°С‡РµРЅ"
+        // Команды на установление заказа "оплачен"
         'payed'     => 'setOrderPayed',
     ];
 
@@ -62,7 +62,7 @@ class CTelegramAPI
     }
 
     /**
-     * РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РґР°РЅРЅС‹Рµ, РїСЂРёС€РµРґС€РёРµ РѕС‚ telegram
+     * Обрабатывает данные, пришедшие от telegram
      * @throws ArgumentException
      * @throws ObjectPropertyException
      * @throws SystemException
@@ -91,7 +91,7 @@ class CTelegramAPI
                     $this->sendData['text'] = self::convertToUTF(self::DEFAULT);
                 }
         */
-        // @todo РїРѕРєР° РЅР° РєРѕР»РµРЅРєРµ, РІРѕР·РјРѕР¶РЅРѕ РїСЂРёРґСѓРјР°РµС‚СЃСЏ РІР°СЂРёР°РЅС‚ РїРѕРёРЅС‚РµСЂРµСЃРЅРµРµ - Р±РµР· РєРѕРЅСЃС‚СЂСѓРєС†РёРё switch
+        // @todo пока на коленке, возможно придумается вариант поинтереснее - без конструкции switch
         $sendData['chat_id'] = $chat_id;
 
         switch ($incomingMessage) {
@@ -103,13 +103,13 @@ class CTelegramAPI
 
                 if (CUserHelper::getInstance()->isUserPlaceAdmin($userID)) {
                     $justKeyboard = $this->getKeyBoard([[
-                        ['text' => 'РЈРїСЂР°РІР»РµРЅРёРµ Р·Р°РєР°Р·РѕРј'],
-                        ['text' => 'РџРѕРјРѕС‰СЊ']
+                        ['text' => 'Управление заказом'],
+                        ['text' => 'Помощь']
                     ]]);
                 } else {
                     $justKeyboard = $this->getKeyBoard([[
-                        ['text' => 'РџР°СЂР°РјРµС‚СЂС‹'],
-                        ['text' => 'РџРѕРјРѕС‰СЊ']
+                        ['text' => 'Параметры'],
+                        ['text' => 'Помощь']
                     ]]);
                 }
 
@@ -121,19 +121,19 @@ class CTelegramAPI
                 $sendData['text'] = self::MESSAGE_INPUT_ORDER_NUMBER;
                 $this->requestToTelegram($sendData, 'sendMessage');
                 break;
-            case 'РџР°СЂР°РјРµС‚СЂС‹':
+            case 'Параметры':
                 $sendData['text'] = self::MESSAGE_ORDER_ASKING;
                 $this->requestToTelegram($sendData, 'sendMessage');
                 break;
-            case 'РџРѕРјРѕС‰СЊ':
+            case 'Помощь':
                 $sendData['text'] = self::MESSAGE_HELP;
                 $this->requestToTelegram($sendData, 'sendMessage');
                 break;
             case 'askOrder':
 
                 $inlineKeyboard = $this->getInlineKeyBoard([[
-                    ['text' => 'Р”Р°', 'callback_data' => 'answer_yes'],
-                    ['text' => 'РќРµС‚', 'callback_data' => 'answer_nop']
+                    ['text' => 'Принять', 'callback_data' => 'answer_yes'],
+                    ['text' => 'Отменить', 'callback_data' => 'answer_nop']
                 ]]);
 
                 $sendData['text'] = self::MESSAGE_ORDER_ASK;
@@ -156,21 +156,21 @@ class CTelegramAPI
                 break;
             case (preg_match('/^[\d]{5,}$/', $incomingMessage) ? true : false) :
 
-                if ($user = CUserHelper::getUserByChatID($chat_id)) { // РќР°С€Р»Рё РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ?
+                if ($user = CUserHelper::getUserByChatID($chat_id)) { // Нашли пользователя?
 
-                    if ($order = COrder::getInstance()->getUserOrderByNumber($incomingMessage)) { // РќР°С€Рё Р·Р°РєР°Р· СЃ С‚Р°РєРёРј РЅРѕРјРµСЂРѕРј?
+                    if ($order = COrder::getInstance()->getUserOrderByNumber($incomingMessage)) { // Наши заказ с таким номером?
 
-                        if ($order->getUserId() == $user['ID']) { // Р­С‚Рѕ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ Р·Р°РєР°Р· СЌС‚РѕРіРѕ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ?
+                        if ($order->getUserId() == $user['ID']) { // Это действительно заказ этого пользователя?
 
-                            $sendData['text'] = 'РЎС‚Р°С‚СѓСЃ Р·Р°РєР°Р·Р°: ' . COrder::getInstance()->getOrderStatus($incomingMessage);
+                            $sendData['text'] = 'Статус заказа: ' . COrder::getInstance()->getOrderStatus($incomingMessage);
 
-                        } else { // Р•СЃР»Рё Р·Р°РєР°Р· РґСЂСѓРіРѕРіРѕ РїРѕР»СЊР·РѕС‚РІР°РµР»СЏ
+                        } else { // Если заказ другого пользотваеля
                             $sendData['text'] = self::MESSAGE_ACCESS_DENIED . $incomingMessage;
                         }
-                    } else { // Р•СЃР»Рё С‚Р°РєРѕРіРѕ Р·Р°РєР°Р·Р° РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚
+                    } else { // Если такого заказа не существует
                         $sendData['text'] = self::MESSAGE_ORDER_NOT_FOUND;
                     }
-                } else { // РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СЃ С‚Р°РєРёРј ID С‡Р°С‚Р° РЅРµ РЅР°Р№РґРµРЅ
+                } else { // Пользователь с таким ID чата не найден
                     $sendData['text'] = self::MESSAGE_NOT_REGISTERED_CHAT_ID;
                 }
                 break;
@@ -184,77 +184,89 @@ class CTelegramAPI
     }
 
     /**
-     * РћС‚РїСЂР°РІР»СЏРµС‚ СЃРѕРѕР±С‰РµРЅРёРµ РІ С‡Р°С‚ С‚РµР»РµРіСЂР°Рј. Р•СЃР»Рё РЅРµ РІС‹С…РѕРґРёС‚ - РѕС€РёР±РєСѓ РІ Р°РґРјРёРЅСЃРєРёР№
+     * Отправляет сообщение в чат телеграм. При ошибке - отчитывается в лог
      * @param $chatID
      * @param $text
-     * @return array
+     * @return array|bool
      */
     public function sendMessage($chatID, $text)
     {
         $query = [
             'chat_id' 	=> $chatID,
-            'text'  	=> CStringHelper::toUTF($text),
+            'text'  	=> iconv('WINDOWS-1251', 'UTF-8', $text),
             'parse_mode' => 'html'
         ];
 
-        $response = $this->requestToTelegram($query, "sendMessage");
+        $response = $this->requestToTelegram($query, 'sendMessage');
 
-        // Р•СЃР»Рё СЃРѕРѕР±С‰РµРЅРёРµ РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РїСЂР°РІРёС‚СЊ - РѕС‚РїСЂР°РІР»СЏРµРј РѕС€РёР±РєСѓ РІ Р°РґРјРёРЅСЃРєСѓСЋ РіСЂСѓРїРїСѓ
-        if ($response['ok'] == false) {
-
-            $query['chat_id'] = self::adminChatID;
-            $query['text'] = $response['description'];
-
-            $response = $this->requestToTelegram($query, "sendMessage");
+        if (!$response['ok']) {
+            CEnvironment::log('Telegram', $response['description'],'CTelegram.log');
         }
 
         return $response;
     }
 
-    public function askAboutNewOrder(\Bitrix\Sale\Order $order)
+    public function askAboutNewOrder(\Bitrix\Sale\Order $order, $messageFields)
     {
         $collection = $order->getPropertyCollection();
         $propPlace = $collection->getItemByOrderPropertyCode('PLACE');
         $placeFields = CPlaceHelper::getPlaceByName($propPlace->getValue());
         $placeAdmin = CUserHelper::getInstance()->getUserData($placeFields['PROPERTY_PLACE_ADMIN_VALUE']);
 
-        // Р•СЃР»Рё Сѓ Р·Р°РІРµРґРµРЅРёСЏ Р·Р°СЂРµРіРёСЃС‚СЂРёСЂРѕРІР°РЅ ID С‡Р°С‚Р° С‚РµР»РµРіСЂР°РјРј - РѕС‚РїСЂР°РІР»СЏРµРј СѓРІРµРґРѕРјР»РµРЅРёРµ Рѕ РЅРѕРІРѕРј Р·Р°РєР°Р·Рµ
+        // Если у заведения зарегистрирован ID чата телеграмм - отправляем уведомление о новом заказе
         if ($telegramChatID = $placeAdmin['UF_TELEGRAM_CHAT_ID']) {
 
-            $message = CStringHelper::toUTF(sprintf(
-                'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ! Р’ %s РїРѕСЃС‚СѓРїРёР» Р·Р°РєР°Р· в„–%s.',
+            $message = sprintf(
+                'Добрый день! В %s поступил заказ №%s, на %s, к %s.%s',
                 $placeFields['NAME'],
-                $order->getField('ACCOUNT_NUMBER')
-            ));
-
-            $inlineKeyboard = array(
-                "inline_keyboard" => [[
-                    ['text' => CStringHelper::toUTF('РџСЂРёРЅСЏС‚СЊ'), 'callback_data' => sprintf('answer_%s_yes', $order->getId())],
-                    ['text' => CStringHelper::toUTF('РћС‚РјРµРЅРёС‚СЊ'), 'callback_data' => sprintf('answer_%s_nop', $order->getId())]
-                ]],
-                "one_time_keyboard" => true
+                $order->getField('ACCOUNT_NUMBER'),
+                $messageFields['CLIENT_DAY'],
+                $messageFields['CLIENT_TIME'],
+                PHP_EOL
             );
+
+            $comment = $messageFields['COMMENT'] ? $messageFields['COMMENT'] : 'Нет';
+
+            $message .= $messageFields['DISHES'] . PHP_EOL;
+            $message .= 'Итого: ' . $messageFields['PRICE'] . 'р. ' . PHP_EOL;
+            $message .= $messageFields['PAY_SYSTEM'] . PHP_EOL;
+            $message .= 'Клиент: ' . PHP_EOL;
+            $message .= $messageFields['CLIENT_NAME'] . ' ' . $messageFields['CLIENT_PHONE'] . PHP_EOL;
+            $message .= 'Комментарий к заказу: ' . $comment . PHP_EOL;
+            $message .= 'Обязательно свяжитесь с клиентом для подтверждения заказа - чтобы клиент не волновался и знал, что заказ принят в работу';
+
+            $accept = iconv('WINDOWS-1251', 'UTF-8', 'Принять');
+            $cancel = iconv('WINDOWS-1251', 'UTF-8', 'Отменить');
+
+            $inlineKeyboard = $this->getInlineKeyBoard([[
+                ['text' => $accept, 'callback_data' => sprintf('answer_%s_yes', $order->getId())],
+                ['text' => $cancel, 'callback_data' => sprintf('answer_%s_nop', $order->getId())]
+            ]]);
 
             $sendData = [
                 'chat_id' => $telegramChatID,
-                'text' => $message,
+                'text' => iconv('WINDOWS-1251', 'UTF-8', $message),
                 'reply_markup' => $inlineKeyboard,
             ];
 
-            $this->requestToTelegram($sendData, "sendMessage");
+            return $this->requestToTelegram($sendData, "sendMessage");
         }
+        return false;
     }
 
     /**
-     * Р—Р°РґР°РµС‚ РѕРґРЅРѕСЃР»РѕР¶РЅС‹Р№ РІРѕРїСЂРѕСЃ
+     * Задает односложный вопрос
      * @param $chatID
      * @param $text
      */
     public function askQuestion($chatID, $text)
     {
+        $accept = iconv('WINDOWS-1251', 'UTF-8', 'Принять');
+        $cancel = iconv('WINDOWS-1251', 'UTF-8', 'Отменить');
+
         $inlineKeyboard = $this->getInlineKeyBoard([[
-            ['text' => 'Р”Р°', 'callback_data' => 'answer_yes'],
-            ['text' => 'РќРµС‚', 'callback_data' => 'answer_nop']
+            ['text' => $accept, 'callback_data' => 'answer_yes'],
+            ['text' => $cancel, 'callback_data' => 'answer_nop']
         ]]);
 
         $sendData = [
@@ -266,7 +278,7 @@ class CTelegramAPI
         $this->requestToTelegram($sendData, "sendMessage");
     }
 
-    /** РњРµРЅСЏРµРј РєР»Р°РІРёР°С‚СѓСЂСѓ Vote
+    /** Меняем клавиатуру Vote
      * @param $data
      * @param $emoji
      * @param $callback_query_id
@@ -274,8 +286,8 @@ class CTelegramAPI
     private function changeVote($data, $emoji, $callback_query_id)
     {
         $text = $this->requestToTelegram($data, 'editMessageReplyMarkup')
-            ? CStringHelper::toUTF('Р’С‹ РїСЂРѕРіРѕР»РѕСЃРѕРІР°Р»Рё ') . hex2bin($emoji)
-            : CStringHelper::toUTF('РќРµРїСЂРµРґРІРёРґРµРЅРЅР°СЏ РѕС€РёР±РєР°, РїРѕРїСЂРѕР±СѓР№С‚Рµ РїРѕР·Р¶Рµ.');
+            ? CStringHelper::toUTF('Вы проголосовали ') . hex2bin($emoji)
+            : CStringHelper::toUTF('Непредвиденная ошибка, попробуйте позже.');
 
         $this->requestToTelegram([
             'callback_query_id' => $callback_query_id,
@@ -285,7 +297,7 @@ class CTelegramAPI
     }
 
     /**
-     * РЈСЃС‚Р°РЅР°РІР»РёРІР°РµРј РЅРѕРІС‹Рµ Р·РЅР°С‡РµРЅРёСЏ Vote
+     * Устанавливаем новые значения Vote
      * @param $data
      * @return string
      */
@@ -302,7 +314,7 @@ class CTelegramAPI
     }
 
     /**
-     * РљРЅРѕРїРєРё РІ СЃРѕРѕР±С‰РµРЅРёРё
+     * Кнопки в сообщении
      * @param $data
      * @return string
      */
@@ -316,7 +328,7 @@ class CTelegramAPI
     }
 
     /**
-     * РљРЅРѕРїРєРё РїРѕРґ СЃС‚СЂРѕРєРѕР№ РІРІРѕРґР°
+     * Кнопки под строкой ввода
      * @param $data
      * @return string
      */
@@ -337,12 +349,12 @@ class CTelegramAPI
     }
 
     /**
-     * РћС‚РїСЂР°РІР»СЏРµРј Р·Р°РїСЂРѕСЃ РІ РўРµР»РµРіСЂР°РјРј
+     * Отправляем запрос в Телеграмм
      * @param $data
      * @param string $type
      * @return mixed
      */
-    private function requestToTelegram($data, string $type)
+    public function requestToTelegram($data, string $type)
     {
         $result = null;
 
@@ -351,9 +363,10 @@ class CTelegramAPI
             curl_setopt($ch, CURLOPT_URL, self::apiUrl . self::token . '/' . $type);
             curl_setopt($ch, CURLOPT_POST, count($data));
             curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             $result = curl_exec($ch);
             curl_close($ch);
         }
-        return $result;
+        return json_decode($result, true);
     }
 }
