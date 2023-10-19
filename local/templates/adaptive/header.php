@@ -71,8 +71,6 @@ CJSCore::Init(array("fx"));
 <? if ($USER->IsAdmin() || in_array(6, $USER->GetUserGroupArray()) || in_array(7, $USER->GetUserGroupArray())) {
     $adminPanel = true;
 }
-// @todo Очень некрасиво, переделать allActions
-$GLOBALS["all_actions"] = allActions();
 $mainPage = ($APPLICATION->GetCurPage(false) == SITE_DIR);
 
 if ($_REQUEST["src"]) {
@@ -85,7 +83,6 @@ if ($_REQUEST["src"]) {
 <div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
 <div class="wrapper">
     <!-- header-->
-
     <header class="header">
         <div class="container container--full flex align-center justify-between">
             <div class="header__left flex align-center">
