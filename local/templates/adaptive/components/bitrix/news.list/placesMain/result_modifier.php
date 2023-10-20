@@ -57,7 +57,7 @@ foreach ($arResult['ITEMS'] as $item) {
     }
 
     $placeSoon = $item['PROPERTIES']['PLACE_COMINGSOON']['VALUE'];
-    $placeClosed = !isPlaceOpened($item['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE']);
+    $placeClosed = CPlaceHelper::isPlaceClosed($item['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
     $placeOutput = false;
 
     if ($item['PROPERTIES']['PLACE_OUTPUTS']['VALUE']) {
