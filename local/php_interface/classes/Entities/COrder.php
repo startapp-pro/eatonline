@@ -866,4 +866,23 @@ class COrder
             send_sms($phone, $text);
         }
     }
+
+    /**
+     * Формирует ссылку для изменения статуса заказа
+     * (Для сообщений whatsapp)
+     * @param $orderID
+     * @param $action
+     * @return string
+     */
+    public function formatLinkForChangeOrder($orderID, $action)
+    {
+        return sprintf(
+            '%s/api/order/%s/',
+            CEnvironment::getParam('fullSiteLink'),
+            base64_encode(json_encode([
+                0 => $orderID,
+                1 => $action
+            ]))
+        );
+    }
 }
