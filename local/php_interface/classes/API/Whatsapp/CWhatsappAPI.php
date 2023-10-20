@@ -17,6 +17,9 @@ class CWhatsappAPI
     {
         $orderNumber = $order->getField('ACCOUNT_NUMBER');
 
+        $processlink = COrder::getInstance()->formatLinkForChangeOrder($order->getId(), 'process');
+        $cancelLink = COrder::getInstance()->formatLinkForChangeOrder($order->getId(), 'cancel');
+
         $params = [
             [
                 'type' => 'body',
@@ -41,7 +44,6 @@ class CWhatsappAPI
                         'type' => 'text',
                         'text' => strval($fields['PRICE'])
                     ],
-
                     [
                         'type' => 'text',
                         'text' => $fields['PAY_SYSTEM']
@@ -57,7 +59,17 @@ class CWhatsappAPI
                     [
                         'type' => 'text',
                         'text' => $fields['COMMENT']
+                    ],
+                    /*
+                    [
+                        'type' => 'link',
+                        'text' => $processlink
+                    ],
+                    [
+                        'type' => 'link',
+                        'text' => $cancelLink
                     ]
+                    */
                 ]
             ]
         ];
@@ -71,7 +83,7 @@ class CWhatsappAPI
             ],
             'namespace' => 'fd4cfbb8_371e_4a46_85c2_44e37d49aa1c',
             'params' => $params,
-            'phone' => $fields['CLIENT_PHONE']
+            'phone' => $fields['PLACE_WHATSAPP']
         ]);
 
         for ($retryCount = 0; $retryCount < 5; $retryCount++) {
@@ -89,7 +101,7 @@ class CWhatsappAPI
 
     public static function requestToWhatsApp($data)
     {
-        $curl = curl_init(self::API_URL);
+        $curl = curl_init();
         curl_setopt($curl, CURLOPT_URL, self::API_URL);
         curl_setopt($curl, CURLOPT_POST, 1);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);

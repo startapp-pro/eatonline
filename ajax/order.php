@@ -175,17 +175,18 @@ if ($action == 'placeAnOrder') {
                 }
 
                 $messageFields = [
-                    'PLACE_NAME'     => $place['NAME'],
-                    'ORDER_TYPE'     => $orderType,
-                    'CLIENT_TIME'    => $deliveryTime,
-                    'CLIENT_DAY'     => $deliveryDay,
-                    'DISHES'         => $dishesString,
-                    'PRICE'          => $orderPrice,
-                    'PAY_SYSTEM'     => CSalePaySystem::GetByID($paySystemID)['NAME'], // @todo разобратьс€ с системами оплаты
-                    'CLIENT_NAME'    => $name,
-                    'CLIENT_PHONE'   => $phone,
-                    'CLIENT_ADDRESS' => $address,
-                    'COMMENT'        => $orderFields['USER_DESCRIPTION'],
+                    'PLACE_NAME'        => $place['NAME'],
+                    'PLACE_WHATSAPP'    => preg_replace("/[^0-9]/", '', $place['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE']),
+                    'ORDER_TYPE'        => $orderType,
+                    'CLIENT_TIME'       => $deliveryTime,
+                    'CLIENT_DAY'        => $deliveryDay,
+                    'DISHES'            => $dishesString,
+                    'PRICE'             => $orderPrice,
+                    'PAY_SYSTEM'        => CSalePaySystem::GetByID($paySystemID)['NAME'], // @todo разобратьс€ с системами оплаты
+                    'CLIENT_NAME'       => $name,
+                    'CLIENT_PHONE'      => $phone,
+                    'CLIENT_ADDRESS'    => $address,
+                    'COMMENT'           => $orderFields['USER_DESCRIPTION'],
                 ];
 
                 // ѕробуем отправить сообщение в telegram
