@@ -26,7 +26,7 @@ class CWhatsappAPI
                 'parameters' => [
                     [
                         'type' => 'text',
-                        'text' => $orderNumber
+                        'text' => strval($orderNumber)
                     ],
                     [
                         'type' => 'text',
@@ -54,11 +54,11 @@ class CWhatsappAPI
                     ],
                     [
                         'type' => 'text',
-                        'text' => $fields['CLIENT_ADDRESS']
+                        'text' => $fields['CLIENT_ADDRESS'] ? $fields['CLIENT_ADDRESS'] : 'На вынос'
                     ],
                     [
                         'type' => 'text',
-                        'text' => $fields['COMMENT']
+                        'text' => $fields['COMMENT'] ? $fields['COMMENT'] : 'Нет'
                     ],
                     /*
                     [
