@@ -2402,3 +2402,11 @@ b, strong {
   background-position: 50%;
   background-size: contain;
 }
+.status-comment {
+  resize: none;
+  border-radius: 10px;
+  width: 95%;
+  height: 64px;
+  margin: 5px;
+  padding: 10px;
+}

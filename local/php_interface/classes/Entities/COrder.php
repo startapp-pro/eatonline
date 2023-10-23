@@ -321,7 +321,7 @@ class COrder
 
     /**
      * @param $number
-     * @return mixed|null
+     * @return Bitrix\Sale\Order mixed|null
      * @throws Main\ArgumentException
      * @throws Main\ArgumentNullException
      * @throws Main\NotImplementedException
@@ -884,5 +884,50 @@ class COrder
                 1 => $action
             ]))
         );
+    }
+
+    /**
+     * Заказ принят?
+     * @param Order $order
+     * @return bool
+     */
+    public static function isOrderAccepted(Bitrix\Sale\Order $order) {
+        return $order->getField('STATUS_ID') == 'N';
+    }
+
+    /**
+     * Заказ в работе?
+     * @param Order $order
+     * @return bool
+     */
+    public static function isOrderProcessing(Bitrix\Sale\Order $order) {
+        return $order->getField('STATUS_ID') == 'P';
+    }
+
+    /**
+     * Заказ приготовлен?
+     * @param Order $order
+     * @return bool
+     */
+    public static function isOrderReady(Bitrix\Sale\Order $order) {
+        return $order->getField('STATUS_ID') == 'R';
+    }
+
+    /**
+     * Заказ доставляется?
+     * @param Order $order
+     * @return bool
+     */
+    public static function isOrderDelivering(Bitrix\Sale\Order $order) {
+        return $order->getField('STATUS_ID') == 'D';
+    }
+
+    /**
+     * Заказ завершен?
+     * @param Order $order
+     * @return bool
+     */
+    public static function isOrderFinished(Bitrix\Sale\Order $order) {
+        return $order->getField('STATUS_ID') == 'F';
     }
 }

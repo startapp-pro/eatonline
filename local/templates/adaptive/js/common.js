@@ -364,4 +364,33 @@ $(document).ready(function() {
         $('.popup-overlay').show();
         $('body').addClass('noscroll');
     });
+
+    $('.js-change-comment').on('click', function (e) {
+        e.preventDefault();
+        let textField = $('.js-comment-text');
+        $.ajax({
+            url: '/ajax/status.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                orderNumber: textField.attr('data-order-number'),
+                newComment: textField.val()
+            },
+            success: function(response) {
+                if (response.SUCCESS) {
+                    alert('Комментарий успешно обновлен!')
+                } else {
+                    if (response.ERROR === '001') {
+                        alert('Неверный номер заказа!')
+                    } else if (response.ERROR === '002') {
+                        alert('Ошибка доступа.')
+                    } else if (response.ERROR === '003') {
+                        alert('Комментарий слишком длинный!')
+                    } else {
+                        alert('Неизвестаня ошибка')
+                    }
+                }
+            }
+        });
+    });
 });

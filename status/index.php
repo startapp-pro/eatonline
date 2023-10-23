@@ -28,7 +28,8 @@ if ($order->getUserId() !== $USER->getId() && !$USER->isAdmin()) {
     die();
 }
 
-$orderStatusCode = COrder::getInstance()->getOrderStatus($orderNumber);
+$currentOrderStatus = $order->getField('STATUS_ID');
+$orderStatusCode = COrder::$orderStatuses[$currentOrderStatus];
 $orderStatusName = COrder::$statusNames[$orderStatusCode];
 
 // Получение блюд
@@ -106,22 +107,22 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                         <span class="h2">Приедет в <?= $deliveryTimeFrom . '-' . $deliveryTimeTo ?> </span>
                         <span class="status-date">Создан <?= $order->getField('DATE_INSERT')->toString() ?></span>
                         <div class="order-prosses flex">
-                            <div class="order-prosses__item flex align-center active">
+                            <div class="order-prosses__item flex align-center<?= COrder::isOrderAccepted($order) || COrder::isOrderProcessing($order) || COrder::isOrderReady($order) || COrder::isOrderDelivering($order) || COrder::isOrderFinished($order) ? ' active' : '' ?>">
                                 <div class="prosses-icon-wrap">
                                     <span class="icon status-icon"><svg><use xlink:href="#icon-status-1"></use></svg></span>
                                 </div>
                             </div>
-                            <div class="order-prosses__item flex align-center">
+                            <div class="order-prosses__item flex align-center<?= COrder::isOrderProcessing($order) || COrder::isOrderReady($order) || COrder::isOrderDelivering($order) || COrder::isOrderFinished($order)? ' active' : '' ?>"">
                                 <div class="prosses-icon-wrap">
                                     <span class="icon status-icon"><svg><use xlink:href="#icon-status-2"></use></svg></span>
                                 </div>
                             </div>
-                            <div class="order-prosses__item flex align-center">
+                            <div class="order-prosses__item flex align-center<?=   COrder::isOrderDelivering($order) || COrder::isOrderFinished($order) ? ' active' : '' ?>">
                                 <div class="prosses-icon-wrap">
                                     <span class="icon status-icon"><svg><use xlink:href="#icon-status-3"></use></svg></span>
                                 </div>
                             </div>
-                            <div class="order-prosses__item flex align-center">
+                            <div class="order-prosses__item flex align-center<?= COrder::isOrderFinished($order) ? ' active' : '' ?>">
                                 <div class="prosses-icon-wrap">
                                     <span class="icon status-icon"><svg><use xlink:href="#icon-status-4"></use></svg></span>
                                 </div>
@@ -132,6 +133,13 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                             <?= $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] ? sprintf('Администратор: %s<br>', $placeFields['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) : '' ?>
                             <? // @todo при необходимости добавить: $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE'] ? sprintf('Курьер: %s<br>', $placeFields['PROPERTY_PLACE_COURIER_PHONE_VALUE']) : '' ?>
                         </p>
+                        <? if (COrder::isOrderAccepted($order) || COrder::isOrderProcessing($order)): ?>
+                        <div class="order-status-text">Комментарий к заказу: <br>
+                            <textarea maxlength="192" class="status-comment js-comment-text" id="comment" data-order-number="<?= $orderNumber ?>"><?= $order->getField('USER_DESCRIPTION') ?></textarea>
+                            <label for="comment"><button rel="nofollow" href="#" class="btn btn--light js-change-comment">Изменить</button></label>
+                            <br>
+                        </div>
+                        <? endif; ?>
                         <? if ($telegramChatID): ?>
                         <div class="btn-row flex justify-between">
                             <a rel="nofollow" href="https://telegram.me/eatonlinebot?start=<?= base64_encode($USER->getId()) ?>" class="btn btn--light">Отслеживание в telegram</a>
