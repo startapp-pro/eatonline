@@ -18,7 +18,7 @@ if ($orderNumber && $newComment) {
     if ($order = COrder::getInstance()->getUserOrderByNumber($orderNumber)) {
 
         // Проверка доступа
-        if ($order->getUserId() !== $USER->getId() && !$USER->isAdmin()) {
+        if ($order->getUserId() == $USER->getId() || $USER->isAdmin()) {
 
         // Ограничение количества символов
             if (mb_strlen($newComment) < 192) {
