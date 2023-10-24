@@ -4,8 +4,6 @@ $path = $_SERVER['DOCUMENT_ROOT'];
 // Bootstrap
 require_once __DIR__ . '/bootstrap.php';
 
-ini_set('session.cookie_domain', '.' . CEnvironment::getParam('domainName'));
-
 include_once($path."/func/system.php");
 include_once($path."/func/notifications.php");
 include_once($path."/func/city_functions.php");
