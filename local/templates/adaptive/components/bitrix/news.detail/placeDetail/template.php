@@ -1,4 +1,6 @@
-<?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
+<? use Bitrix\Main\UrlPreview\HtmlDocument;
+
+if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
 /** @var array $arParams */
 /** @var array $arResult */
 /** @global CMain $APPLICATION */
@@ -20,8 +22,7 @@ if ($arResult["IPROPERTY_VALUES"]["ELEMENT_META_TITLE"]) {
     $title = implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"])." ".trimCityName($arResult["NAME"]);
 }
 
-$APPLICATION->SetTitle(sprintf('%s, %s - EATonline.ru', $title, CCity::getInstance()->getCurrentCityName()));
-$APPLICATION->SetPageProperty("description", strip_tags($arResult["DETAIL_TEXT"]));
+$APPLICATION->SetTitle(sprintf('%s, %s - доставка, заказать онлайн', $title, CCity::getInstance()->getCurrentCityName()));
 
 $this->AddEditAction($arResult['ID'], $arResult['EDIT_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_EDIT"));
 $this->AddDeleteAction($arResult['ID'], $arResult['DELETE_LINK'], CIBlock::GetArrayByID($arResult["IBLOCK_ID"], "ELEMENT_DELETE"), array("CONFIRM" => GetMessage('CT_BNL_ELEMENT_DELETE_CONFIRM')));
