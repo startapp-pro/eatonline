@@ -27,7 +27,8 @@ $APPLICATION->SetAdditionalCSS('/about/css/main.css');
                     <div class="block-one_left_mobile_8p">
                         <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_one_mobile_8p.png" alt="iphone_one_mobile_8p">
                     </div>
-                    <a class="app_store" href="https://itunes.apple.com/us/app/eatonine/id982213880"><img src="img/app_store.png" alt="app_store"></a>
+                    <a class="app_store" href="https://itunes.apple.com/us/app/eatonine/id982213880"><img src="/local/templates/adaptive/img/appStore.svg" alt="app_store"></a>
+                    <a class="app_store" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl"><img src="/local/templates/adaptive/img/googleMarket.svg" alt="google_play"></a>
                     <p class="lh"><a class="p3" href="https://eatonline.ru/">Открыть без приложения</a></p>
                     <p class="lh_mobile">Сервис доступен на iOS<br>и<a class="p3" href="/"> на компьютере</a></p>
                 </div>
