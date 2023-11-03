@@ -244,7 +244,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 
                     <div class="testimonial__body flex justify-between have-hidden-block">
                         <? foreach ($arResult['REVIEWS'] as $key => $review): ?>
-                            <div class="testimonial__item<? if ($key > 1 && CEnvironment::isMobile()) echo ' mobile-hidden-block'; elseif ($key > 1 && !CEnvironment::isMobile()) echo ' hidden-block' ?>">
+                            <div class="testimonial__item<? if ($key > 5 && CEnvironment::isMobile()) echo ' mobile-hidden-block'; elseif ($key > 5 && !CEnvironment::isMobile()) echo ' hidden-block' ?>">
                                 <div class="testimonial-head flex align-center">
                                     <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
                                     <span class="testimonial-grade"><?= $review['PROPERTIES']['REVIEW_RATE']['VALUE'] ?></span>
@@ -259,7 +259,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                 </div>
                             </div>
                         <? endforeach; ?>
-                        <? if (count($arResult['REVIEWS']) > 1): ?>
+                        <? if (count($arResult['REVIEWS']) > 5): ?>
                             <div class="btn-container flex">
                                 <a href="#" class="btn btn--light show-hidden-block">Показать все <?= count($arResult['REVIEWS']) ?> отзывов</a>
                             </div>
