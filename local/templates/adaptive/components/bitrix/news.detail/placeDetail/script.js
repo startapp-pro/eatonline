@@ -102,6 +102,42 @@ document.addEventListener("DOMContentLoaded", function () {
     $('.close-popup, .popup-overlay, .close-popup-btn').on('click', function (e) {
         e.preventDefault();
         closeModal();
+    });
+
+    // Показываем скрытые блоки
+    $('.hidden-block').hide();
+    $(".show-hidden-block").on('click', function(e) {
+        e.preventDefault();
+        $(this).toggleClass('active');
+        $(this).closest('.have-hidden-block').find('.hidden-block').slideToggle();
+
+        if ($(this).hasClass('active')) {
+            $(this).text('Скрыть')
+        } else {
+            $(this).text('Показать все')
+        }
+    });
+    if ($(window).width() <= '480'){
+        $('.mobile-hidden-block').hide();
+        $(".show-hidden-block").on('click', function(e) {
+            e.preventDefault();
+            $(this).closest('.have-hidden-block').find('.mobile-hidden-block').slideToggle();
+        });
+    }
+
+    // Popup
+    $('.js--popup').on('click', function (e) {
+        e.preventDefault();
+        let btn = $(this).data('modal');
+        $('#' + btn).addClass('active');
+        $('.popup-overlay').show();
+        $('body').toggleClass('noscroll');
+    })
+    $('.close-popup, .popup-overlay, .close-popup-btn').on('click', function (e) {
+        e.preventDefault();
+        $('.popup-overlay').hide();
+        $('.popup-window').removeClass('active');
+        $('body').removeClass('noscroll');
     })
 });
 

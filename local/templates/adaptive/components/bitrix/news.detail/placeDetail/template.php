@@ -180,7 +180,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                                 <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                             </div>
                                             <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
-                                            <? if (!$arResult['IS_PLACE_CLOSED'] && !$arResult['IS_PLACE_COMING_SOON']): ?>
+                                            <? if (!$arResult['IS_PLACE_CLOSED'] && !$arResult['IS_PLACE_COMING_SOON'] && $arResult['ACTIVE'] == 'Y'): ?>
                                             <a rel="nofollow" href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
                                             <? endif; ?>
                                         </div>
@@ -200,197 +200,93 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
             <? endif; ?>
         </div>
     </div>
-    <? /*
-    <section class="testimonials">
-        <div class="container">
-            <div class="testimonial-wrapper flex justify-between">
-                <div class="testimonial__aside">
-                    <span class="h1">Отзывы</span>
-                    <div class="progress" id="scroll-to">
-                        <div class="progress-item">
-                            <div class="progress-item-head flex justify-between align-center">
-                                <p>Скорость доставки</p>
-                                <span>5.0</span>
+    <? if ($arResult['REVIEWS']): ?>
+        <section id="feedbacks" class="testimonials">
+            <div class="container">
+                <div class="testimonial-wrapper flex justify-between">
+                    <div class="testimonial__aside">
+                        <span class="h1">Отзывы</span>
+                        <?
+                            // @todo блок временно убран, так как нужны соответствующе поля для заполнения на стороне клиентов
+                            if (false):
+                        ?>
+                            <div class="progress" id="scroll-to">
+                                <div class="progress-item">
+                                    <div class="progress-item-head flex justify-between align-center">
+                                        <p>Скорость доставки</p>
+                                        <span>5.0</span>
+                                    </div>
+                                    <div class="progress-container">
+                                        <span class="progress-bar" style="width:100%;"></span>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-item-head flex justify-between align-center">
+                                        <p>Упаковка</p>
+                                        <span>4.0</span>
+                                    </div>
+                                    <div class="progress-container">
+                                        <span class="progress-bar" style="width:75%;"></span>
+                                    </div>
+                                </div>
+                                <div class="progress-item">
+                                    <div class="progress-item-head flex justify-between align-center">
+                                        <p>Соотношение цена / качество</p>
+                                        <span>5.0</span>
+                                    </div>
+                                    <div class="progress-container">
+                                        <span class="progress-bar" style="width:100%;"></span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="progress-container">
-                                <span class="progress-bar" style="width:100%;"></span>
-                            </div>
-                        </div>
-                        <div class="progress-item">
-                            <div class="progress-item-head flex justify-between align-center">
-                                <p>Упаковка</p>
-                                <span>4.0</span>
-                            </div>
-                            <div class="progress-container">
-                                <span class="progress-bar" style="width:75%;"></span>
-                            </div>
-                        </div>
-                        <div class="progress-item">
-                            <div class="progress-item-head flex justify-between align-center">
-                                <p>Соотношение цена / качество</p>
-                                <span>5.0</span>
-                            </div>
-                            <div class="progress-container">
-                                <span class="progress-bar" style="width:100%;"></span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="testimonial__body flex justify-between have-hidden-block">
-                    <div class="testimonial__item">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item mobile-hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item mobile-hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item mobile-hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
+                        <? endif; ?>
                     </div>
 
-                    <div class="testimonial__item hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="testimonial__item hidden-block">
-                        <div class="testimonial-head flex align-center">
-                            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-                            <span class="testimonial-grade">5.0</span>
-                            <span class="testimonial-autor">Сергей</span>
-                            <span class="testimonial-date">17 апреля</span>
-                        </div>
-                        <div class="testimonial-text">
-                            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь!...</p>
-                            <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
-                        </div>
-                    </div>
-                    <div class="btn-container flex">
-                        <a rel="canonical" href="#" class="btn btn--light show-hidden-block">Показать все 12 отзывов</a>
+                    <div class="testimonial__body flex justify-between have-hidden-block">
+                        <? foreach ($arResult['REVIEWS'] as $key => $review): ?>
+                            <div class="testimonial__item<? if ($key > 1 && CEnvironment::isMobile()) echo ' mobile-hidden-block'; elseif ($key > 1 && !CEnvironment::isMobile()) echo ' hidden-block' ?>">
+                                <div class="testimonial-head flex align-center">
+                                    <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
+                                    <span class="testimonial-grade"><?= $review['PROPERTIES']['REVIEW_RATE']['VALUE'] ?></span>
+                                    <span class="testimonial-autor"><?= $review['PROPERTIES']['REVIEW_AUTHOR']['VALUE'] ?></span>
+                                    <span class="testimonial-date"><?= CDateTimeHelper::getInstance()->getDateDD_MM($review["TIMESTAMP_X"]) ?></span>
+                                </div>
+                                <div class="testimonial-text">
+                                    <p><?= $review['DETAIL_TEXT'] ?></p>
+                                    <? if (strlen($review['DETAIL_TEXT']) > 128): ?>
+                                        <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
+                                    <? endif; ?>
+                                </div>
+                            </div>
+                        <? endforeach; ?>
+                        <? if (count($arResult['REVIEWS']) > 1): ?>
+                            <div class="btn-container flex">
+                                <a href="#" class="btn btn--light show-hidden-block">Показать все <?= count($arResult['REVIEWS']) ?> отзывов</a>
+                            </div>
+                        <? endif; ?>
                     </div>
                 </div>
             </div>
+        </section>
+    <? endif; ?>
+</div>
+
+<!-- Popup -->
+<div class="popup-overlay"></div>
+<!-- Testimonial popup -->
+<div class="popup-window testimonial-popup" id="testimonial-popup">
+    <span class="close-popup"></span>
+    <div class="popup__content">
+        <div class="testimonial-head flex align-center">
+            <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
+            <span class="testimonial-grade">5.0</span>
+            <span class="testimonial-autor">Сергей</span>
+            <span class="testimonial-date">17 апреля</span>
         </div>
-    </section>
-    */?>
+        <div class="testimonial-text">
+            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь! Отдельное спасибо за аккуратную доставку и качественные приборы. Ребята стараются. Спасибо.</p>
+        </div>
+    </div>
 </div>
 
 <div id="overlay"></div>

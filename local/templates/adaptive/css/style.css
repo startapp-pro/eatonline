@@ -1091,19 +1091,19 @@ b, strong {
 .main-product-descript p {
   font-size: 1.8rem;
 }
-.main-product-descript .show-more {
+.show-more {
   background: #fff;
   padding: 1em 1.5rem;
   display: inline-block;
   margin-top:3rem;
   border-radius: 20px;
 }
-.main-product-descript .hidden-text {
+.hidden-text {
   max-height:6.1em;
   overflow: hidden;
   transition: all 0.25s;
 }
-.main-product-descript.show-text .hidden-text {
+.show-text .hidden-text {
   max-height: 1000px;
   transition: all 0.5s;
   display: block;
@@ -1376,11 +1376,11 @@ b, strong {
   border-radius: 20px;
 }
 .testimonial-text p {
-  display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 3.4em;
+  line-height: 1.8;
   font-size: max(1.4rem, 12px);
 }
 .main-img-mobile-content {

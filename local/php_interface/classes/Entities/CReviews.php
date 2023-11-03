@@ -35,11 +35,11 @@ class CReviews extends CIBlockRepository
     public function getReviews($arFilter = [])
     {
         $result = [];
-        $arSelect = ['ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'PREVIEW_TEXT', 'PROPERTY_*'];
+        $arSelect = ['ID', 'IBLOCK_ID', 'NAME', 'CODE', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'PREVIEW_TEXT', 'PROPERTY_*'];
 
         $arFilter['IBLOCK_ID'] = self::$iBlockId;
 
-        $dbResult = $this->IBlockElementGateway->GetList(Array(), $arFilter, false, false, $arSelect);
+        $dbResult = $this->IBlockElementGateway->GetList([], $arFilter, false, false, $arSelect);
 
         while ($res = $dbResult->GetNextElement()) {
 
@@ -49,8 +49,36 @@ class CReviews extends CIBlockRepository
             $item = $arFields;
             $item['PROPERTIES'] = $arProps;
 
-            $restaurantID = $arProps['REVIEW_PLACE']['VALUE'];
-            $result[$restaurantID][] = $arFields;
+            $placeID = $arProps['REVIEW_PLACE']['VALUE'];
+            $result[$placeID][] = $item;
+        }
+        return $result;
+    }
+
+    /**
+     * Возвращает отзывы по фильтру в виде массива restaurantID => reviews
+     * @param $placeID
+     * @return array
+     */
+    public function getReviewsForPlace($placeID)
+    {
+        $result = [];
+        $arSelect = ['ID', 'IBLOCK_ID', 'NAME', 'DATE_ACTIVE_FROM', 'TIMESTAMP_X', 'DETAIL_PICTURE', 'PREVIEW_TEXT', 'DETAIL_TEXT', 'PROPERTY_*'];
+
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId,
+            'PROPERTY_REVIEW_PLACE' => $placeID,
+            'ACTIVE' => 'Y'
+            ];
+
+        $dbResult = $this->IBlockElementGateway->GetList(['ID' => 'DESC'], $arFilter, false, false, $arSelect);
+
+        while ($res = $dbResult->GetNextElement()) {
+
+            $arFields = $res->GetFields();
+            $arFields['PROPERTIES'] = $res->GetProperties();
+
+            $result[] = $arFields;
         }
         return $result;
     }

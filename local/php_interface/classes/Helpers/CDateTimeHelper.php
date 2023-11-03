@@ -7,6 +7,7 @@ class CDateTimeHelper
      * @var self
      */
     protected static $instance = null;
+
     /**
      * @var self
      */
@@ -18,6 +19,24 @@ class CDateTimeHelper
         4 => 'пт.',
         5 => 'сб.',
         6 => 'вс.'
+    ];
+
+    /**
+     * @var self
+     */
+    public static $monthNames = [
+        1 =>  '€нвар€',
+        2 =>  'феврал€',
+        3 =>  'марта',
+        4 =>  'апрел€',
+        5 =>  'ма€',
+        6 =>  'июн€',
+        7 =>  'июл€',
+        8 =>  'августа',
+        9 =>  'сент€бр€',
+        10 => 'окт€бр€',
+        11 => 'но€бр€',
+        12 => 'декабр€',
     ];
 
     public $currentDate;
@@ -38,6 +57,18 @@ class CDateTimeHelper
         }
 
         return self::$instance;
+    }
+
+    /**
+     * ¬озвращает дату в формате "день-мес€ц"
+     * @param $timestampX
+     * @return string
+     */
+    public function getDateDD_MM($timestampX)
+    {
+        $day = ConvertDateTime($timestampX, "DD", "ru");
+        $month = ConvertDateTime($timestampX, "MM", "ru");
+        return sprintf('%s %s', $day, self::$monthNames[$month]);
     }
 
     /**

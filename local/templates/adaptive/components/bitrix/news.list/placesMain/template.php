@@ -261,24 +261,45 @@ $markersMap = allSvgMarkers();
                             <?= $arItem["DETAIL_TEXT"] ?>
                         </p>
                     </div>
-                    <? if (!empty($arItem["reviews"][0])) : ?>
-                        <div class="reviews-block__item">
+                    <div class="reviews-block__item">
+                        <? if ($arItem['REVIEW']): ?>
                             <div class="raiting">
                                 <span class="icon">
                                     <svg>
                                         <use xlink:href="#icon-star"></use>
                                     </svg>
                                 </span>
-                                <div class="raiting__content"><b>4.8 Сергей</b></div>
+                            </div>
+                            <div class="raiting__content <?= $arItem['REVIEW'] ? ' grey' : '' ?>">
+                                <b><?= $arItem['REVIEW']['PROPERTIES']['REVIEW_RATE']['VALUE'] ?></b> <?= $arItem['REVIEW']['PROPERTIES']['REVIEW_AUTHOR']['VALUE'] ?>
                             </div>
                             <div class="reviews-block__item__body">
                                 <p>
-                                    <?= $arItem["reviews"][0] ?>
+                                    <?= $arItem['REVIEW']['PREVIEW_TEXT'] ?>
                                 </p>
                             </div>
-                            <a href="#" class="link font-700">Смотреть все 319 отзывов</a>
-                        </div>
-                    <? endif; ?>
+                            <? if ($arItem['REVIEWS_COUNT'] > 0): ?>
+                                <a href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/#feedbacks" class="link font-700">Смотреть все <?= $arItem['REVIEWS_COUNT'] ?> отзывов</a>
+                            <? else: ?>
+                                <a href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="link font-700">Сделать заказ</a>
+                            <? endif; ?>
+                        <? else: ?>
+                            <div class="raiting">
+                                <span class="icon grey">
+                                    <svg>
+                                        <use xlink:href="#icon-star"></use>
+                                    </svg>
+                                </span>
+                                <div class="raiting__content grey">Нет отзывов</div>
+                            </div>
+                            <div class="reviews-block__item__body">
+                                <p class="grey">
+                                    Хочешь оставить отзыв первым? Сделай заказ и оставь отзыв первым.
+                                </p>
+                                <a href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="link font-700">Сделать заказ</a>
+                            </div>
+                        <? endif; ?>
+                    </div>
                 </div>
                 <a rel="canonical" href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="btn btn--full show-mobile">Смотреть меню</a>
             </div>

@@ -7,6 +7,7 @@ $arOpenPlaces = [];
 $arClosedPlaces = [];
 
 $arReviews = CReviews::getInstance()->getReviews();
+
 //$arDishes = CDishes::getInstance()->getDishes();
 
 // Если пришел тип блюда
@@ -40,8 +41,9 @@ if ($_REQUEST['dishType']) {
 $i = 0;
 foreach ($arResult['ITEMS'] as $item) {
 
-    if (in_array($item['ID'], $arReviews)) {
-        $arResult['ITEMS'][$i]['reviews'] = $arReviews[$item['ID']];
+    if (array_key_exists($item['ID'], $arReviews)) {
+        $item['REVIEW'] = $arReviews[$item['ID']][0];
+        $item['REVIEWS_COUNT'] = count($arReviews[$item['ID']]);
     }
 
     $item['DISHES'] = false;

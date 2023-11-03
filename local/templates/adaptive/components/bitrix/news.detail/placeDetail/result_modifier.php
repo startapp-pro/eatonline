@@ -20,3 +20,5 @@ if (!$arResult['IS_PLACE_CLOSED']) {
 }
 
 $arResult['IS_PLACE_COMING_SOON'] = $arResult["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"];
+
+$arResult['REVIEWS'] = CReviews::getInstance()->getReviewsForPlace($arResult['ID']);
