@@ -200,6 +200,36 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
             <? endif; ?>
         </div>
     </div>
+    <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['VALUE'])): ?>
+    <section class="place-faq-section section" data-cont="place-faq">
+        <div class="container">
+            <div class="place-faq-section-block block-with-bp">
+                <div class="place-faq-section-title section-title">
+                    <span>Частые вопросы</span>
+                    о заведении <?= $arResult['NAME'] ?> в г.<?= CCity::getInstance()->getCurrentCityName() ?>
+                </div>
+                <div class="place-faq-block">
+                    <div class="accordeon">
+                        <? foreach ($arResult['PROPERTIES']['PLACE_FAQ']['VALUE'] as $key => $faq): ?>
+                            <div class="accordeon-item">
+                                <? if (!empty($faq)): ?>
+                                    <div class="accordeon-title">
+                                        <?= $faq ?>
+                                    </div>
+                                <? endif; ?>
+                                <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][0])): ?>
+                                    <div class="accordeon-body">
+                                        <?= $arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][0] ?>
+                                    </div>
+                                <? endif; ?>
+                            </div>
+                        <? endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <? endif; ?>
     <? if ($arResult['REVIEWS']): ?>
         <section id="feedbacks" class="testimonials">
             <div class="container">

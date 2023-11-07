@@ -393,4 +393,13 @@ $(document).ready(function() {
             }
         });
     });
+
+    $(document).on('click', '.accordeon .accordeon-title', function () {
+        //скрываем все кроме того, что должны открыть
+        $('.accordeon .accordeon-body').not($(this).next()).slideUp();
+        // открываем или скрываем блок под заголовком, по которому кликнули
+        $(this).next().slideToggle();
+        $(this).toggleClass('active');
+        $('.accordeon .accordeon-title').not($(this)).removeClass('active');
+    });
 });

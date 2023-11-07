@@ -808,6 +808,10 @@ b, strong {
   .seo-block h1, .seo-block h2, .seo-block h3 {
     font-size: 14px;
   }
+
+  .place-faq-section {
+    width: initial;
+  }
 }
 .seo-block p {
   margin-bottom: 3rem;
@@ -2409,4 +2413,82 @@ b, strong {
   height: 64px;
   margin: 5px;
   padding: 10px;
+}
+
+.place-faq-section {
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.place-faq-block {
+  padding: 15px 0;
+  border-top: 1px solid rgba(26, 24, 31, 0.1);
+}
+.section-title {
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 150%;
+  color: rgba(26, 24, 31, 0.5);
+  margin-bottom: 31px;
+}
+
+.section-title span {
+  font-weight: 700;
+  color: var(--text-color);
+}
+.block-with-bp {
+  padding: 47px 0 60px 0;
+}
+.accordeon-item {
+  padding: 27px 0 31px 0;
+  border-bottom: 1px solid rgba(26, 24, 31, 0.1);
+}
+.accordeon-item:first-child {
+  padding: 7px 0 31px 0;
+}
+.accordeon-title {
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 150%;
+  color: var(--black);
+  position: relative;
+}
+.accordeon-title.active {
+  color: var(--main-color);
+}
+.accordeon-title:before,
+.accordeon-title:after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 1px;
+  background: #000;
+  top: 50%;
+  right: 0;
+  transition: all .2s;
+}
+.accordeon-title:before {
+  transform: rotate(0);
+}
+.accordeon-title:after {
+  transform: rotate(-90deg);
+}
+.accordeon-title.active:before,
+.accordeon-title.active:after {
+  background: var(--main-color);
+}
+.accordeon-title.active:before {
+  transform: rotate(45deg);
+}
+.accordeon-title.active:after {
+  transform: rotate(-45deg);
+}
+
+.accordeon-body {
+  display: none;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--black);
+  margin-top: 12px;
 }
