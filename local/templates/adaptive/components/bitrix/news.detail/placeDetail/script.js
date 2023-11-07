@@ -126,11 +126,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Popup
-    $('.js--popup').on('click', function (e) {
+    $('.js-feedback-open').on('click', function (e) {
         e.preventDefault();
         let btn = $(this).data('modal');
+        let feedbackItem = $(this).closest('.js-feedback-item');
+
+        $('.js-feedback-points').html(feedbackItem.find('.testimonial-grade').html());
+        $('.js-feedback-author').html(feedbackItem.find('.testimonial-author').html());
+        $('.js-feedback-date').html(feedbackItem.find('.testimonial-date').html());
+        $('.js-feedback-text').html(feedbackItem.find('.testimonial-text').data('text'));
+
         $('#' + btn).addClass('active');
-        $('.popup-overlay').show();
+        $('.js-overlay').show();
         $('body').toggleClass('noscroll');
     })
     $('.close-popup, .popup-overlay, .close-popup-btn').on('click', function (e) {

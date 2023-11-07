@@ -274,17 +274,17 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 
                     <div class="testimonial__body flex justify-between have-hidden-block">
                         <? foreach ($arResult['REVIEWS'] as $key => $review): ?>
-                            <div class="testimonial__item<? if ($key > 5 && CEnvironment::isMobile()) echo ' mobile-hidden-block'; elseif ($key > 5 && !CEnvironment::isMobile()) echo ' hidden-block' ?>">
+                            <div class="testimonial__item js-feedback-item<? if ($key > 5 && CEnvironment::isMobile()) echo ' mobile-hidden-block'; elseif ($key > 5 && !CEnvironment::isMobile()) echo ' hidden-block' ?>">
                                 <div class="testimonial-head flex align-center">
                                     <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
                                     <span class="testimonial-grade"><?= $review['PROPERTIES']['REVIEW_RATE']['VALUE'] ?></span>
-                                    <span class="testimonial-autor"><?= $review['PROPERTIES']['REVIEW_AUTHOR']['VALUE'] ?></span>
+                                    <span class="testimonial-author"><?= $review['PROPERTIES']['REVIEW_AUTHOR']['VALUE'] ?></span>
                                     <span class="testimonial-date"><?= CDateTimeHelper::getInstance()->getDateDD_MM($review["TIMESTAMP_X"]) ?></span>
                                 </div>
-                                <div class="testimonial-text">
-                                    <p><?= $review['DETAIL_TEXT'] ?></p>
+                                <div class="testimonial-text" data-text="<?= $review['DETAIL_TEXT'] ?>">
+                                    <p><?= strlen($review['DETAIL_TEXT']) > 128 ? CStringHelper::getTrimmedString($review['DETAIL_TEXT'], 127) : $review['DETAIL_TEXT'] ?></p>
                                     <? if (strlen($review['DETAIL_TEXT']) > 128): ?>
-                                        <a href="#" class="js--popup" data-modal="testimonial-popup">Показать полностью</a>
+                                        <a href="#" class="js-feedback-open" data-modal="testimonial-popup">Показать полностью</a>
                                     <? endif; ?>
                                 </div>
                             </div>
@@ -302,19 +302,19 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 </div>
 
 <!-- Popup -->
-<div class="popup-overlay"></div>
+<div class="popup-overlay js-overlay"></div>
 <!-- Testimonial popup -->
-<div class="popup-window testimonial-popup" id="testimonial-popup">
+<div class="popup-window testimonial-popup js-feedback-popup" id="testimonial-popup">
     <span class="close-popup"></span>
     <div class="popup__content">
         <div class="testimonial-head flex align-center">
             <span class="icon"><svg><use xlink:href="#icon-star"></use></svg></span>
-            <span class="testimonial-grade">5.0</span>
-            <span class="testimonial-autor">Сергей</span>
-            <span class="testimonial-date">17 апреля</span>
+            <span class="testimonial-grade js-feedback-points">5.0</span>
+            <span class="testimonial-author js-feedback-author">Сергей</span>
+            <span class="testimonial-date js-feedback-date">17 апреля</span>
         </div>
         <div class="testimonial-text">
-            <p>Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь! Отдельное спасибо за аккуратную доставку и качественные приборы. Ребята стараются. Спасибо.</p>
+            <p class="js-feedback-text">Лучшая пицца в городе! От подачи до вкуса, всё на высшем уровне. Рекомендую классическую пепперони. Огонь! Отдельное спасибо за аккуратную доставку и качественные приборы. Ребята стараются. Спасибо.</p>
         </div>
     </div>
 </div>
