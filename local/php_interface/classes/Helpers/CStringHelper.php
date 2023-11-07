@@ -53,4 +53,15 @@ abstract class CStringHelper
     {
         return preg_replace('![^0-9]+!', '', $phone);
     }
+
+    /**
+     * Обрезает строку до определенного символа
+     * @param $string
+     * @param $endSymbol
+     * @return string
+     */
+    public static function getTrimmedString($string, $endSymbol = 128)
+    {
+        return sprintf('%s...', mb_substr($string, 0, strpos($string, ' ', $endSymbol)));
+    }
 }
