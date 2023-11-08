@@ -31,7 +31,7 @@
 		"ELEMENT_ID" => "",
 		"FIELD_CODE" => array(
 			0 => "NAME",
-			1 => "",
+			1 => "ACTIVE",
 		),
 		"IBLOCK_ID" => "5",
 		"IBLOCK_TYPE" => "catalog",
