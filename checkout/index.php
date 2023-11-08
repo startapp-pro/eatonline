@@ -2,9 +2,9 @@
 /**
  * @var $APPLICATION
  */
-setPageTitle(GetMessage("CHECKOUT_TITLE"));?>
-<?
-if (CCart::getInstance()->isCartEmpty()) {
+setPageTitle(GetMessage("CHECKOUT_TITLE"));
+
+if (CCart::getInstance()->isCartEmpty() ) {
     LocalRedirect('/');
 }
 $APPLICATION->AddChainItem('ќформление заказа', '/checkout/');

@@ -131,6 +131,7 @@ $markersMap = allSvgMarkers();
         $placeOutput = false;
         if ($arItem["PROPERTIES"]["PLACE_OUTPUTS"]["VALUE"]) $placeOutput = checkOutputDays($arItem["PROPERTIES"]["PLACE_OUTPUTS"]["VALUE"]);
         $placeSoon = $arItem["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"] ? true : false;
+        $placeWithoutOnlineOrder = $arItem["PROPERTIES"]["PLACE_WITHOUT_ONLINE"]["VALUE"] ? true : false;
         if ($placeClosed = CPlaceHelper::isPlaceClosed($arItem['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arItem['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'])) {
             $placeWorkTime = $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'][CDateTimeHelper::getCurrentWeekDay()-1] ?: $placeWorkTime = $arItem["PROPERTIES"]["PLACE_WORK_TIME_TEXT"]["VALUE"];
         }
@@ -139,6 +140,7 @@ $markersMap = allSvgMarkers();
         <div class="item-badges flex align-center">
             <div class="badge badge--outline"><?=implode("-", $arItem["PROPERTIES"]["PLACE_TYPE"]["VALUE"]);?></div>
             <? if ($placeOutput || $placeClosed) : ?><div class="badge badge--warn">Закрыто</div><? endif; ?>
+            <? if ($placeWithoutOnlineOrder) : ?><div class="badge badge--attention">Без онлайн заказа</div><? endif; ?>
             <? if ($placeSoon) : ?><div class="badge badge--wait">Скоро на eatonline.ru</div><? endif; ?>
             <? if ($arItem["PROPERTIES"]["PLACE_MIN_ORDER"]["VALUE"]) : ?><div class="badge"><?echo GetMessage("MIN_ORDER")." ".round($arItem["PROPERTIES"]["PLACE_MIN_ORDER"]["VALUE"])." &#x20bd;"?></div><? endif; ?>
         </div>
@@ -347,6 +349,36 @@ $markersMap = allSvgMarkers();
     ?>
     <?endforeach;?>
 </div>
+<? if (!empty($arResult['PROPERTIES']['CITY_FAQ']['VALUE'])): ?>
+    <section class="place-faq-section section" data-cont="place-faq">
+        <div class="container">
+            <div class="place-faq-section-block block-with-bp">
+                <div class="place-faq-section-title section-title">
+                    <span>Частые вопросы</span>
+                    о заведении <?= $arResult['NAME'] ?> в г.<?= CCity::getInstance()->getCurrentCityName() ?>
+                </div>
+                <div class="place-faq-block">
+                    <div class="accordeon">
+                        <? foreach ($arResult['PROPERTIES']['PLACE_FAQ']['VALUE'] as $key => $faq): ?>
+                            <div class="accordeon-item">
+                                <? if (!empty($faq)): ?>
+                                    <div class="accordeon-title">
+                                        <?= $faq ?>
+                                    </div>
+                                <? endif; ?>
+                                <? if (!empty($arResult['PROPERTIES']['CITY_FAQ']['DESCRIPTION'][0])): ?>
+                                    <div class="accordeon-body">
+                                        <?= $arResult['PROPERTIES']['CITY_FAQ']['DESCRIPTION'][0] ?>
+                                    </div>
+                                <? endif; ?>
+                            </div>
+                        <? endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<? endif; ?>
 <?
 // @todo Сделать нормально
 $citiesInfo = CPlace::getInstance()->getPlacesCoordinates();

@@ -34,7 +34,6 @@ if (!$placeClosed) {
     $placeClosed = CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
 }
 
-$placeComingSoon = $arResult["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"];
 $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
 $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !== CCart::getInstance()->getCurrentPlaceID();
 ?>
@@ -84,8 +83,10 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                             <? endif; ?>
                             <? if ($arResult['IS_PLACE_COMING_SOON']): ?>
                                 <div class="badge badge--wait">Скоро на eatonline.ru</div>
-                            <? elseif (($arResult['IS_PLACE_CLOSED'])): ?>
+                            <? elseif ($arResult['IS_PLACE_CLOSED']): ?>
                                 <div class="badge badge--warn">Закрыто</div>
+                            <? elseif ($arResult['PLACE_WITHOUT_ONLINE']): ?>
+                                <div class="badge badge--outline">Без онлайн заказа</div>
                             <? else : ?>
                                 <div class="badge badge--outline"><? echo GetMessage("PLACE_DELIVERY_TIME") . $arResult["PROPERTIES"]["PLACE_DELIVERY_TIME"]["VALUE"] ?></div>
                             <? endif; ?>
@@ -180,7 +181,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                                 <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
                                             </div>
                                             <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
-                                            <? if (!$arResult['IS_PLACE_CLOSED'] && !$arResult['IS_PLACE_COMING_SOON'] && $arResult['ACTIVE'] == 'Y'): ?>
+                                            <? if (!$arResult['IS_PLACE_CLOSED'] && !$arResult['IS_PLACE_COMING_SOON'] && !$arResult['PLACE_WITHOUT_ONLINE'] && $arResult['ACTIVE'] == 'Y'): ?>
                                             <a rel="nofollow" href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
                                             <? endif; ?>
                                         </div>

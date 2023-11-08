@@ -131,8 +131,9 @@ if ($action == 'placeAnOrder') {
         $place = CPlace::getInstance()->getPlaceByID(CCart::getInstance()->getCurrentPlaceID());
 
         $isPlaceOpen = CPlaceHelper::isPlaceOpen($place['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $place['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $place['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
+        $placeWithoutOnlineOrders = $place['PROPERTIES']['PLACE_WITHOUT_ONLINE']['VALUE'];
 
-        if ($isPlaceOpen) {
+        if ($isPlaceOpen && !$placeWithoutOnlineOrders) {
 
             $basket = CCart::getInstance()->getCart();
 
