@@ -1,5 +1,7 @@
 <?php
-
+/**
+ * Class CReviews
+ */
 
 class CReviews extends CIBlockRepository
 {
@@ -11,7 +13,7 @@ class CReviews extends CIBlockRepository
     /**
      * @var self
      */
-    protected static $iBlockId;
+    protected static $iBlockId = 15;
 
     /**
      * @return self
@@ -81,5 +83,31 @@ class CReviews extends CIBlockRepository
             $result[] = $arFields;
         }
         return $result;
+    }
+
+    /**
+     * Добавляет отзыв
+     * @param $userName
+     * @param $placeID
+     * @param $orderID
+     * @param $rating
+     * @param $text
+     * @return mixed
+     */
+    public function addReview($userName, $placeID, $orderID, $rating, $text)
+    {
+        global $USER;
+        return $this->addElement([
+            'ACTIVE'            => 'Y',
+            'NAME'              => $orderID, // Глупость! Переработать бы
+            'IBLOCK_ID'         => self::$iBlockId,
+            'DETAIL_TEXT'       => $text,
+            'MODIFIED_BY'       => (int)$USER->GetID(),
+            'PROPERTY_VALUES'   => [
+                'REVIEW_PLACE'  => $placeID,
+                'REVIEW_AUTHOR' => $userName,
+                'REVIEW_RATE'   => $rating,
+            ],
+        ]);
     }
 }

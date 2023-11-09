@@ -1,6 +1,7 @@
 <? require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
 
-/** @global $APPLICATION CMain
+/**
+ * @global $APPLICATION CMain
  *  @global $USER CUser
  */
 
@@ -16,9 +17,12 @@ if(!CModule::IncludeModule('iblock')) {
 $request = Application::getInstance()->getContext()->getRequest();
 $response = [];
 
+/**
+ * Добавление отзыва
+ */
 if ($request->get('sendFeedback')) {
 
-    $result = CReviews::getInstance()->addFeedback(
+    $result = CReviews::getInstance()->addReview(
         iconv('WINDOWS-1251', 'UTF-8', $request->get('userName')),
         $request->get('placeID'),
         $request->get('orderID'),
