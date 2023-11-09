@@ -51,10 +51,11 @@ case "list":
 					$dishProps["weight"] = getDishWeight($arElement2["ID"]); // !
 					
 					while($arProperties = $plRes->GetNext()) {
-						
+
 						$dishProps["weight_units"] = "гр.";
 						$dishProps["detail_weight"] = trim(utf($arProperties["PROPERTY_63"]));
-						
+						$dishProps["rating"] = (int)$arProperties["PROPERTY_127"];
+
 						switch ($arProperties["PROPERTY_75"]) {
 							case "40":
 								$dishProps["weight_units"] = "шт.";
@@ -78,6 +79,7 @@ case "list":
 					$dish["bimg"] = $bigImage;
 					$dish["price"] = (int)$dishProps["price"];
 					$dish["weight"] = (int)$dishProps["weight"];
+					$dish["rating"] = $dishProps["rating"];
 					if ($dishProps["detail_weight"]) {
 						$dish["dweight"] = $dishProps["detail_weight"];
 					}

@@ -54,6 +54,9 @@ function sentCheckingCode ($phone, $debug = false) {
 	}
 	$result["resend_delay"] = delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]);
 	$result["resend_current"] = delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]) - $resendTime;
+	if ($debug) {
+		$result["code"] = $sessionArr["CODE"];
+	}
 	
 	return $result;
 }
@@ -63,7 +66,11 @@ function checkCode ($phone, $code) {
 	$sessionKey = getSessionHash();//$phone."_CODE";
 	$savedCode = $_SESSION[$sessionKey]["CODE"];
 	
-	if ($code == $savedCode) {
+	//echo "sessionKey: ".$sessionKey;
+	//echo " | savedCode: ".$savedCode;
+	//echo " | code: ".$code;
+
+	if (intval($code) === intval($savedCode)) {
 		$_SESSION[$sessionKey] = false;
 		$userCreateResult = createUser($phone, win("Клиент"));
 		$rsUser = CUser::GetByLogin($phone);
@@ -71,9 +78,11 @@ function checkCode ($phone, $code) {
 			$userID = $arUser["ID"];
 			global $USER;
 			$result["authorise"] = $USER->Authorize($userID, true);
-			$result["hash"] = $USER->GetSessionHash();
+			$result["hash"] = base64_encode($userID);//$USER->GetSessionHash();
 			$result["userId"] = $userID;
 			$result["login"] = $USER->GetLogin();
+
+			//var_dump($USER->GetSessionHash());
 		}
 		$result["result"] = $userCreateResult;
 	} else {
@@ -83,9 +92,11 @@ function checkCode ($phone, $code) {
 }
 
 function loginByHash($phone, $hash) {
-	$phone = (string)trimTelephone($phone);
+	//$phone = (string)trimTelephone($phone);
 	global $USER;
-	return $USER->LoginByHash($phone, $hash);	
+	$userID = base64_decode($hash);
+	return $USER->Authorize($userID, true);
+	//return $USER->LoginByHash($phone, $hash);	
 }
 
 
