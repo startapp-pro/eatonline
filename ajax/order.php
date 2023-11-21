@@ -170,7 +170,7 @@ if ($action == 'placeAnOrder') {
                 foreach ($basket as $basketItem) {
                     $dishesIDs[] = $basketItem->getField('PRODUCT_ID');
                     // ‘ормирование строки с названи€ми дл€ сообщени€ в whatsapp:
-                    $isLastDish = count($basket) == $i; // ≈сли блюдо последнее - ставим точку, иначе зап€тую
+                    $isLastDish = count($basket) == $i - 1; // ≈сли блюдо последнее - ставим точку, иначе зап€тую
                     $dishesString .= sprintf('%s x%s%s', $basketItem->getField('NAME'), intval($basketItem->getQuantity()), $isLastDish ? '.' : ', ');
                     $i++;
                 }
