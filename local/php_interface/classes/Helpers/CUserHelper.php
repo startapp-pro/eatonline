@@ -108,7 +108,7 @@ class CUserHelper
                 '=UF_TELEGRAM_CHAT_ID' => $chatID,
             ),
             'limit' => 1,
-            'select' => array('*', 'UF_TELEGRAM_CHAT_ID'),
+            'select' => array('*', 'UF_TELEGRAM_CHAT_ID', 'UF_WAITING_ANSWER'),
         ))->fetch();
     }
 
@@ -248,5 +248,11 @@ class CUserHelper
     public function checkCRMAccessPermission()
     {
         return $this->isUserAdmin() || $this->isUserPlaceAdmin() || $this->isUserOperator();
+    }
+
+    public function setBotCommand($userID, $command)
+    {
+        $user = new CUser;
+        $user->Update($userID, ['UF_WAITING_ANSWER' => $command]);
     }
 }
