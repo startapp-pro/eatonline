@@ -64,6 +64,13 @@ $arUrlRewrite=array (
     'PATH' => '/api/telegram/index.php',
     'SORT' => 100,
   ),
+  14 =>
+  array (
+    'CONDITION' => '#^/api/order/?(.+)/#',
+    'PATH' => '/api/order.php',
+    'RULE' => 'query=$1',
+    'SORT' => 100,
+  ),
   7 => 
   array (
     'CONDITION' => '#^/agreement#',
