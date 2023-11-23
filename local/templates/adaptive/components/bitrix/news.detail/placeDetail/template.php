@@ -403,7 +403,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 } ?>
 </div>
 
-<div class="without-order-window flex align-center space-evenly js-modal<? if (empty($_COOKIE['modalClosed'])) echo ' active' ?>">
+<div class="without-order-window flex align-center space-evenly js-modal<? if (empty($_COOKIE['modalClosed']) && $arResult['PROPERTIES']['PLACE_WITHOUT_ONLINE']['VALUE']) echo ' active' ?>">
     <img src="/local/templates/adaptive/img/iphone.png" />
     <div class="without-order-window__text flex flex-column">
         <span>Ресторан <b>не принимает</b> заказы онлайн, </span>
