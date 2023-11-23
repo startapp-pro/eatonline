@@ -169,7 +169,8 @@ $markersMap = allSvgMarkers();
                             </a>
                         </div>
                         <div class="badges flex align-center show-mobile">
-                            <? if ($placeClosed) : ?><div class="badge badge--warn">Закрыто</div><? endif; ?>
+                            <? if ($placeClosed): ?><div class="badge badge--warn">Закрыто</div><? endif; ?>
+                            <? if ($placeWithoutOnlineOrder): ?><div class="badge badge--attention">Без онлайн заказа</div><? endif; ?>
                             <? if ($arItem["PROPERTIES"]["PLACE_MIN_ORDER"]["VALUE"]) : ?><div class="badge"><?echo GetMessage("MIN_ORDER")." ".round($arItem["PROPERTIES"]["PLACE_MIN_ORDER"]["VALUE"])." &#x20bd;"?></div><? endif; ?>
                         </div>
                         <div class="item__card__options">
