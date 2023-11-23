@@ -146,5 +146,11 @@ document.addEventListener("DOMContentLoaded", function () {
         $('.popup-window').removeClass('active');
         $('body').removeClass('noscroll');
     })
+
+    $('.js-close-modal').on('click', function(e) {
+        e.preventDefault();
+        $(this).closest('.js-modal').removeClass('active');
+        document.cookie = "modalClosed=Y";
+    });
 });
 

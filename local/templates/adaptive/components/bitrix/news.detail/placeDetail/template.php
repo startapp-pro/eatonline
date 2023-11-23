@@ -396,8 +396,18 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
     </div>
 </div>
 <? endif; ?>
+
 <div class="js-bottom-order-panel">
 <? if (CEnvironment::isMobile()) {
     CCart::getInstance()->getView('mobile');
 } ?>
+</div>
+
+<div class="without-order-window flex align-center space-evenly js-modal<? if (empty($_COOKIE['modalClosed'])) echo ' active' ?>">
+    <img src="/local/templates/adaptive/img/iphone.png" />
+    <div class="without-order-window__text flex flex-column">
+        <span>Ресторан <b>не принимает</b> заказы онлайн, </span>
+        <span>только по телефону: <a href="tel: <?= $arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>"><?= formatTelephone($arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE']) ?></span>
+    </div>
+    <a class="without-order-window__button js-close-modal">Понятно</a
 </div>
