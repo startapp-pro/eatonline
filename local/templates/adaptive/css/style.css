@@ -2502,7 +2502,6 @@ b, strong {
   width: 80%;
   border-radius: var(--border-radius);
   z-index: 99999;
-  margin: 0 auto;
   background: rgba(0,0,0,0.7) 10%;
 }
 .without-order-window img {
@@ -2541,7 +2540,10 @@ b, strong {
 }
 @media (max-width: 768px) {
   .without-order-window {
+    width: 101%;
     flex-direction: column;
+    transform: translate(-50%, 50%);
+    border-radius: 0;
   }
   .without-order-window img {
     display: none;
