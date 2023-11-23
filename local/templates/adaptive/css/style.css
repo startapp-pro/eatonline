@@ -2539,7 +2539,7 @@ b, strong {
 .space-evenly {
   justify-content: space-evenly;
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .without-order-window {
     flex-direction: column;
   }
