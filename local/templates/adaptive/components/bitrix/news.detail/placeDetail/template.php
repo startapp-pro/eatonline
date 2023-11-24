@@ -402,12 +402,14 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
     CCart::getInstance()->getView('mobile');
 } ?>
 </div>
-
+<?
+$phone = $arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ? formatTelephone($arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE']) : formatTelephone($arResult['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE']);
+?>
 <div class="without-order-window flex align-center space-evenly js-modal<? if (empty($_COOKIE['modalClosed']) && $arResult['PROPERTIES']['PLACE_WITHOUT_ONLINE']['VALUE']) echo ' active' ?>">
     <img src="/local/templates/adaptive/img/iphone.png" />
     <div class="without-order-window__text flex flex-column">
         <span>Ресторан <b>не принимает</b> заказы онлайн, </span>
-        <span>только по телефону: <a href="tel: <?= $arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ?>"><?= formatTelephone($arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE']) ?></span>
+        <span>только по телефону: <a href="tel: <?= $arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ? $arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] : $arResult['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE'] ?>"><?= $phone ?></span>
     </div>
     <a class="without-order-window__button js-close-modal">Понятно</a
 </div>
