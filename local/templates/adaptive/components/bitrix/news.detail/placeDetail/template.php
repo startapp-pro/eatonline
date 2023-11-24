@@ -218,9 +218,9 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                         <?= $faq ?>
                                     </div>
                                 <? endif; ?>
-                                <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][0])): ?>
+                                <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][$key])): ?>
                                     <div class="accordeon-body">
-                                        <?= $arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][0] ?>
+                                        <?= $arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][$key] ?>
                                     </div>
                                 <? endif; ?>
                             </div>
