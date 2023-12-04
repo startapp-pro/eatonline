@@ -180,7 +180,7 @@ $markersMap = allSvgMarkers();
                                         <use xlink:href="#icon-clock"></use>
                                     </svg>
                                 </span>
-                                <? if ($placeClosed) : ?>
+                                <? if ($placeClosed && $placeWorkTime !== 'N') : ?>
                                     <?= $placeWorkTime ?>
                                 <? else : ?>
                                     <?= GetMessage("PLACE_DELIVERY_TIME") . $arItem["PROPERTIES"]["PLACE_DELIVERY_TIME"]["VALUE"] ?>
