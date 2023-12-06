@@ -104,4 +104,18 @@ class CPlace extends CIBlockRepository
 
         return $arSpecUser;
     }
+
+    /**
+     * Возвращает минимальное время доставки, либо среднее - если в свойстве указан диапозон
+     * @param $deliveryTime
+     * @return int
+     */
+    public static function getDeliveryTimeAverage($deliveryTime)
+    {
+        preg_match('/.*?(\d{1,3}).*?(\d{1,3}).*?/i', $deliveryTime, $matches);
+        if ($matches[2]) {
+            return intval(($matches[1] + $matches[2]) / 2);
+        }
+        return intval($matches[1]);
+    }
 }

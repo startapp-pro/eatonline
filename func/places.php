@@ -336,6 +336,7 @@ function getPlaceProperties($placeID) {
 				if ($arProperties['VALUE'])	$placeProps["sber_payment"] = 1;
 			case "112":
 				$placeProps["delivery_time"] = $arProperties['VALUE'];
+				$placeProps["delivery_time_average"] = CPlace::getDeliveryTimeAverage($placeProps["delivery_time"]);
 				break;
 			case "114":
 				if (strlen($arProperties['VALUE']) == 10) {
