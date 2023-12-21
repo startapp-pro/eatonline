@@ -7,7 +7,6 @@
  * @var array $arResult
  * @param CBitrixComponentTemplate $this
  */
-$week = array('Ïí.', 'Âò.', 'Ñð.', '×ò.', 'Ïò.', 'Ñá.', 'Âñ.');
 ?>
 
 <? if (!empty($arResult['NOTICE'] && is_array($arResult['NOTICE']))) : ?>
@@ -271,7 +270,7 @@ $week = array('Ïí.', 'Âò.', 'Ñð.', '×ò.', 'Ïò.', 'Ñá.', 'Âñ.');
                                         </div>
                                     <? endif; ?>
                                     <div class="weight">
-                                        <?= $dish['CATALOG_WEIGHT'] ?> <?= $dish['MEASURE_NAME'] ? $dish['MEASURE_NAME'] : ' ãð.' ?>
+                                        <?= $dish['CATALOG_WEIGHT'] ?> <?= $dish['PROPERTIES']['DISH_BY_UNITS']['VALUE'] ? $dish['PROPERTIES']['DISH_BY_UNITS']['VALUE'] : ' ãð.' ?>
                                     </div>
                                 </div>
                             </div>

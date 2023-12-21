@@ -65,6 +65,7 @@ $categories = CDishes::getInstance()->getSections();
                         <div class="weight edit-element">
                             <label for="selectMeasure"></label>
                             <select name="measure" id="selectMeasure" class="measure">
+                                <option value="0"<? if ($dish['PROPERTIES']['DISH_BY_UNITS']['VALUE']) echo ' selected' ?>>гр.</option>
                                 <? foreach ($measureTypes as $measureType): ?>
                                     <option value="<?= $measureType['ID'] ?>" <? if ($dish['PROPERTIES']['DISH_BY_UNITS']['VALUE'] == $measureType['VALUE']) echo ' selected' ?>><?= $measureType['VALUE'] ?></option>
                                 <? endforeach; ?>
