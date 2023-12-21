@@ -201,19 +201,6 @@ class CEnvironment
         exit();
     }
 
-    /**
-     * Служебный метод для отладки
-     * @param $var
-     * @param bool $exit
-     */
-    public static function dump($var, $exit = true)
-    {
-        print_r('<pre>');
-        var_dump($var);
-        print_r('</pre>');
-        if ($exit) die();
-    }
-
     public static function adminDump($var, $exit = true)
     {
         global $USER;
