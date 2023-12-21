@@ -1,103 +1,36 @@
-<?
-function delayForRepeatCode($repeats) {
-	if ($repeats < 4) {
-		$delay = 30;
-	} elseif ($repeats == 4) {
-		$delay = 300;
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php"); 
+header('Content-type: application/json; charset=utf-8');
+CModule::IncludeModule("iblock");
+
+switch ($_REQUEST["req"]){
+case "code":
+	$result = sentCheckingCode($_REQUEST["phone"]);
+	echo json_encode($result);
+	break;
+case "check_code":
+	$result = checkCode($_REQUEST["phone"], $_REQUEST["code"]);
+	if ($result["hash"]) {
+		echo json_encode(Array(
+			"hash" => $result["hash"],
+			"user_id" => $result["userId"],
+			"name" => $result["userName"],
+			"email" => $result["email"]
+		));
 	} else {
-		$delay = 86400;
+		echo json_encode(Array("error" => "something wrong"));
 	}
-	return $delay;
-} 
-
-function sentCheckingCode ($phone, $debug = false) {
-	$phone = (string)trimTelephone($phone);
-	$sessionKey = getSessionHash();//$phone."_CODE";
-	
-	if (!$_SESSION[$sessionKey]) {
-		$sessionArr["CODE"] = rand(1000, 9999);
-		$sessionArr["LAST_SEND_TIME"] = time();
-		$sessionArr["REPEATS"] = 1;
-		$_SESSION[$sessionKey] = $sessionArr;
-
-		if ($debug) {
-			writeToLog("sent_code for:".$phone, $sessionArr["CODE"]);
-		} else {
-			$smstext = "код подтверждения ".$sessionArr["CODE"];
-			send_sms($phone, $smstext);
-		}
-
-		$resendTime = delayForRepeatCode($sessionArr["REPEATS"]);
+	break;
+case "login":
+	$result = loginByHash($_REQUEST["phone"], $_REQUEST["hash"]);
+	if ($result === true) {
+		echo json_encode(Array("result" => "success"));
 	} else {
-		$resendTime = $_SESSION[$sessionKey]["LAST_SEND_TIME"] - time() + delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]);
-		if ($resendTime < 1) {
-			$sessionArr["LAST_SEND_TIME"] = time();
-			$sessionArr["REPEATS"] = $_SESSION[$sessionKey]["REPEATS"] + 1;
-
-			if (!$_SESSION[$sessionKey]["CODE"]) {
-				$sessionArr["CODE"] = rand(1000, 9999);
-			} else {
-				$sessionArr["CODE"] = $_SESSION[$sessionKey]["CODE"];
-			}
-
-			$_SESSION[$sessionKey] = $sessionArr;
-
-			if ($debug) {
-				writeToLog("sent_code for:".$phone, $sessionArr["CODE"]);
-			} else {
-				$smstext = "код подтверждения ".$sessionArr["CODE"];
-				send_sms($phone, $smstext);
-			}
-
-			$resendTime = delayForRepeatCode($sessionArr["REPEATS"]);
-		}
+		echo json_encode(Array("error" => utf($result["MESSAGE"])));
 	}
-	$result["resend_delay"] = delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]);
-	$result["resend_current"] = delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]) - $resendTime;
-	if ($debug) {
-		$result["code"] = $sessionArr["CODE"];
-	}
-	
-	return $result;
-}
-
-function checkCode ($phone, $code) {
-	$phone = (string)trimTelephone($phone);
-	$sessionKey = getSessionHash();//$phone."_CODE";
-	$savedCode = $_SESSION[$sessionKey]["CODE"];
-	
-	//echo "sessionKey: ".$sessionKey;
-	//echo " | savedCode: ".$savedCode;
-	//echo " | code: ".$code;
-
-	if (intval($code) === intval($savedCode)) {
-		$_SESSION[$sessionKey] = false;
-		$userCreateResult = createUser($phone, win("Клиент"));
-		$rsUser = CUser::GetByLogin($phone);
-		if($arUser = $rsUser->Fetch()) {
-			$userID = $arUser["ID"];
-			global $USER;
-			$result["authorise"] = $USER->Authorize($userID, true);
-			$result["hash"] = base64_encode($userID);//$USER->GetSessionHash();
-			$result["userId"] = $userID;
-			$result["login"] = $USER->GetLogin();
-
-			//var_dump($USER->GetSessionHash());
-		}
-		$result["result"] = $userCreateResult;
-	} else {
-		$result["error"] = "wrong";
-	}
-	return $result;
-}
-
-function loginByHash($phone, $hash) {
-	//$phone = (string)trimTelephone($phone);
-	global $USER;
-	$userID = base64_decode($hash);
-	return $USER->Authorize($userID, true);
-	//return $USER->LoginByHash($phone, $hash);	
-}
-
-
+	break;
+case "update_profile":
+	$result = udateProfile($_REQUEST["hash"], $_REQUEST["name"], $_REQUEST["email"]);
+	echo json_encode(Array("result" => "success"));
+	break;
+}	
 ?>

@@ -4,13 +4,18 @@ CModule::IncludeModule("iblock");
 
 switch ($_REQUEST["req"]){
 case "code":
-	$result = sentCheckingCode($_REQUEST["phone"], false);
+	$result = sentCheckingCode($_REQUEST["phone"]);
 	echo json_encode($result);
 	break;
 case "check_code":
 	$result = checkCode($_REQUEST["phone"], $_REQUEST["code"]);
 	if ($result["hash"]) {
-		echo json_encode(Array("hash" => $result["hash"]));
+		echo json_encode(Array(
+			"hash" => $result["hash"],
+			"user_id" => $result["userId"],
+			"name" => $result["userName"],
+			"email" => $result["email"]
+		));
 	} else {
 		echo json_encode(Array("error" => "something wrong"));
 	}
@@ -22,6 +27,10 @@ case "login":
 	} else {
 		echo json_encode(Array("error" => utf($result["MESSAGE"])));
 	}
+	break;
+case "update_profile":
+	$result = udateProfile($_REQUEST["hash"], $_REQUEST["name"], $_REQUEST["email"]);
+	echo json_encode(Array("result" => "success"));
 	break;
 }	
 ?>

@@ -27,7 +27,11 @@ switch ($_REQUEST["req"]){
 			'bounds' => "city-settlement"
 		);
 			$result = json_decode(suggest('https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address', $data));
-			echo json_encode(Array("result" => $result->suggestions[0]->data->city_kladr_id));
+			if ($_REQUEST["debug"]) {
+				echo json_encode(Array("result" => $result->suggestions[0]));
+			} else {
+				echo json_encode(Array("result" => $result->suggestions[0]->data->city_kladr_id));
+			}
 		} else {
 			echo json_encode(Array("result" => "failed"));
 		}

@@ -16,6 +16,7 @@ case "list":
 			$place["kitchens"] = utf($placeProperties["kitchens"]);
 			$place["address"] = utf($placeProperties["address"]);
 			$place["dprice"] = $placeProperties["delivery_price"];
+			$place["dta"] = (int)$placeProperties["delivery_time_average"];
 			$place["dfrom"] = $placeProperties["free_delivery_from"];
 			$place["morder"] = $placeProperties["min_order"];
 			$place["wtime"] = utf($placeProperties["work_time"]);

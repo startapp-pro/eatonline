@@ -124,6 +124,7 @@ switch ($_REQUEST["req"]) {
                 $order["id"] = (int)$ar_sales["ID"];
                 $order["number"] = (int)$ar_sales["ACCOUNT_NUMBER"];
                 $order["date"] = $ar_sales["DATE_INSERT"];
+                $order["status_id"] = $ar_sales["STATUS_ID"];
                 switch ($ar_sales["STATUS_ID"]) {
                     case "N":
                         $order["status"] = "processed";
@@ -183,6 +184,25 @@ switch ($_REQUEST["req"]) {
                 $orders[] = $order;
             }
             echo json_encode($orders);
+        }
+        break;
+    case "status":
+        $arFilter = array();
+        $arFilter["ID"] = $_REQUEST['id'];
+        $db_sales = CSaleOrder::GetList(array("ID" => "DESC"), $arFilter, false, array(), array());
+        while ($ar_sales = $db_sales->Fetch()) {
+            echo json_encode(array(
+                "status" => $ar_sales["STATUS_ID"],
+                "canceled" => $ar_sales["CANCELED"],
+            ));
+        }
+        break;
+    case "cancel":
+        CModule::IncludeModule("sale");	
+	    if (!CSaleOrder::StatusOrder((int)$_REQUEST['id'], "C")) {
+            echo json_encode(array("error" => "failed"));
+        } else {
+            echo json_encode(array("succes" => "updated"));
         }
         break;
 }
