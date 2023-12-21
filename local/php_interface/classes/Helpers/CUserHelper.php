@@ -255,4 +255,24 @@ class CUserHelper
         $user = new CUser;
         $user->Update($userID, ['UF_WAITING_ANSWER' => $command]);
     }
+
+    /**
+     * Получает пользователей по группам
+     * @param $arGroups
+     * @return array
+     */
+    public static function getUsersFromGroupsID($arGroups)
+    {
+        $arUsers = [];
+        $filter = [
+            'ACTIVE'              => 'Y',
+            'GROUPS_ID'           => $arGroups
+        ];
+        $rsUsers = CUser::GetList(($by = 'ID'), ($order = 'desc'), $filter);
+        while($enum_fields = $rsUsers->GetNext())
+        {
+            $arUsers[$enum_fields['ID']] = $enum_fields['LOGIN'];
+        }
+        return $arUsers;
+    }
 }
