@@ -38,6 +38,16 @@ class CDishes extends CIBlockRepository
     );
 
     /**
+     * Соответствие единиц измерения в свойстве и в каталоге
+     * @var int[]
+     */
+    public static $measures = [
+        0 => 3,  // Граммы
+        47 => 2, // Литры
+        40 => 5  // Штуки
+    ];
+
+    /**
      * @return self
      */
     public static function getInstance()
@@ -123,6 +133,8 @@ class CDishes extends CIBlockRepository
         }
         return $result;
     }
+
+
 
     /**
      * Возвращает блюда, сортирует по заведениям.
