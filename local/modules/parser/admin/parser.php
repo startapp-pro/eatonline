@@ -3,6 +3,8 @@
  * @var $APPLICATION
  * @var $ENTITY_ID
  * @var $FILE_NAME
+ * @var $CITY_ID
+ * @var $DELETE_FILE
  * @var $CODE
  * @var $URL
  * @var $RULE_MENU
@@ -90,11 +92,16 @@ if (
 
     // LocalRedirect("/bitrix/admin/parser.php?mess=ok&ENTITY_ID=" . $ENTITY_ID);
 }
-
 if (!empty($startHTMLParse)) {
     LocalRedirect(sprintf('%s/api/parser/index.php?entityID=%s', CEnvironment::getParam('fullSiteLink'), $ENTITY_ID));
 } elseif (!empty($startCSVParse)) {
-    LocalRedirect(sprintf('%s/api/parser/index.php?fileName=%s', CEnvironment::getParam('fullSiteLink'), $FILE_NAME));
+    LocalRedirect(sprintf(
+            '%s/api/parser/index.php?fileName=%s&cityID=%s&deleteFile=%s',
+            CEnvironment::getParam('fullSiteLink'),
+            $FILE_NAME,
+            $CITY_ID,
+            $DELETE_FILE)
+    );
 }
 
 $parsingEntities = CParser::getInstance()->getElementsByFilter([]);
@@ -125,6 +132,7 @@ $arFieldTypes = [
     'C' => ''
 ];
 $fileList = glob(sprintf('%s/local/parsedPlaces/*.csv', $_SERVER['DOCUMENT_ROOT']));
+$citiesList = CCity::getInstance()->getCityList();
 ?>
     <tr>
         <td><label for="site">Выберите заведение: </label></td>
@@ -177,20 +185,30 @@ $fileList = glob(sprintf('%s/local/parsedPlaces/*.csv', $_SERVER['DOCUMENT_ROOT'
         <td><input type="text" name="CODE" value="/local/parsedPlaces/" disabled /></td>
     </tr>
     <tr>
-        <td><label for="site">Выберите файл: </label></td>
+        <td><label for="file">Выберите файл: </label></td>
         <td>
-            <select id="site" name="FILE_NAME">
+            <select id="file" name="FILE_NAME">
                 <? foreach ($fileList as $fileDir):  ?>
                     <? $fileInfo = pathinfo($fileDir); ?>
-                    <option value="<?= $fileDir ?>"><?= $fileInfo['filename'] ?></option>
+                    <option value="<?= $fileInfo['filename'] ?>"><?= $fileInfo['filename'] ?></option>
                 <? endforeach; ?>
             </select>
         </td>
     </tr>
     <tr>
-        <td><label>Удалить файл после обработки: </label></td>
+        <td><label for="city">Выберите город: </label></td>
         <td>
-            <input class="adm-designed-checkbox-label" type="checkbox" name="deleteAfterProcess" value="Y" />
+            <select id="city" name="CITY_ID">
+                <? foreach ($citiesList as $city):  ?>
+                    <option value="<?= $city['ID'] ?>"><?= $city['NAME'] ?></option>
+                <? endforeach; ?>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td><label for="delFile">Удалить файл после обработки: </label></td>
+        <td>
+            <input id="delFile" class="adm-designed-checkbox-label" type="checkbox" name="DELETE_FILE" />
         </td>
     </tr>
     <tr>

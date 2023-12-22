@@ -36,12 +36,14 @@ if ($fileName = $request->get('fileName')) {
         $PARSER = new CSVParser($fileDir);
         $weekDays = array_flip(CDateTimeHelper::$weekDays);
 
-        if ($request->get('savePlaces')) {
+        if ($cityID = $request->get('cityID')) {
 
-            $PARSER->initParsing();
-            $PARSER->deleteFile();
-        } else {
+            $PARSER->initParsing($cityID);
             $PARSER->showTable();
+            if ($request->get('deleteFile') == 'on') $PARSER->deleteFile();
+
+        } else {
+            Logger::dump('Отсутствует параметр: идентификатор города');
         }
     } else {
         echo sprintf('<span style="color: #FFF">Файл с именем "%s" не найден!</span>', $fileName);

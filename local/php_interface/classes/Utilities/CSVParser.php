@@ -1,8 +1,6 @@
 <?php
 
 
-use Bitrix\Main\Application;
-
 /**
  * Class CSVParser
  * Парсер CSV файлов
@@ -158,7 +156,11 @@ class CSVParser extends CParser
         }
     }
 
-    public function initParsing()
+    /**
+     * Инициализватор парсера
+     * @param $cityID
+     */
+    public function initParsing($cityID)
     {
         $items = $this->showItemsArray();
         // CSVParser::parseFile($fileDir);
@@ -172,8 +174,7 @@ class CSVParser extends CParser
 
             $placeData = [];
 
-            $request = Application::getInstance()->getContext()->getRequest();
-            $city = $request->get('cityID') ? CCity::getInstance()->searchCity($request->get('cityID')) : CCity::getInstance()->searchCity($item['CITY']);
+            $city = CCity::getInstance()->searchCity($cityID);
 
             if ($city) {
 
