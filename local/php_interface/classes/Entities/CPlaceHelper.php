@@ -102,6 +102,7 @@ class CPlaceHelper
                 'CODE',
                 'NAME',
                 'PROPERTY_PLACE_ADMIN',
+                'PROPERTY_PLACE_ADMIN_WHATSAPP',
                 'PROPERTY_PLACE_ADMIN_PHONES',
                 'PROPERTY_PLACE_COURIER_PHONE',
                 'PROPERTY_PLACE_DOP_PHONES',
