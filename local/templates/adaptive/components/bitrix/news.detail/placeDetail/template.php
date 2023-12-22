@@ -178,7 +178,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                                 <? // @todo ѕри интеграции деталки блюда помен€ть rel="canonical" ?>
                                                 <a rel="nofollow" href="#" class="card__content__title h4 font-700 js-name"><?= $dish['NAME'] ?></a>
                                                 <div class="card__content__options text-sm grey"><?= $dish['CATALOG_WEIGHT'] ?> <?= $dish['MEASURE'] ?></div>
-                                                <input type="hidden" class="js-description" value="<?= $dish["DETAIL_TEXT"] ?>"/>
+                                                <input type="hidden" class="js-description" value="<?= strip_tags($dish["DETAIL_TEXT"]) ?>"/>
                                             </div>
                                             <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
                                             <? if (!$arResult['IS_PLACE_CLOSED'] && !$arResult['IS_PLACE_COMING_SOON'] && !$arResult['PLACE_WITHOUT_ONLINE'] && $arResult['ACTIVE'] == 'Y'): ?>
