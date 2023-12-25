@@ -40,7 +40,7 @@ if ($fileName = $request->get('fileName')) {
 
             $PARSER->initParsing($cityID);
             $PARSER->showTable();
-            if ($request->get('deleteFile') == 'on') $PARSER->deleteFile();
+            if ($request->get('deleteFile') == 'Y') $PARSER->deleteFile();
 
         } else {
             Logger::dump('Отсутствует параметр: идентификатор города');

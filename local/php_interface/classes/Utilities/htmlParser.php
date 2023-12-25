@@ -98,7 +98,13 @@ class htmlParser extends CParser
                     $this->_saveDish($newDish);
                 }
             }
+            $this->deactivateElement($this->parsingEntity['ID']);
         }
+    }
+
+    public function deactivateElement($elementID)
+    {
+        $this->updateElement($elementID, ['ACTIVE' => 'N']);
     }
 
     /**

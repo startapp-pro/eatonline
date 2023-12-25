@@ -92,6 +92,9 @@ if (
 
     // LocalRedirect("/bitrix/admin/parser.php?mess=ok&ENTITY_ID=" . $ENTITY_ID);
 }
+
+$deleteFile = $DELETE_FILE ? 'Y' : 'N';
+
 if (!empty($startHTMLParse)) {
     LocalRedirect(sprintf('%s/api/parser/index.php?entityID=%s', CEnvironment::getParam('fullSiteLink'), $ENTITY_ID));
 } elseif (!empty($startCSVParse)) {
@@ -104,7 +107,9 @@ if (!empty($startHTMLParse)) {
     );
 }
 
-$parsingEntities = CParser::getInstance()->getElementsByFilter([]);
+$parsingEntities = CParser::getInstance()->getElementsByFilter([
+    'ACTIVE' => 'Y'
+]);
 
 if ($openPlaceParser && $ENTITY_ID) {
     $selectedEntity = CParser::getInstance()->getParsingEntityByID($ENTITY_ID);
