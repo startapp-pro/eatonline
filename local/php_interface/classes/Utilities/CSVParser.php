@@ -168,20 +168,31 @@ class CSVParser extends CParser
         $parserItems = CParser::getInstance()->getElementsByFilter();
         $parserSections = CParser::getInstance()->getCities();
 
+        $city = CCity::getInstance()->searchCity($cityID);
+
+        $places = CPlace::getInstance()->getPlaces([
+            'IBLOCK_SECTION_ID' => $city['ID']
+        ]);
+
         foreach ($items as $number => $item) {
 
             if ($number == 0) continue; // Первая строка - названия полей
 
-            $placeData = [];
+            foreach ($places as $place) {
+                if ($place['NAME'] == $item['NAME']) {
+                    Logger::log(sprintf('Place %s Already exist', $place['NAME']), '/CSVParser.log');
+                    continue(2);
+                }
+            }
 
-            $city = CCity::getInstance()->searchCity($cityID);
+            $placeData = [];
 
             if ($city) {
 
                 // @todo Вынести в метод checkParserSection($idemID)
                 foreach ($parserSections as $id => $parserSection) {
                     // Проверка на существование для избежания дубликатов
-                    if ($parserSection['CODE'] == $city['CODE']) {
+                    if ('p_' . $parserSection['CODE'] == $city['CODE']) {
                         $sectionID = $parserSection['ID'];
                         break;
                     }
@@ -197,122 +208,125 @@ class CSVParser extends CParser
                     $parserSections[$sectionID] = $arFields;
                 }
 
-                $place = CPlaceHelper::getPlaceByName($item['NAME']);
+                // Составление расписания
+                preg_match_all("/([а-яё]{2}):\s(\d{2}:\d{2}-\d{2}:\d{2})/i", strtolower($item['SCHEDULE']), $scheduleMatches);
+                for ($i = 0; $i < 7; $i++) {
+                    if (preg_match('/([а-я]{2})/', $scheduleMatches[1][$i])) {
+                        $placeData['SCHEDULE'][$i]['VALUE'] = $scheduleMatches[2][$i];
+                        $placeData['SCHEDULE'][$i]['DESCRIPTION'] = sprintf('%s.', $scheduleMatches[1][$i]);
+                    }
+                }
 
-                if (!$place) {
-
-                    // Составление расписания
-                    preg_match_all("/([а-яё]{2}):\s(\d{2}:\d{2}-\d{2}:\d{2})/i", strtolower($item['SCHEDULE']), $scheduleMatches);
-                    for ($i = 0; $i < 7; $i++) {
-                        if (preg_match('/([а-я]{2})/', $scheduleMatches[1][$i])) {
-                            $placeData['SCHEDULE'][$i]['VALUE'] = $scheduleMatches[2][$i];
-                            $placeData['SCHEDULE'][$i]['DESCRIPTION'] = sprintf('%s.', $scheduleMatches[1][$i]);
+                // Типы заведения
+                $categories = explode('; ', strtolower($item['CATEGORIES']));
+                foreach ($categories as $category) {
+                    foreach (CSVParser::$placeTypes as $abbreviatedName => $placeType) {
+                        if (strpos($category, $abbreviatedName) !== false) {
+                            $placeData['PLACE_TYPES'][] = $placeType;
                         }
                     }
+                }
 
-                    // Типы заведения
-                    $categories = explode('; ', strtolower($item['CATEGORIES']));
-                    foreach ($categories as $category) {
-                        foreach (CSVParser::$placeTypes as $abbreviatedName => $placeType) {
-                            if (strpos($category, $abbreviatedName) !== false) {
-                                $placeData['PLACE_TYPES'][] = $placeType;
-                            }
-                        }
-                    }
+                if (preg_match('/(\d+)/', $item['WHATSAPP_1'], $matches)) {
+                    $placeData['WHATSAPP'] = $matches[1];
+                }
 
-                    if (preg_match('/(\d+)/', $item['WHATSAPP_1'], $matches)) {
-                        $placeData['WHATSAPP'] = $matches[1];
-                    }
+                if (preg_match('/(\d+)/', $item['PHONE_1'], $matches)) {
+                    $placeData['PHONE'] = $matches[1];
+                }
 
-                    if (preg_match('/(\d+)/', $item['PHONE_1'], $matches)) {
-                        $placeData['PHONE'] = $matches[1];
-                    }
+                if (preg_match('/(\d+)/', $item['PHONE_2'], $matches)) {
+                    $placeData['ADDITION_PHONES'] = $matches[1];
+                }
 
-                    if (preg_match('/(\d+)/', $item['PHONE_2'], $matches)) {
-                        $placeData['ADDITION_PHONES'] = $matches[1];
-                    }
+                if (preg_match('/(\d+)/', $item['PHONE_3'], $matches)) {
+                    $placeData['ADDITION_PHONES'] = sprintf('%s\n%s', $placeData['ADDITION_PHONES'], $matches[1]);
+                }
 
-                    if (preg_match('/(\d+)/', $item['PHONE_3'], $matches)) {
-                        $placeData['ADDITION_PHONES'] = sprintf('%s\n%s', $placeData['ADDITION_PHONES'], $matches[1]);
-                    }
+                if (preg_match('/^([A-Z0-9._%+-]+@[A-Z0-9-]+.+.[A-Z]{2,4})$/i', $item['EMAIL_1'], $matches)) {
+                    $placeData['EMAIL'] = $matches[1];
+                }
 
-                    if (preg_match('/^([A-Z0-9._%+-]+@[A-Z0-9-]+.+.[A-Z]{2,4})$/i', $item['EMAIL_1'], $matches)) {
-                        $placeData['EMAIL'] = $matches[1];
-                    }
+                // Если существует группа, подтягиваем из нее картинку
+                if ($item['VK_1']) {
+                    preg_match('/^(https:\/\/vk\.com\/)(.+)$/i', $item['VK_1'], $matches);
 
-                    // Если существует группа, подтягиваем из нее картинку
-                    if ($item['VK_1']) {
-                        preg_match('/^(https:\/\/vk\.com\/)(.+)$/i', $item['VK_1'], $matches);
-
-                        $response = $this->VK_API->api('groups.getById', [
-                            'group_id'  => $matches[2],
-                            'fields'    => 'cover',
-                            'v'         => 5.81
-                        ]);
-
-                        $placeData['COVER'] = CFile::MakeFileArray($response['response'][0]['photo_200']);
-
-                        if ($placeCover = $response['response'][0]['cover']['images'][4]['url']) {
-                            $placeData['DETAIL_PICTURE'] = CFile::MakeFileArray($placeCover);
-                            unset($placeCover); // Чтобы картинки не было на следующей итерации
-                        }
-                    }
-
-                    $placeData['CODE'] = strtolower(CStringHelper::translit($item['NAME']));
-
-                    $placeID = CPlace::getInstance()->addElement([
-                        'IBLOCK_ID'         => CPlace::$iBlockId,
-                        'IBLOCK_SECTION_ID' => $city ? $city['ID'] : false,
-                        'CODE'              => 'p_' . $placeData['CODE'],
-                        'ACTIVE'            => 'N',
-                        'NAME'              => $item['NAME'],
-                        'DETAIL_TEXT'       => $item['DESCRIPTION'],
-                        'DETAIL_PICTURE'    => $placeData['DETAIL_PICTURE'],
-                        'PROPERTY_VALUES' => [
-                            'PLACE_WITHOUT_ONLINE' => 74,
-                            'PLACE_ADRESS'         => $item['ADDRESS'],
-                            'PLACE_WORK_TIME'      => $placeData['SCHEDULE'],
-                            'PLACE_ON_MAP'         => [sprintf('%s,%s',$item['LATITUDE'], $item['LONGITUDE'])],
-                            'PLACE_MAP_MARKER'     => CSVParser::MARKER_TYPE,
-                            'PLACE_TYPE'           => $placeData['PLACE_TYPES'],
-                            'PLACE_ADMIN_WHATSAPP' => $placeData['WHATSAPP'],
-                            'PLACE_ADMIN_PHONES'   => $placeData['PHONE'],
-                            'PLACE_DOP_PHONES'     => $placeData['ADDITION_PHONES'],
-                            'PLACE_ADMIN_EMAIL'    => $placeData['EMAIL'],
-                            'PLACE_LOGO'           => $placeData['COVER'] ? $placeData['COVER'] : ''
-                        ]
+                    $response = $this->VK_API->api('groups.getById', [
+                        'group_id' => $matches[2],
+                        'fields' => 'cover',
+                        'v' => 5.81
                     ]);
 
-                    // Если у заведения есть сайт - создаём запись для хранения настроек парсера
-                    if ($item['SITE_1']) {
-                        // @todo Вынести в метод checkParserItem($idemID)
-                        foreach ($parserItems as $id => $parserItem) {
-                            // Проверка на существование для избежания дубликатов
-                            if ($parserItem['CODE'] == $placeData['CODE']) {
-                                $isItemExist = true;
-                                break;
-                            }
-                        }
-                        if (empty($isItemExist)) {
-                            CParser::getInstance()->addPlaceParsingOption([
-                                'IBLOCK_ID' => CParser::$iBlockId,
-                                'IBLOCK_SECTION_ID' => $sectionID ? $sectionID : false,
-                                'CODE' => strtolower(CStringHelper::translit($item['NAME'])),
-                                'NAME' => $item['NAME'],
-                                'PROPERTY_VALUES' => [
-                                    'PLACE' => $placeID,
-                                    'URL' => $item['SITE_1'],
-                                    'GO_TO_CATEGORIES' => 'Y',
-                                    'GO_TO_DISHES' => 'Y'
-                                ]
-                            ]);
-                        }
-                        unset($isItemExist);
-                    }
+                    $placeData['COVER'] = CFile::MakeFileArray($response['response'][0]['photo_200']);
 
-                    Logger::log(sprintf('Place %s has been added.', $placeID), '/CSVParser.log');
+                    if ($placeCover = $response['response'][0]['cover']['images'][4]['url']) {
+                        $placeData['DETAIL_PICTURE'] = CFile::MakeFileArray($placeCover);
+                        unset($placeCover); // Чтобы картинки не было на следующей итерации
+                    }
+                }
+
+                $placeData['CODE'] = strtolower(CStringHelper::translit($item['NAME']));
+
+                $placeID = CPlace::getInstance()->addElement([
+                    'IBLOCK_ID' => CPlace::$iBlockId,
+                    'IBLOCK_SECTION_ID' => $city ? $city['ID'] : false,
+                    'CODE' => $placeData['CODE'],
+                    'ACTIVE' => 'N',
+                    'NAME' => $item['NAME'],
+                    'DETAIL_TEXT' => $item['DESCRIPTION'],
+                    'DETAIL_PICTURE' => $placeData['DETAIL_PICTURE'],
+                    'PROPERTY_VALUES' => [
+                        'PLACE_WITHOUT_ONLINE' => 74,
+                        'PLACE_ADRESS' => $item['ADDRESS'],
+                        'PLACE_WORK_TIME' => $placeData['SCHEDULE'],
+                        'PLACE_ON_MAP' => [sprintf('%s,%s', $item['LATITUDE'], $item['LONGITUDE'])],
+                        'PLACE_MAP_MARKER' => CSVParser::MARKER_TYPE,
+                        'PLACE_TYPE' => $placeData['PLACE_TYPES'],
+                        'PLACE_ADMIN_WHATSAPP' => $placeData['WHATSAPP'],
+                        'PLACE_ADMIN_PHONES' => $placeData['PHONE'],
+                        'PLACE_DOP_PHONES' => $placeData['ADDITION_PHONES'],
+                        'PLACE_ADMIN_EMAIL' => $placeData['EMAIL'],
+                        'PLACE_LOGO' => $placeData['COVER'] ? $placeData['COVER'] : ''
+                    ]
+                ]);
+
+                if ($placeID) {
+                    Logger::log(sprintf('Place %s has been added', $placeID), '/CSVParser.log');
                 } else {
-                    Logger::log(sprintf('Place %s Already exist', $place['NAME']), '/CSVParser.log');
+                    Logger::log(sprintf('Error of addition place %s', $item['NAME']), '/CSVParser.log');
+                }
+
+                // Если у заведения есть сайт - создаём запись для хранения настроек парсера
+                if ($item['SITE_1']) {
+                    // @todo Вынести в метод checkParserItem($idemID)
+                    foreach ($parserItems as $id => $parserItem) {
+                        // Проверка на существование для избежания дубликатов
+                        if (strpos($parserItem['CODE'], $placeData['CODE']) > 0) {
+                            $isItemExist = true;
+                            break;
+                        }
+                    }
+                    if (empty($isItemExist)) {
+                        $parserEntityID = CParser::getInstance()->addPlaceParsingOption([
+                            'IBLOCK_ID' => CParser::$iBlockId,
+                            'IBLOCK_SECTION_ID' => $sectionID ? $sectionID : false,
+                            'CODE' => strtolower(CStringHelper::translit('p_' . $item['NAME'])),
+                            'NAME' => $item['NAME'],
+                            'PROPERTY_VALUES' => [
+                                'PLACE' => $placeID,
+                                'URL' => $item['SITE_1'],
+                                'GO_TO_CATEGORIES' => 'Y',
+                                'GO_TO_DISHES' => 'Y'
+                            ]
+                        ]);
+
+                        if ($parserEntityID) {
+                            Logger::log(sprintf('Parsing entity %s has been added', $parserEntityID));
+                        } else {
+                            Logger::log(sprintf('Error of addition parsing entity for place %s', $item['NAME']));
+                        }
+                    }
+                    unset($isItemExist);
                 }
             } else {
                 Logger::log(sprintf('City %s not found!', $item['CITY']), '/CSVParser.log');
