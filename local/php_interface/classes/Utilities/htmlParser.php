@@ -108,6 +108,71 @@ class htmlParser extends CParser
     }
 
     /**
+     * Получает сущность по коду
+     * @param $entityCode
+     * @return array
+     */
+    public function getParsingEntityByCode($entityCode)
+    {
+        $arResult = [];
+        $arFilter['IBLOCK_ID'] = self::$iBlockId;
+        $arFilter['CODE'] = $entityCode;
+
+        $dbResult = $this->getList(['SORT' => 'ASC'], $arFilter);
+
+        while($res = $dbResult->GetNextElement()) {
+
+            $arFields = $res->GetFields();
+            $arProps = $res->GetProperties();
+
+            $arResult = $arFields;
+            $arResult['PROPERTIES'] = $arProps;
+        }
+
+        return $arResult;
+    }
+
+    /**
+     * Считывает страницу сайта
+     * @var $link
+     * @return false|string
+     */
+    public static function getContent($link)
+    {
+        if (strpos($link, 'http') > 0) {
+            $ch = curl_init();
+
+            curl_setopt($ch, CURLOPT_URL, $link);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
+            curl_setopt($ch, CURLOPT_ENCODING, 'WIN-1251');
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+
+            $content = curl_exec($ch); // self::convertString();
+            curl_close($ch);
+
+        } else {
+            $content = self::_parseFromFile($link);
+        }
+        return $content;
+    }
+
+    public static function convertString($string)
+    {
+        return iconv('utf-8//IGNORE', 'windows-1251//IGNORE', $string);
+    }
+
+    public function showResult()
+    {
+        if ($this->arResult) {
+            Logger::dump($this->arResult);
+        } else {
+            echo 'Finished without additions';
+        }
+    }
+
+    /**
      * Проверяет наличие блюда
      * @param $dishName
      * @return bool
@@ -285,31 +350,6 @@ class htmlParser extends CParser
         return $output;
     }
 
-    /**
-     * Получает сущность по коду
-     * @param $entityCode
-     * @return array
-     */
-    public function getParsingEntityByCode($entityCode)
-    {
-        $arResult = [];
-        $arFilter['IBLOCK_ID'] = self::$iBlockId;
-        $arFilter['CODE'] = $entityCode;
-
-        $dbResult = $this->getList(['SORT' => 'ASC'], $arFilter);
-
-        while($res = $dbResult->GetNextElement()) {
-
-            $arFields = $res->GetFields();
-            $arProps = $res->GetProperties();
-
-            $arResult = $arFields;
-            $arResult['PROPERTIES'] = $arProps;
-        }
-
-        return $arResult;
-    }
-
     private function _addCategory($categoryName)
     {
         $categoryName = preg_replace('#\(.+\)#', '', $categoryName); // Убираем лишнее
@@ -348,45 +388,5 @@ class htmlParser extends CParser
     private static function _parseFromFile($file)
     {
         return self::convertString(file_get_contents($file));
-    }
-
-    /**
-     * Считывает страницу сайта
-     * @var $link
-     * @return false|string
-     */
-    public static function getContent($link)
-    {
-        if (strpos($link, 'http') > 0) {
-            $ch = curl_init();
-
-            curl_setopt($ch, CURLOPT_URL, $link);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
-            curl_setopt($ch, CURLOPT_ENCODING, 'WIN-1251');
-            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
-
-            $content = curl_exec($ch); // self::convertString();
-            curl_close($ch);
-
-        } else {
-            $content = self::_parseFromFile($link);
-        }
-        return $content;
-    }
-
-    public static function convertString($string)
-    {
-        return iconv('utf-8//IGNORE', 'windows-1251//IGNORE', $string);
-    }
-
-    public function showResult()
-    {
-        if ($this->arResult) {
-            Logger::dump($this->arResult);
-        } else {
-            echo 'Finished without additions';
-        }
     }
 }
