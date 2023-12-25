@@ -149,6 +149,7 @@ if ($action == 'placeAnOrder') {
                     'PHONE' => $phone,
                     'ADDRESS' => $address,
                     'PLACE' => $place['NAME'],
+                    'PLACE_ID' => $place['ID'],
                     'PEOPLE_NUM' => $persons,
                     'ORDER_TYPE' => $orderType,
                     'FOR_TIME' => $deliveryTime,
