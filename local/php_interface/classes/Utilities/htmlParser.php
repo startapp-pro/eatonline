@@ -52,7 +52,7 @@ class htmlParser extends CParser
                     if ($this->_checkDish($newDish['NAME'])) continue;
 
                     if ($parseSettings['PROPERTIES']['GO_TO_DISHES']['VALUE']) {
-                        $itemLink = $ent->find($parseSettings['PROPERTIES']['RULE_DISH_PICTURE']['VALUE'])->attr('href'); // "a[itemprop='name']"
+                        $itemLink = $ent->find($parseSettings['PROPERTIES']['RULE_DISH_LINK']['VALUE'])->attr('href'); // "a[itemprop='name']"
                         $dishEntry = phpQuery::newDocument($this->_getContents($itemLink));
                         $newDish = $this->_setDishFields($dishEntry);
                     } else {
@@ -88,14 +88,18 @@ class htmlParser extends CParser
 
                 // Проходим по блюдам, сохраняем
                 foreach ($dishesEntry as $dishRow) {
+
                     $dishEntry = pq($dishRow);
                     $newDish = $this->_setDishFields($dishEntry);
 
-                    if ($this->_checkDish($newDish['NAME'])) continue;
+                    if ($newDish) {
 
-                    $newDish['IBLOCK_SECTION_ID'] = $categoryID;
-                    $this->arResult[$categoryID][] = $newDish;
-                    $this->_saveDish($newDish);
+                        if ($this->_checkDish($newDish['NAME'])) continue;
+
+                        $newDish['IBLOCK_SECTION_ID'] = $categoryID;
+                        $this->arResult[$categoryID][] = $newDish;
+                        $this->_saveDish($newDish);
+                    }
                 }
             }
             $this->deactivateElement($this->parsingEntity['ID']);
@@ -256,14 +260,25 @@ class htmlParser extends CParser
     private function _setDishFields(phpQueryObject $dishEntry)
     {
         $arrWeight = $this->_getWeight($dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_WEIGHT']['VALUE']));
-        return [
+        $arDish = [
             'NAME' => self::convertString(trim($dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_NAME']['VALUE'])->text())),
             'PRICE' => $this->_getPrice($dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_PRICE']['VALUE'])), // 'div.price'
             'WEIGHT' => $arrWeight['weight'], // 'div.weight'
             'MEASURE' => $arrWeight['measure'],
             'DETAIL_TEXT' => self::convertString(trim($dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_DESCRIPTION']['VALUE'])->text())),
-            'DETAIL_PICTURE' => $dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_PICTURE']['VALUE'])->attr('href'),
         ];
+
+        // Пробуем извлечь ссылку на картинку
+        $pictureBlock = $dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_PICTURE']['VALUE']);
+        $arDish['DETAIL_PICTURE'] = $pictureBlock->attr('href');
+        if (!$arDish['DETAIL_PICTURE']) $arDish['DETAIL_PICTURE'] = $pictureBlock->attr('src');
+        if (!$arDish['DETAIL_PICTURE']) $arDish['DETAIL_PICTURE'] = $pictureBlock->attr('srcset');
+
+        // Возвращаем только если выделилось имя и цена (Сущности могут оказаться без цены)
+        if ($arDish['NAME'] && $arDish['PRICE']) {
+            return $arDish;
+        }
+        return [];
     }
 
     private function _getPrice(phpQueryObject $priceEntry)
