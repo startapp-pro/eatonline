@@ -111,7 +111,7 @@ $parsingEntities = CParser::getInstance()->getElementsByFilter([
     'ACTIVE' => 'Y'
 ]);
 
-if ($openPlaceParser && $ENTITY_ID) {
+if ($ENTITY_ID) {
     $selectedEntity = CParser::getInstance()->getParsingEntityByID($ENTITY_ID);
 }
 
@@ -154,7 +154,7 @@ $citiesList = CCity::getInstance()->getCityList();
         <td>Окрыть настройки заведения: </td>
         <td><input type="submit" name="openPlaceParser" value="Показать настройки" /></td>
     </tr>
-    <? if ($openPlaceParser || $selectedEntity):  ?>
+    <? if ($selectedEntity):  ?>
     <tr class="heading">
         <td colspan="2">Параметры HTML парсера</td>
     </tr>
@@ -166,7 +166,7 @@ $citiesList = CCity::getInstance()->getCityList();
     <? if ($PROPERTY['CODE'] == 'PLACE_ADMIN' || $PROPERTY['CODE'] == 'PLACE') continue ?>
         <tr>
             <td><?= $PROPERTY['NAME'] ?>: </td>
-            <td><input type="<?= $arFieldTypes[$PROPERTY['PROPERTY_TYPE']] ?>" name="<?= $PROPERTY['CODE'] ?>" value="<?= $PROPERTY['VALUE'] ?>" <? if ($PROPERTY['PROPERTY_TYPE'] == 'L' && $PROPERTY['VALUE'] == 'да') echo 'checked' ?> /></td>
+            <td><input type="<?= $arFieldTypes[$PROPERTY['PROPERTY_TYPE']] ?>" name="<?= $PROPERTY['CODE'] ?>" value="<?= $PROPERTY['PROPERTY_TYPE'] == 'L' ? $PROPERTY['VALUE_ENUM_ID'] : $PROPERTY['VALUE'] ?>" <? if ($PROPERTY['PROPERTY_TYPE'] == 'L' && $PROPERTY['VALUE']) echo 'checked' ?> /></td>
         </tr>
     <? endforeach;?>
     <tr>
