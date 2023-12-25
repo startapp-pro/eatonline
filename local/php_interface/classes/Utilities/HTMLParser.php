@@ -1,7 +1,7 @@
 <?php
 
 
-class htmlParser extends CParser
+class HTMLParser extends CParser
 {
     private $parsingEntity;
     private $placeData;
@@ -56,7 +56,7 @@ class htmlParser extends CParser
                         $dishEntry = phpQuery::newDocument($this->_getContents($itemLink));
                         $newDish = $this->_setDishFields($dishEntry);
                     } else {
-                        $newDish = $this->_setDishFields($this->dom);
+                        $newDish = $this->_setDishFields($ent);
                     }
 
                     $newDish['IBLOCK_SECTION_ID'] = $categoryID;
