@@ -215,7 +215,7 @@ class CSVParser extends CParser
                         // Запись времени работы в старое поле
                         if (!$placeData['PLACE_WORK_TIME_TEXT']) {
                             preg_match('/(\d{2}):\d{2}-(\d{2}):\d{2}/i', $scheduleMatches[2][$i], $workHours);
-                            $placeData['PLACE_WORK_TIME_TEXT'] = 'C ' . preg_replace('-', ' до ', $scheduleMatches[2][$i]);
+                            $placeData['PLACE_WORK_TIME_TEXT'] = sprintf('С %s:00 до %s:00', $workHours[1], $workHours[2]);
                             $placeData['PLACE_OPEN_HOUR'] = $workHours[1];
                             $placeData['PLACE_CLOSE_HOUR'] = $workHours[2];
                         }
@@ -325,8 +325,8 @@ class CSVParser extends CParser
                             'PROPERTY_VALUES' => [
                                 'PLACE' => $placeID,
                                 'URL' => $item['SITE_1'],
-                                'GO_TO_CATEGORIES' => 'Y',
-                                'GO_TO_DISHES' => 'Y'
+                                'GO_TO_CATEGORIES' => 76, // Код свойства GO_TO_CATEGORIES: true
+                                'GO_TO_DISHES' => 77 // Код свойства GO_TO_DISHES: true
                             ]
                         ]);
 
