@@ -192,7 +192,7 @@ class CSVParser extends CParser
                 // @todo Вынести в метод checkParserSection($idemID)
                 foreach ($parserSections as $id => $parserSection) {
                     // Проверка на существование для избежания дубликатов
-                    if ('p_' . $parserSection['CODE'] == $city['CODE']) {
+                    if ($parserSection['NAME'] == $city['NAME']) {
                         $sectionID = $parserSection['ID'];
                         break;
                     }
@@ -202,7 +202,7 @@ class CSVParser extends CParser
                         'ACTIVE' => 'Y',
                         'IBLOCK_ID' => CParser::$iBlockId,
                         'NAME' => $city['NAME'],
-                        'CODE' => $city['CODE']
+                        'CODE' => CStringHelper::translit($city['CODE'])
                     ];
                     $sectionID = CParser::getInstance()->addSection($arFields);
                     $parserSections[$sectionID] = $arFields;
