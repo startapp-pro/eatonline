@@ -212,6 +212,13 @@ class CSVParser extends CParser
                 preg_match_all("/([а-яё]{2}):\s(\d{2}:\d{2}-\d{2}:\d{2})/i", strtolower($item['SCHEDULE']), $scheduleMatches);
                 for ($i = 0; $i < 7; $i++) {
                     if (preg_match('/([а-я]{2})/', $scheduleMatches[1][$i])) {
+                        // Запись времени работы в старое поле
+                        if (!$placeData['PLACE_WORK_TIME_TEXT']) {
+                            preg_match('/(\d{2}):\d{2}-(\d{2}):\d{2}/i', $scheduleMatches[2][$i], $workHours);
+                            $placeData['PLACE_WORK_TIME_TEXT'] = 'C ' . preg_replace('-', ' до ', $scheduleMatches[2][$i]);
+                            $placeData['PLACE_OPEN_HOUR'] = $workHours[1];
+                            $placeData['PLACE_CLOSE_HOUR'] = $workHours[2];
+                        }
                         $placeData['SCHEDULE'][$i]['VALUE'] = $scheduleMatches[2][$i];
                         $placeData['SCHEDULE'][$i]['DESCRIPTION'] = sprintf('%s.', $scheduleMatches[1][$i]);
                     }
@@ -279,6 +286,9 @@ class CSVParser extends CParser
                         'PLACE_WITHOUT_ONLINE' => 74,
                         'PLACE_ADRESS' => $item['ADDRESS'],
                         'PLACE_WORK_TIME' => $placeData['SCHEDULE'],
+                        'PLACE_WORK_TIME_TEXT' => $placeData['PLACE_WORK_TIME_TEXT'],
+                        'PLACE_OPEN_HOUR' => $placeData['PLACE_OPEN_HOUR'],
+                        'PLACE_CLOSE_HOUR' => $placeData['PLACE_CLOSE_HOUR'],
                         'PLACE_ON_MAP' => [sprintf('%s,%s', $item['LATITUDE'], $item['LONGITUDE'])],
                         'PLACE_MAP_MARKER' => CSVParser::MARKER_TYPE,
                         'PLACE_TYPE' => $placeData['PLACE_TYPES'],
