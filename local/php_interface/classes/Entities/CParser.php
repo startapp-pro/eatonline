@@ -56,13 +56,26 @@ class CParser extends CIBlockRepository
 
         $dbResult = $this->getSectionsList(['SORT' => 'ASC'], $arFilter);
         while ($res = $dbResult->GetNextElement()) {
-
-            $item = $res->GetFields();
-            $item['PROPERTIES'] = $res->GetProperties();
-
-            $arResult[] = $item;
+            $arResult[] = $res->GetFields();
         }
         return $arResult;
+    }
+
+    /**
+     * Получает ID раздела по названию
+     * @param $name
+     * @return mixed
+     */
+    public function getSectionIDByName($name)
+    {
+        $arFilter['IBLOCK_ID'] = self::$iBlockId;
+        $arFilter['NAME'] = $name;
+
+        $dbResult = $this->getSectionsList(['SORT' => 'ASC'], $arFilter);
+        while ($res = $dbResult->GetNextElement()) {
+            $arFields = $res->GetFields();
+        }
+        return $arFields['ID'];
     }
 
     /**
