@@ -44,11 +44,13 @@ IncludeModuleLangFile(__FILE__);
 $aTabs = [
     [
         'TAB' => 'HTML парсер',
-        'TITLE' => 'HTML парсер'
+        'TITLE' => 'HTML парсер',
+        'DIV' => 'edit1'
     ],
     [
         'TAB' => 'CSV Парсер',
-        'TITLE' => 'CSV Парсер'
+        'TITLE' => 'CSV Парсер',
+        'DIV' => 'edit2'
     ]
 ];
 
