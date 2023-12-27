@@ -181,7 +181,7 @@ class CSVParser extends CParser
 
             foreach ($places as $place) {
                 if ($place['NAME'] == $item['NAME']) {
-                    Logger::print(sprintf('Place %s Already exist', $place['NAME']), '/CSVParser.log');
+                    Logger::print(sprintf('Заведение с именем "%s" в городе "%s" уже существует (ID: %s)', $item['NAME'], $city['NAME'], $place['ID']), 'yellow');
                     continue(2);
                 }
             }
@@ -302,9 +302,9 @@ class CSVParser extends CParser
                 ]);
 
                 if ($placeID) {
-                    Logger::print(sprintf('Place %s has been added', $placeID));
+                    Logger::print(sprintf('Заведение %s (ID: %s) добавлено', $item['NAME'], $placeID));
                 } else {
-                    Logger::print(sprintf('Error of addition place %s', $item['NAME']));
+                    Logger::print(sprintf('Ошбка добавления заведения %s', $item['NAME']), 'red');
                 }
 
                 // Если у заведения есть сайт - создаём запись для хранения настроек парсера
@@ -335,14 +335,14 @@ class CSVParser extends CParser
                         $parserItems[$parserEntityID] = $arFields;
 
                         if ($parserEntityID) {
-                            Logger::print(sprintf('Parsing entity %s (ID: %s) has been added', $item['NAME'], $parserEntityID));
+                            Logger::print(sprintf('Добавлены параметры парсера для заведения %s (ID: %s)', $item['NAME'], $parserEntityID));
                         } else {
-                            Logger::print(sprintf('Error of addition parsing entity for place: %s', $item['NAME']));
+                            Logger::print(sprintf('Ошибка формирования параметров для заведения: %s', $item['NAME']), 'red');
                         }
                     }
                 }
             } else {
-                Logger::print(sprintf('City %s not found!', $item['CITY']));
+                Logger::print(sprintf('Город %s не найден!', $item['CITY']), 'red');
             }
         }
     }
