@@ -21,7 +21,8 @@ class CSVParser extends CParser
     /**
      * Тип маркера на карте - сущности ИБ "Маркеры"
      */
-    const MARKER_TYPE = 4583; // Пиццерии
+    const MARKER_TYPE = 4583;
+    // Пиццерии 4583
     // Кафе 4582
     // Суши 4584
     // Чайная 4585
@@ -164,50 +165,39 @@ class CSVParser extends CParser
     {
         Logger::print('CSVParser has been initiated');
         $items = $this->showItemsArray();
-        // CSVParser::parseFile($fileDir);
-
-        $parserItems = CParser::getInstance()->getElementsByFilter();
-        $parserSections = CParser::getInstance()->getCities();
-
         $city = CCity::getInstance()->searchCity($cityID);
-
         $places = CPlace::getInstance()->getPlaces([
             'IBLOCK_SECTION_ID' => $city['ID']
         ]);
+        // CSVParser::parseFile($fileDir);
+        $parserCityID = $this->getSectionIDByName($city['NAME']);
 
-        foreach ($items as $number => $item) {
+        if (empty($parserCityID)) {
+            $arFields = [
+                'ACTIVE' => 'Y',
+                'IBLOCK_ID' => CParser::$iBlockId,
+                'NAME' => $city['NAME'],
+                'CODE' => CStringHelper::translit($city['CODE'])
+            ];
+            $parserCityID = $this->addSection($arFields);
+        }
 
-            if ($number == 0) continue; // Первая строка - названия полей
+        $parserItems = $this->getElementsByFilter(['IBLOCK_SECTION_ID' => $parserCityID]);
 
-            foreach ($places as $place) {
-                if ($place['NAME'] == $item['NAME']) {
-                    Logger::print(sprintf('Заведение с именем "%s" в городе "%s" уже существует (ID: %s)', $item['NAME'], $city['NAME'], $place['ID']), 'yellow');
-                    continue(2);
-                }
-            }
+        if ($city) {
 
-            $placeData = [];
+            foreach ($items as $number => $item) {
 
-            if ($city) {
+                if ($number == 0) continue; // Первая строка - названия полей
 
-                // @todo Вынести в метод checkParserSection($idemID)
-                foreach ($parserSections as $id => $parserSection) {
-                    // Проверка на существование для избежания дубликатов
-                    if ($parserSection['NAME'] == $city['NAME']) {
-                        $sectionID = $id;
-                        break;
+                foreach ($places as $place) {
+                    if ($place['NAME'] == $item['NAME']) {
+                        Logger::print(sprintf('Заведение с именем "%s" в городе "%s" уже существует (ID: %s)', $item['NAME'], $city['NAME'], $place['ID']), 'yellow');
+                        continue(2);
                     }
                 }
-                if (empty($sectionID)) {
-                    $arFields = [
-                        'ACTIVE' => 'Y',
-                        'IBLOCK_ID' => CParser::$iBlockId,
-                        'NAME' => $city['NAME'],
-                        'CODE' => CStringHelper::translit($city['CODE'])
-                    ];
-                    $sectionID = CParser::getInstance()->addSection($arFields);
-                    $parserSections[$sectionID] = $arFields;
-                }
+
+                $placeData = [];
 
                 // Составление расписания
                 preg_match_all("/([а-яё]{2}):\s(\d{2}:\d{2}-\d{2}:\d{2})/i", strtolower($item['SCHEDULE']), $scheduleMatches);
@@ -309,7 +299,6 @@ class CSVParser extends CParser
 
                 // Если у заведения есть сайт - создаём запись для хранения настроек парсера
                 if ($item['SITE_1']) {
-                    // @todo Вынести в метод checkParserItem($idemID)
                     $isItemExist = false;
                     foreach ($parserItems as $id => $parserItem) {
                         // Проверка на существование для избежания дубликатов
@@ -321,7 +310,7 @@ class CSVParser extends CParser
                     if (empty($isItemExist)) {
                         $arFields = [
                             'IBLOCK_ID' => CParser::$iBlockId,
-                            'IBLOCK_SECTION_ID' => $sectionID ? $sectionID : false,
+                            'IBLOCK_SECTION_ID' => $parserCityID ? $parserCityID : false,
                             'CODE' => strtolower(CStringHelper::translit('p_' . $item['NAME'])),
                             'NAME' => $item['NAME'],
                             'PROPERTY_VALUES' => [
@@ -332,7 +321,6 @@ class CSVParser extends CParser
                             ]
                         ];
                         $parserEntityID = CParser::getInstance()->addPlaceParsingOption($arFields);
-                        $parserItems[$parserEntityID] = $arFields;
 
                         if ($parserEntityID) {
                             Logger::print(sprintf('Добавлены параметры парсера для заведения %s (ID: %s)', $item['NAME'], $parserEntityID));
@@ -341,9 +329,9 @@ class CSVParser extends CParser
                         }
                     }
                 }
-            } else {
-                Logger::print(sprintf('Город %s не найден!', $item['CITY']), 'red');
             }
+        } else {
+            Logger::print(sprintf('Не найден город (ID: %s) в инфоблоке заведений', $city), 'red');
         }
     }
 
