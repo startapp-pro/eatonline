@@ -162,6 +162,7 @@ class CSVParser extends CParser
      */
     public function initParsing($cityID)
     {
+        Logger::print('CSVParser has been initiated');
         $items = $this->showItemsArray();
         // CSVParser::parseFile($fileDir);
 
@@ -180,7 +181,7 @@ class CSVParser extends CParser
 
             foreach ($places as $place) {
                 if ($place['NAME'] == $item['NAME']) {
-                    Logger::log(sprintf('Place %s Already exist', $place['NAME']), '/CSVParser.log');
+                    Logger::print(sprintf('Place %s Already exist', $place['NAME']), '/CSVParser.log');
                     continue(2);
                 }
             }
@@ -193,7 +194,7 @@ class CSVParser extends CParser
                 foreach ($parserSections as $id => $parserSection) {
                     // Проверка на существование для избежания дубликатов
                     if ($parserSection['NAME'] == $city['NAME']) {
-                        $sectionID = $parserSection['ID'];
+                        $sectionID = $id;
                         break;
                     }
                 }
@@ -301,14 +302,15 @@ class CSVParser extends CParser
                 ]);
 
                 if ($placeID) {
-                    Logger::log(sprintf('Place %s has been added', $placeID), '/CSVParser.log');
+                    Logger::print(sprintf('Place %s has been added', $placeID));
                 } else {
-                    Logger::log(sprintf('Error of addition place %s', $item['NAME']), '/CSVParser.log');
+                    Logger::print(sprintf('Error of addition place %s', $item['NAME']));
                 }
 
                 // Если у заведения есть сайт - создаём запись для хранения настроек парсера
                 if ($item['SITE_1']) {
                     // @todo Вынести в метод checkParserItem($idemID)
+                    $isItemExist = false;
                     foreach ($parserItems as $id => $parserItem) {
                         // Проверка на существование для избежания дубликатов
                         if (strpos($parserItem['CODE'], $placeData['CODE']) > 0) {
@@ -317,7 +319,7 @@ class CSVParser extends CParser
                         }
                     }
                     if (empty($isItemExist)) {
-                        $parserEntityID = CParser::getInstance()->addPlaceParsingOption([
+                        $arFields = [
                             'IBLOCK_ID' => CParser::$iBlockId,
                             'IBLOCK_SECTION_ID' => $sectionID ? $sectionID : false,
                             'CODE' => strtolower(CStringHelper::translit('p_' . $item['NAME'])),
@@ -328,18 +330,19 @@ class CSVParser extends CParser
                                 'GO_TO_CATEGORIES' => 76, // Код свойства GO_TO_CATEGORIES: true
                                 'GO_TO_DISHES' => 77 // Код свойства GO_TO_DISHES: true
                             ]
-                        ]);
+                        ];
+                        $parserEntityID = CParser::getInstance()->addPlaceParsingOption($arFields);
+                        $parserItems[$parserEntityID] = $arFields;
 
                         if ($parserEntityID) {
-                            Logger::log(sprintf('Parsing entity %s has been added', $parserEntityID));
+                            Logger::print(sprintf('Parsing entity %s (ID: %s) has been added', $item['NAME'], $parserEntityID));
                         } else {
-                            Logger::log(sprintf('Error of addition parsing entity for place %s', $item['NAME']));
+                            Logger::print(sprintf('Error of addition parsing entity for place: %s', $item['NAME']));
                         }
                     }
-                    unset($isItemExist);
                 }
             } else {
-                Logger::log(sprintf('City %s not found!', $item['CITY']), '/CSVParser.log');
+                Logger::print(sprintf('City %s not found!', $item['CITY']));
             }
         }
     }
