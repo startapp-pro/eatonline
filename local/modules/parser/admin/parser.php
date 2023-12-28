@@ -4,6 +4,7 @@
  * @var $ENTITY_ID
  * @var $FILE_NAME
  * @var $CITY_ID
+ * @var $PLACE_MARKER
  * @var $DELETE_FILE
  * @var $CODE
  * @var $URL
@@ -101,12 +102,13 @@ if (!empty($startHTMLParse)) {
     LocalRedirect(sprintf('%s/api/parser/index.php?entityID=%s', CEnvironment::getParam('fullSiteLink'), $ENTITY_ID));
 } elseif (!empty($startCSVParse)) {
     LocalRedirect(sprintf(
-            '%s/api/parser/index.php?fileName=%s&cityID=%s&deleteFile=%s',
+            '%s/api/parser/index.php?fileName=%s&cityID=%s&placeMarker=%s&deleteFile=%s',
             CEnvironment::getParam('fullSiteLink'),
             $FILE_NAME,
             $CITY_ID,
-            $DELETE_FILE)
-    );
+            $PLACE_MARKER,
+            $DELETE_FILE
+        ));
 }
 
 $parsingEntities = CParser::getInstance()->getElementsByFilter([
@@ -140,6 +142,8 @@ $arFieldTypes = [
 ];
 $fileList = glob(sprintf('%s/local/parsedPlaces/*.csv', $_SERVER['DOCUMENT_ROOT']));
 $citiesList = CCity::getInstance()->getCityList();
+
+$placeMarkers = CMarker::getInstance()->getElements();
 ?>
     <tr>
         <td><label for="site">Выберите заведение: </label></td>
@@ -208,6 +212,16 @@ $citiesList = CCity::getInstance()->getCityList();
             <select id="city" name="CITY_ID">
                 <? foreach ($citiesList as $city):  ?>
                     <option value="<?= $city['ID'] ?>"><?= $city['NAME'] ?></option>
+                <? endforeach; ?>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td><label for="placeType">Выберите тип маркера на карте: </label></td>
+        <td>
+            <select id="placeType" name="PLACE_MARKER">
+                <? foreach ($placeMarkers as $placeMarker): ?>
+                    <option value="<?= $placeMarker['ID'] ?>" <? if ($placeMarker['ID'] == CSVParser::$placeMarkerID) echo 'selected' ?>><?= $placeMarker['NAME'] ?></option>
                 <? endforeach; ?>
             </select>
         </td>

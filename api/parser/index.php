@@ -38,6 +38,9 @@ if ($fileName = $request->get('fileName')) {
 
         if ($cityID = $request->get('cityID')) {
 
+            if ($placeType = $request->get('placeMarker')) {
+                $PARSER->changePlaceType($placeType);
+            }
             $PARSER->initParsing($cityID);
             $PARSER->showTable();
             if ($request->get('deleteFile') == 'Y') $PARSER->deleteFile();

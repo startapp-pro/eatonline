@@ -7,42 +7,9 @@
  */
 class CSVParser extends CParser
 {
-    public $fileData = [];
-
-    /**
-     * Авторизация для парсинга ВК. @todo Убрать отсюда!
-     * @var int
-     */
-    public static $VK_APP_ID = 51798077;
-    public static $VK_PRIVATE_KEY = 'CAC3FXAXYGSdVamu8ih0';
-    public static $VK_TOKEN = 'd38b3d2ad38b3d2ad38b3d2a6bd09d5d17dd38bd38b3d2ab6d7fe936bcd89c8b1865dcb';
     private $fileName;
-
-    /**
-     * Тип маркера на карте - сущности ИБ "Маркеры"
-     */
-    const MARKER_TYPE = 4583;
-    // Пиццерии 4583
-    // Кафе 4582
-    // Суши 4584
-    // Чайная 4585
-    // Шашлычная 4586
-    // Китайская 4587
-    // Фаст-фуд 4588
-    // Клуб 4589
-    // ресторан 4590
-    // Молочный 4621
-    // Продуктовый 4626
-    // Вода 4763
-    // Пекарня 5052
-    // Детское 5067
-    // Пивная 5350
-    // раки 6007
-    // Кальянная 6837
-    // Караоке 7679 (???)
-    // Мясная 10568
-    // Сладости 10569
-    // Цветочный 10648
+    private $fileData = [];
+    private $VK_API;
 
     private $columnHandlers = [
         0  => 'NAME',            // Наименование NAME
@@ -102,7 +69,7 @@ class CSVParser extends CParser
         54 => '',                // 2GIS_URL
     ];
 
-    public static $placeTypes = [
+    private static $placeTypes = [
         'фаст' => 24,
         'кафе' => 25,
         'клуб' => 26,
@@ -128,7 +95,35 @@ class CSVParser extends CParser
         'дост' => 70,
     ];
 
-    private $VK_API;
+    /**
+     * Авторизация для парсинга ВК. @todo Убрать отсюда!
+     */
+    private static $VK_APP_ID = 51798077;
+    private static $VK_PRIVATE_KEY = 'CAC3FXAXYGSdVamu8ih0';
+    private static $VK_TOKEN = 'd38b3d2ad38b3d2ad38b3d2a6bd09d5d17dd38bd38b3d2ab6d7fe936bcd89c8b1865dcb';
+
+    public static $placeMarkerID = 4583; // тип маркера заведения (по умолчанию пиццерия, ID = 4583)
+    // Пиццерии 4583
+    // Кафе 4582
+    // Суши 4584
+    // Чайная 4585
+    // Шашлычная 4586
+    // Китайская 4587
+    // Фаст-фуд 4588
+    // Клуб 4589
+    // ресторан 4590
+    // Молочный 4621
+    // Продуктовый 4626
+    // Вода 4763
+    // Пекарня 5052
+    // Детское 5067
+    // Пивная 5350
+    // раки 6007
+    // Кальянная 6837
+    // Караоке 7679 (???)
+    // Мясная 10568
+    // Сладости 10569
+    // Цветочный 10648
 
     /**
      * CSVParser constructor.
@@ -281,7 +276,7 @@ class CSVParser extends CParser
                         'PLACE_OPEN_HOUR' => $placeData['PLACE_OPEN_HOUR'],
                         'PLACE_CLOSE_HOUR' => $placeData['PLACE_CLOSE_HOUR'],
                         'PLACE_ON_MAP' => [sprintf('%s,%s', $item['LATITUDE'], $item['LONGITUDE'])],
-                        'PLACE_MAP_MARKER' => CSVParser::MARKER_TYPE,
+                        'PLACE_MAP_MARKER' => self::$placeMarkerID,
                         'PLACE_TYPE' => $placeData['PLACE_TYPES'],
                         'PLACE_ADMIN_WHATSAPP' => $placeData['WHATSAPP'],
                         'PLACE_ADMIN_PHONES' => $placeData['PHONE'],
@@ -333,6 +328,11 @@ class CSVParser extends CParser
         } else {
             Logger::print(sprintf('Не найден город (ID: %s) в инфоблоке заведений', $city), 'red');
         }
+    }
+
+    public function changePlaceType($newPlaceType)
+    {
+        $this::$placeMarkerID = $newPlaceType;
     }
 
     /**
