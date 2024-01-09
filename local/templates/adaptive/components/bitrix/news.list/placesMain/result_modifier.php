@@ -42,8 +42,15 @@ $i = 0;
 foreach ($arResult['ITEMS'] as $item) {
 
     if (array_key_exists($item['ID'], $arReviews)) {
+
+        foreach ($arReviews[$item['ID']] as $review) {
+            $placeEvals[] = intval($review['PROPERTIES']['REVIEW_RATE']['VALUE']);
+        }
+
         $item['REVIEW'] = $arReviews[$item['ID']][0];
         $item['REVIEWS_COUNT'] = count($arReviews[$item['ID']]);
+        $item['RATING'] = number_format(array_sum($placeEvals)/count($placeEvals), 1, '.', ',');
+        $item['MAX_RATING'] = max($placeEvals);
     }
 
     $item['DISHES'] = false;

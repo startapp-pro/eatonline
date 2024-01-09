@@ -135,6 +135,7 @@ $markersMap = allSvgMarkers();
         if ($placeClosed = CPlaceHelper::isPlaceClosed($arItem['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arItem['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'])) {
             $placeWorkTime = $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'][CDateTimeHelper::getCurrentWeekDay()-1] ?: $placeWorkTime = $arItem["PROPERTIES"]["PLACE_WORK_TIME_TEXT"]["VALUE"];
         }
+        $placeRating = $arItem['RATING'];
         ?>
     <div id="<?=$arItem["ID"]?>" data-name="<?= $arItem["NAME"] ?>" class="item js-item<?= empty($placeSoon || $placeOutput || $placeClosed) ? '' : ' closed';?>" data-id="<?=$arItem["ID"]?>">
         <div class="item-badges flex align-center">
@@ -152,12 +153,16 @@ $markersMap = allSvgMarkers();
                             <div class="item__card__body__data__options">
                                 <div class="item__card__title h2 font-700"><a href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/"><?=trimCityName($arItem["NAME"])?></a></div>
                                 <div class="raiting">
-                                    <span class="icon <?= empty($placeSoon || $placeOutput || $placeClosed) ? ' green' : ' grey';?>">
+                                    <span class="icon<?= empty($placeSoon || $placeOutput || $placeClosed || !$placeRating) ? ' green' : ' grey';?>">
                                         <svg>
                                             <use xlink:href="#icon-star"></use>
                                         </svg>
                                     </span>
-                                    <div class="raiting__content"><b>4.8</b> из 5</div>
+                                    <? if ($placeRating): ?>
+                                        <div class="raiting__content"><b><?= $placeRating ?></b> из 5</div>
+                                    <? else: ?>
+                                        <div class="raiting__content grey">Нет оценок</div>
+                                    <? endif; ?>
                                 </div>
                             </div>
                             <a rel="canonical" href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="item__card__logo">
