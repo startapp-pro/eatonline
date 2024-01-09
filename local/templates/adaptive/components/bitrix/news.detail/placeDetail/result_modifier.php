@@ -1,5 +1,8 @@
 <?
-$arResult['REVIEWS'] = CReviews::getInstance()->getReviews();
+/**
+ * @var $APPLICATION
+ * @var $arResult
+ */
 $arResult['DISHES'] = CDishes::getInstance()->getDishesForPlaceBySections($arResult['ID']);
 $arResult['CATEGORIES'] = CDishes::getInstance()->getCategories(array_keys($arResult['DISHES']));
 
@@ -19,7 +22,15 @@ if (!$arResult['IS_PLACE_CLOSED']) {
     $arResult['IS_PLACE_CLOSED'] = CPlaceHelper::isPlaceClosed($arResult['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
 }
 
-$arResult['IS_PLACE_COMING_SOON'] = $arResult["PROPERTIES"]["PLACE_COMINGSOON"]["VALUE"];
-$arResult['PLACE_WITHOUT_ONLINE'] = $arResult["PROPERTIES"]["PLACE_WITHOUT_ONLINE"]["VALUE"];
+$arResult['IS_PLACE_COMING_SOON'] = $arResult['PROPERTIES']['PLACE_COMINGSOON']['VALUE'];
+$arResult['PLACE_WITHOUT_ONLINE'] = $arResult['PROPERTIES']['PLACE_WITHOUT_ONLINE']['VALUE'];
 
 $arResult['REVIEWS'] = CReviews::getInstance()->getReviewsForPlace($arResult['ID']);
+
+foreach ($arResult['REVIEWS'] as $review) {
+    $placeEvals[] = intval($review['PROPERTIES']['REVIEW_RATE']['VALUE']);
+}
+
+$arResult['REVIEWS_COUNT'] = count($arResult['REVIEWS']);
+$arResult['RATING'] = number_format(array_sum($placeEvals)/count($placeEvals), 1, '.', ',');
+$arResult['MAX_RATING'] = max($placeEvals);

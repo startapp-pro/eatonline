@@ -115,21 +115,26 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                 <span class="main-img-subtitle"><?= implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"]) ?></span>
                                 <h1 class="h1 main-img-title"><?= trimCityName($arResult["NAME"]) ?></h1>
                                 <div class="raiting">
-                                        <span class="icon green">
-                                            <svg>
-                                                <use xlink:href="#icon-star"></use>
-                                            </svg>
-                                        </span>
-                                    <div class="raiting__content"><b>4.8</b> из 5</div>
+                                    <span class="icon<?= empty($arResult['IS_PLACE_COMING_SOON'] || $placeClosed || !$arResult['REVIEWS']) ? ' green' : ' grey';?>">
+                                        <svg>
+                                            <use xlink:href="#icon-star"></use>
+                                        </svg>
+                                    </span>
+                                    <? if ($arResult['REVIEWS']): ?>
+                                        <div class="raiting__content"><b><?= $arResult['RATING'] ?></b> из 5</div>
+                                    <? else: ?>
+                                        <div class="raiting__content grey">Нет оценок</div>
+                                    <? endif; ?>
                                 </div>
                             </div>
                             <div class="main-img-bottom flex justify-between align-center">
-                                <? /* @todo Скрыто до разработки отзывов
-                                <a rel="canonical" href="#" class="product-testimonial-link flex align-center">
-                                    Отзывы
-                                    <span class="testimonial-num flex align-center">12</span>
+                                <a rel="canonical" href="#feedbacks" class="product-testimonial-link flex align-center">
+                                    <? if ($arResult['REVIEWS_COUNT'] > 0): ?>
+                                        Отзывы<span class="testimonial-num flex align-center"><?= $arResult['REVIEWS_COUNT'] ?></span>
+                                    <? else: ?>
+                                        Отзывов нет
+                                    <? endif; ?>
                                 </a>
-                                */ ?>
                                 <a rel="nofollow" href="#" class="info-block">
                                     <div class="info">
                                         <span class="icon">
