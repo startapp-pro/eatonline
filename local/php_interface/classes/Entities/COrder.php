@@ -795,9 +795,12 @@ class COrder
 
         if ($order->getId()) {
 
-            $placeWhatsappPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE'];
-            if ($placeWhatsappPhone) {
+            if ($placeWhatsappPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE']) {
                 $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят. Телефон для справок: ".$placeWhatsappPhone.'(WhatsApp)';
+            }
+
+            if ($placeContactPhone = $place['PROPERTY_PLACE_CONTACT_PHONE_VALUE']) {
+                $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят. Телефон для справок: ".$placeContactPhone;
             }
 
             $placeMidnightPhone = $place['PROPERTY_PLACE_MIDNIGHT_PHONE_VALUE'];
