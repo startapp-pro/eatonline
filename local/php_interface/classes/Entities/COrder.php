@@ -4,7 +4,7 @@ use Bitrix\Sale\Order;
 
 /**
  * Класс для работы с заказами
- * Class CCity
+ * Class COrder
  */
 class COrder
 {
@@ -300,23 +300,23 @@ class COrder
     /**
      * Возвращает последний заказ пользователя
      * @param $userID
-     * @return false|mixed
+     * @return Bitrix\Sale\Order|false
      * @throws Main\ArgumentException
      */
     public function getLastUserOrder($userID)
     {
-        $lastOrderId = false;
+        $order = false;
         $orderData = Order::getList([
             'select' => ['ID'],
             'filter' => ['=USER_ID' => $userID],
             'order' => ['ID' => 'DESC'],
             'limit' => 1
         ]);
-        if ($order = $orderData->fetch())
+        if ($arOrder = $orderData->fetch())
         {
-            $lastOrderId = $order['ID'];
+            $order = Order::load($arOrder['ID']);
         }
-        return $lastOrderId;
+        return $order;
     }
 
     /**
@@ -751,7 +751,7 @@ class COrder
      * @param $oldVal
      * @throws Main\SystemException
      */
-    public static function onOrderStatusChanged(Bitrix\Sale\Order $order, $val, $oldVal)
+    public static function onOrderStatusChanged(Order $order, $val, $oldVal)
     {
         if ($order->getField('USER_ID') == "35") {
             $deviceType = 'ios';
@@ -768,7 +768,7 @@ class COrder
 
             $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
             $placeBalance->updatePlaceBalance($place['ID'], -$order->getPrice() * 0.1);
-            self::acceptNotify($order, $place, $deviceType);
+            if ($order->getUserId()) self::acceptNotify($order, $place, $deviceType);
         }
 
         if ($val == "C" && $oldVal != "C") {
@@ -789,7 +789,7 @@ class COrder
      * @throws Main\ObjectPropertyException
      * @throws Main\SystemException
      */
-    public static function acceptNotify(Bitrix\Sale\Order $order, array $place, string $deviceType)
+    public static function acceptNotify(Order $order, array $place, string $deviceType)
     {
         $notifyText = "Ваш заказ №".$order->getField('ACCOUNT_NUMBER')." принят.";
 
@@ -891,7 +891,7 @@ class COrder
      * @param Order $order
      * @return bool
      */
-    public static function isOrderAccepted(Bitrix\Sale\Order $order) {
+    public static function isOrderAccepted(Order $order) {
         return $order->getField('STATUS_ID') == 'N';
     }
 
@@ -900,7 +900,7 @@ class COrder
      * @param Order $order
      * @return bool
      */
-    public static function isOrderProcessing(Bitrix\Sale\Order $order) {
+    public static function isOrderProcessing(Order $order) {
         return $order->getField('STATUS_ID') == 'P';
     }
 
@@ -909,7 +909,7 @@ class COrder
      * @param Order $order
      * @return bool
      */
-    public static function isOrderReady(Bitrix\Sale\Order $order) {
+    public static function isOrderReady(Order $order) {
         return $order->getField('STATUS_ID') == 'R';
     }
 
@@ -918,7 +918,7 @@ class COrder
      * @param Order $order
      * @return bool
      */
-    public static function isOrderDelivering(Bitrix\Sale\Order $order) {
+    public static function isOrderDelivering(Order $order) {
         return $order->getField('STATUS_ID') == 'D';
     }
 
@@ -927,7 +927,7 @@ class COrder
      * @param Order $order
      * @return bool
      */
-    public static function isOrderFinished(Bitrix\Sale\Order $order) {
+    public static function isOrderFinished(Order $order) {
         return $order->getField('STATUS_ID') == 'F';
     }
 }
