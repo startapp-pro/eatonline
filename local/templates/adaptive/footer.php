@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <div class="footer__main__bottom">
-                    <a rel="nofollow" href="#">Войти</a>
+                    <a rel="nofollow" class="js-login" href="#">Войти</a>
                 </div>
             </div>
         </div>
@@ -62,6 +62,7 @@
         </div>
     </footer>
     <div id="overlay" class="hidden"></div>
+    <div class="popup-overlay js-overlay js-place-timeout-overlay js-order-delay-overlay"></div>
     <div class="js-top-cart-view">
     <? CCart::getInstance()->getView('popup'); ?>
     </div>

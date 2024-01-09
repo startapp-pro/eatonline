@@ -219,7 +219,6 @@
     </form>
 </div>
 
-<div class="popup-overlay js-place-timeout-overlay"></div>
 <div class="popup-window js-place-timeout-alert addition-product">
     <div class="popup__content">
     <span class="h2">Произошла ошибка оформления заказа в <a><?= CCart::getInstance()->getCurrentPlaceName() ?></a>!</span>
@@ -233,7 +232,6 @@
     </div>
 </div>
 
-<div class="popup-overlay js-order-delay-overlay"></div>
 <div class="popup-window js-order-waiting addition-product">
     <div class="popup__content">
         <span class="h2" style="text-align: center;">Оформляем, пожалуйста подождите!</span>

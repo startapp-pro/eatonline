@@ -307,8 +307,6 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
     <? endif; ?>
 </div>
 
-<!-- Popup -->
-<div class="popup-overlay js-overlay"></div>
 <!-- Testimonial popup -->
 <div class="popup-window testimonial-popup js-feedback-popup" id="testimonial-popup">
     <span class="close-popup"></span>
@@ -326,9 +324,6 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
 </div>
 
 <div id="overlay"></div>
-
-<!-- Popup -->
-<div class="popup-overlay"></div>
 
 <!-- Add to order popup -->
 <div class="popup-window addition-product" id="addition-product">
