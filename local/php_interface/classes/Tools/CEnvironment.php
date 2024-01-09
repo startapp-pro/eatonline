@@ -221,4 +221,31 @@ class CEnvironment
         define("LOG_FILENAME", $_SERVER["DOCUMENT_ROOT"] . $filename);
         AddMessage2Log($string, $tag);
     }
+
+    /**
+     * Кеширует данные метода, возвращает результат
+     * @param $cacheId
+     * @param $object
+     * @param $method
+     * @param array $arParams
+     * @param int $timeSeconds
+     * @return array|mixed
+     */
+    public static function getResultCache($cacheId, $object, $method, $arParams = [], $timeSeconds = 86400)
+    {
+        $result = [];
+        $obCache = new CPHPCache();
+        $cachePath = '/' . SITE_ID . '/' . $cacheId;
+        if (self::isF5Refresh()) $obCache->CleanDir($cachePath); // При ctrl + F5 кеш очищается!
+        if ($obCache->InitCache($timeSeconds, $cacheId, $cachePath)) {
+            $vars = $obCache->GetVars();
+            $result = $vars['data'];
+            $result['cached'] = true;
+        } elseif ($obCache->StartDataCache()) {
+            $result = $object->$method($arParams);
+            $result['cached'] = false;
+            $obCache->EndDataCache(['data' => $result]);
+        }
+        return $result;
+    }
 }
