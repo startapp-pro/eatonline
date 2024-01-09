@@ -44,13 +44,23 @@ function setPlaceToOrder($ORDER_ID, $place)
 
 switch ($_REQUEST["req"]) {
     case "create":
+        if ($_REQUEST["hash"]) {
+            $loginResult = loginByHash($_REQUEST["phone"], $_REQUEST["hash"]);
+        }
         if (!$USER->IsAuthorized()) {
             die(json_encode(array("error" => "not authotized")));
         } else {
             CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID(), False);
             $orderPrice = 0;
-            foreach ($_REQUEST['amounts'] as $dishId => $amount) {
+            foreach ($_REQUEST['amounts'] as $dishId => $amount) { // from ios
                 $orderPrice += addDishToOrder($dishId, $amount);
+            }
+            if ($_REQUEST["dishes"]) { // from android
+                $dishIDs = explode("|", $_REQUEST["dishes"]);
+		        $dishCounts = explode("|", $_REQUEST["counts"]);
+                for ($i = 0; $i < count($dishIDs); $i++) {
+                    $orderPrice += addDishToOrder($dishIDs[$i], $dishCounts[$i]);
+                } 
             }
 
             $rawPhone = trimTelephone($USER->GetLogin());

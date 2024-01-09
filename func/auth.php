@@ -55,14 +55,14 @@ function sentCheckingCode ($phone, $debug = false) {
 	$result["resend_delay"] = delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]);
 	$result["resend_current"] = delayForRepeatCode($_SESSION[$sessionKey]["REPEATS"]) - $resendTime;
 	if ($debug) {
-		$result["code"] = $sessionArr["CODE"];
+		$result["code"] = $sessionArr["CODE"]." - ".$sessionKey;
 	}
 	
 	return $result;
 }
 
 function checkCode ($phone, $code) {
-	$phone = (string)trimTelephone($phone);
+	//$phone = (string)trimTelephone($phone);
 	$sessionKey = getSessionHash();//$phone."_CODE";
 	$savedCode = $_SESSION[$sessionKey]["CODE"];
 	
@@ -88,7 +88,7 @@ function checkCode ($phone, $code) {
 		}
 		$result["result"] = $userCreateResult;
 	} else {
-		$result["error"] = "wrong";
+		$result["error"] = $sessionKey." - ".$savedCode;
 	}
 	return $result;
 }

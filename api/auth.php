@@ -4,7 +4,7 @@ CModule::IncludeModule("iblock");
 
 switch ($_REQUEST["req"]){
 case "code":
-	$result = sentCheckingCode($_REQUEST["phone"]);
+	$result = sentCheckingCode($_REQUEST["phone"], $_REQUEST["debug"]);
 	echo json_encode($result);
 	break;
 case "check_code":
@@ -17,7 +17,7 @@ case "check_code":
 			"email" => $result["email"]
 		));
 	} else {
-		echo json_encode(Array("error" => "something wrong"));
+		echo json_encode(Array("error" => $result["error"]));
 	}
 	break;
 case "login":

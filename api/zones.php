@@ -64,6 +64,25 @@ function showMyMarker(myCoords) {
 	showZonePrice(myCoords);
 }
 
+function showMyMarkerFromAndroid(myCoords) {
+	if (myPlacemark) {
+		myMap.geoObjects.remove(myPlacemark);
+	}
+	myPlacemark = new ymaps.Placemark(myCoords, 
+		{}, 
+		{
+			iconLayout: 'default#image',
+			iconImageHref: '/include/svg/user_pin.svg',
+			iconImageSize: [40, 54],
+			iconImageOffset: [-20, -54]
+		}
+	);
+	myMap.geoObjects.add(myPlacemark);
+	myMap.panTo(myCoords, {flying: 1});
+	var polygon = deliveryZones.searchContaining(myCoords).get(0);
+	return polygon.properties._data.description;	
+}
+
 function detectLocation(address) {
 	ymaps.geocode(address, {
 		results: 1
@@ -72,6 +91,18 @@ function detectLocation(address) {
 		coords = firstGeoObject.geometry.getCoordinates();
 		var coordinates = (coords) ? coords : firstGeoObject.geometry._coordinates;
 		showMyMarker(coordinates);
+	});
+}
+
+function detectLocationFromAndroid(address) {
+	ymaps.geocode(address, {
+		results: 1
+	}).then(function (res) {
+		var firstGeoObject = res.geoObjects.get(0);
+		coords = firstGeoObject.geometry.getCoordinates();
+		var coordinates = (coords) ? coords : firstGeoObject.geometry._coordinates;
+		var polygon = deliveryZones.searchContaining(coordinates).get(0);
+		return polygon.properties._data.description;	
 	});
 }
 
