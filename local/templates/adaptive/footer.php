@@ -110,5 +110,13 @@
     <script src="<?=SITE_TEMPLATE_PATH?>/js/lazysizes.min.js" async></script>
     <?checkBanners();?>
     <? $APPLICATION->IncludeFile(SITE_TEMPLATE_PATH . '/img/svg-map.svg'); ?>
+    <? $APPLICATION->includeComponent(
+        'bitrix:system.auth.form',
+        'modal',
+        [
+            // 'BACKURL' => $arResult['BACKURL'],
+            // 'AUTH_FORGOT_PASSWORD_URL' => $arResult['AUTH_FORGOT_PASSWORD_URL'],
+        ]
+    ); ?>
 </body>
 </html>

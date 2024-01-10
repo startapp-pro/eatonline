@@ -52,10 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
         $additionModal.find('.js-product-price').data('price', price);
         $additionModal.find('.js-description').text(text);
 
-        let btn = $(this).data('modal');
-        $('#' + btn).addClass('active');
-        $('.popup-overlay').show();
-        $('body').toggleClass('noscroll');
+        showModal($(this).data('modal'));
     })
 
     $('.js-add-to-cart').on('click', function (e) {

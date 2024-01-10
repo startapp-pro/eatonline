@@ -67,6 +67,12 @@ function refreshComponent(selector, componentName, componentTemplate) {
     })
 }
 
+function showModal(modalID) {
+    $('#' + modalID).addClass('active');
+    $('.popup-overlay').show();
+    $('body').toggleClass('noscroll');
+}
+
 function search(searchText) {
     $('.js-item').each(function () {
         let item = $(this);
@@ -80,6 +86,11 @@ function search(searchText) {
 }
 
 $(document).ready(function() {
+
+    $('.js-login').on('click', function (e) {
+        e.preventDefault();
+        showModal('auth');
+    });
 
     // CitySelect
     $('.js-city-select').on('click', function (e) {
