@@ -1,135 +1,144 @@
-function sendRequest(data) {
-    if (typeof data.dataType === undefined) data.dataType = 'json';
-    $.ajax({
-        url: '/ajax/cart.php',
-        method: 'post',
-        dataType: data.dataType,
-        data: data,
-        success: function(response) {
-            data = JSON.parse(response);
-            if (data.getView) {
-                $('.js-cart-view').html(response);
-            } else {
-
-                if (data.quantity > 0) {
-                    $("div[data-cart-id='" + data.itemID +"']").find('input').val(data.quantity);
+let eatonlineApp = {
+    sendRequest: function (data) {
+        if (typeof data.dataType === undefined) data.dataType = 'json';
+        $.ajax({
+            url: '/ajax/cart.php',
+            method: 'post',
+            dataType: data.dataType,
+            data: data,
+            success: function(response) {
+                data = JSON.parse(response);
+                if (data.getView) {
+                    $('.js-cart-view').html(response);
                 } else {
-                    $("div[data-cart-id='" + data.itemID +"']").remove();
-                }
 
-                if (data.total < 1) {
+                    if (data.quantity > 0) {
+                        $("div[data-cart-id='" + data.itemID +"']").find('input').val(data.quantity);
+                    } else {
+                        $("div[data-cart-id='" + data.itemID +"']").remove();
+                    }
 
-                    if (location.pathname == 'checkout') {
-                        window.location.href = '/';
+                    if (data.total < 1) {
+
+                        if (location.pathname == 'checkout') {
+                            window.location.href = '/';
+                        }
+                    }
+
+                    $('.js-order-total').html(data.total);
+                    $("div[data-cart-id='" + data.itemID +"']").find('.js-item-total').html(data.positionTotal);
+                    $('.js-cart-total').html(data.total);
+
+                    let placeIDBox = $('.js-cart-sidebar');
+
+                    if (placeIDBox.attr('data-min-order') > data.total) {
+                        $('.js-order-link').attr('href', '#').addClass('inactive');
+                        $('.js-min-order-notify').removeClass('hidden');
+                        $('.js-get-code').addClass('inactive');
+                        $('.js-order-submit').addClass('inactive');
+                        $('.js-min-order-notify b').html($('.js-cart-sidebar').attr('data-min-order') - data.total);
+                    } else {
+                        $('.js-get-code').removeClass('inactive');
+                        $('.js-order-submit').removeClass('inactive');
+                        $('.js-min-order-notify').addClass('hidden');
+                        $('.js-order-link').attr('href', '/checkout/').removeClass('inactive');
+                    }
+
+                    if (placeIDBox.attr('data-cart-place-id') !== undefined) {
+                        placeIDBox.attr('data-cart-place-id', data.placeID)
                     }
                 }
-
-                $('.js-order-total').html(data.total);
-                $("div[data-cart-id='" + data.itemID +"']").find('.js-item-total').html(data.positionTotal);
-                $('.js-cart-total').html(data.total);
-
-                let placeIDBox = $('.js-cart-sidebar');
-
-                if (placeIDBox.attr('data-min-order') > data.total) {
-                    $('.js-order-link').attr('href', '#').addClass('inactive');
-                    $('.js-min-order-notify').removeClass('hidden');
-                    $('.js-get-code').addClass('inactive');
-                    $('.js-order-submit').addClass('inactive');
-                    $('.js-min-order-notify b').html($('.js-cart-sidebar').attr('data-min-order') - data.total);
-                } else {
-                    $('.js-get-code').removeClass('inactive');
-                    $('.js-order-submit').removeClass('inactive');
-                    $('.js-min-order-notify').addClass('hidden');
-                    $('.js-order-link').attr('href', '/checkout/').removeClass('inactive');
-                }
-
-                if (placeIDBox.attr('data-cart-place-id') !== undefined) {
-                    placeIDBox.attr('data-cart-place-id', data.placeID)
-                }
             }
-        }
-    });
-}
-
-function refreshComponent(selector, componentName, componentTemplate) {
-    $.ajax({
-        url: '/ajax/cart.php',
-        method: 'post',
-        dataType: 'html',
-        data: {
-            action: 'refreshComponent',
-            componentName: componentName,
-            componentTemplate: componentTemplate
-        },
-        success: function (response) {
-            $('.' + selector).html(response);
-        }
-    })
-}
-
-function showModal(modalID) {
-    $('#' + modalID).addClass('active');
-    $('.popup-overlay').show();
-    $('body').toggleClass('noscroll');
-}
-
-function search(searchText) {
-    $('.js-item').each(function () {
-        let item = $(this);
-        let placeTitle = item.data('name').toLowerCase();
-        if (placeTitle.indexOf(searchText) !== -1) {
-            item.css('display', 'block');
+        });
+    },
+    refreshComponent: function (selector, componentName, componentTemplate) {
+        $.ajax({
+            url: '/ajax/cart.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'refreshComponent',
+                componentName: componentName,
+                componentTemplate: componentTemplate
+            },
+            success: function (response) {
+                $('.' + selector).html(response);
+            }
+        })
+    },
+    showModal: function (modalID) {
+        $('#' + modalID).addClass('active');
+        $('.popup-overlay').show();
+        $('body').toggleClass('noscroll');
+    },
+    search: function (searchText) {
+        $('.js-item').each(function () {
+            let item = $(this);
+            let placeTitle = item.data('name').toLowerCase();
+            if (placeTitle.indexOf(searchText) !== -1) {
+                item.css('display', 'block');
+            } else {
+                item.css('display', 'none');
+            }
+        });
+    },
+    toggleFooter: function () {
+        $('.footer').toggleClass('open')
+        $('.footer__body').slideToggle()
+        if ($('.footer').hasClass('open')) {
+            $(this).text('Показать меньше')
         } else {
-            item.css('display', 'none');
+            $(this).text('Показать больше')
         }
-    });
+    },
+    isMobile: {
+        Android: function() {
+            return navigator.userAgent.match(/Android/i);
+        },
+        BlackBerry: function() {
+            return navigator.userAgent.match(/BlackBerry/i);
+        },
+        iOS: function() {
+            return navigator.userAgent.match(/iPhone|iPad|iPod/i);
+        },
+        Opera: function() {
+            return navigator.userAgent.match(/Opera Mini/i);
+        },
+        Windows: function() {
+            return navigator.userAgent.match(/IEMobile/i);
+        },
+        any: function() {
+            return (eatonlineApp.isMobile.Android() || eatonlineApp.isMobile.BlackBerry() || eatonlineApp.isMobile.iOS() || eatonlineApp.isMobile.Opera() || eatonlineApp.isMobile.Windows());
+        }
+    },
 }
 
-function toggleFooter() {
-    $('.footer').toggleClass('open')
-    $('.footer__body').slideToggle()
-    if ($('.footer').hasClass('open')) {
-        $(this).text('Показать меньше')
-    } else {
-        $(this).text('Показать больше')
+class was {
+    static www = 1
+    constructor() {
+    }
+    gh = function (ww) {
+        return false
     }
 }
-
-let isMobile = {
-    Android: function() {
-        return navigator.userAgent.match(/Android/i);
-    },
-    BlackBerry: function() {
-        return navigator.userAgent.match(/BlackBerry/i);
-    },
-    iOS: function() {
-        return navigator.userAgent.match(/iPhone|iPad|iPod/i);
-    },
-    Opera: function() {
-        return navigator.userAgent.match(/Opera Mini/i);
-    },
-    Windows: function() {
-        return navigator.userAgent.match(/IEMobile/i);
-    },
-    any: function() {
-        return (isMobile.Android() || isMobile.BlackBerry() || isMobile.iOS() || isMobile.Opera() || isMobile.Windows());
-    }
-};
 
 $(document).ready(function() {
 
+    let re = new was().gh();
+    re.gh()
+
     $('.js-login').on('click', function (e) {
         e.preventDefault();
-        showModal('auth');
-        if (!isMobile.any()) {
-            toggleFooter();
+        eatonlineApp.showModal('auth');
+        if (!eatonlineApp.isMobile.any()) {
+            eatonlineApp.toggleFooter();
         }
     });
 
     // show footer
     $('.footer__bottom__right .link').on('click', function(e) {
         e.preventDefault()
-        toggleFooter()
+        eatonlineApp.toggleFooter()
     })
 
     // CitySelect
@@ -324,7 +333,7 @@ $(document).ready(function() {
     $(document).on('click', '.js-addNewItem', function () {
         let cartItem = $(this).closest('.js-cart-item');
         let itemID = cartItem.data('cart-id');
-        sendRequest({
+        eatonlineApp.sendRequest({
             itemID: itemID,
             quantity: 1,
             action: 'addNewItem',
@@ -336,7 +345,7 @@ $(document).ready(function() {
     $(document).on('click', '.js-deleteItem', function () {
         let cartItem = $(this).closest('.js-cart-item');
         let itemID = cartItem.data('cart-id');
-        sendRequest({
+        eatonlineApp.sendRequest({
             itemID: itemID,
             action: 'deleteItem',
             getView: true,
@@ -347,7 +356,7 @@ $(document).ready(function() {
     $(document).on('click', '.js-add', function () {
         let cartItem = $(this).closest('.js-cart-item');
         let itemID = cartItem.data('cart-id');
-        sendRequest({
+        eatonlineApp.sendRequest({
             itemID: itemID,
             quantity: 1,
             action: 'addItem'
@@ -357,7 +366,7 @@ $(document).ready(function() {
     $(document).on('click', '.js-del', function () {
         let cartItem = $(this).closest('.js-cart-item');
         let itemID = cartItem.data('cart-id');
-        sendRequest({
+        eatonlineApp.sendRequest({
             itemID: itemID,
             action: 'deleteItem'
         });
@@ -377,13 +386,13 @@ $(document).ready(function() {
     });
 
     $('.js-search-text').bind('input', function() {
-        search($(this).val().toLowerCase())
+        eatonlineApp.search($(this).val().toLowerCase())
     });
 
     $('.js-search-button').on('click', function (e) {
         e.preventDefault();
         let searchText = $('.js-search-text').val().toLowerCase();
-        search(searchText);
+        eatonlineApp.search(searchText);
     });
 
     // Приобщить к модалке в деталке заведения!

@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
         $additionModal.find('.js-product-price').data('price', price);
         $additionModal.find('.js-description').text(text);
 
-        showModal($(this).data('modal'));
+        eatonlineApp.showModal($(this).data('modal'));
     })
 
     $('.js-add-to-cart').on('click', function (e) {
@@ -74,9 +74,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 $('.js-cart-view').html(cartView);
 
                 // @todo ликвидировать повторные запросы
-                refreshComponent('js-top-cart-view', 'eatonline:basket', 'popup');
-                refreshComponent('js-cart-small', 'bitrix:sale.basket.basket.small', 'top_basket');
-                refreshComponent('js-bottom-order-panel', 'eatonline:basket', 'mobile')
+                eatonlineApp.refreshComponent('js-top-cart-view', 'eatonline:basket', 'popup');
+                eatonlineApp.refreshComponent('js-cart-small', 'bitrix:sale.basket.basket.small', 'top_basket');
+                eatonlineApp.refreshComponent('js-bottom-order-panel', 'eatonline:basket', 'mobile')
                 closeModal();
             }
         });
