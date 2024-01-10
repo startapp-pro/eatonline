@@ -85,12 +85,52 @@ function search(searchText) {
     });
 }
 
+function toggleFooter() {
+    $('.footer').toggleClass('open')
+    $('.footer__body').slideToggle()
+    if ($('.footer').hasClass('open')) {
+        $(this).text('Показать меньше')
+    } else {
+        $(this).text('Показать больше')
+    }
+}
+
+let isMobile = {
+    Android: function() {
+        return navigator.userAgent.match(/Android/i);
+    },
+    BlackBerry: function() {
+        return navigator.userAgent.match(/BlackBerry/i);
+    },
+    iOS: function() {
+        return navigator.userAgent.match(/iPhone|iPad|iPod/i);
+    },
+    Opera: function() {
+        return navigator.userAgent.match(/Opera Mini/i);
+    },
+    Windows: function() {
+        return navigator.userAgent.match(/IEMobile/i);
+    },
+    any: function() {
+        return (isMobile.Android() || isMobile.BlackBerry() || isMobile.iOS() || isMobile.Opera() || isMobile.Windows());
+    }
+};
+
 $(document).ready(function() {
 
     $('.js-login').on('click', function (e) {
         e.preventDefault();
         showModal('auth');
+        if (!isMobile.any()) {
+            toggleFooter();
+        }
     });
+
+    // show footer
+    $('.footer__bottom__right .link').on('click', function(e) {
+        e.preventDefault()
+        toggleFooter()
+    })
 
     // CitySelect
     $('.js-city-select').on('click', function (e) {
@@ -243,19 +283,6 @@ $(document).ready(function() {
     });
 
     $('.product-slider').show();
-
-    // show footer 
-    $('.footer__bottom__right .link').on('click', function(e) {
-        e.preventDefault()
-
-        $('.footer').toggleClass('open')
-        $('.footer__body').slideToggle()
-        if ($('.footer').hasClass('open')) {
-            $(this).text('Показать меньше')
-        } else {
-            $(this).text('Показать больше')
-        }
-    })
 
     //   info tip
     $('.info-block').on('click', function() {
