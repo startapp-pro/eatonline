@@ -113,19 +113,7 @@ let eatonlineApp = {
     },
 }
 
-class was {
-    static www = 1
-    constructor() {
-    }
-    gh = function (ww) {
-        return false
-    }
-}
-
 $(document).ready(function() {
-
-    let re = new was().gh();
-    re.gh()
 
     $('.js-login').on('click', function (e) {
         e.preventDefault();
@@ -134,6 +122,11 @@ $(document).ready(function() {
             eatonlineApp.toggleFooter();
         }
     });
+
+    $('.menu-link').on('click', function (e) {
+        $(this).find('.hamburger').toggleClass('is-active')
+        $('.left-menu').toggleClass('active')
+    })
 
     // show footer
     $('.footer__bottom__right .link').on('click', function(e) {
