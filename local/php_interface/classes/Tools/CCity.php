@@ -11,6 +11,7 @@ class CCity
 
     private $currentCity;
     private $defaultCityCode = 'anapa';
+    private $cityList = [];
 
     public function __construct()
     {
@@ -58,10 +59,13 @@ class CCity
      */
     public function searchCity($parameter)
     {
-        $cityList = self::getCityList();
+        // На случай, если метод вызывается повторно, чтобы не делать выборку повторно
+        if (!$this->cityList) {
+            $this->cityList = self::getCityList();
+        }
 
-        foreach ($cityList as $city) { // Ищем среди существующих городов по названию
-            if ($parameter == $city['NAME'] || $parameter == $city['CODE'] || $parameter == $city['ID'] ) {
+        foreach ($this->cityList as $city) { // Ищем среди существующих городов по названию
+            if (strtolower($parameter) == strtolower($city['NAME']) || strtolower($parameter) == strtolower($city['CODE']) || $parameter == $city['ID'] ) {
                 return $city;
             }
         }
