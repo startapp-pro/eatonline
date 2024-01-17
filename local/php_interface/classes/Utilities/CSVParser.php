@@ -194,7 +194,7 @@ class CSVParser extends CParser
             }
 
             // Формируем уникальный сивольный код из имени и адреса для избежания дублирования, и сверяем с данными из базы
-            $placeData['CODE'] = strtolower(CStringHelper::translit(stripslashes($item['NAME'])) . '_' . CStringHelper::translit(stripslashes($item['ADDRESS'])));
+            $placeData['CODE'] = strtolower(CStringHelper::translit(trim($item['NAME'])) . '_' . CStringHelper::translit(trim($item['ADDRESS'])));
             foreach ($placesByCities[$arCity['ID']] as $place) {
                 if ($place['CODE'] == $placeData['CODE']) {
                     Logger::print(sprintf('Заведение с кодом "%s" в городе "%s" уже существует (ID: %s)', $placeData['CODE'], $arCity['NAME'], $place['ID']), 'yellow');
@@ -282,8 +282,8 @@ class CSVParser extends CParser
                 'IBLOCK_SECTION_ID' => $arCity ? $arCity['ID'] : false,
                 'CODE' => $placeData['CODE'],
                 'ACTIVE' => 'N',
-                'NAME' => $item['NAME'],
-                'DETAIL_TEXT' => $item['DESCRIPTION'],
+                'NAME' => trim($item['NAME']),
+                'DETAIL_TEXT' => trim($item['DESCRIPTION']),
                 'DETAIL_PICTURE' => $placeData['DETAIL_PICTURE'],
                 'PROPERTY_VALUES' => [
                     // 'PLACE_WITHOUT_ONLINE' => 74,
@@ -302,6 +302,15 @@ class CSVParser extends CParser
                     'PLACE_LOGO' => $placeData['COVER'] ? $placeData['COVER'] : ''
                 ]
             ];
+
+            $newPlaceFields['ID'] = CPlace::getInstance()->addElement($newPlaceFields);
+
+            if ($newPlaceFields['ID']) {
+                $placesByCities[$arCity['ID']][$newPlaceFields['ID']] = $newPlaceFields;
+                Logger::print(sprintf('Заведение %s (ID: %s) добавлено', $item['NAME'], $newPlaceFields['ID']));
+            } else {
+                Logger::print(sprintf('Ошбка добавления заведения %s', $item['NAME']), 'red');
+            }
 
             // Если у заведения есть сайт - создаём запись для хранения настроек парсера
             if ($item['SITE_1']) {
@@ -349,7 +358,7 @@ class CSVParser extends CParser
                         'IBLOCK_ID' => CParser::$iBlockId,
                         'IBLOCK_SECTION_ID' => $parserCityID ? $parserCityID : false,
                         'CODE' => 'p_' . $newPlaceFields['CODE'],
-                        'NAME' => $item['NAME'],
+                        'NAME' => trim($item['NAME']),
                         'PROPERTY_VALUES' => [
                             'PLACE' => $newPlaceFields['ID'],
                             'URL' => $item['SITE_1'],
@@ -366,15 +375,6 @@ class CSVParser extends CParser
                         Logger::print(sprintf('Ошибка формирования параметров для заведения: %s', $item['NAME']), 'red');
                     }
                 }
-            }
-
-            $newPlaceFields['ID'] = CPlace::getInstance()->addElement($newPlaceFields);
-
-            if ($newPlaceFields['ID']) {
-                $placesByCities[$arCity['ID']][$newPlaceFields['ID']] = $newPlaceFields;
-                Logger::print(sprintf('Заведение %s (ID: %s) добавлено', $item['NAME'], $newPlaceFields['ID']));
-            } else {
-                Logger::print(sprintf('Ошбка добавления заведения %s', $item['NAME']), 'red');
             }
         }
     }
