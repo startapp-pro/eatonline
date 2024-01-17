@@ -17,51 +17,58 @@ class HTMLParser extends CParser
     public function __construct($placeCode = '')
     {
         parent::__construct();
-        // Подготовка данных
+        // Подготовка данных на стороне сервера
         $this->arCategories = CDishes::getInstance()->getSections();
         $this->parsingEntity = $this->getParsingEntityByCode($placeCode);
         $this->placeData = CPlaceHelper::getPlaceByName($this->parsingEntity['NAME']);
         $this->arDishes = CDishes::getInstance()->getDishesForPlaceBySections($this->placeData['ID']);
-        $this->dom = phpQuery::newDocument($this->_getContents($this->parsingEntity['PROPERTIES']['URL']['VALUE'])); // $_SERVER['DOCUMENT_ROOT'] . '/test/foursons.pizza.html' // 'https://olymp-sochi.ru/'
     }
 
-    public function start()
+    public function init()
     {
+        $this->dom = phpQuery::newDocument($this->_getContents($this->parsingEntity['PROPERTIES']['URL']['VALUE'])); // $_SERVER['DOCUMENT_ROOT'] . '/test/foursons.pizza.html' // 'https://olymp-sochi.ru/'
         $parseSettings = $this->parsingEntity;
-        $categories = $this->_findCategories($parseSettings['PROPERTIES']['RULE_MENU']['VALUE']); // '.categories ul li a'
 
         if ($parseSettings['PROPERTIES']['GO_TO_CATEGORIES']['VALUE']) {
+
+            $categories = $this->_findCategories($parseSettings['PROPERTIES']['RULE_MENU']['VALUE']); // '.categories ul li a'
+
             foreach ($categories as $category) {
 
-                // Категорию "все" пропускаем
-                if (strtolower($category['name']) == 'все') continue;
+                if ($category['link']) {
 
-                $categoryID = $this->_checkCategory($category['name']);
-                if (!$categoryID && $category['name']) {
-                    $this->_addCategory($category['name']);
-                    Logger::log(sprintf('Category %s has been added%s', $categoryID, PHP_EOL), '/HTMLParser.log');
-                }
-                $this->dom = phpQuery::newDocument($this->_getContents($category['link']));
-
-                $entry = $this->dom->find($parseSettings['PROPERTIES']['RULE_DISH']['VALUE']); // "div[itemtype='https://schema.org/Product']"
-                foreach ($entry as $i => $row) {
-                    $ent = pq($row);
-
-                    $newDish['NAME'] = self::convertString($ent->find($parseSettings['PROPERTIES']['RULE_DISH_NAME']['VALUE'])->text()); // "a[itemprop='name']"
-
-                    if ($this->_checkDish($newDish['NAME'])) continue;
-
-                    if ($parseSettings['PROPERTIES']['GO_TO_DISHES']['VALUE']) {
-                        $itemLink = $ent->find($parseSettings['PROPERTIES']['RULE_DISH_LINK']['VALUE'])->attr('href'); // "a[itemprop='name']"
-                        $dishEntry = phpQuery::newDocument($this->_getContents($itemLink));
-                        $newDish = $this->_setDishFields($dishEntry);
+                    preg_match('/^(\bhttp[s]?\b\:\/\/.+)$/i', $category['link'], $linkMatches);
+                    if ($linkMatches[1]) {
+                        $categoryLink = $linkMatches[1];
                     } else {
-                        $newDish = $this->_setDishFields($ent);
+                        if (strpos('/', $category['link']) == 0) {
+                            $category['link'] = substr($category['link'],1);
+                        }
+                        $categoryLink = $this->parsingEntity['PROPERTIES']['URL']['VALUE'] . $category['link'];
                     }
+                    // Категорию "все" пропускаем
+                    if ($category['name'] == 'все') continue;
 
-                    $newDish['IBLOCK_SECTION_ID'] = $categoryID;
-                    $this->arResult[$categoryID][] = $newDish;
-                    $this->_saveDish($newDish);
+                    $this->dom = phpQuery::newDocument($this->_getContents($categoryLink));
+
+                    $entry = $this->dom->find($parseSettings['PROPERTIES']['RULE_DISH']['VALUE']); // "div[itemtype='https://schema.org/Product']"
+                    foreach ($entry as $i => $row) {
+                        $ent = pq($row);
+
+                        $newDish['NAME'] = self::convertString($ent->find($parseSettings['PROPERTIES']['RULE_DISH_NAME']['VALUE'])->text()); // "a[itemprop='name']"
+
+                        if ($this->_checkDish($newDish['NAME'])) continue;
+
+                        if ($parseSettings['PROPERTIES']['GO_TO_DISHES']['VALUE']) {
+                            $itemLink = $ent->find($parseSettings['PROPERTIES']['RULE_DISH_LINK']['VALUE'])->attr('href'); // "a[itemprop='name']"
+                            $dishEntry = phpQuery::newDocument($this->_getContents($itemLink));
+                            $newDish = $this->_setDishFields($dishEntry);
+                        } else {
+                            $newDish = $this->_setDishFields($ent);
+                        }
+
+                        $this->arResult[$category['name']][] = $newDish;
+                    }
                 }
             }
         } else {
@@ -73,18 +80,10 @@ class HTMLParser extends CParser
                 $dishesEntry = $dishesBlockEntry->find($parseSettings['PROPERTIES']['RULE_DISH']['VALUE']);
 
                 // Находим названия категорий
-                $categoryName = self::convertString($dishesBlockEntry->find($parseSettings['PROPERTIES']['RULE_MENU']['VALUE'])->text());
+                $categoryName = ucfirst(strtolower(trim(self::convertString($dishesBlockEntry->find($parseSettings['PROPERTIES']['RULE_MENU']['VALUE'])->text()))));
 
                 // Категорию "все" пропускаем
-                if (strtolower($categoryName) == 'все') continue;
-
-                // Проверяем наличие категории в базе
-                $categoryID = $this->_checkCategory($categoryName);
-                if (!$categoryID && $categoryName && !$this->_haveHtml($categoryName) ) {
-                    // Если нет - добавляем
-                    $this->_addCategory($categoryName);
-                    Logger::log(sprintf('Category %s has been added%s', $categoryID, PHP_EOL), '/HTMLParser.log');
-                }
+                if ($categoryName == 'все') continue;
 
                 // Проходим по блюдам, сохраняем
                 foreach ($dishesEntry as $dishRow) {
@@ -96,13 +95,102 @@ class HTMLParser extends CParser
 
                         if ($this->_checkDish($newDish['NAME'])) continue;
 
-                        $newDish['IBLOCK_SECTION_ID'] = $categoryID;
-                        $this->arResult[$categoryID][] = $newDish;
-                        $this->_saveDish($newDish);
+                        $this->arResult[$categoryName][] = $newDish;
                     }
                 }
             }
-            $this->deactivateElement($this->parsingEntity['ID']);
+            // $this->deactivateElement($this->parsingEntity['ID']);
+        }
+    }
+
+    public function getResult()
+    {
+        return $this->arResult;
+    }
+
+    public function saveItems($arItems)
+    {
+        foreach ($arItems as $categoryName => $categoryItems) {
+
+            $categoryID = $this->_checkCategory($categoryName);
+            if (!$categoryID && $categoryName) {
+                $categoryID = $this->_addCategory($categoryName);
+                Logger::print(sprintf('Раздел "%s" добавлен (ID: %s).', $categoryName, $categoryID));
+            } else {
+                Logger::print(sprintf('Для раздела "%s" найдено соответствие: (ID: %s, название: %s).', $categoryName, $categoryID, $this->arCategories[$categoryID]['NAME']));
+            }
+
+            foreach ($categoryItems as $arItem) {
+                $arItem['IBLOCK_SECTION_ID'] = $categoryID;
+                if (!$this->_checkDish($arItem['NAME'])) {
+                    $this->_saveDish($arItem);
+                    Logger::print(sprintf('Блюдо "%s" добавлено.', $arItem['NAME']));
+                } else {
+                    Logger::print(sprintf('Блюдо "%s" уже существует.', $arItem['NAME']));
+                }
+            }
+        }
+    }
+
+    private function _getItemHTML($categoryName, $number, $arItem)
+    {
+        $itemHTML = '';
+        foreach ($arItem as $field => $value) {
+            $itemHTML .= "<td><input style=\"width: 100%\" name=\"dishes[$categoryName][$number][$field]\" value=\"$value\" /></td>";
+        }
+        return $itemHTML;
+    }
+
+    /**
+     * Производит очистку заведения по параметрам
+     * @param false $deleteCategories
+     * @param false $deleteParams
+     * @param false $deletePlace
+     */
+    public function clearPlace($deleteCategories = false, $deleteParams = false, $deletePlace = false)
+    {
+        $categoriesIDs = [];
+        Logger::print('Начало очистки..');
+
+        // Костыль для проверки ID заведения, на случай если оно не указано - могут удалиться все блюда (неплохо бы пофиксить).
+        if ($this->placeData['ID']) {
+
+            // Очистка блюд
+            foreach ($this->arDishes as $categoryID => $dishes) {
+                $categoriesIDs[] = $categoryID;
+                foreach ($dishes as $dish) {
+                    CDishes::getInstance()->deleteElement($dish['ID']);
+                    Logger::print(sprintf('Блюдо %s (ID: %s) удалено.', $dish['NAME'], $dish['ID']));
+                }
+                Logger::print('Очистка блюд завершена.');
+            }
+
+            // Удаление пустого раздела (Если установлен флаг $deleteCategories = true)
+            if ($deleteCategories) {
+                foreach ($categoriesIDs as $categoryID) {
+                    if ($elementsCount = CDishes::getInstance()->IBlockSectionGateway::GetSectionElementsCount($categoryID) <= 1) {
+                        CDishes::getInstance()->deleteSection($categoryID);
+                        Logger::print(sprintf(
+                            'Раздел %s (ID: %s) удалён. (Количество элементов: %s)',
+                            $this->arCategories[$categoryID]['NAME'],
+                            $categoryID,
+                            $elementsCount));
+                    }
+                }
+                Logger::print('Очистка пустых разделов завершена.');
+            }
+
+            // Удаление параметров парсера для заведения из инфоблока
+            if ($deleteParams) {
+                $this->deleteElement($this->parsingEntity['ID']);
+                Logger::print(sprintf('Параметры для заведения "%s" удалены (Заведение: %s)', $this->parsingEntity['ID'], $this->placeData['NAME']));
+            }
+
+            // Удаление заведения из инфоблока
+            if ($deletePlace) {
+                CPlace::getInstance()->deleteElement($this->placeData['ID']);
+                Logger::print(sprintf('Заведение "%s" удалено', $this->placeData['NAME']));
+            }
         }
     }
 
@@ -167,13 +255,31 @@ class HTMLParser extends CParser
         return iconv('utf-8//IGNORE', 'windows-1251//IGNORE', $string);
     }
 
-    public function showResult()
+    /**
+     * Выводит редактируемую таблицу с результатами парсинга
+     */
+    public function printResult()
     {
-        if ($this->arResult) {
-            Logger::dump($this->arResult);
-        } else {
-            echo 'Finished without additions';
+        $strItems = '<form action="/bitrix/admin/parser.php" method="post"><table>';
+
+        foreach ($this->arResult as $categoryName => $arCategoryItems) {
+            $strItems .= "<tr><td colspan=\"7\" style='text-align:center;'>$categoryName</td>";
+            $strItems .= '<tr>
+                        <td>№</td>
+                        <td>Название</td>
+                        <td>Цена</td>
+                        <td>Вес (объем/количество)</td>
+                        <td>Ед. измерения (если пусто - граммы!)</td>
+                        <td>Описание</td>
+                        <td>Ссылка на картинку</td>
+            ';
+            foreach ($arCategoryItems as $number => $arCategoryItem) {
+                $strItems .= "<tr><td>$number</td>" . $this->_getItemHTML($categoryName, $number, $arCategoryItem);
+            }
         }
+        $strItems .= sprintf('<input type="hidden" name="ENTITY_ID" value="%s" />', $this->parsingEntity['ID']);
+        $strItems .= '<input type="submit" name="RESULT" value="Сохранить" /></table></form>';
+        echo $strItems;
     }
 
     /**
@@ -270,9 +376,8 @@ class HTMLParser extends CParser
 
         // Пробуем извлечь ссылку на картинку
         $pictureBlock = $dishEntry->find($this->parsingEntity['PROPERTIES']['RULE_DISH_PICTURE']['VALUE']);
-        $arDish['DETAIL_PICTURE'] = $pictureBlock->attr('href');
-        if (!$arDish['DETAIL_PICTURE']) $arDish['DETAIL_PICTURE'] = $pictureBlock->attr('src');
-        if (!$arDish['DETAIL_PICTURE']) $arDish['DETAIL_PICTURE'] = $pictureBlock->attr('srcset');
+
+        $arDish['DETAIL_PICTURE'] = $this->_tryToFindImageLink($pictureBlock);
 
         // Возвращаем только если выделилось имя и цена (Сущности могут оказаться без цены)
         if ($arDish['NAME'] && $arDish['PRICE']) {
@@ -281,14 +386,75 @@ class HTMLParser extends CParser
         return [];
     }
 
+    /**
+     * Пробует найти в атрибутах $html ссылку на изображение
+     * @param phpQueryObject $html
+     * @return false|mixed
+     */
+    private function _tryToFindImageLink(phpQueryObject $html)
+    {
+        $supposedImageLinks = [
+            0 => $html->attr('data-src'),
+            1 => $html->attr('src'),
+            2 => $html->attr('srcset'),
+            3 => $html->attr('href'),
+            4 => $html->html()
+        ];
+
+        foreach ($supposedImageLinks as $number => $data) {
+
+            if ($data) {
+                if ($number == 4) {
+                    preg_match('/\burl\b\((.+)\)/i', $data, $urlMatches);
+                    $data = $urlMatches[1];
+                }
+
+                // По необходимости преобразовываем относительную ссылку в абсолютную
+                if (strpos($data, 'http') < 0) {
+                    // Возможно, нужно убрать слеш в начале
+                    if (strpos('/', $data) == 0) {
+                        $data = substr($data,1);
+                    }
+                    $data = $this->parsingEntity['PROPERTIES']['URL']['VALUE'] . $data;
+                } else {
+                    // Это сделано специально для надмозга, который придумал сделать ссылки на картинки в таком виде:
+                    // /_ipx/q_50/https://smartomato.ams3.cdn.digitaloceanspaces.com/uploads/media/photo/1783217/5adf4d06-8765-4cfc-8736-9578cb2786d7.webp
+                    preg_match('/^.*?(\bhttp[s]?\b:\/\/.+?)$/i', $data, $matches);
+                    $data = $matches[1];
+                }
+
+                if ($this->_checkAccess($data)) {
+                    return $data;
+                }
+            }
+        }
+        return false; // @todo Можно вставить дефолтную картинку
+    }
+
+    /**
+     * Проверяет доступность ссылки
+     * @param $url
+     * @return bool
+     */
+    private function _checkAccess($url)
+    {
+        $urlHeaders = @get_headers($url);
+        return strpos($urlHeaders[0], '200') ? true : false;
+    }
+
     private function _getPrice(phpQueryObject $priceEntry)
     {
         $price = self::convertString($priceEntry->text());
 
         // Обработка - если в строке есть посторонние символы
-        preg_match('/.+?([0-9]+)\s?[руб]\.?.+?/i', $price,$matches);
+        preg_match('/.+?([0-9]+)\s?[руб]\.?.+?/xi', $price,$matches);
         if ($matches[1]) {
             $price = $matches[1];
+        } else {
+            preg_match('/([0-9]+)/i', $price, $matches);
+            if ($matches[1]) {
+                $price = $matches[1];
+            }
         }
         return preg_replace("/[^,.0-9]/", '', $price);
     }
@@ -345,7 +511,7 @@ class HTMLParser extends CParser
         $entry = $this->dom->find($rule);
         foreach ($entry as $i => $row) {
             $ent = pq($row);
-            $data[$i]['name'] = self::convertString($ent->text());
+            $data[$i]['name'] = ucfirst(strtolower(self::convertString($ent->text())));
             $data[$i]['link'] = $ent->attr('href');
         }
         return $data;
@@ -353,6 +519,20 @@ class HTMLParser extends CParser
 
     private function _getContents($url)
     {
+        // Для имитации браузера
+        $headers = [
+            'cache-control: max-age=0',
+            'upgrade-insecure-requests: 1',
+            'user-agent: Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.97 Safari/537.36',
+            'sec-fetch-user: ?1',
+            'accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3',
+            'x-compress: null',
+            'sec-fetch-site: none',
+            'sec-fetch-mode: navigate',
+            'accept-encoding: deflate, br',
+            'accept-language: ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7',
+        ];
+
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
@@ -360,6 +540,7 @@ class HTMLParser extends CParser
         curl_setopt($ch, CURLOPT_ENCODING, 'gzip');
         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
+        // curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         $output = curl_exec($ch);
         curl_close($ch);
         return $output;
@@ -368,13 +549,12 @@ class HTMLParser extends CParser
     private function _addCategory($categoryName)
     {
         $categoryName = preg_replace('#\(.+\)#', '', $categoryName); // Убираем лишнее
-        $categoryID = CDishes::getInstance()->addSection([
+        return CDishes::getInstance()->addSection([
             'ACTIVE' => 'Y',
             'CODE' => CStringHelper::translit($categoryName),
             'IBLOCK_ID' => CDishes::$iBlockId,
             'NAME' => $categoryName
         ]);
-        file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/HTMLParser.log', sprintf('Category %s has been added%s', $categoryID, PHP_EOL), FILE_APPEND);
     }
 
     /**

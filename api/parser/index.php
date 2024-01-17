@@ -24,46 +24,46 @@ $request = Application::getInstance()->getContext()->getRequest();
         padding: 5px;
     }
 </style>
-<a href="<?= sprintf('%s/bitrix/admin/parser.php', CEnvironment::getParam('fullSiteLink')) ?>">вернуться</a>
+<a href="<?= sprintf('%s/bitrix/admin/parser.php', CEnvironment::getParam('fullSiteLink')) ?>">вернуться</a></br>
 
 <?
-if ($fileName = $request->get('fileName')) {
+if ($USER->isAdmin()) {
 
-    $fileDir = sprintf('%s/local/parsedPlaces/%s.csv', $_SERVER['DOCUMENT_ROOT'], $fileName);
+    if ($fileName = $request->get('fileName')) {
 
-    if ($fileName && file_exists($fileDir)) {
+        $fileDir = sprintf('%s/local/parsedPlaces/%s.csv', $_SERVER['DOCUMENT_ROOT'], $fileName);
 
-        $PARSER = new CSVParser($fileDir);
-        $weekDays = array_flip(CDateTimeHelper::$weekDays);
+        if ($fileName && file_exists($fileDir)) {
 
-        if ($cityID = $request->get('cityID')) {
+            $PARSER = new CSVParser($fileDir);
+            $weekDays = array_flip(CDateTimeHelper::$weekDays);
 
             if ($placeType = $request->get('placeMarker')) {
                 $PARSER->changePlaceType($placeType);
             }
-            $PARSER->initParsing($cityID);
+            $PARSER->initParsing();
             $PARSER->showTable();
-            if ($request->get('deleteFile') == 'Y') $PARSER->deleteFile();
 
         } else {
-            Logger::dump('Отсутствует параметр: идентификатор города');
+            echo sprintf('<span style="color: #FFF">Файл с именем "%s" не найден!</span>', $fileName);
         }
-    } else {
-        echo sprintf('<span style="color: #FFF">Файл с именем "%s" не найден!</span>', $fileName);
+    } elseif ($entityID = $request->get('entityID')) {
+
+        $HTMLParser = new HTMLParser();
+        $parsingEntity = $HTMLParser->getParsingEntityByID($entityID);
+
+        if ($entityID && $parsingEntity) {
+
+            $PARSER = new HTMLParser($parsingEntity['CODE']);
+            $PARSER->init();
+            $PARSER->printResult();
+
+        } else {
+            echo 'Настройки парсера не найдены!';
+        }
     }
-} elseif ($entityID = $request->get('entityID')) {
-
-    $HTMLParser = new HTMLParser();
-    $parsingEntity = $HTMLParser->getParsingEntityByID($entityID);
-
-    if ($entityID && $parsingEntity && $USER->isAdmin()) {
-
-        $PARSER = new HTMLParser($parsingEntity['CODE']);
-        $PARSER->start();
-        $PARSER->showResult();
-    } else {
-        echo 'Настройки парсера не найдены!';
-    }
+} else {
+    echo 'Для выполнения операции нужны права администратора!';
 }
 
 ?>

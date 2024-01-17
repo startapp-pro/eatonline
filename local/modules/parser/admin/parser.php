@@ -6,6 +6,9 @@
  * @var $CITY_ID
  * @var $PLACE_MARKER
  * @var $DELETE_FILE
+ * @var $DELETE_SECTIONS
+ * @var $DELETE_ENTITY
+ * @var $DELETE_PLACE
  * @var $CODE
  * @var $URL
  * @var $RULE_MENU
@@ -26,6 +29,7 @@
  * @var $back
  * @var $openPlaceParser
  * @var $startHTMLParse
+ * @var $RESULT
  */
 use \Bitrix\Main\Loader;
 use Bitrix\Main\Application;
@@ -65,6 +69,7 @@ $tabControl = new CAdminTabControl(
 Loader::includeModule('parser');
 
 $request = Application::getInstance()->getContext()->getRequest();
+$mess = $request->get('mess');
 
 if (!$ENTITY_ID && $request->get('entityID')) {
     $ENTITY_ID = $request->get('entityID');
@@ -72,9 +77,7 @@ if (!$ENTITY_ID && $request->get('entityID')) {
 }
 
 // Сохранение параметров HTML-парсера
-if (
-    $save || $startHTMLParse
-) {
+if ($save || $startHTMLParse) {
     CParser::getInstance()->updateElementProperties(
         $ENTITY_ID,
         [
@@ -96,8 +99,6 @@ if (
     // LocalRedirect("/bitrix/admin/parser.php?mess=ok&ENTITY_ID=" . $ENTITY_ID);
 }
 
-$deleteFile = $DELETE_FILE ? 'Y' : 'N';
-
 if (!empty($startHTMLParse)) {
     LocalRedirect(sprintf('%s/api/parser/index.php?entityID=%s', CEnvironment::getParam('fullSiteLink'), $ENTITY_ID));
 } elseif (!empty($startCSVParse)) {
@@ -107,13 +108,11 @@ if (!empty($startHTMLParse)) {
             $FILE_NAME,
             $CITY_ID,
             $PLACE_MARKER,
-            $DELETE_FILE
+            $DELETE_FILE ? 'Y' : 'N'
         ));
 }
 
-$parsingEntities = CParser::getInstance()->getElementsByFilter([
-    'ACTIVE' => 'Y'
-]);
+$parsingEntities = CParser::getInstance()->getElementsByFilter(['ACTIVE' => 'Y']);
 
 if ($ENTITY_ID) {
     $selectedEntity = CParser::getInstance()->getParsingEntityByID($ENTITY_ID);
@@ -121,8 +120,21 @@ if ($ENTITY_ID) {
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_admin_after.php';
 
-if ($_REQUEST['mess'] == 'ok') {
-    CAdminMessage::ShowMessage(['MESSAGE' => 'Сохранено успешно', 'TYPE' => 'OK']);
+// Если пришёл результат работы парсера - сохраняем данные
+if ($res = $request->get('RESULT') && $arDishes = $request->get('dishes')) {
+    $PARSER = new HTMLParser($selectedEntity['CODE']);
+    $PARSER->saveItems($arDishes);
+    CAdminMessage::ShowMessage(['MESSAGE' => 'Блюда заведения обновлены успешно', 'TYPE' => 'OK']);
+}
+
+if ($action = $request->get('clearPlace') && $ENTITY_ID) {
+    $PARSER = new HTMLParser($selectedEntity['CODE']);
+    $PARSER->clearPlace($DELETE_SECTIONS, $DELETE_ENTITY, $DELETE_PLACE);
+    CAdminMessage::ShowMessage(['MESSAGE' => 'Очистка блюд заведения завершена', 'TYPE' => 'OK']);
+}
+
+if ($mess == 'ok') {
+    CAdminMessage::ShowMessage(['MESSAGE' => 'Параметры сохранены', 'TYPE' => 'OK']);
 }
 
 if ($message) {
@@ -145,6 +157,9 @@ $citiesList = CCity::getInstance()->getCityList();
 
 $placeMarkers = CMarker::getInstance()->getElements();
 ?>
+    <tr class="heading">
+        <td colspan="2">Выбор заведения</td>
+    </tr>
     <tr>
         <td><label for="site">Выберите заведение: </label></td>
         <td>
@@ -181,6 +196,33 @@ $placeMarkers = CMarker::getInstance()->getElements();
         </td>
         <td>
             <input type="submit" name="save" value="Сохранить параметры" />
+        </td>
+    </tr>
+    <tr class="heading">
+        <td colspan="2">Удаление информации о заведении</td>
+    </tr>
+    <tr>
+        <td><label for="deleteSections">Удалять пустые разделы:</label></td>
+        <td>
+            <input id="delSections" class="adm-designed-checkbox-label" type="checkbox" name="DELETE_SECTIONS" />
+        </td>
+    </tr>
+    <tr>
+        <td><label for="deleteParams">Удалить параметры:</label></td>
+        <td>
+            <input id="deleteParams" class="adm-designed-checkbox-label" type="checkbox" name="DELETE_ENTITY" />
+        </td>
+    </tr>
+    <tr>
+        <td><label for="deletePlace">Удалить заведение:</label></td>
+        <td>
+            <input id="deletePlace" class="adm-designed-checkbox-label" type="checkbox" name="DELETE_PLACE" />
+        </td>
+    </tr>
+    <tr>
+        <td>Запуск: </td>
+        <td>
+            <input type="submit" name="clearPlace" value="X" />
         </td>
     </tr>
     <? endif; ?>

@@ -22,10 +22,11 @@ class CParser extends CIBlockRepository
 
     /**
      * Получает сущности по фильтру
-     * @param $arFilter
+     * @param array $arFilter
+     * @param $by
      * @return array
      */
-    public function getElementsByFilter($arFilter = [])
+    public function getElementsByFilter($arFilter = [], $by = '')
     {
         $arResult = [];
         $arFilter['IBLOCK_ID'] = self::$iBlockId;
@@ -37,8 +38,14 @@ class CParser extends CIBlockRepository
             $arFields = $res->GetFields();
             $arProps = $res->GetProperties();
 
-            $arResult[$arFields['ID']] = $arFields;
-            $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
+            // Если указано поле для сортировки
+            if ($by) {
+                $arResult[$arFields[$by]][$arFields['ID']] = $arFields;
+                $arResult[$arFields[$by]][$arFields['ID']]['PROPERTIES'] = $arProps;
+            } else {
+                $arResult[$arFields['ID']] = $arFields;
+                $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
+            }
         }
 
         return $arResult;
@@ -56,7 +63,8 @@ class CParser extends CIBlockRepository
 
         $dbResult = $this->getSectionsList(['SORT' => 'ASC'], $arFilter);
         while ($res = $dbResult->GetNextElement()) {
-            $arResult[] = $res->GetFields();
+            $arFields = $res->GetFields();
+            $arResult[$arFields['ID']] = $arFields;
         }
         return $arResult;
     }

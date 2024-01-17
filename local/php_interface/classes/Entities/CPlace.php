@@ -46,7 +46,7 @@ class CPlace extends CIBlockRepository
         return $arResult;
     }
 
-    public function getPlaces($arFilter = [])
+    public function getPlaces($arFilter = [], $by = '')
     {
         $arResult = [];
         $arFilter['IBLOCK_ID'] = self::$iBlockId;
@@ -58,8 +58,14 @@ class CPlace extends CIBlockRepository
             $arFields = $res->GetFields();
             $arProps = $res->GetProperties();
 
-            $arResult[$arFields['ID']] = $arFields;
-            $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
+            // Если указано поле для сортировки
+            if ($by) {
+                $arResult[$arFields[$by]][$arFields['ID']] = $arFields;
+                $arResult[$arFields[$by]][$arFields['ID']]['PROPERTIES'] = $arProps;
+            } else {
+                $arResult[$arFields['ID']] = $arFields;
+                $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
+            }
         }
 
         return $arResult;
