@@ -79,6 +79,15 @@ class CEnvironment
     }
 
     /**
+     * Проверяет, пришел ли запрос с ПК
+     * @return bool
+     */
+    public static function isDesktop()
+    {
+        return !self::isMobile();
+    }
+
+    /**
      * Проверяет является ли текущий запрос AJAX-запросом
      *
      * @return bool
