@@ -53,13 +53,19 @@ CJSCore::Init(array("fx"));
     }
 
     CJSCore::Init(['jquery']);
+
     Asset::getInstance()->addJs(sprintf('%s/js/libs.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/slick.min.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/Cart.js', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addJs(sprintf('%s/js/common.js', SITE_TEMPLATE_PATH));
+
     Asset::getInstance()->addCss(sprintf('%s/css/style.css', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addCss(sprintf('%s/css/responsive.css', SITE_TEMPLATE_PATH));
     Asset::getInstance()->addCss(sprintf('%s/css/magnific-popup.css', SITE_TEMPLATE_PATH));
+
+    if (CEnvironment::isMobile()) {
+        Asset::getInstance()->addCss(sprintf('%s/assets/vendor/hamburgers/hamburgers.min.css', SITE_TEMPLATE_PATH));
+    }
 
     $APPLICATION->SetPageProperty("description", GetMessage("SITE_DESCRIPTION"));
     //$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/script.js");
@@ -80,12 +86,22 @@ if ($_REQUEST["src"]) {
 ?>
 <body class="<?= $APPLICATION->GetCurPage(false) == '/' || strpos($APPLICATION->GetCurPage(false), 'dishes') || strpos($APPLICATION->GetCurPage(false), 'places ') ? '' : 'gray--bg' ?> <?= $adminPanel ? 'with-panel' : '' ?> <?= $mainPage ? "main-page" : '' ?>">
 
+<div class="statusbar-overlay"></div>
+<div class="panel-overlay"></div>
 <div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
-<div class="wrapper">
+
+<div class="wrapper view-main">
     <!-- header-->
     <header class="header">
         <div class="container container--full flex align-center justify-between">
             <div class="header__left flex align-center">
+                <a href="#" data-panel="left" class="menu-link link open-panel">
+                    <i class="hamburger hamburger--squeeze">
+                        <span class="hamburger-box">
+                            <span class="hamburger-inner"></span>
+                        </span>
+                    </i>
+                </a>
                 <a rel="icon" href="/" class="logo">
                     <img src="<?= SITE_TEMPLATE_PATH ?>/img/logo.svg" alt="EatOnline.ru">
                 </a>
@@ -107,16 +123,16 @@ if ($_REQUEST["src"]) {
                         "IBLOCK_ID" => "5",
                         "IBLOCK_TYPE" => "catalog",
                         "SECTION_CODE" => "",
-                        "SECTION_FIELDS" => array(
+                        "SECTION_FIELDS" => [
                             0 => "",
                             1 => "",
-                        ),
+                        ],
                         "SECTION_ID" => "",
                         "SECTION_URL" => "",
-                        "SECTION_USER_FIELDS" => array(
+                        "SECTION_USER_FIELDS" => [
                             0 => "",
                             1 => "",
-                        ),
+                        ],
                         "SHOW_PARENT_NAME" => "Y",
                         "TOP_DEPTH" => "2",
                         "VIEW_MODE" => "LINE"
@@ -150,6 +166,16 @@ if ($_REQUEST["src"]) {
             </div>
         </div>
     </header>
+
+    <? $APPLICATION->IncludeComponent(
+        'bitrix:menu',
+        'mobile',
+        [
+        ],
+        false,
+        []
+    ); ?>
+
     <!-- header-->
     <!--main-->
     <main class="main">

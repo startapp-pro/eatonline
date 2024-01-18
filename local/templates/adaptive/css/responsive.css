@@ -219,6 +219,7 @@
   }
   .header {
     margin-bottom: 3rem;
+    z-index: 5;
   }
   .header .search-field {
     display: none;
