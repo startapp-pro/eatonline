@@ -123,6 +123,11 @@ $(document).ready(function() {
         }
     });
 
+    $('.js-show-city-selector').on('click', function (e) {
+        e.preventDefault()
+        eatonlineApp.showModal('citySelector')
+    })
+
     $('.menu-link').on('click', function (e) {
         $(this).find('.hamburger').toggleClass('is-active')
         $('.left-menu').toggleClass('active')
