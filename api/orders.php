@@ -135,6 +135,7 @@ switch ($_REQUEST["req"]) {
                 $order["number"] = (int)$ar_sales["ACCOUNT_NUMBER"];
                 $order["date"] = $ar_sales["DATE_INSERT"];
                 $order["status_id"] = $ar_sales["STATUS_ID"];
+                $order["review_id"] = 0;
                 switch ($ar_sales["STATUS_ID"]) {
                     case "N":
                         $order["status"] = "processed";
@@ -171,8 +172,12 @@ switch ($_REQUEST["req"]) {
                             break;
                         case "FOR_TIME":
                             $order["for_time"] = $arVals["VALUE"];
+                            break;
                         case "DEVICE":
                             $order["device"] = $arVals["VALUE"];
+                            break;
+                        case "REVIEW_ID":
+                            $order["review_id"] = (int)$arVals["VALUE"];
                             break;
                     }
                 }
