@@ -139,6 +139,7 @@ $(document).ready(function() {
         let data = {
             action: 'checkCode',
             code: code,
+            phone: $('.js-customer-phone').val(),
         }
 
         $.ajax({
