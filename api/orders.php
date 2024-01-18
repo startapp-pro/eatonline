@@ -217,6 +217,7 @@ switch ($_REQUEST["req"]) {
 	    if (!CSaleOrder::StatusOrder((int)$_REQUEST['id'], "C")) {
             echo json_encode(array("error" => "failed"));
         } else {
+	        COrder::userCancelOrderNotify($_REQUEST['id']);
             echo json_encode(array("succes" => "updated"));
         }
         break;

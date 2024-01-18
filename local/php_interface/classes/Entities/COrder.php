@@ -813,11 +813,11 @@ class COrder
         $deviceToken = $order->getField('COMMENTS');
 
         self::sendNotify(
-            $deviceToken,
-            $deviceType,
             $order->getField('ACCOUNT_NUMBER'),
+            utf($notifyText),
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
-            utf($notifyText)
+            $deviceToken,
+            $deviceType
         );
     }
 
@@ -839,11 +839,11 @@ class COrder
         $deviceToken = $order->getField('COMMENTS'); // @todo  <- Неочевидно, по возможности переделать
 
         self::sendNotify(
-            $deviceToken,
-            $deviceType,
             $order->getField('ACCOUNT_NUMBER'),
+            utf($notifyText),
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
-            utf($notifyText)
+            $deviceToken,
+            $deviceType
         );
     }
 
@@ -855,7 +855,7 @@ class COrder
      * @param $phone
      * @param $text
      */
-    public static function sendNotify($deviceToken, $deviceType, $orderNumber, $phone, $text)
+    public static function sendNotify($phone, $text, $orderNumber, $deviceToken = '', $deviceType = '')
     {
         if (strlen($deviceToken) > 160) {
             $arrNotification= [];
@@ -867,6 +867,47 @@ class COrder
             sendPush($deviceType, "", $text, $deviceToken);
         } else {
             send_sms($phone, $text);
+        }
+    }
+
+    /**
+     * Отправка уведомления админу заведения при отмене заказа клиентом
+     * @param $orderID
+     * @throws Main\ArgumentException
+     * @throws Main\ArgumentNullException
+     * @throws Main\NotImplementedException
+     * @throws Main\ObjectPropertyException
+     * @throws Main\SystemException
+     */
+    public static function userCancelOrderNotify($orderID)
+    {
+        $order = Order::load($orderID);
+
+        $placeName = COrder::getInstance()->getPropertyValue($order, 'PLACE');
+        $place = CPlaceHelper::getPlaceByName($placeName);
+
+        $orderNumber = $order->getField('ACCOUNT_NUMBER');
+        $responsibleUsers = CPlace::getResponsibleUsers($place['ID']);
+
+        $message = sprintf(
+            'Заказ № %s отменен клиентом. Свяжитесь по телефону: %s',
+            $orderNumber,
+            CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE'))
+        );
+
+        $message = utf($message);
+
+        // Попытка отправки сообщения админу в телегу
+        if ($telegramChatID = $responsibleUsers[0]['UF_TELEGRAM_CHAT_ID']) {
+            CTelegramAPI::getInstance()->sendMessage($telegramChatID, $message);
+
+        // Попытка отправки сообщения на телефон @todo Приоритет долджен быть в последнюю очередь
+        } elseif ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) {
+            self::sendNotify($placeAdminPhone, $message, $orderNumber);
+
+        // Попытка отправить сообщение в Whatsapp. @todo после добавления шаблона реализовать. Сейчас отправляет SMS
+        } elseif ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE']) {
+            self::sendNotify($placeAdminPhone, $message, $orderNumber);
         }
     }
 
