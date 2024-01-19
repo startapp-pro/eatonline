@@ -97,15 +97,19 @@ class CPlace extends CIBlockRepository
     {
         $arSpecUser = [];
 
-        $filter = Array(
-            "UF_PLACE" => $placeID,
-            'ACTIVE' => 'Y'
-        );
+        $dbUser = \Bitrix\Main\UserTable::getList([
+            'select' => [
+                '*',
+                'UF*',
+            ],
+            'filter' => [
+                'UF_PLACE' => $placeID,
+                'ACTIVE' => 'Y'
+            ]
+        ]);
 
-        $rsUsers = CUser::GetList(($by = "NAME"), ($order = "desc"), $filter);
-
-        while ($arResponsibleUser = $rsUsers->Fetch()) {
-            $arSpecUser[] = $arResponsibleUser;
+        while ($arUser = $dbUser->fetch()){
+            $arSpecUser[] = $arUser;
         }
 
         return $arSpecUser;
