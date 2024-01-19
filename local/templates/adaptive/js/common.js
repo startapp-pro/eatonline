@@ -91,6 +91,21 @@ let eatonlineApp = {
             $(this).text('Показать больше')
         }
     },
+    getCityList: function () {
+
+        $.ajax({
+            url: '/ajax/city.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getCityList'
+            },
+            success: function (response) {
+                $('.citySelectorPreloader').hide();
+                $('#citySelector').html(response);
+            }
+        })
+    },
     isMobile: {
         Android: function() {
             return navigator.userAgent.match(/Android/i);
@@ -126,6 +141,7 @@ $(document).ready(function() {
     $('.js-show-city-selector').on('click', function (e) {
         e.preventDefault()
         eatonlineApp.showModal('citySelector')
+        eatonlineApp.getCityList()
     })
 
     $('.menu-link').on('click', function (e) {

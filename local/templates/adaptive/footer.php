@@ -62,6 +62,9 @@
         </div>
     </footer>
     <div id="overlay" class="hidden"></div>
+    <div id="citySelector" class="popup-window">
+        <div class="order-preloader js-order-preloader"></div>
+    </div>
     <div class="popup-overlay js-overlay js-place-timeout-overlay js-order-delay-overlay"></div>
     <div class="js-top-cart-view">
     <? CCart::getInstance()->getView('popup'); ?>
