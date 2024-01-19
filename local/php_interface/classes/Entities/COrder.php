@@ -881,13 +881,13 @@ class COrder
      */
     public static function userCancelOrderNotify($orderID)
     {
+        $messageHasBeenSent = false;
         $order = Order::load($orderID);
 
         $placeName = COrder::getInstance()->getPropertyValue($order, 'PLACE');
         $place = CPlaceHelper::getPlaceByName($placeName);
 
         $orderNumber = $order->getField('ACCOUNT_NUMBER');
-        $responsibleUsers = CPlace::getResponsibleUsers($place['ID']);
 
         $message = sprintf(
             'Заказ № %s отменен клиентом. Свяжитесь по телефону: %s',
@@ -895,18 +895,27 @@ class COrder
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE'))
         );
 
-        $message = utf($message);
+        // Попытка отправить сообещение в telegram
+        $responsibleUsers = CPlace::getResponsibleUsers($place['ID']);
+        if ($responsibleUsers) {
+            foreach ($responsibleUsers as $responsibleUser) {
+                if ($telegramChatID = $responsibleUser['UF_TELEGRAM_CHAT_ID']) {
+                    $response = CTelegramAPI::getInstance()->sendMessage($telegramChatID, $message);
+                    if ($response['ok']) {
+                        $messageHasBeenSent = true;
+                    }
+                }
+            }
+        }
 
-        // Попытка отправки сообщения админу в телегу
-        if ($telegramChatID = $responsibleUsers[0]['UF_TELEGRAM_CHAT_ID']) {
-            CTelegramAPI::getInstance()->sendMessage($telegramChatID, $message);
-
-        // Попытка отправки сообщения на телефон @todo Приоритет долджен быть в последнюю очередь
-        } elseif ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_PHONES_VALUE']) {
+        // Попытка отправки сообщения на телефон @todo Приоритет должен быть в последнюю очередь
+        if ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] && !$messageHasBeenSent) {
+            $message = utf($message);
             self::sendNotify($placeAdminPhone, $message, $orderNumber);
 
         // Попытка отправить сообщение в Whatsapp. @todo после добавления шаблона реализовать. Сейчас отправляет SMS
-        } elseif ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE']) {
+        } elseif ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE'] && !$messageHasBeenSent) {
+            $message = utf($message);
             self::sendNotify($placeAdminPhone, $message, $orderNumber);
         }
     }
