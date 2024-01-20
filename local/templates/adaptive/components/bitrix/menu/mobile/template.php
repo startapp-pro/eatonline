@@ -18,7 +18,7 @@ $this->setFrameMode(true);
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Войти</span>
         </a>
-        <a class="left-menu__link _with-border">
+        <a class="left-menu__link _with-border js-show-city-selector">
             <div class="left-menu__city-box">
                 <span class="left-menu__city-label">Город</span>
                 <span class="left-menu__city-name"><?= CCity::getInstance()->getCurrentCityName() ?></span>
