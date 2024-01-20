@@ -45,7 +45,7 @@ class CCity
                 }
             }
             // Если ничего не помогло, сохраняем дефолтный в $this->defaultCityCode
-            if (!$this->getCurrentCity()) {
+            if (!$this->currentCity) {
                 $city = self::getCityList($this->defaultCityCode);
                 if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
             }
@@ -123,7 +123,8 @@ class CCity
     {
         $arResult = [];
         $arFilter = [
-            'IBLOCK_ID' => CEnvironment::getParam('placesIBlockID')
+            'IBLOCK_ID' => CPlace::$iBlockId,
+            'ACTIVE' => 'Y'
         ];
 
         if ($cityCode) $arFilter['CODE'] = $cityCode;
