@@ -150,7 +150,7 @@
     top: 50%;
     transform: translateY(-50%);
     left: 26px;
-    background: url(/local/templates/new/images/svg-city-search.svg) no-repeat;
+    background: url(/local/templates/adaptive/img/svg-city-search.svg) no-repeat;
     width: 20px;
     height: 20px;
     background-size: contain;
@@ -170,7 +170,7 @@
     -webkit-box-shadow: 0 2px 8px rgba(32, 36, 56, .2);
     box-shadow: 0 2px 8px rgba(32, 36, 56, .2);
     max-height: 188px;
-    overflow: auto;
+    overflow: auto
 }
 
 .city-input .result a {

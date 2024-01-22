@@ -45,7 +45,7 @@ class CCity
                 }
             }
             // Если ничего не помогло, сохраняем дефолтный в $this->defaultCityCode
-            if (!$this->getCurrentCity()) {
+            if (!$this->currentCity) {
                 $city = self::getCityList($this->defaultCityCode);
                 if ($city['ID']) $this->_saveCity($city['ID'], $city['CODE'], $city['NAME']);
             }
@@ -123,7 +123,8 @@ class CCity
     {
         $arResult = [];
         $arFilter = [
-            'IBLOCK_ID' => CEnvironment::getParam('placesIBlockID')
+            'IBLOCK_ID' => CPlace::$iBlockId,
+            'ACTIVE' => 'Y'
         ];
 
         if ($cityCode) $arFilter['CODE'] = $cityCode;
@@ -170,7 +171,8 @@ class CCity
      */
     private function _getCityNameByIP()
     {
-        $ch = curl_init('http://ip-api.com/json/' . $_SERVER['REMOTE_ADDR'] . '?lang=ru');
+        $clientIP = $_SERVER['HTTP_X_FORWARDED_FOR'] ? $_SERVER['HTTP_X_FORWARDED_FOR'] : $_SERVER['REMOTE_ADDR'];
+        $ch = curl_init('http://ip-api.com/json/' . $clientIP . '?lang=ru');
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_HEADER, false);

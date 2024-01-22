@@ -18,7 +18,7 @@ $this->setFrameMode(true);
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Войти</span>
         </a>
-        <a class="left-menu__link _with-border">
+        <a class="left-menu__link _with-border js-show-city-selector">
             <div class="left-menu__city-box">
                 <span class="left-menu__city-label">Город</span>
                 <span class="left-menu__city-name"><?= CCity::getInstance()->getCurrentCityName() ?></span>
@@ -43,57 +43,3 @@ $this->setFrameMode(true);
     </div>
   </span>
 </div>
-<style>
-    .left-menu {
-        display: flex;
-        overflow: hidden;
-        transition: 0.5s;
-        position: absolute;
-        width: 0;
-        height: 100%;
-        background: #fff;
-        flex-wrap: wrap;
-        flex-direction: column;
-        justify-content: space-between;
-        margin: 0 auto;
-        z-index: 4;
-        padding: 10px 0 20px;
-    }
-    .left-menu.active {
-        width: 100%;
-        padding: 10px 20px 20px;
-    }
-    .left-menu__link,.left-menu__item {
-        display: flex;
-        gap: 20px;
-        padding: 24px 0;
-    }
-    .left-menu__link {
-        justify-content: space-between;
-    }
-    .left-menu__link:after {
-        content: url(<?= sprintf('%s/img/arrow.svg', SITE_TEMPLATE_PATH) ?>);
-        width: 24px;
-    }
-    ._with-border {
-        border-top: 1px solid #e5e5e5;
-        border-bottom: 1px solid #e5e5e5;
-    }
-    .left-menu__bottom-block {
-        position: relative;
-        bottom: 0;
-    }
-    .left-menu__city-box {
-        display: flex;
-        justify-content: space-between;
-        width: 100%;
-        margin: auto 0;
-    }
-    .left-menu__city-name {
-        align-items: start;
-        opacity: 0.5;
-    }
-    .left-menu__label {
-        margin: auto 0;
-    }
-</style>

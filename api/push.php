@@ -16,11 +16,10 @@ switch ($_REQUEST["req"]){
 	case "subscribe":
 		if (!$recordID) {
 			$el = new CIBlockElement;
-			$PROP = array();
-			if ($_REQUEST['device'] == "android") {
+			if ($_REQUEST['device'] == 'android') {
 				$deviceSection = 170;
 				$deviceUser = 34;
-			} elseif ($_REQUEST['device'] == "ios") {
+			} elseif ($_REQUEST['device'] == 'ios') {
 				$deviceSection = 169;
 				$deviceUser = 35;
 			} else {
@@ -31,7 +30,6 @@ switch ($_REQUEST["req"]){
 				"MODIFIED_BY"    => $deviceUser,     
 				"IBLOCK_SECTION_ID" => $deviceSection,
 				"IBLOCK_ID"      => 13,
-				"PROPERTY_VALUES"=> array(),
 				"NAME"           => "firebase",
 				"ACTIVE"         => "Y",
 				"DETAIL_TEXT"    => $_REQUEST['token'],
