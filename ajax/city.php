@@ -32,6 +32,7 @@ if ($action == 'getCityList') {
             "CACHE_TIME" => "36000000",
             "CACHE_TYPE" => "N",
             "COUNT_ELEMENTS" => "N",
+            "CUSTOM_SECTION_SORT" => ["NAME" => "ASC"],
             "FILTER_NAME" => "arFilterTags",
             "IBLOCK_ID" => "5",
             "IBLOCK_TYPE" => "catalog",
