@@ -1,6 +1,11 @@
 <?php
 
 
+use Bitrix\Iblock\ElementTable;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
+
 class CPlace extends CIBlockRepository
 {
     /**
@@ -66,6 +71,29 @@ class CPlace extends CIBlockRepository
                 $arResult[$arFields['ID']] = $arFields;
                 $arResult[$arFields['ID']]['PROPERTIES'] = $arProps;
             }
+        }
+
+        return $arResult;
+    }
+
+    /**
+     * Облегченный метод для работы в парсере
+     * @return array
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    public function getAllPlaces()
+    {
+        $arResult = [];
+        $arItems = ElementTable::getList([
+            'order'  => ['IBLOCK_SECTION_ID'],
+            'select' => ['ID', 'NAME', 'IBLOCK_SECTION_ID'],
+            'filter' => ['IBLOCK_ID' => self::$iBlockId]
+        ])->fetchAll();
+
+        foreach ($arItems as $arItem) {
+            $arResult[$arItem['IBLOCK_SECTION_ID']][$arItem['ID']] = $arItem;
         }
 
         return $arResult;

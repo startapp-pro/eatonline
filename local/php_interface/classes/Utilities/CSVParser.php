@@ -1,5 +1,10 @@
 <?php
 
+use Bitrix\Iblock\ElementTable;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
+
 
 /**
  * Class CSVParser
@@ -165,9 +170,9 @@ class CSVParser extends CParser
         $items = $this->showItemsArray();
 
         $placesCities = CCity::getInstance()->getCityList(); // Города (разделы) из ИБ "Заведения"
-        $parserCities = CParser::getInstance()->getCities(); // Города (разделы) из ИБ "Парсер"
-        $placesByCities = CPlace::getInstance()->getPlaces([], 'IBLOCK_SECTION_ID');
-        $parserItemsByCities = $this->getElementsByFilter([], 'IBLOCK_SECTION_ID');
+        $parserCities = $this->getAllSections(); // Города (разделы) из ИБ "Парсер"
+        $placesByCities = CPlace::getInstance()->getAllPlaces();
+        $parserItemsByCities = $this->getAllElementsBySections();
 
         foreach ($items as $number => $item) {
 
@@ -377,6 +382,29 @@ class CSVParser extends CParser
                 }
             }
         }
+    }
+
+    /**
+     * Облегченная выборка всех элементов для парсера
+     * @return array
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    public function getAllElementsBySections()
+    {
+        $arResult = [];
+        $arItems = ElementTable::getList([
+            'order'  => ['IBLOCK_SECTION_ID'],
+            'select' => ['ID', 'NAME', 'IBLOCK_SECTION_ID'],
+            'filter' => ['IBLOCK_ID' => self::$iBlockId]
+        ])->fetchAll();
+
+        foreach ($arItems as $arItem) {
+            $arResult[$arItem['IBLOCK_SECTION_ID']][] = $arItem;
+        }
+
+        return $arResult;
     }
 
     public function changePlaceType($newPlaceType)

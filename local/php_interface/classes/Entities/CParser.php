@@ -1,6 +1,12 @@
 <?php
 
 
+use Bitrix\Iblock\ElementTable;
+use Bitrix\Iblock\SectionTable;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
+
 class CParser extends CIBlockRepository
 {
 
@@ -65,6 +71,27 @@ class CParser extends CIBlockRepository
         while ($res = $dbResult->GetNextElement()) {
             $arFields = $res->GetFields();
             $arResult[$arFields['ID']] = $arFields;
+        }
+        return $arResult;
+    }
+
+    /**
+     * Облегченная выборка всех городов для парсера
+     * @return array
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    public function getAllSections()
+    {
+        $arResult = [];
+        $arItems = SectionTable::getList([
+            'order'  => ['IBLOCK_SECTION_ID'],
+            'select' => ['ID', 'NAME'],
+            'filter' => ['IBLOCK_ID' => self::$iBlockId]
+        ])->fetchAll();
+        foreach ($arItems as $arItem) {
+            $arResult[$arItem['ID']] = $arItem;
         }
         return $arResult;
     }
