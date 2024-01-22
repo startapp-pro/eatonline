@@ -23,8 +23,8 @@ $this->setFrameMode(true);
                     <div class="select-city-items">
                         <? $curLetter = ''; ?>
                         <? foreach ($arResult['SECTIONS'] as $item): ?>
-                            <div class="select-city-item js-item" data-name="<?= $item['NAME'] ?>">
-                                <? if ($curLetter != substr($item['NAME'], 0, 1)): ?>
+                            <div class="select-city-item js-item">
+                                <? if ($curLetter !== substr($item['NAME'], 0, 1)): ?>
                                     <? $curLetter = substr($item['NAME'], 0, 1); ?>
                                     <div class="letter"><?= $curLetter ?></div>
                                 <? else: ?>
