@@ -32,7 +32,6 @@ if ($argv[1]) {
 
         $PARSER = new CSVParser($fileDir);
         $PARSER->initParsing();
-        $PARSER->showTable();
 
     } else {
         echo 'Файл не найден!';
