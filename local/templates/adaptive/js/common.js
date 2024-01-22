@@ -106,6 +106,11 @@ let eatonlineApp = {
             }
         })
     },
+    closeModal: function () {
+        $('.popup-overlay').hide();
+        $('.popup-window').removeClass('active');
+        $('body').removeClass('noscroll');
+    },
     isMobile: {
         Android: function() {
             return navigator.userAgent.match(/Android/i);
@@ -129,6 +134,11 @@ let eatonlineApp = {
 }
 
 $(document).ready(function() {
+
+    $('body').delegate('.close-popup, .popup-overlay, .close-popup-btn', 'click',function (e) {
+        e.preventDefault();
+        eatonlineApp.closeModal();
+    });
 
     $('.js-login').on('click', function (e) {
         e.preventDefault();

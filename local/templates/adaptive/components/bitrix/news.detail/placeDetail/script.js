@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 eatonlineApp.refreshComponent('js-top-cart-view', 'eatonline:basket', 'popup');
                 eatonlineApp.refreshComponent('js-cart-small', 'bitrix:sale.basket.basket.small', 'top_basket');
                 eatonlineApp.refreshComponent('js-bottom-order-panel', 'eatonline:basket', 'mobile')
-                closeModal();
+                eatonlineApp.closeModal();
             }
         });
     });
@@ -109,11 +109,6 @@ document.addEventListener("DOMContentLoaded", function () {
         $countInput.change();
         $priceObject.text(price);
         return false;
-    });
-
-    $('.close-popup, .popup-overlay, .close-popup-btn').on('click', function (e) {
-        e.preventDefault();
-        closeModal();
     });
 
     // Показываем скрытые блоки
