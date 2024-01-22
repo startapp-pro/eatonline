@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", function () {
         $priceObject = $('.js-product-price');
 
     function closeModal() {
-        $countInput.val(1); // количество нужно помен€ть на базовое
         $('.popup-overlay').hide();
         $('.popup-window').removeClass('active');
         $('body').removeClass('noscroll');
@@ -39,6 +38,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Popup
     $('.js-product-preselection').on('click', function (e) {
         e.preventDefault();
+
+        $countInput.val(1); // ќбнуление количества
 
         let card = $(this).closest('.js-card'),
             id = card.data('id'),
@@ -128,13 +129,6 @@ document.addEventListener("DOMContentLoaded", function () {
             $(this).text('ѕоказать все')
         }
     });
-    if ($(window).width() <= '480'){
-        $('.mobile-hidden-block').hide();
-        $(".show-hidden-block").on('click', function(e) {
-            e.preventDefault();
-            $(this).closest('.have-hidden-block').find('.mobile-hidden-block').slideToggle();
-        });
-    }
 
     // Popup
     $('.js-feedback-open').on('click', function (e) {
@@ -150,12 +144,6 @@ document.addEventListener("DOMContentLoaded", function () {
         $('#' + btn).addClass('active');
         $('.js-overlay').show();
         $('body').toggleClass('noscroll');
-    })
-    $('.close-popup, .popup-overlay, .close-popup-btn').on('click', function (e) {
-        e.preventDefault();
-        $('.popup-overlay').hide();
-        $('.popup-window').removeClass('active');
-        $('body').removeClass('noscroll');
     })
 
     $('.js-close-modal').on('click', function(e) {
