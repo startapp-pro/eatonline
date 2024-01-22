@@ -203,7 +203,7 @@ class CSVParser extends CParser
             $placeData['CODE'] = strtolower(CStringHelper::translit(trim($item['NAME'])) . '_' . CStringHelper::translit(trim($item['ADDRESS'])));
             foreach ($placesByCities[$arCity['ID']] as $place) {
                 if ($place['CODE'] == $placeData['CODE']) {
-                    Logger::consoleLog(sprintf('Place with code "%s" already exist in city "%s" (ID: %s)', $placeData['CODE'], $arCity['NAME'], $place['ID']));
+                    Logger::consoleLog(sprintf('Place with code "%s" already exist in city "%s" (ID: %s)%s', $placeData['CODE'], $arCity['CODE'], $place['ID'], PHP_EOL));
                     continue(2);
                 }
             }
@@ -313,9 +313,9 @@ class CSVParser extends CParser
 
             if ($newPlaceFields['ID']) {
                 $placesByCities[$arCity['ID']][$newPlaceFields['ID']] = $newPlaceFields;
-                Logger::consoleLog(sprintf('Place %s (ID: %s) has been added', $item['NAME'], $newPlaceFields['ID']));
+                Logger::consoleLog(sprintf('Place %s (ID: %s) has been added%s', $newPlaceFields['CODE'], $newPlaceFields['ID'], PHP_EOL));
             } else {
-                Logger::consoleLog(sprintf('Error of addition place %s', $item['NAME']));
+                Logger::consoleLog(sprintf('Error of addition place %s%s', $newPlaceFields['CODE'], PHP_EOL));
             }
 
             // Если у заведения есть сайт - создаём запись для хранения настроек парсера
@@ -355,9 +355,9 @@ class CSVParser extends CParser
 
                         if ($parserCityID) {
                             $parserCities[$parserCityID] = $parserSectionFields;
-                            Logger::consoleLog(sprintf('Section for parser "%s" params has been added (ID: %s)', $item['NAME'], $parserSectionFields['ID']));
+                            Logger::consoleLog(sprintf('Section for parser "%s" params has been added (ID: %s)%s', $parserSectionFields['CODE'], $parserSectionFields['ID'], PHP_EOL));
                         } else {
-                            Logger::consoleLog(sprintf('Error of addition section for parser params %s', $item['NAME']));
+                            Logger::consoleLog(sprintf('Error of addition section for parser params %s%s', $parserSectionFields['CODE'], PHP_EOL));
                         }
                     }
                     $arParserItemFields = [
@@ -376,9 +376,9 @@ class CSVParser extends CParser
 
                     if ($arParserItemFields['ID']) {
                         $parserItemsByCities[$parserCityID][$arParserItemFields['ID']] = $arParserItemFields;
-                        Logger::consoleLog(sprintf('Parser params has been added %s (ID: %s)%s', $item['NAME'], $arParserItemFields['ID'], PHP_EOL));
+                        Logger::consoleLog(sprintf('Parser params has been added %s (ID: %s)%s', $arParserItemFields['CODE'], $arParserItemFields['ID'], PHP_EOL));
                     } else {
-                        Logger::consoleLog(sprintf('Error of addition parser params: %s%s', $item['NAME'], PHP_EOL));
+                        Logger::consoleLog(sprintf('Error of addition parser params: %s%s', $arParserItemFields['CODE'], PHP_EOL));
                     }
                 }
             }
