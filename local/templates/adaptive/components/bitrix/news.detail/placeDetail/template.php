@@ -57,9 +57,13 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                     </a>
                     <span class="aside-title">Меню</span>
                     <ul class="aside-menu">
-                        <? foreach($arResult['CATEGORIES'] as $categoryID => $category) :?>
-                            <li><a rel="bookmark" href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
-                        <? endforeach; ?>
+                        <? if ($arResult['CATEGORIES']): ?>
+                            <? foreach($arResult['CATEGORIES'] as $categoryID => $category) :?>
+                                <li><a rel="bookmark" href="#category<?= $category['ID'] ?>"><?= $category['NAME'] ?></a></li>
+                            <? endforeach; ?>
+                        <? else: ?>
+                            <span>Блюда не найдены.</span>
+                        <? endif; ?>
                     </ul>
                 </div>
             </div>
