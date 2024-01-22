@@ -1,6 +1,12 @@
 <?php
 
+use Bitrix\Iblock\SectionTable;
 use Bitrix\Main\Application;
+
+use Bitrix\Iblock\ElementTable;
+use Bitrix\Main\ArgumentException;
+use Bitrix\Main\ObjectPropertyException;
+use Bitrix\Main\SystemException;
 
 class CCity
 {
@@ -145,6 +151,28 @@ class CCity
                 $arResult[] = $res;
             }
         }
+        return $arResult;
+    }
+
+    /**
+     * Получает все города
+     * @return array
+     * @throws ArgumentException
+     * @throws ObjectPropertyException
+     * @throws SystemException
+     */
+    public function getAllCities()
+    {
+        $arResult = [];
+        $arItems = SectionTable::getList([
+            'select' => ['ID', 'CODE', 'NAME', 'IBLOCK_SECTION_ID'],
+            'filter' => ['IBLOCK_ID' => CPlace::$iBlockId]
+        ])->fetchAll();
+
+        foreach ($arItems as $arItem) {
+            $arResult[] = $arItem;
+        }
+
         return $arResult;
     }
 

@@ -169,7 +169,7 @@ class CSVParser extends CParser
 
         $items = $this->showItemsArray();
 
-        $placesCities = CCity::getInstance()->getCityList(); // Города (разделы) из ИБ "Заведения"
+        $placesCities = CCity::getInstance()->getAllCities(); // Города (разделы) из ИБ "Заведения"
         $parserCities = $this->getAllSections(); // Города (разделы) из ИБ "Парсер"
         $placesByCities = CPlace::getInstance()->getAllPlaces();
         $parserItemsByCities = $this->getAllElementsBySections();
@@ -187,6 +187,7 @@ class CSVParser extends CParser
                     $arCity = $city;
                 }
             }
+
             if (empty($arCity)) {
                 $newCityFields = [
                     'ACTIVE' => 'N',
@@ -395,8 +396,7 @@ class CSVParser extends CParser
     {
         $arResult = [];
         $arItems = ElementTable::getList([
-            'order'  => ['IBLOCK_SECTION_ID'],
-            'select' => ['ID', 'NAME', 'IBLOCK_SECTION_ID'],
+            'select' => ['ID', 'CODE', 'NAME', 'IBLOCK_SECTION_ID'],
             'filter' => ['IBLOCK_ID' => self::$iBlockId]
         ])->fetchAll();
 
