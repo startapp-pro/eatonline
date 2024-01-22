@@ -37,4 +37,9 @@ class Logger
         $textColor = $color ? sprintf(' style="color: %s;"', $color) : '';
         echo sprintf('<p%s>%s %s</p>', $textColor, date('d/m/Y H:i:s', time()), $text);
     }
+
+    public static function consoleLog($text)
+    {
+        echo sprintf('%s %s', date('d/m/Y H:i:s', time()), $text);
+    }
 }
