@@ -176,7 +176,7 @@ class CSVParser extends CParser
 
         foreach ($items as $number => $item) {
 
-            if ($number == 0) continue; // Первая строка - названия полей
+            if ($number == 0 || empty($item['CITY'])) continue; // Первая строка - названия полей. Так же если не указан город - строку пропускаем
 
             $arCity = [];
             $placeData = [];
@@ -188,7 +188,7 @@ class CSVParser extends CParser
                 }
             }
 
-            if (empty($arCity)) {
+            if (empty($arCity) ) {
                 $newCityFields = [
                     'ACTIVE' => 'N',
                     'IBLOCK_ID' => CPlace::$iBlockId,

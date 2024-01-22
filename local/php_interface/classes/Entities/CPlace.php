@@ -87,8 +87,7 @@ class CPlace extends CIBlockRepository
     {
         $arResult = [];
         $arItems = ElementTable::getList([
-            'order'  => ['IBLOCK_SECTION_ID'],
-            'select' => ['ID', 'NAME', 'IBLOCK_SECTION_ID'],
+            'select' => ['ID', 'CODE', 'NAME', 'IBLOCK_SECTION_ID'],
             'filter' => ['IBLOCK_ID' => self::$iBlockId]
         ])->fetchAll();
 
