@@ -63,10 +63,6 @@ switch ($_REQUEST["req"]) {
                 } 
             }
 
-            $currentUser = new CUser;
-            $userFields = Array("NAME" => iconvStr($_REQUEST['name']));
-            $currentUser->Update($USER->GetID(), $userFields);
-
             $rawPhone = trimTelephone($USER->GetLogin());
             $formattedPhone = formatTelephone($rawPhone);
             $orderInfo = $_REQUEST["name"] . "|" . $formattedPhone . "|" . $_REQUEST["address"] . "|" . $_REQUEST["for_time"] . "|" . $_REQUEST["payment_type"];
@@ -126,6 +122,9 @@ switch ($_REQUEST["req"]) {
         }
         break;
     case "list":
+        if ($_REQUEST["hash"]) {
+            $loginResult = loginByHash($_REQUEST["phone"], $_REQUEST["hash"]);
+        }
         if (!$USER->IsAuthorized()) {
             die(json_encode(array("error" => "not authorized")));
         } else {
