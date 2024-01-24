@@ -12,19 +12,22 @@ $index = 0;
 $markersMap = allSvgMarkers();
 ?>
 
-<? $APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
-        "START_FROM" => "0",
-        "PATH" => "",
-        "SITE_ID" => "s1"
-    )
-); ?>
-
 <div class="top-row flex align-center justify-between">
-    <div class="total-count grey"><span class="hide-on-mobile">Найдено </span><?= CStringHelper::getPlaceTermination(count($arResult['ITEMS'])) ?>
+    <div class="flex flex-column">
+        <? $APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
+                "START_FROM" => "0",
+                "PATH" => "",
+                "SITE_ID" => "s1"
+            )
+        ); ?>
+        <div class="total-count grey">
+            <span class="hide-on-mobile">Найдено </span><?= CStringHelper::getPlaceTermination(count($arResult['ITEMS'])) ?>
+        </div>
     </div>
-    <? if ($arResult['BANNER']['LINK']): ?>
+    <? if ($arResult['BANNER']): ?>
+    <? $banner = cropImage($arResult['BANNER']['DETAIL_PICTURE'], 800, 200);?>
     <div class="banner">
-        <a href="<? $arResult['BANNER']['LINK'] ?>"><img src="<?= $arResult['BANNER']['SRC'] ?>" alt="<?= $arResult['BANNER']['NAME'] ?>"></a>
+        <a href="<?= $arResult['BANNER']['PROPERTIES']['BANNER_LINK']['VALUE'] ?>"><img src="<?= $banner ?>" alt="<?= $arResult['BANNER']['NAME'] ?>"></a>
     </div>
     <? endif; ?>
     <div class="sort-block flex align-center">

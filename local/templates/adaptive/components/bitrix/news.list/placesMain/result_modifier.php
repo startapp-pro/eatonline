@@ -83,11 +83,10 @@ foreach ($arResult['ITEMS'] as $item) {
 
 $arResult['ITEMS'] = array_merge($arOpenPlaces, $arClosedPlaces);
 
-$arResult['BANNER'] = [
-    'SRC' => '/local/templates/adaptive/img/meat.jpg',
-    'NAME' => 'NAME',
-    'LINK' => ''
-];
+// ¬ывод баннера (пока только на десктопе)
+if (CEnvironment::isDesktop()) {
+    $arResult['BANNER'] = CBanner::getInstance()->getRandomBannerForCity(CCity::getInstance()->getCurrentCityID());
+}
 
 $categories = [];
 
