@@ -224,8 +224,10 @@ class CDishes extends CIBlockRepository
             self::$defaultArSelect
         );
 
-        while ($arDishes = $dbDishes->GetNext()) {
-            $dishesList[$arDishes['ID']] = $arDishes;
+        while ($res = $dbDishes->GetNextElement()) {
+            $arFields = $res->GetFields();
+            $dishesList[$arFields['ID']] = $arFields;
+            $dishesList[$arFields['ID']]['PROPERTIES'] = $res->GetProperties();
         }
 
         return $dishesList;

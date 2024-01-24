@@ -87,6 +87,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                             </div>
                         </div>
                         <? foreach ($products as $product): ?>
+                        <? $product['MEASURE'] = empty($product['PROPERTIES']['DISH_BY_UNITS']['VALUE']) ? GetMessage('GR') : $product['PROPERTIES']['DISH_BY_UNITS']['VALUE'] ?>
                             <div class="status-row flex align-center justify-between">
                                 <div class="corf-inner-info flex align-center">
                                     <div class="corf-inner-img">
@@ -95,7 +96,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                                     <div class="corf-inner-descript">
                                         <span class="corf-inner-title"><?= $product['NAME'] ?></span>
                                         <div class="corf-inner-option flex">
-                                            <span class="corf-prod-weight"><?= $product['CATALOG_WEIGHT'] ?> гр</span>
+                                            <span class="corf-prod-weight"><?= $product['CATALOG_WEIGHT'] ?> <?= $product['MEASURE'] ?></span>
                                         </div>
                                     </div>
                                 </div>
