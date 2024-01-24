@@ -148,6 +148,11 @@ $(document).ready(function() {
         }
     });
 
+    $('.js-show-auth-form').on('click', function(e) {
+        e.preventDefault();
+        $('.js-auth-form').toggleClass('active')
+    })
+
     $('.js-show-city-selector').on('click', function (e) {
         e.preventDefault()
         eatonlineApp.showModal('citySelector')

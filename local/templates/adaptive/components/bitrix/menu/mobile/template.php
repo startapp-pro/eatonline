@@ -7,6 +7,14 @@ $this->setFrameMode(true);
 <div class="left-menu">
     <div class="left-menu__top-block">
         <div style="height: 64px" ></div>
+        <div class="left-menu__auth-form flex flex-column justify-center js-auth-form">
+            <div class="left-menu__auth-form-title">Войти или зарегистрироваться</div>
+            <div class="left-menu__auth-form-notice">
+                <label for="auth-phone">Мы отправим на номер SMS-сообщение с кодом подтверждения</label>
+            </div>
+            <input id="auth-phone" type="text" class="left-menu__auth-form-phone" placeholder="Номер телефона" />
+            <button class="left-menu__auth-form-button">Вход / регистрация</button>
+        </div>
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Акции</span>
         </a>
@@ -15,7 +23,7 @@ $this->setFrameMode(true);
         </a>
     </div>
     <div class="left-menu__bottom-block">
-        <a class="left-menu__link _with-border">
+        <a class="left-menu__link _with-border js-show-auth-form">
             <span class="left-menu__label">Войти</span>
         </a>
         <a class="left-menu__link _with-border js-show-city-selector">
