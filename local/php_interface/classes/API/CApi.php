@@ -12,17 +12,17 @@ class CApi
     {
     }
 
-    protected function postQuery($params)
+    public static function postQuery($params)
     {
-        return self::_sendRequest($params, 'POST');
+        return self::sendRequest($params, 'POST');
     }
 
-    protected function getQuery($params)
+    public static function getQuery($params)
     {
-        return self::_sendRequest($params, 'GET');
+        return self::sendRequest($params, 'GET');
     }
 
-    private function _sendRequest($params, $method)
+    public static function sendRequest($params, $method)
     {
         $curl = curl_init();
 
@@ -34,6 +34,9 @@ class CApi
 
         $response = curl_exec($curl);
         curl_close($curl);
+        if ($response === false) {
+            die('Curl failed: ' . curl_error($curl));
+        }
         return json_decode($response, true);
     }
 }

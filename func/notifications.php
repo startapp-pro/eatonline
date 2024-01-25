@@ -132,8 +132,7 @@ function send_sms($to, $msg) {
 			curl_setopt($ch, CURLOPT_TIMEOUT, 10); 
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1); 
 			curl_setopt($ch, CURLOPT_POST, 1); 
-			curl_setopt($ch, CURLOPT_POSTFIELDS, 
-			'Http_username='.urlencode('eatonline').'&Http_password='.urlencode('anapasms').'&Phone_list='.$to.'&Message='.urlencode($msg)); 
+			curl_setopt($ch, CURLOPT_POSTFIELDS, 'Http_username='.urlencode('eatonline').'&Http_password='.urlencode('anapasms').'&Phone_list='.$to.'&Message='.urlencode($msg));
 			curl_setopt($ch, CURLOPT_URL, $u); 
 			$u = trim(curl_exec($ch)); 
 			curl_close($ch); 

@@ -51,6 +51,23 @@ let eatonlineApp = {
             }
         });
     },
+    // Проба обобщить запросы @todo довести до ума или убрать
+    query: function (data, callback, type = 'json') {
+        $.ajax({
+            url: '/ajax/auth.php',
+            method: 'post',
+            dataType: type,
+            data: data,
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+                eatonlineApp.hidePreloader()
+                console.log(callback)
+                callback(response);
+            }
+        })
+    },
     refreshComponent: function (selector, componentName, componentTemplate) {
         $.ajax({
             url: '/ajax/cart.php',
@@ -111,6 +128,14 @@ let eatonlineApp = {
         $('.popup-window').removeClass('active');
         $('body').removeClass('noscroll');
     },
+    showPreloader: function () {
+        $('.js-preloader').show();
+        $('body').addClass('noscroll');
+    },
+    hidePreloader: function () {
+        $('.js-preloader').hide();
+        $('body').removeClass('noscroll');
+    },
     isMobile: {
         Android: function() {
             return navigator.userAgent.match(/Android/i);
@@ -131,13 +156,47 @@ let eatonlineApp = {
             return (eatonlineApp.isMobile.Android() || eatonlineApp.isMobile.BlackBerry() || eatonlineApp.isMobile.iOS() || eatonlineApp.isMobile.Opera() || eatonlineApp.isMobile.Windows());
         }
     },
+    menu: {
+        main: '.js-menu',
+        auth: '.js-auth-form',
+        checkCode: '.js-code-check-form',
+    },
+    open: function (item) {
+        $(item.selector).addClass('active')
+    },
+    close: function (item) {
+        $(item.selector).removeClass('active')
+    },
+    closeMenu: function () {
+        $.each(eatonlineApp.menu, function(name, item){
+            $(item).removeClass('active')
+        });
+    },
+    showInputCodeForm: function () {
+        $('.js-code-check-form').toggleClass('active')
+        $('.js-auth-phone-span').html($('.js-auth-phone-input').val())
+    },
+    checkCode: function (formBlock, phone) {
+    }
 }
 
 $(document).ready(function() {
 
+    new Numbered('.js-auth-phone-input', {
+        mask: '+7(___)___-__-__',
+        numbered: '_',
+        empty: '_'
+    });
+
     $('body').delegate('.close-popup, .popup-overlay, .close-popup-btn', 'click',function (e) {
         e.preventDefault();
         eatonlineApp.closeModal();
+    });
+
+    $('.js-mobile-menu').on('click', function (e) {
+        if ($('.left-menu').hasClass('active')) {
+            eatonlineApp.closeMenu();
+        }
     });
 
     $('.js-login').on('click', function (e) {
@@ -148,11 +207,102 @@ $(document).ready(function() {
         }
     });
 
+    // Открытие формы авторизации на мобилке
     $('.js-show-auth-form').on('click', function(e) {
         e.preventDefault();
-        $('.js-auth-form').toggleClass('active')
+        $(eatonlineApp.menu.auth).toggleClass('active')
     })
 
+    $('.js-show-input-code-form').on('click', function (e) {
+
+        e.preventDefault();
+        let phone = $('.js-auth-phone-input')
+
+        if (!phone.val()) {
+            // @todo Реализовать проверку телефона
+            phone.focus();
+        } else {
+            $.ajax({
+                url: '/ajax/auth.php',
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: 'getSMSCode',
+                    phone: phone.val(),
+                    debug: true // @todo УБРАТЬ
+                },
+                beforeSend: function () {
+                    eatonlineApp.showPreloader()
+                },
+                success: function (response) {
+
+                    eatonlineApp.hidePreloader()
+                    console.log(response)
+
+                    if (response.status === 'success') {
+                        $('.js-wrong-phone-alert').hide();
+                        eatonlineApp.showInputCodeForm();
+                    } else {
+                        phone.focus();
+                        $('.js-wrong-phone-alert').show();
+                    }
+                }
+            })
+        }
+    })
+
+    // Проверка кода формы авторизации
+    $('.js-check-auth-code').on('click', function (e) {
+        e.preventDefault();
+
+        let code = '';
+        let result;
+        $('.js-code-check-form').find('.js-code').each(function(index) {
+            code = code + $(this).val();
+        });
+
+        let data = {
+            action: 'checkCode',
+            code: code,
+            phone: $('.js-auth-phone-input').val(),
+        }
+
+        $.ajax({
+            url: '/ajax/auth.php',
+            method: 'post',
+            dataType: 'json',
+            data: data,
+            success: function(response) {
+                if (response.result === 'already' || response.result === 'created') {
+                    location.reload();
+                } else {
+                    $('.right-menu__code').addClass('_wrong')
+                }
+            }
+        });
+    });
+
+    $('.js-code').on('keyup', function() {
+        $('.right-menu__code').removeClass('_wrong')
+        let curTabIndex = parseInt($(this).attr('tabindex'));
+        let nextTabIndex = curTabIndex + 1;
+        $('[tabindex=' + nextTabIndex + ']').focus();
+        // $(this).next('.js-code').val('').focus();
+    });
+
+    $('.js-code').on('focus', function () {
+        $(this).val('')
+    })
+
+    // Открытие формы авторизации на мобилке
+    $('.js-right-menu-close').on('click', function(e) {
+        e.preventDefault();
+
+        $('.js-code-check-form').toggleClass('active')
+        $('.js-auth-phone-input').val('')
+    })
+
+    // Открытие меню выбора города
     $('.js-show-city-selector').on('click', function (e) {
         e.preventDefault()
         eatonlineApp.showModal('citySelector')

@@ -128,7 +128,7 @@ $(document).ready(function() {
         return false;
     });
 
-    $('.js-check-code').on('click', function (e) {
+    $('.js-check-order-code').on('click', function (e) {
         e.preventDefault();
 
         let code = '';
@@ -186,13 +186,6 @@ $(document).ready(function() {
         e.preventDefault();
         if (!$(this).hasClass('inactive')) placeAnOrder(true);
         // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
-    });
-
-    $('.js-code').on('keyup', function() {
-        let curTabIndex = parseInt($(this).attr('tabindex'));
-        let nextTabIndex = curTabIndex + 1;
-        $('[tabindex=' + nextTabIndex + ']').val('').focus();
-        // $(this).next('.js-code').val('').focus();
     });
 
     $('.js-change-phone').on('click', function(e) {

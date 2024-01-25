@@ -21,6 +21,7 @@
     display: flex;
     gap: 20px;
     padding: 24px 0;
+    white-space: nowrap
 }
 .left-menu__link {
     justify-content: space-between;
@@ -37,18 +38,18 @@
     position: relative;
     bottom: 0;
 }
-.left-menu__city-box {
+.left-menu__box {
     display: flex;
     justify-content: space-between;
     width: 100%;
     margin: auto 0;
 }
-.left-menu__city-name {
-    align-items: start;
-    opacity: 0.5;
-}
 .left-menu__label {
     margin: auto 0;
+}
+.left-menu__label-after {
+    align-items: start;
+    opacity: 0.5;
 }
 
 /** Форма авторизации на мобилке в шторке */
@@ -74,9 +75,9 @@
     font: 400 14px/24px Inter, sans-serif;
 }
 .left-menu__auth-form-phone {
+    text-align: center;
     width: 100%;
     color: #21201f;
-    letter-spacing: -0.28px;
     white-space: nowrap;
     border-radius: 10px;
     border: 1px solid #d7d9da;
@@ -84,8 +85,9 @@
     margin-top: 22px;
     justify-content: center;
     align-items: start;
-    padding: 24px 60px 24px 20px;
-    font: 400 14px/171% Inter, sans-serif;
+    padding: 24px;
+    font: 400 22px/100% Inter;
+    letter-spacing: 2px;
 }
 .left-menu__auth-form-button {
     width: 100%;
@@ -99,5 +101,113 @@
     justify-content: center;
     align-items: center;
     padding: 23px 60px;
+    font: 400 14px Inter, sans-serif;
+}
+.mobile-preloader {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background: url('/local/templates/adaptive/img/preloader.gif') 50% 50%/192px no-repeat rgba(15, 15, 15, 0.75);
+}
+/* Правое меню */
+.right-menu {
+    display: flex;
+    overflow: hidden;
+    transition: 0.5s;
+    right: 0;
+    position: absolute;
+    width: 0;
+    height: 100%;
+    background: #fff;
+    flex-wrap: wrap;
+    flex-direction: column;
+    margin: 0 auto;
+    z-index: 4;
+    padding: 10px 0 20px;
+    white-space: nowrap
+}
+.right-menu.active {
+    width: 100%;
+    padding: 10px 20px 20px;
+}
+.right-menu__back {
+    content: '';
+    display: flex;
+    margin-top: 43px;
+    gap: 10px;
+}
+.right-menu__back:before {
+    content: url(/local/templates/adaptive/img/arrow-left.svg);
+    width: 12px;
+    height: 10px;
+}
+.right-menu__title {
+    color: #21201f;
+    letter-spacing: -0.48px;
+    align-self: stretch;
+    margin-top: 25px;
+    font: 700 24px/100% Inter, sans-serif;
+}
+.right-menu__info {
+    color: #21201f;
+    letter-spacing: -0.28px;
+    align-self: stretch;
+    margin-top: 24px;
+    font: 400 14px/157% Inter, sans-serif;
+}
+.right-menu__change-phone {
+    color: #f24c4c;
+    letter-spacing: -0.28px;
+    text-decoration-line: underline;
+    align-self: stretch;
+    margin-top: 9px;
+    font: 400 14px/157% Inter, sans-serif;
+}
+.right-menu__code {
+    align-self: center;
+    display: flex;
+    margin-top: 21px;
+    width: 100%;
+    max-width: 295px;
+    gap: 20px;
+}
+.right-menu__code-item {
+    color: #21201f;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #d7d9da;
+    background-color: #fff;
+    aspect-ratio: 0.9833333333333333;
+    justify-content: center;
+    align-items: center;
+    height: 60px;
+    font: 700 20px Inter, sans-serif;
+}
+.right-menu__code._wrong input {
+    border: 1px solid #f24c4c;
+    color: #f24c4c;
+}
+.right-menu__code-repeat {
+    color: #f24c4c;
+    letter-spacing: -0.28px;
+    text-decoration-line: underline;
+    align-self: stretch;
+    margin-top: 23px;
+    font: 400 14px Inter, sans-serif;
+}
+.right-menu__continue {
+    color: #fff;
+    text-align: center;
+    border-radius: 15px;
+    background-color: #f24c4c;
+    align-self: stretch;
+    margin-top: 23px;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 60px;
     font: 400 14px Inter, sans-serif;
 }

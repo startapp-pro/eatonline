@@ -95,7 +95,7 @@ if ($_REQUEST["src"]) {
     <header class="header">
         <div class="container container--full flex align-center justify-between">
             <div class="header__left flex align-center">
-                <a href="#" data-panel="left" class="menu-link link open-panel">
+                <a href="#" data-panel="left" class="menu-link link open-panel js-mobile-menu">
                     <i class="hamburger hamburger--squeeze">
                         <span class="hamburger-box">
                             <span class="hamburger-inner"></span>

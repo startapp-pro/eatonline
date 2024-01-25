@@ -36,7 +36,7 @@ $APPLICATION->AddChainItem('Оформление заказа', '/checkout/');
         <div class="addition-subtitle-block">
             <a class="js-change-phone" href="#">Изменить номер</a>
         </div>
-        <p>
+        <p class="js-order-code-block">
             <input class="code-input js-code" maxlength="1" tabindex="0" pattern="\d">
             <input class="code-input js-code" maxlength="1" tabindex="1" pattern="\d">
             <input class="code-input js-code" maxlength="1" tabindex="2" pattern="\d">
@@ -50,7 +50,7 @@ $APPLICATION->AddChainItem('Оформление заказа', '/checkout/');
         </p>
         <div class="addition-product-row flex align-center justify-between">
             <div class="addition-product flex">
-                <button rel="nofollow" href="#" class="btn js-check-code" tabindex="4">Далее</button>
+                <button rel="nofollow" href="#" class="btn js-check-order-code" tabindex="4">Далее</button>
             </div>
         </div>
     </div>

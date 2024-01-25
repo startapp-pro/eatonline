@@ -77,6 +77,17 @@ class CUserHelper
         return self::$instance;
     }
 
+    public static function findUserByPhone($phone)
+    {
+        return UserTable::getList([
+            'filter' => [
+                'LOGIN' => $phone,
+            ],
+            'limit' => 1,
+            'select' => ['*'],
+        ])->fetch();
+    }
+
     /**
      * Сохраняет ID чата Telegram для пользователя
      * @param $userID

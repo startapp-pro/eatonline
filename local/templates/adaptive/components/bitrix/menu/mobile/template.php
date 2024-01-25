@@ -3,6 +3,8 @@
  * @var $arResult
  */
 $this->setFrameMode(true);
+$this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobile/script.js');
+// $this->addExternalJS(SITE_TEMPLATE_PATH . '/components/bitrix/menu/mobile/script.js');
 ?>
 <div class="left-menu">
     <div class="left-menu__top-block">
@@ -11,9 +13,12 @@ $this->setFrameMode(true);
             <div class="left-menu__auth-form-title">Войти или зарегистрироваться</div>
             <div class="left-menu__auth-form-notice">
                 <label for="auth-phone">Мы отправим на номер SMS-сообщение с кодом подтверждения</label>
+                <div class="text-colored js-wrong-phone-alert" style="display: none;" for="auth-phone">Не верно указан телефон!</div>
             </div>
-            <input id="auth-phone" type="text" class="left-menu__auth-form-phone" placeholder="Номер телефона" />
-            <button class="left-menu__auth-form-button">Вход / регистрация</button>
+            <form action="/ajax/auth.php">
+            <input id="auth-phone" type="tel" class="left-menu__auth-form-phone js-auth-phone-input" placeholder="Номер телефона" />
+            <button type="submit" class="left-menu__auth-form-button js-show-input-code-form">Вход / регистрация</button>
+            </form>
         </div>
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Акции</span>
@@ -23,13 +28,22 @@ $this->setFrameMode(true);
         </a>
     </div>
     <div class="left-menu__bottom-block">
-        <a class="left-menu__link _with-border js-show-auth-form">
-            <span class="left-menu__label">Войти</span>
-        </a>
+        <? if ($USER->GetID()): ?>
+            <a class="left-menu__link _with-border js-logout">
+                <div class="left-menu__box">
+                    <span class="left-menu__label"><b><?= $USER->GetParam('NAME') ?></b></span>
+                    <span class="left-menu__label-after">Настройки профиля</span>
+                </div>
+            </a>
+        <? else: ?>
+            <a class="left-menu__link _with-border js-show-auth-form">
+                <span class="left-menu__label">Войти</span>
+            </a>
+        <? endif; ?>
         <a class="left-menu__link _with-border js-show-city-selector">
-            <div class="left-menu__city-box">
-                <span class="left-menu__city-label">Город</span>
-                <span class="left-menu__city-name"><?= CCity::getInstance()->getCurrentCityName() ?></span>
+            <div class="left-menu__box">
+                <span class="left-menu__label">Город</span>
+                <span class="left-menu__label-after"><?= CCity::getInstance()->getCurrentCityName() ?></span>
             </div>
         </a>
         <a class="left-menu__item">
@@ -49,5 +63,19 @@ $this->setFrameMode(true);
             <span class="left-menu__label">Написать в техподдержку</span>
         </a>
     </div>
-  </span>
+</div>
+<div class="right-menu js-code-check-form">
+    <div style="height: 64px" ></div>
+    <a class="right-menu__back js-right-menu-close">назад</a>
+    <div class="right-menu__title">Введите код из SMS</div>
+    <div class="right-menu__info">Код отправлен на номер <span class="js-auth-phone-span">+7 900 000 00 00</span></div>
+    <a class="right-menu__change-phone js-right-menu-close">Изменить номер</a>
+    <div class="right-menu__code">
+        <input maxlength="1" tabindex="0" type="text" class="right-menu__code-item js-code" />
+        <input maxlength="1" tabindex="1" type="text" class="right-menu__code-item js-code" />
+        <input maxlength="1" tabindex="2" type="text" class="right-menu__code-item js-code" />
+        <input maxlength="1" tabindex="3" type="text" class="right-menu__code-item js-code" />
+    </div>
+    <div class="right-menu__code-repeat">Отправить код повторно</div>
+    <div class="right-menu__continue js-check-auth-code">Далее</div>
 </div>
