@@ -228,8 +228,7 @@ $(document).ready(function() {
                 dataType: 'json',
                 data: {
                     action: 'getSMSCode',
-                    phone: phone.val(),
-                    debug: true // @todo ”¡–¿“‹
+                    phone: phone.val()
                 },
                 beforeSend: function () {
                     eatonlineApp.showPreloader()
