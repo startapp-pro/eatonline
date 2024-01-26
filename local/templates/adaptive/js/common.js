@@ -157,9 +157,11 @@ let eatonlineApp = {
         }
     },
     menu: {
-        main: '.js-menu',
-        auth: '.js-auth-form',
-        checkCode: '.js-code-check-form',
+        main:       '.js-menu',
+        auth:       '.js-auth-form',
+        checkCode:  '.js-code-check-form',
+        service:    '.js-screen-service',
+        forPartner: '.js-screen-for-partner',
     },
     open: function (item) {
         $(item.selector).addClass('active')
@@ -193,11 +195,41 @@ $(document).ready(function() {
         eatonlineApp.closeModal();
     });
 
+    /**
+     * Работа с окнами в мобильной версии
+     */
+    // Открытие окна - авторизация
+    $('.js-show-auth-form').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.auth).toggleClass('active')
+    })
+    // Открытие окна - сервис
+    $('.js-screen-service-link').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.service).toggleClass('active')
+    })
+    // Открытие окна - для партнеров
+    $('.js-show-partner-screen-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.forPartner).toggleClass('active')
+    })
+
+    // Закрыть все меню
     $('.js-mobile-menu').on('click', function (e) {
         if ($('.left-menu').hasClass('active')) {
             eatonlineApp.closeMenu();
         }
     });
+    // Закрытие окна - введите код
+    $('.js-code-check-form-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.checkCode).toggleClass('active')
+    })
+    // Закрытие окна - для партнеров
+    $('.js-show-partner-screen-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.forPartner).toggleClass('active')
+    })
 
     $('.js-login').on('click', function (e) {
         e.preventDefault();
@@ -206,12 +238,6 @@ $(document).ready(function() {
             eatonlineApp.toggleFooter();
         }
     });
-
-    // Открытие формы авторизации на мобилке
-    $('.js-show-auth-form').on('click', function(e) {
-        e.preventDefault();
-        $(eatonlineApp.menu.auth).toggleClass('active')
-    })
 
     $('.js-show-input-code-form').on('click', function (e) {
 
@@ -294,11 +320,9 @@ $(document).ready(function() {
     })
 
     // Открытие формы авторизации на мобилке
-    $('.js-right-menu-close').on('click', function(e) {
+    $('.js-right-screen-close').on('click', function(e) {
         e.preventDefault();
-
-        $('.js-code-check-form').toggleClass('active')
-        $('.js-auth-phone-input').val('')
+        $('.js-right-screen').toggleClass('active')
     })
 
     // Открытие меню выбора города

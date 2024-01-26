@@ -8,10 +8,9 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
 ?>
 <div class="left-menu">
     <div class="left-menu__top-block">
-        <div style="height: 64px" ></div>
         <div class="left-menu__auth-form flex flex-column justify-center js-auth-form">
             <div class="left-menu__auth-form-title">Войти или зарегистрироваться</div>
-            <div class="left-menu__auth-form-notice">
+            <div class="left-menu__text">
                 <label for="auth-phone">Мы отправим на номер SMS-сообщение с кодом подтверждения</label>
                 <div class="text-colored js-wrong-phone-alert" style="display: none;" for="auth-phone">Не верно указан телефон!</div>
             </div>
@@ -23,7 +22,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Акции</span>
         </a>
-        <a class="left-menu__link _with-border">
+        <a class="left-menu__link _with-border js-screen-service-link">
             <span class="left-menu__label">О сервисе</span>
         </a>
     </div>
@@ -65,11 +64,10 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     </div>
 </div>
 <div class="right-menu js-code-check-form">
-    <div style="height: 64px" ></div>
-    <a class="right-menu__back js-right-menu-close">назад</a>
+    <a class="right-menu__back js-code-check-form-close">назад</a>
     <div class="right-menu__title">Введите код из SMS</div>
     <div class="right-menu__info">Код отправлен на номер <span class="js-auth-phone-span">+7 900 000 00 00</span></div>
-    <a class="right-menu__change-phone js-right-menu-close">Изменить номер</a>
+    <a class="right-menu__change-phone js-code-check-form-close">Изменить номер</a>
     <div class="right-menu__code">
         <input maxlength="1" tabindex="0" type="text" class="right-menu__code-item js-code" />
         <input maxlength="1" tabindex="1" type="text" class="right-menu__code-item js-code" />
@@ -77,5 +75,13 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <input maxlength="1" tabindex="3" type="text" class="right-menu__code-item js-code" />
     </div>
     <div class="right-menu__code-repeat">Отправить код повторно</div>
-    <div class="right-menu__continue js-check-auth-code">Далее</div>
+    <div class="right-menu__button js-check-auth-code">Далее</div>
+</div>
+<div class="right-menu js-show-partner-screen">
+    <a class="right-menu__back js-show-partner-screen-close">назад</a>
+    <div class="right-menu__title">Для партнёров</div>
+    <div class="right-menu__text">
+        Подключайтесь, управляйте заказами через единое приложение и увеличивайте
+        ваши продажи</div>
+    <div class="right-menu__button">Открыть ресторан</div>
 </div>

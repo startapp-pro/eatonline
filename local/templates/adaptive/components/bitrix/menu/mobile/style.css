@@ -11,11 +11,11 @@
     justify-content: space-between;
     margin: 0 auto;
     z-index: 4;
-    padding: 10px 0 20px;
+    padding: 76px 0 20px;
 }
 .left-menu.active {
     width: 100%;
-    padding: 10px 20px 20px;
+    padding: 76px 20px 20px;
 }
 .left-menu__link,.left-menu__item {
     display: flex;
@@ -68,7 +68,7 @@
     letter-spacing: -0.48px;
     font: 700 24px/30px Inter, sans-serif;
 }
-.left-menu__auth-form-notice {
+.left-menu__text {
     color: #21201f;
     letter-spacing: -0.28px;
     margin-top: 27px;
@@ -127,12 +127,12 @@
     flex-direction: column;
     margin: 0 auto;
     z-index: 4;
-    padding: 10px 0 20px;
+    padding: 76px 0 20px;
     white-space: nowrap
 }
 .right-menu.active {
     width: 100%;
-    padding: 10px 20px 20px;
+    padding: 76px 20px 20px;
 }
 .right-menu__back {
     content: '';
@@ -158,6 +158,13 @@
     align-self: stretch;
     margin-top: 24px;
     font: 400 14px/157% Inter, sans-serif;
+}
+.right-menu__text {
+    margin: 20px 0;
+    white-space: normal;
+    color: #21201f;
+    letter-spacing: -0.28px;
+    font: 400 14px/22px Inter, sans-serif;
 }
 .right-menu__change-phone {
     color: #f24c4c;
@@ -199,7 +206,7 @@
     margin-top: 23px;
     font: 400 14px Inter, sans-serif;
 }
-.right-menu__continue {
+.right-menu__button {
     color: #fff;
     text-align: center;
     border-radius: 15px;
