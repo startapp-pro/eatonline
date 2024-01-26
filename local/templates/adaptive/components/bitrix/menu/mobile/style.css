@@ -11,7 +11,7 @@
     justify-content: space-between;
     margin: 0 auto;
     z-index: 4;
-    padding: 76px 0 20px;
+    padding: 74px 0 20px;
 }
 .left-menu.active {
     width: 100%;
@@ -107,7 +107,7 @@
 }
 .mobile-preloader {
     display: none;
-    position: fixed;
+    position: absolute;
     left: 0;
     top: 0;
     width: 100%;
@@ -118,18 +118,16 @@
 /* Правое меню */
 .right-menu {
     display: flex;
-    overflow: hidden;
     transition: 0.5s;
     right: 0;
     position: absolute;
     width: 0;
     height: 100%;
     background: #fff;
-    flex-wrap: wrap;
     flex-direction: column;
     margin: 0 auto;
     z-index: 4;
-    padding: 76px 0 20px;
+    padding: 74px 0 20px;
     white-space: nowrap
 }
 .right-menu.active {
@@ -209,14 +207,34 @@
 .right-menu__button {
     color: #fff;
     text-align: center;
+    border: none;
     border-radius: 15px;
     background-color: #f24c4c;
     align-self: stretch;
     margin-top: 23px;
     justify-content: center;
     align-items: center;
-    padding: 24px 60px;
+    padding: 24px;
     font: 400 14px Inter, sans-serif;
+}
+.right-menu__input {
+    cursor: pointer;
+    color: #21201f;
+    letter-spacing: -0.28px;
+    border-radius: 15px;
+    border: 1px solid #d7d9da;
+    background-color: #fff;
+    margin-top: 13px;
+    justify-content: center;
+    align-items: start;
+    padding: 25px;
+    font: 400 14px/171% Inter, sans-serif;
+}
+.right-menu__input._select:after {
+    float: right;
+    content: url(/local/templates/adaptive/img/arrow-bottom.svg);
+    width: 14px;
+    height: 7px;
 }
 .z-6 {
     z-index: 6;

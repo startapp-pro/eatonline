@@ -82,8 +82,9 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__title">Для партнёров</div>
     <div class="right-menu__text">
         Подключайтесь, управляйте заказами через единое приложение и увеличивайте
-        ваши продажи</div>
-    <div class="right-menu__button">Открыть ресторан</div>
+        ваши продажи
+    </div>
+    <div class="right-menu__button js-screen-addition-place-open">Открыть ресторан</div>
 </div>
 <div class="right-menu js-screen-service">
     <a class="right-menu__back js-service-form-close">назад</a>
@@ -98,8 +99,116 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <a class="left-menu__link _with-border js-partner-screen-open">
             <span class="left-menu__label">Для партнёров</span>
         </a>
-        <a class="left-menu__link _with-border">
+        <a class="left-menu__link _with-border js-screen-addition-place-open">
             <span class="left-menu__label">Добавить ресторан</span>
         </a>
     </div>
 </div>
+<div class="right-menu flex flex-column z-7 js-screen-addition-place">
+    <a class="right-menu__back js-screen-addition-place-close">назад</a>
+    <div class="right-menu__title">Добавить ресторан</div>
+    <div class="right-menu__text">
+        Контактные данные
+    </div>
+    <input name="name" class="right-menu__input" placeholder="Имя" />
+    <input name="mail" class="right-menu__input" placeholder="Почта" />
+    <input name="phone" class="right-menu__input" placeholder="Телефон" /><br>
+    <div class="right-menu__text">О ресторане</div>
+    <input name="city" class="right-menu__input" placeholder="Город" />
+    <input name="address" class="right-menu__input" placeholder="Адрес" />
+    <input name="placeName" class="right-menu__input" placeholder="Название ресторана" />
+    <select name="placeType" class="right-menu__input _select">
+        <option selected>Тип заведения</option>
+        <? foreach ($arResult['PLACE_TYPES'] as $placeType): ?>
+            <option><?= $placeType['NAME'] ?></option>
+        <? endforeach; ?>
+    </select>
+    <select name="placeCuisine" class="right-menu__input _select">
+        <option selected>Принадлежность к кухне</option>
+        <? foreach ($arResult['CUISINES'] as $cuisine): ?>
+            <option><?= $cuisine['NAME'] ?></option>
+        <? endforeach; ?>
+    </select><br>
+    <div class="right-menu__text">Юридическая информация</div>
+    <input name="companyName" class="right-menu__input" placeholder="Название ИП или ООО" />
+    <input name="companyINN" class="right-menu__input" placeholder="Ваш ИНН" />
+    <input name="companyAddress" class="right-menu__input" placeholder="Юр. адрес" />
+    <button type="submit" class="right-menu__button">Открыть ресторан</button>
+</div>
+<style>
+    .div-2 {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+    }
+    .div-12 {
+        color: #21201f;
+        letter-spacing: -0.28px;
+        margin-top: 28px;
+        white-space: nowrap;
+        font: 400 14px/157% Inter, sans-serif;
+    }
+    .div-16 {
+        border-radius: 15px;
+        border: 1px solid #d7d9da;
+        background-color: #fff;
+        display: flex;
+        margin-top: 10px;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 20px;
+    }
+    .div-17 {
+        color: #21201f;
+        letter-spacing: -0.28px;
+        font: 400 14px/171% Inter, sans-serif;
+    }
+    .img-4 {
+        aspect-ratio: 2;
+        object-fit: contain;
+        object-position: center;
+        width: 12px;
+        stroke-width: 1.2px;
+        stroke: #21201f;
+        overflow: hidden;
+        align-self: start;
+        margin-top: 4px;
+        max-width: 100%;
+    }
+    .div-18 {
+        border-radius: 15px;
+        border: 1px solid #d7d9da;
+        background-color: #fff;
+        display: flex;
+        margin-top: 10px;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 24px 20px;
+    }
+    .div-19 {
+        color: #21201f;
+        letter-spacing: -0.28px;
+        flex-grow: 1;
+        flex-basis: auto;
+        font: 400 14px/171% Inter, sans-serif;
+    }
+    .img-5 {
+        aspect-ratio: 2;
+        object-fit: contain;
+        object-position: center;
+        width: 12px;
+        stroke-width: 1.2px;
+        stroke: #21201f;
+        overflow: hidden;
+        align-self: start;
+        margin-top: 4px;
+        max-width: 100%;
+    }
+    .div-20 {
+        color: #21201f;
+        letter-spacing: -0.28px;
+        margin-top: 28px;
+        white-space: nowrap;
+        font: 400 14px/157% Inter, sans-serif;
+    }
+</style>
