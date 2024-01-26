@@ -159,9 +159,9 @@ let eatonlineApp = {
     menu: {
         main:       '.js-menu',
         auth:       '.js-auth-form',
-        checkCode:  '.js-code-check-form',
+        checkCode:  '.js-screen-code-check',
         service:    '.js-screen-service',
-        forPartner: '.js-screen-for-partner',
+        forPartner: '.js-partner-screen',
     },
     open: function (item) {
         $(item.selector).addClass('active')
@@ -175,7 +175,7 @@ let eatonlineApp = {
         });
     },
     showInputCodeForm: function () {
-        $('.js-code-check-form').toggleClass('active')
+        $('.js-screen-code-check').toggleClass('active')
         $('.js-auth-phone-span').html($('.js-auth-phone-input').val())
     },
     checkCode: function (formBlock, phone) {
@@ -199,17 +199,17 @@ $(document).ready(function() {
      * Работа с окнами в мобильной версии
      */
     // Открытие окна - авторизация
-    $('.js-show-auth-form').on('click', function(e) {
+    $('.js-auth-form-close').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.auth).toggleClass('active')
     })
     // Открытие окна - сервис
-    $('.js-screen-service-link').on('click', function(e) {
+    $('.js-service-screen-open').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.service).toggleClass('active')
     })
     // Открытие окна - для партнеров
-    $('.js-show-partner-screen-open').on('click', function(e) {
+    $('.js-partner-screen-open').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.forPartner).toggleClass('active')
     })
@@ -221,14 +221,19 @@ $(document).ready(function() {
         }
     });
     // Закрытие окна - введите код
-    $('.js-code-check-form-close').on('click', function(e) {
+    $('.js-screen-code-check-close').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.checkCode).toggleClass('active')
     })
     // Закрытие окна - для партнеров
-    $('.js-show-partner-screen-close').on('click', function(e) {
+    $('.js-partner-screen-close').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.forPartner).toggleClass('active')
+    })
+    // Закрытие окна - для партнеров
+    $('.js-service-form-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.service).toggleClass('active')
     })
 
     $('.js-login').on('click', function (e) {
@@ -282,7 +287,7 @@ $(document).ready(function() {
 
         let code = '';
         let result;
-        $('.js-code-check-form').find('.js-code').each(function(index) {
+        $('.js-screen-code-check').find('.js-code').each(function(index) {
             code = code + $(this).val();
         });
 

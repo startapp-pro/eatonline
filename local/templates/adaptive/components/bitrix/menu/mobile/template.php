@@ -22,7 +22,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Акции</span>
         </a>
-        <a class="left-menu__link _with-border js-screen-service-link">
+        <a class="left-menu__link _with-border js-service-screen-open">
             <span class="left-menu__label">О сервисе</span>
         </a>
     </div>
@@ -35,7 +35,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                 </div>
             </a>
         <? else: ?>
-            <a class="left-menu__link _with-border js-show-auth-form">
+            <a class="left-menu__link _with-border js-auth-form-close">
                 <span class="left-menu__label">Войти</span>
             </a>
         <? endif; ?>
@@ -63,11 +63,11 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         </a>
     </div>
 </div>
-<div class="right-menu js-code-check-form">
-    <a class="right-menu__back js-code-check-form-close">назад</a>
+<div class="right-menu js-screen-code-check">
+    <a class="right-menu__back js-screen-code-check-close">назад</a>
     <div class="right-menu__title">Введите код из SMS</div>
     <div class="right-menu__info">Код отправлен на номер <span class="js-auth-phone-span">+7 900 000 00 00</span></div>
-    <a class="right-menu__change-phone js-code-check-form-close">Изменить номер</a>
+    <a class="right-menu__change-phone js-screen-code-check-close">Изменить номер</a>
     <div class="right-menu__code">
         <input maxlength="1" tabindex="0" type="text" class="right-menu__code-item js-code" />
         <input maxlength="1" tabindex="1" type="text" class="right-menu__code-item js-code" />
@@ -77,11 +77,29 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__code-repeat">Отправить код повторно</div>
     <div class="right-menu__button js-check-auth-code">Далее</div>
 </div>
-<div class="right-menu js-show-partner-screen">
-    <a class="right-menu__back js-show-partner-screen-close">назад</a>
+<div class="right-menu z-6 js-partner-screen">
+    <a class="right-menu__back js-partner-screen-close">назад</a>
     <div class="right-menu__title">Для партнёров</div>
     <div class="right-menu__text">
         Подключайтесь, управляйте заказами через единое приложение и увеличивайте
         ваши продажи</div>
     <div class="right-menu__button">Открыть ресторан</div>
+</div>
+<div class="right-menu js-screen-service">
+    <a class="right-menu__back js-service-form-close">назад</a>
+    <div class="right-menu__title">Сервис</div>
+    <div class="left-menu__top-block">
+        <a class="left-menu__link _with-border">
+            <span class="left-menu__label">О нас</span>
+        </a>
+        <a class="left-menu__link _with-border">
+            <span class="left-menu__label">Пользовательское соглашение</span>
+        </a>
+        <a class="left-menu__link _with-border js-partner-screen-open">
+            <span class="left-menu__label">Для партнёров</span>
+        </a>
+        <a class="left-menu__link _with-border">
+            <span class="left-menu__label">Добавить ресторан</span>
+        </a>
+    </div>
 </div>

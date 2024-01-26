@@ -32,6 +32,8 @@
 }
 ._with-border {
     border-top: 1px solid #e5e5e5;
+}
+._with-border:last-child {
     border-bottom: 1px solid #e5e5e5;
 }
 .left-menu__bottom-block {
@@ -149,18 +151,16 @@
     color: #21201f;
     letter-spacing: -0.48px;
     align-self: stretch;
-    margin-top: 25px;
+    margin: 25px 0;
     font: 700 24px/100% Inter, sans-serif;
 }
 .right-menu__info {
     color: #21201f;
     letter-spacing: -0.28px;
     align-self: stretch;
-    margin-top: 24px;
     font: 400 14px/157% Inter, sans-serif;
 }
 .right-menu__text {
-    margin: 20px 0;
     white-space: normal;
     color: #21201f;
     letter-spacing: -0.28px;
@@ -217,4 +217,10 @@
     align-items: center;
     padding: 24px 60px;
     font: 400 14px Inter, sans-serif;
+}
+.z-6 {
+    z-index: 6;
+}
+.z-7 {
+    z-index: 7;
 }
