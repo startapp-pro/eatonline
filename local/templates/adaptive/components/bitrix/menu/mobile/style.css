@@ -23,6 +23,16 @@
     padding: 24px 0;
     white-space: nowrap
 }
+.left-menu__item._light {
+    border-radius: 14px;
+    background-color: #fff;
+    padding: 24px 20px;
+}
+.left-menu__item._light:after {
+    content: url(/local/templates/adaptive/img/arrow.svg);
+    width: 12px;
+    height: 10px;
+}
 .left-menu__link {
     justify-content: space-between;
 }
@@ -130,6 +140,9 @@
     padding: 74px 0 20px;
     white-space: nowrap
 }
+.right-menu._dark {
+    background-color: #f5f4f2;
+}
 .right-menu.active {
     width: 100%;
     padding: 76px 20px 20px;
@@ -236,9 +249,18 @@
     width: 14px;
     height: 7px;
 }
+.right-menu__link {
+    color: #f24c4c;
+    letter-spacing: -0.28px;
+    margin-top: 28px;
+    font: 400 14px/171% Inter, sans-serif;
+}
 .z-6 {
     z-index: 6;
 }
 .z-7 {
     z-index: 7;
+}
+.z-8 {
+    z-index: 8;
 }

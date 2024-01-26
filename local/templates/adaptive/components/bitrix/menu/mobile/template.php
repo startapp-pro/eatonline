@@ -6,6 +6,7 @@ $this->setFrameMode(true);
 $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobile/script.js');
 // $this->addExternalJS(SITE_TEMPLATE_PATH . '/components/bitrix/menu/mobile/script.js');
 ?>
+<? // Главное меню  ?>
 <div class="left-menu">
     <div class="left-menu__top-block">
         <div class="left-menu__auth-form flex flex-column justify-center js-auth-form">
@@ -25,6 +26,11 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <a class="left-menu__link _with-border js-service-screen-open">
             <span class="left-menu__label">О сервисе</span>
         </a>
+        <? if ($USER->GetID() || true): ?>
+            <a class="left-menu__link _with-border js-screen-places-open">
+                <span class="left-menu__label">Мои заведения</span>
+            </a>
+        <? endif; ?>
     </div>
     <div class="left-menu__bottom-block">
         <? if ($USER->GetID()): ?>
@@ -63,6 +69,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         </a>
     </div>
 </div>
+<? // Форма проверки кода для авторизации ?>
 <div class="right-menu js-screen-code-check">
     <a class="right-menu__back js-screen-code-check-close">назад</a>
     <div class="right-menu__title">Введите код из SMS</div>
@@ -77,6 +84,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__code-repeat">Отправить код повторно</div>
     <div class="right-menu__button js-check-auth-code">Далее</div>
 </div>
+<? // Экран "Для партнеров"  ?>
 <div class="right-menu z-6 js-partner-screen">
     <a class="right-menu__back js-partner-screen-close">назад</a>
     <div class="right-menu__title">Для партнёров</div>
@@ -86,14 +94,15 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     </div>
     <div class="right-menu__button js-screen-addition-place-open">Открыть ресторан</div>
 </div>
+<? // Экран "Сервис"  ?>
 <div class="right-menu js-screen-service">
     <a class="right-menu__back js-service-form-close">назад</a>
     <div class="right-menu__title">Сервис</div>
     <div class="left-menu__top-block">
-        <a class="left-menu__link _with-border">
+        <a href="https://eatonline.ru/about/" class="left-menu__link _with-border">
             <span class="left-menu__label">О нас</span>
         </a>
-        <a class="left-menu__link _with-border">
+        <a href="https://eatonline.ru/agreement/" class="left-menu__link _with-border">
             <span class="left-menu__label">Пользовательское соглашение</span>
         </a>
         <a class="left-menu__link _with-border js-partner-screen-open">
@@ -104,6 +113,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         </a>
     </div>
 </div>
+<? // форма добавления заведения  ?>
 <div class="right-menu flex flex-column z-7 js-screen-addition-place">
     <a class="right-menu__back js-screen-addition-place-close">назад</a>
     <div class="right-menu__title">Добавить ресторан</div>
@@ -135,80 +145,11 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <input name="companyAddress" class="right-menu__input" placeholder="Юр. адрес" />
     <button type="submit" class="right-menu__button">Открыть ресторан</button>
 </div>
-<style>
-    .div-2 {
-        display: flex;
-        width: 100%;
-        flex-direction: column;
-    }
-    .div-12 {
-        color: #21201f;
-        letter-spacing: -0.28px;
-        margin-top: 28px;
-        white-space: nowrap;
-        font: 400 14px/157% Inter, sans-serif;
-    }
-    .div-16 {
-        border-radius: 15px;
-        border: 1px solid #d7d9da;
-        background-color: #fff;
-        display: flex;
-        margin-top: 10px;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 24px 20px;
-    }
-    .div-17 {
-        color: #21201f;
-        letter-spacing: -0.28px;
-        font: 400 14px/171% Inter, sans-serif;
-    }
-    .img-4 {
-        aspect-ratio: 2;
-        object-fit: contain;
-        object-position: center;
-        width: 12px;
-        stroke-width: 1.2px;
-        stroke: #21201f;
-        overflow: hidden;
-        align-self: start;
-        margin-top: 4px;
-        max-width: 100%;
-    }
-    .div-18 {
-        border-radius: 15px;
-        border: 1px solid #d7d9da;
-        background-color: #fff;
-        display: flex;
-        margin-top: 10px;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 24px 20px;
-    }
-    .div-19 {
-        color: #21201f;
-        letter-spacing: -0.28px;
-        flex-grow: 1;
-        flex-basis: auto;
-        font: 400 14px/171% Inter, sans-serif;
-    }
-    .img-5 {
-        aspect-ratio: 2;
-        object-fit: contain;
-        object-position: center;
-        width: 12px;
-        stroke-width: 1.2px;
-        stroke: #21201f;
-        overflow: hidden;
-        align-self: start;
-        margin-top: 4px;
-        max-width: 100%;
-    }
-    .div-20 {
-        color: #21201f;
-        letter-spacing: -0.28px;
-        margin-top: 28px;
-        white-space: nowrap;
-        font: 400 14px/157% Inter, sans-serif;
-    }
-</style>
+<div class="right-menu _dark flex flex-column z-8 js-screen-places">
+    <a class="right-menu__back js-screen-places-close">назад</a>
+    <div class="right-menu__title">Мои рестораны</div>
+    <a href="https://eatonline.ru/about/" class="left-menu__item _light justify-between">
+        <span class="left-menu__label">Базилик</span>
+    </a>
+    <div class="right-menu__link">+ Добавить ресторан</div>
+</div>

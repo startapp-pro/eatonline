@@ -162,7 +162,8 @@ let eatonlineApp = {
         checkCode:  '.js-screen-code-check',
         service:    '.js-screen-service',
         forPartner: '.js-partner-screen',
-        addPlace: '.js-screen-addition-place',
+        addPlace:   '.js-screen-addition-place',
+        places:     '.js-screen-places',
     },
     open: function (item) {
         $(item.selector).addClass('active')
@@ -219,6 +220,11 @@ $(document).ready(function() {
         e.preventDefault();
         $(eatonlineApp.menu.addPlace).toggleClass('active')
     })
+    // Открытие окна - мои рестораны
+    $('.js-screen-places-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.places).toggleClass('active')
+    })
 
     // Закрыть все меню
     $('.js-mobile-menu').on('click', function (e) {
@@ -245,6 +251,11 @@ $(document).ready(function() {
     $('.js-screen-addition-place-close').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.addPlace).toggleClass('active')
+    })
+    // Закрытие окна - мои рестораны
+    $('.js-screen-places-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.places).toggleClass('active')
     })
 
     $('.js-login').on('click', function (e) {
