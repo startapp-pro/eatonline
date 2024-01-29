@@ -77,6 +77,23 @@ class CPlace extends CIBlockRepository
     }
 
     /**
+     * Возвращает кухни
+     * @return mixed
+     */
+    public function getPlaceTypes()
+    {
+        $arResult = [];
+        $dbItems = CIBlockPropertyEnum::GetList([],[
+            'IBLOCK_ID' => self::$iBlockId,
+            'CODE' => 'PLACE_TYPE'
+        ]);
+        while ($arItem = $dbItems->Fetch()){
+            $arResult[] = $arItem;
+        }
+        return $arResult;
+    }
+
+    /**
      * Облегченный метод для работы в парсере
      * @return array
      * @throws ArgumentException

@@ -1,5 +1,6 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();
 /**
+ * @var $USER
  * @var $arResult
  */
 $this->setFrameMode(true);
@@ -26,7 +27,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <a class="left-menu__link _with-border js-service-screen-open">
             <span class="left-menu__label">О сервисе</span>
         </a>
-        <? if ($USER->GetID() || true): ?>
+        <? if ($arResult['PLACES']): ?>
             <a class="left-menu__link _with-border js-screen-places-open">
                 <span class="left-menu__label">Мои заведения</span>
             </a>
@@ -113,43 +114,77 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         </a>
     </div>
 </div>
-<? // форма добавления заведения  ?>
-<div class="right-menu flex flex-column z-7 js-screen-addition-place">
-    <a class="right-menu__back js-screen-addition-place-close">назад</a>
-    <div class="right-menu__title">Добавить ресторан</div>
-    <div class="right-menu__text">
-        Контактные данные
-    </div>
-    <input name="name" class="right-menu__input" placeholder="Имя" />
-    <input name="mail" class="right-menu__input" placeholder="Почта" />
-    <input name="phone" class="right-menu__input" placeholder="Телефон" /><br>
-    <div class="right-menu__text">О ресторане</div>
-    <input name="city" class="right-menu__input" placeholder="Город" />
-    <input name="address" class="right-menu__input" placeholder="Адрес" />
-    <input name="placeName" class="right-menu__input" placeholder="Название ресторана" />
-    <select name="placeType" class="right-menu__input _select">
-        <option selected>Тип заведения</option>
-        <? foreach ($arResult['PLACE_TYPES'] as $placeType): ?>
-            <option><?= $placeType['NAME'] ?></option>
-        <? endforeach; ?>
-    </select>
-    <select name="placeCuisine" class="right-menu__input _select">
-        <option selected>Принадлежность к кухне</option>
-        <? foreach ($arResult['CUISINES'] as $cuisine): ?>
-            <option><?= $cuisine['NAME'] ?></option>
-        <? endforeach; ?>
-    </select><br>
-    <div class="right-menu__text">Юридическая информация</div>
-    <input name="companyName" class="right-menu__input" placeholder="Название ИП или ООО" />
-    <input name="companyINN" class="right-menu__input" placeholder="Ваш ИНН" />
-    <input name="companyAddress" class="right-menu__input" placeholder="Юр. адрес" />
-    <button type="submit" class="right-menu__button">Открыть ресторан</button>
-</div>
-<div class="right-menu _dark flex flex-column z-8 js-screen-places">
+<? // Экран "Мои заведения"  ?>
+<div class="right-menu _dark flex flex-column z-7 js-screen-places">
     <a class="right-menu__back js-screen-places-close">назад</a>
     <div class="right-menu__title">Мои рестораны</div>
-    <a href="https://eatonline.ru/about/" class="left-menu__item _light justify-between">
-        <span class="left-menu__label">Базилик</span>
-    </a>
-    <div class="right-menu__link">+ Добавить ресторан</div>
+    <? foreach ($arResult['PLACES'] as $place): ?>
+        <a href="#" data-place-id="<?= $place['ID'] ?>" class="left-menu__item _light justify-between js-screen-place-profile-open">
+            <span class="left-menu__label"><?= $place['NAME'] ?></span>
+        </a>
+    <? endforeach; ?>
+    <a class="right-menu__link js-screen-addition-place-open">+ Добавить ресторан</a>
 </div>
+<? // форма добавления заведения  ?>
+<form class="right-menu flex flex-column z-8 js-screen-addition-place">
+    <a class="right-menu__back js-screen-addition-place-close">назад</a>
+    <div class="right-menu__title">Добавить ресторан</div>
+    <div class="right-menu__text">Контактные данные</div>
+    <div class="right-menu__field _input">
+        <input name="name" value="<?= CUserHelper::getInstance()->getUserData()['NAME'] ?>" class="" placeholder="Имя" />
+    </div>
+    <div class="right-menu__field _input">
+        <input name="mail" value="<?= CUserHelper::getInstance()->getUserData()['EMAIL'] ?>" placeholder="Почта" />
+    </div>
+    <div class="right-menu__field _input">
+        <input name="phone" value="<?= CUserHelper::getInstance()->getUserData()['PERSONAL_MOBILE'] ?>" placeholder="Телефон" />
+    </div>
+<?/*
+<div class="right-menu__field _input">
+    <input name="city" placeholder="Город" />
+</div>
+*/?>
+    <div class="right-menu__field _select">
+        <select name="city">
+            <option disabled>Город</option>
+            <? foreach ($arResult['CITIES'] as $city): ?>
+                <option value="<?= $city['ID'] ?>" <? if ($city['ID'] == CCity::getInstance()->getCurrentCityID()) echo ' selected' ?>><?= $city['NAME'] ?></option>
+            <? endforeach; ?>
+        </select>
+    </div><br>
+    <div class="right-menu__text">О ресторане</div>
+    <div class="right-menu__field _input">
+        <input name="address" placeholder="Адрес" />
+    </div>
+    <div class="right-menu__field _input">
+        <input name="placeName" placeholder="Название ресторана" />
+    </div>
+    <div class="right-menu__field _select">
+        <select name="placeType">
+            <option selected disabled>Тип заведения</option>
+            <? foreach ($arResult['PLACE_TYPES'] as $placeType): ?>
+                <option value="<?= $placeType['ID'] ?>"><?= $placeType['VALUE'] ?></option>
+            <? endforeach; ?>
+        </select>
+    </div>
+    <div class="right-menu__field _select">
+        <select name="placeCuisine">
+            <option selected disabled>Принадлежность к кухне</option>
+            <? foreach ($arResult['CUISINES'] as $cuisine): ?>
+                <option value="<?= $cuisine['CODE'] ?>"><?= $cuisine['NAME'] ?></option>
+            <? endforeach; ?>
+        </select>
+    </div><br>
+    <div class="right-menu__text">Юридическая информация</div>
+    <div class="right-menu__field _input">
+        <input name="companyName" placeholder="Название ИП или ООО" />
+    </div>
+    <div class="right-menu__field _input">
+        <input name="companyINN" placeholder="Ваш ИНН" />
+    </div>
+    <div class="right-menu__field _input">
+        <input name="companyAddress" placeholder="Юр. адрес" />
+    </div>
+    <button type="submit" class="right-menu__button js-save-new-place">Открыть ресторан</button>
+</form>
+<div class="js-place-screens"></div>

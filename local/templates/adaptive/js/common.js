@@ -157,13 +157,15 @@ let eatonlineApp = {
         }
     },
     menu: {
-        main:       '.js-menu',
-        auth:       '.js-auth-form',
-        checkCode:  '.js-screen-code-check',
-        service:    '.js-screen-service',
-        forPartner: '.js-partner-screen',
-        addPlace:   '.js-screen-addition-place',
-        places:     '.js-screen-places',
+        main:           '.js-menu',
+        auth:           '.js-auth-form',
+        checkCode:      '.js-screen-code-check',
+        service:        '.js-screen-service',
+        forPartner:     '.js-partner-screen',
+        addPlace:       '.js-screen-addition-place',
+        places:         '.js-screen-places',
+        placeProfile:   '.js-screen-place-profile',
+        place:          '.js-screen-place',
     },
     open: function (item) {
         $(item.selector).addClass('active')
@@ -225,6 +227,38 @@ $(document).ready(function() {
         e.preventDefault();
         $(eatonlineApp.menu.places).toggleClass('active')
     })
+    // Открытие окна - мои рестораны
+    $('.js-screen-place-profile-open').on('click', function(e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/place.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getPlaceData',
+                placeID: $(this).data('place-id')
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                $('.js-place-screens').html(response)
+                $(eatonlineApp.menu.placeProfile).toggleClass('active')
+            }
+        })
+    })
+    // Открытие окна "Сведения о ресторане"
+    $(document).on('click', '.js-screen-place-open', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.place).toggleClass('active')
+    });
+    // Открытие окна - мои рестораны
+    $('.js-screen-place-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.place).toggleClass('active')
+    })
 
     // Закрыть все меню
     $('.js-mobile-menu').on('click', function (e) {
@@ -257,6 +291,16 @@ $(document).ready(function() {
         e.preventDefault();
         $(eatonlineApp.menu.places).toggleClass('active')
     })
+    // Закрытие профиля заведения
+    $(document).on('click', '.js-screen-place-profile-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.placeProfile).toggleClass('active')
+    });
+    // Закрытие профиля заведения
+    $(document).on('click', '.js-screen-place-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.place).toggleClass('active')
+    });
 
     $('.js-login').on('click', function (e) {
         e.preventDefault();
@@ -267,8 +311,8 @@ $(document).ready(function() {
     });
 
     $('.js-show-input-code-form').on('click', function (e) {
-
         e.preventDefault();
+
         let phone = $('.js-auth-phone-input')
 
         if (!phone.val()) {
@@ -301,6 +345,27 @@ $(document).ready(function() {
                 }
             })
         }
+    })
+
+    $('.js-save-new-place').on('click', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/place.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                action: 'createPlace',
+                fields: $('.js-screen-addition-place').serialize()
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                console.log(response)
+            }
+        })
     })
 
     // Проверка кода формы авторизации
