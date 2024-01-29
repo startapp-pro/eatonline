@@ -7,10 +7,10 @@
 if ($userID = $USER->GetId()) {
 
     $arResult['PLACES'] = CPlace::getInstance()->getPlaces([
-        'PROPERTY_PLACE_ADMINS' => $userID
+        'PROPERTY_PLACE_ADMINS' => $userID,
     ]);
-
-    $arResult['PLACE_TYPES'] = CPlace::getInstance()->getPlaceTypes();
-    $arResult['CUISINES'] = CCuisines::getInstance()->getCuisines();
-    $arResult['CITIES'] = CCity::getInstance()->getAllCities();
 }
+
+$arResult['PLACE_TYPES'] = CPlace::getInstance()->getPlaceTypes();
+$arResult['CUISINES'] = CCuisines::getInstance()->getCuisines();
+$arResult['CITIES'] = CCity::getInstance()->getAllCities();
