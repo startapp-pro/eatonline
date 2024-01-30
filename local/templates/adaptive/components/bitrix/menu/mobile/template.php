@@ -67,20 +67,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                 <span class="left-menu__label-after"><?= CCity::getInstance()->getCurrentCityName() ?></span>
             </div>
         </a>
-        <a class="left-menu__item">
-            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="none">
-                <symbol id="circle" viewBox="0 0 50 50">
-                    <circle cx="25" cy="25" r="25" fill="#F5F4F2"/>
-                </symbol>
-                <symbol id="mess" viewBox="0 0 50 50">
-                    <path d="M8.5 19H8C4 19 2 18 2 13V8C2 4 4 2 8 2H16C20 2 22 4 22 8V13C22 17 20 19 16 19H15.5C15.19 19 14.89 19.15 14.7 19.4L13.2 21.4C12.54 22.28 11.46 22.28 10.8 21.4L9.3 19.4C9.14 19.18 8.77 19 8.5 19Z" stroke="#21201F" stroke-width="1.2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M15.9965 11H16.0054" stroke="#21201F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M11.9955 11H12.0045" stroke="#21201F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M7.99451 11H8.00349" stroke="#21201F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </symbol>
-                <use xlink:href="#circle" />
-                <use xlink:href="#mess" transform="translate(13, 13)" />
-            </svg>
+        <a class="left-menu__item support">
             <span class="left-menu__label">Написать в техподдержку</span>
         </a>
     </div>
@@ -203,3 +190,4 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <button type="submit" class="right-menu__button js-save-new-place">Открыть ресторан</button>
 </form>
 <div class="js-place-screens"></div>
+<div class="js-user-orders"></div>

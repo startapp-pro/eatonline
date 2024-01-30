@@ -206,6 +206,67 @@
     display: inline-block;
 }
 
+.support:before {
+    content: url(/local/templates/adaptive/img/support.svg);
+    width: 50px;
+    height: 50px;
+}
+
+.lk {
+    display: flex;
+    height: 100%;
+    background-color: #f5f4f2;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+.lk-title {
+    color: #21201f;
+    letter-spacing: -0.72px;
+    margin-top: 92px;
+    white-space: nowrap;
+    font: 700 36px Inter, sans-serif;
+}
+.lk-menu {
+    font: 400 16px/150% Inter, sans-serif;
+    display: flex;
+    transition: 0.5s;
+    height: 100%;
+    width: 640px;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 20px auto;
+    /* padding: 74px 0 20px; /* mobile */
+}
+.lk-menu__item {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-radius: 14px;
+    background-color: #fff;
+    padding: 24px 20px;
+    margin: 5px 0;
+}
+.lk-menu__item:after {
+     content: url(/local/templates/adaptive/img/arrow.svg);
+     width: 12px;
+     height: 10px;
+}
+.lk-menu__top {
+
+}
+.lk-menu__bottom {
+    font: 400 16px/150% Inter, sans-serif;
+    margin: auto 0;
+    display: flex;
+    position: relative;
+    gap: 10px;
+    bottom: 10px;
+}
+.lk-menu__bottom span {
+    margin: auto 0;
+}
+
 @media (min-width: 767px) and (max-width: 1471px) {
     .select-city-cont {
         padding: 50px 65px 52px 70px;

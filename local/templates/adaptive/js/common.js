@@ -166,6 +166,7 @@ let eatonlineApp = {
         places:         '.js-screen-places',
         placeProfile:   '.js-screen-place-profile',
         place:          '.js-screen-place',
+        userOrders:     '.js-user-orders',
     },
     open: function (item) {
         $(item.selector).addClass('active')
@@ -258,6 +259,11 @@ $(document).ready(function() {
     $('.js-screen-place-open').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.place).toggleClass('active')
+    })
+    // Открытие окна - мои рестораны
+    $('.js-user-orders-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.userOrders).toggleClass('active')
     })
 
     // Закрыть все меню
