@@ -15,7 +15,7 @@ $this->setFrameMode(true);
     <a href="<?= sprintf('%s/crm/place/%s/', CEnvironment::getParam('fullSiteLink'), $arResult['CODE']) ?>" class="left-menu__item _light justify-between js-screen-place-profile-open">
         <span class="left-menu__label">Перейти в CRM</span>
     </a>
-    <a href="#" class="left-menu__item _light justify-between js-screen-place-profile-open">
+    <a href="tel:+79697771175" class="left-menu__item _light justify-between js-screen-place-profile-open">
         <span class="left-menu__label">Связаться с менеджером</span>
     </a>
 </div>
@@ -25,13 +25,13 @@ $this->setFrameMode(true);
     <div class="right-menu__title">Сведения о ресторане</div>
     <div class="right-menu__text">Контактные данные</div>
     <div class="right-menu__field _input">
-        <input name="name" value="<? $arResult['q'] ?>" placeholder="Имя" />
+        <input name="name" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Имя" />
     </div>
     <div class="right-menu__field _input">
-        <input name="mail" value="<? $arResult['q'] ?>" placeholder="Почта" />
+        <input name="mail" value="<? $arResult['USER_DATA']['EMAIL'] ?>" placeholder="Почта" />
     </div>
     <div class="right-menu__field _input">
-        <input name="phone" value="<? $arResult['q'] ?>" placeholder="Телефон" />
+        <input name="phone" value="<? $arResult['USER_DATA']['PERSONAL_MOBILE'] ?>" placeholder="Телефон" />
     </div>
     <div class="right-menu__field _input">
         <input name="city" value="<? CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />

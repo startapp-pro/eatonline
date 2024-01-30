@@ -6,11 +6,20 @@
 
 if ($userID = $USER->GetId()) {
 
-    $arResult['PLACES'] = CPlace::getInstance()->getPlaces([
-        'PROPERTY_PLACE_ADMINS' => $userID,
-    ]);
+    if (CUserHelper::getInstance()->isUserAdmin()) {
+        $arResult['PLACES'] = CPlace::getInstance()->getPlaces([
+            'PROPERTY_PLACE_ADMINS' => $userID,
+        ]);
+    }
 }
 
 $arResult['PLACE_TYPES'] = CPlace::getInstance()->getPlaceTypes();
 $arResult['CUISINES'] = CCuisines::getInstance()->getCuisines();
 $arResult['CITIES'] = CCity::getInstance()->getAllCities();
+$arResult['USER_ORDERS'] = COrder::getInstance()->getOrders([
+    'USER_ID' => $userID
+]);
+
+if ($lastOrder = COrder::getInstance()->getLastUserOrder($userID)) {
+    if ($lastOrder->getField('STATUS_ID') !== 'F') $arResult['CURRENT_ORDER'] = $lastOrder->getFieldValues();
+}

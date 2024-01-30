@@ -264,6 +264,11 @@ $(document).ready(function() {
     $('.js-mobile-menu').on('click', function (e) {
         if ($('.left-menu').hasClass('active')) {
             eatonlineApp.closeMenu();
+            $('.js-last-order').toggleClass('active')
+        } else {
+            setTimeout(function(){
+                $('.js-last-order').toggleClass('active')
+            }, 400);
         }
     });
     // Закрытие окна - введите код

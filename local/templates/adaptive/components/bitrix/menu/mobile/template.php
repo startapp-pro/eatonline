@@ -21,6 +21,21 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
             <button type="submit" class="left-menu__auth-form-button js-show-input-code-form">Вход / регистрация</button>
             </form>
         </div>
+        <? if ($USER->GetID() && $arResult['USER_ORDERS']): ?>
+            <? if ($arResult['CURRENT_ORDER']): ?>
+                <div class="left-menu__last-order js-last-order">
+                    <span>Статус заказа<br>№ <?= $arResult['CURRENT_ORDER']['ACCOUNT_NUMBER'] ?></span>
+                    <div class="left-menu__last-order-right">
+                        <div><?= COrder::$statusNames[COrder::$orderStatuses[$arResult['CURRENT_ORDER']['STATUS_ID']]] ?></div>
+                        <img loading="lazy" src="/local/templates/adaptive/img/dish.svg" />
+                        <img loading="lazy" src="/local/templates/adaptive/img/arrow-white.svg" />
+                    </div>
+                </div>
+            <? endif; ?>
+            <a href="#" class="left-menu__link _with-border js-user-orders-open">
+                <span class="left-menu__label">История заказов</span>
+            </a>
+        <? endif; ?>
         <a class="left-menu__link _with-border">
             <span class="left-menu__label">Акции</span>
         </a>

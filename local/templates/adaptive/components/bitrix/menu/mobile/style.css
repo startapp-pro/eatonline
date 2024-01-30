@@ -15,6 +15,7 @@
 .left-menu.active {
     width: 100%;
     padding: 74px 20px 20px;
+    overflow: auto;
 }
 .left-menu__link,.left-menu__item {
     display: flex;
@@ -35,6 +36,30 @@
 }
 .left-menu__link {
     justify-content: space-between;
+}
+.left-menu__last-order {
+    color: #fff;
+    letter-spacing: -0.28px;
+    transition: 0.5s;
+    height: 0;
+    border-radius: 10px;
+    background-color: #f24c4c;
+    display: flex;
+    margin: 20px 0;
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 20px;
+}
+.left-menu__last-order.active {
+    height: auto;
+    padding: 14px 20px;
+}
+.left-menu__last-order-right {
+    font: 400 12px/200% Inter, sans-serif;
+    display: flex;
+    gap: 13px;
+    margin: auto 0;
 }
 .left-menu__link:after {
     content: url('/local/templates/adaptive/img/arrow.svg');
