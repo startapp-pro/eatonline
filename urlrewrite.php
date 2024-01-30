@@ -73,9 +73,9 @@ $arUrlRewrite=array (
   ),
   15 =>
   array (
-    'CONDITION' => '#^/lk/?(.+)/#',
-    'PATH' => '/api/order.php',
-    'RULE' => 'query=$1',
+    'CONDITION' => '#^/lk/?(.+)/?(.+)#',
+    'PATH' => '/lk/index.php',
+    'RULE' => 'page=$1',
     'SORT' => 100,
   ),
   7 => 
