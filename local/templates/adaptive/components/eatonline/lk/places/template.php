@@ -13,7 +13,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
             <a href="<?= sprintf('%s/lk/', CEnvironment::getParam('fullSiteLink')) ?>" class="lk-buttons__back">
                 <div class="div-11">Назад</div>
             </a>
-            <a href="#" class="lk-buttons__exit">
+            <a href="#" class="lk-buttons__exit js-logout">
                 <div class="div-12">Выйти</div>
             </a>
         </div>

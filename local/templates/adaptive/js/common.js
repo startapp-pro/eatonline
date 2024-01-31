@@ -200,6 +200,25 @@ $(document).ready(function() {
         eatonlineApp.closeModal();
     });
 
+    // Завершение сеанса
+    $('.js-logout').on('click', function(e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/auth.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                action: 'logout',
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function () {
+                window.location.replace('/')
+            }
+        })
+    })
+
     /**
      * Работа с окнами в мобильной версии
      */
