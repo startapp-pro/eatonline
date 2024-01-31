@@ -59,6 +59,9 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
                 'PLACE_ADMIN_PHONES' => $fields['phone'],
                 'PLACE_ADMIN_EMAIL' => $fields['email'],
                 'PLACE_ADMINS' => [$USER->GetID()],
+                'PLACE_COMPANY_NAME' => $fields['companyName'],
+                'PLACE_INN' => $fields['companyINN'],
+                'PLACE_COMPANY_ADDRESS' => $fields['companyAddress'],
             ]
         ]);
 
