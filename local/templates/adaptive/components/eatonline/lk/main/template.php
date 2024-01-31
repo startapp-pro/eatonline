@@ -4,20 +4,52 @@
  * @var $arResult
  */
 $this->setFrameMode(true);
-// $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobile/script.js');
-// $this->addExternalJS(SITE_TEMPLATE_PATH . '/components/bitrix/menu/mobile/script.js');
 ?>
 
 <div class="lk">
-    <div class="lk-title">Личный кабинет</div>
-    <div class="lk-menu">
-        <div class="lk-menu__top">
-            <a href="<?= sprintf('%s/lk/places/', CEnvironment::getParam('fullSiteLink')) ?>" class="lk-menu__item js-get-places">
-                <span class="left-menu__label">Мои рестораны</span>
+    <div class="lk-screen active js-screen-main">
+        <div class="lk-container">
+            <div class="lk-title">Личный кабинет</div>
+            <div class="lk-menu">
+                <div class="lk-menu__top">
+                    <a href="#" class="lk-menu__item js-screen-places-open">
+                        <span class="left-menu__label">Мои рестораны</span>
+                    </a>
+                </div>
+            </div>
+            <a href="#" class="lk-menu__bottom support">
+                <span>Написать в техподдержку</span>
             </a>
         </div>
     </div>
-    <div class="lk-menu__bottom support">
-        <span>Написать в техподдержку</span>
+    <div class="lk-screen js-screen-places">
+        <div class="lk-buttons js-buttons">
+            <a href="#" class="lk-buttons__back js-screen-places-close">
+                <span>Назад</span>
+            </a>
+            <a href="#" class="lk-buttons__exit js-logout">
+                <span>Выйти</span>
+            </a>
+        </div>
+        <div class="lk-container">
+            <div class="lk-title">Мои рестораны</div>
+            <div class="lk-menu">
+                <div class="lk-menu__top">
+                    <? foreach ($arResult['USER_PLACES'] as $place): ?>
+                        <a href="#" data-place-id="<?= $place['ID'] ?>" class="lk-menu__item js-screen-place-open">
+                            <span><?= $place['NAME'] ?></span>
+                        </a>
+                    <? endforeach; ?>
+                </div>
+                <a href="#" class="lk-menu__add-place js-screen-place-add-open">+ Добавить ресторан</a>
+            </div>
+            <a href="#" class="lk-menu__bottom support">
+                <span>Написать в техподдержку</span>
+            </a>
+        </div>
+    </div>
+    <div class="lk-screen js-screen-place"></div>
+    <div class="lk-screen js-screen-place-add">
+        <? require_once 'placeAdd.php' ?>
     </div>
 </div>

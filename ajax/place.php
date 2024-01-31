@@ -18,7 +18,7 @@ $result = [];
 if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
     $APPLICATION->IncludeComponent(
         'bitrix:news.detail',
-        'placeProfile',
+        CEnvironment::isDesktop() ? 'placeProfileDesktop' : 'placeProfile',
         [
             'ELEMENT_ID' => $placeID,
             'IBLOCK_ID' => CPlace::$iBlockId,

@@ -1,0 +1,114 @@
+$(document).ready(function () {
+/**
+ * Работа с окнами в мобильной версии
+ */
+// Открытие окна - авторизация
+    $('.js-auth-form-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.auth).toggleClass('active')
+    })
+// Открытие окна - сервис
+    $('.js-service-screen-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.service).toggleClass('active')
+    })
+// Открытие окна - для партнеров
+    $('.js-partner-screen-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.forPartner).toggleClass('active')
+    })
+// Открытие окна - для партнеров
+    $('.js-screen-addition-place-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.addPlace).toggleClass('active')
+    })
+// Открытие окна - мои рестораны
+    $('.js-screen-places-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.places).toggleClass('active')
+    })
+// Открытие окна - мои рестораны
+    $('.js-screen-place-profile-open').on('click', function(e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/place.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getPlaceData',
+                placeID: $(this).data('place-id')
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                $('.js-place-screens').html(response)
+                $(eatonlineApp.menu.placeProfile).toggleClass('active')
+            }
+        })
+    })
+// Открытие окна "Сведения о ресторане"
+    $(document).on('click', '.js-screen-place-open', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.place).toggleClass('active')
+    });
+// Открытие окна - мои рестораны
+    $('.js-screen-place-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.place).toggleClass('active')
+    })
+// Открытие окна - мои рестораны
+    $('.js-user-orders-open').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.userOrders).toggleClass('active')
+    })
+
+// Закрыть все меню
+    $('.js-mobile-menu').on('click', function (e) {
+        if ($('.left-menu').hasClass('active')) {
+            eatonlineApp.closeMenu();
+            $('.js-last-order').toggleClass('active')
+        } else {
+            setTimeout(function(){
+                $('.js-last-order').toggleClass('active')
+            }, 400);
+        }
+    });
+// Закрытие окна - введите код
+    $('.js-screen-code-check-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.checkCode).toggleClass('active')
+    })
+// Закрытие окна - для партнеров
+    $('.js-partner-screen-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.forPartner).toggleClass('active')
+    })
+// Закрытие окна - для партнеров
+    $('.js-service-form-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.service).toggleClass('active')
+    })
+// Закрытие окна - для партнеров
+    $('.js-screen-addition-place-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.addPlace).toggleClass('active')
+    })
+// Закрытие окна - мои рестораны
+    $('.js-screen-places-close').on('click', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.places).toggleClass('active')
+    })
+// Закрытие профиля заведения
+    $(document).on('click', '.js-screen-place-profile-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.placeProfile).toggleClass('active')
+    });
+// Закрытие профиля заведения
+    $(document).on('click', '.js-screen-place-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.place).toggleClass('active')
+    });
+});

@@ -206,93 +206,15 @@
     display: inline-block;
 }
 
-.support:before {
-    content: url(/local/templates/adaptive/img/support.svg);
-    width: 50px;
-    height: 50px;
-}
-
-.lk {
-    display: flex;
-    height: 100%;
-    background-color: #f5f4f2;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-}
-.lk-title {
-    color: #21201f;
-    letter-spacing: -0.72px;
-    margin-top: 92px;
-    white-space: nowrap;
-    font: 700 36px Inter, sans-serif;
-}
-.lk-menu {
-    font: 400 16px/150% Inter, sans-serif;
-    display: flex;
-    transition: 0.5s;
-    height: 100%;
-    width: 720px;
-    flex-direction: column;
-    justify-content: space-between;
-    margin: 20px auto;
-    /* padding: 74px 0 20px; /* mobile */
-}
-.lk-menu__item {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    border-radius: 14px;
-    background-color: #fff;
-    padding: 24px 20px;
-    margin: 5px 0;
-}
-.lk-menu__item:after {
-     content: url(/local/templates/adaptive/img/arrow.svg);
-     width: 12px;
-     height: 10px;
-}
-.lk-menu__add-place {
-    color: #f24c4c;
-    letter-spacing: -0.28px;
-    align-self: start;
-    white-space: nowrap;
-    margin: 20px 10px;
-    font: 400 14px/171% Inter, sans-serif;
-}
-.lk-menu__top {
-
-}
-.lk-menu__bottom {
-    font: 400 16px/150% Inter, sans-serif;
-    margin: auto 0;
-    display: flex;
-    position: relative;
-    gap: 10px;
-    bottom: 10px;
-}
-.lk-menu__bottom span {
-    margin: auto 0;
-}
-.lk-buttons {
-    display: flex;
+.mobile-preloader {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
     width: 100%;
-    justify-content: space-between;
-}
-.lk-buttons__exit {
-    color: #f24c4c;
-    text-align: right;
-    margin: auto 0;
-    font: 400 14px Inter, sans-serif;
-}
-.lk-buttons__back {
-    display: flex;
-    gap: 20px;
-}
-.lk-buttons__back:before {
-    content: url(/local/templates/adaptive/img/back.svg);
-    width: 40px;
-    height: 40px;
+    height: 100%;
+    z-index: 9999;
+    background: url('/local/templates/adaptive/img/preloader.gif') 50% 50%/192px no-repeat rgba(15, 15, 15, 0.75);
 }
 
 @media (min-width: 767px) and (max-width: 1471px) {

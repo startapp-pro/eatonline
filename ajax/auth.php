@@ -31,6 +31,10 @@ if ($phone) {
         $result['phone'] = $phone;
 	}
 	echo json_encode($result);
+} elseif ($action == 'logout') {
+    $USER->Logout();
+    $result['status'] = 'success';
+    echo json_encode($result);
 } elseif ($_REQUEST["login"] && $_REQUEST["password"]) {
 
 	global $USER;

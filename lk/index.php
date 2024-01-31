@@ -1,18 +1,23 @@
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/header.php");
 /**
  * @var $APPLICATION
+ * @var $USER
  */
 ?>
 
 <?
-$template = $_REQUEST['page'] ? $_REQUEST['page'] : 'main';
+if ($USER->GetID()) {
+    $template = $_REQUEST['page'] ? $_REQUEST['page'] : 'main';
 
-$APPLICATION->IncludeComponent(
-    'eatonline:lk',
-    $template,
-    [],
-    false
-);
+    $APPLICATION->IncludeComponent(
+        'eatonline:lk',
+        $template,
+        [],
+        false
+    );
+} else {
+    header('location: /');
+}
 ?>
 
 <? require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/footer.php"); ?>
