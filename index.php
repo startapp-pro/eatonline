@@ -48,8 +48,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
             "CACHE_TIME" => "36000000",
             "CACHE_GROUPS" => "Y",
             "ADD_SECTIONS_CHAIN" => "N",
-            "HIDE_SECTION_NAME" => "N",
-            "COMPONENT_TEMPLATE" => "dtypes_on_main"
+            "HIDE_SECTION_NAME" => "N"
         ),
         false
     );
