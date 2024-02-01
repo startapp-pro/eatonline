@@ -175,8 +175,15 @@
     right: 0;
 }
 .lk-screen.active {
-    position: relative;
     width: 100%;
+}
+/*  остыль дл€ нормального вывода длинного окна */
+.js-screen-place-fields.active {
+    position: relative;
+}
+/*  остыль дл€ нормального вывода длинного окна */
+.js-screen-support.active {
+    height: 80%;
 }
 
 @media (min-width: 767px) and (max-width: 1471px) {

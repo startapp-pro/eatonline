@@ -51,6 +51,14 @@ class CPlace extends CIBlockRepository
         return $arResult;
     }
 
+    public function getPlaceByCode($placeCode)
+    {
+        return ElementTable::getList([
+            'select' => ['ID', 'CODE', 'NAME', 'IBLOCK_SECTION_ID'],
+            'filter' => ['IBLOCK_ID' => self::$iBlockId, 'CODE' =>$placeCode]
+        ])->fetchAll()[0];
+    }
+
     public function getPlaces($arFilter = [], $by = '')
     {
         $arResult = [];

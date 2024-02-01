@@ -17,7 +17,7 @@ $this->setFrameMode(true);
                     </a>
                 </div>
             </div>
-            <a href="#" class="lk-menu__bottom support">
+            <a href="#" class="lk-menu__bottom support js-screen-support-open">
                 <span>Написать в техподдержку</span>
             </a>
         </div>
@@ -43,12 +43,35 @@ $this->setFrameMode(true);
                 </div>
                 <a href="#" class="lk-menu__add-place js-screen-place-add-open">+ Добавить ресторан</a>
             </div>
-            <a href="#" class="lk-menu__bottom support">
+            <a href="#" class="lk-menu__bottom support js-screen-support-open">
                 <span>Написать в техподдержку</span>
             </a>
         </div>
     </div>
-    <div class="lk-screen js-screen-place"></div>
+    <div class="js-screen-place" style="width: 100%"></div>
+    <div class="lk-screen js-screen-support">
+        <div class="lk-buttons js-buttons">
+            <a href="#" class="lk-buttons__back js-screen-support-close">
+                <span>Назад</span>
+            </a>
+            <a href="#" class="lk-buttons__exit js-logout">
+                <span>Выйти</span>
+            </a>
+        </div>
+        <div class="lk-container">
+            <div class="lk-title">Написать в техподдержку</div>
+            <div class="lk-menu">
+                <span>Здесь вы можете задать нам любой вопрос, либо оставить пожелание по работе сервиса</span>
+                <div class="lk-field">
+                    <input name="name" placeholder="Телефон / email для обратной связи" />
+                </div>
+                <div class="lk-field">
+                    <input name="name" placeholder="Сообщение..." />
+                </div>
+                <button type="submit" class="lk-button js-save-new-place">Отправить</button>
+            </div>
+        </div>
+    </div>
     <div class="lk-screen js-screen-place-add">
         <? require_once 'placeAdd.php' ?>
     </div>

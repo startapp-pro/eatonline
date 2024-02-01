@@ -13,7 +13,7 @@ use Bitrix\Main\Application;
 $request = Application::getInstance()->getContext()->getRequest();
 
 $action = $request->get('action') ? $request->get('action') : NULL;
-$result = [];
+$response = [];
 
 if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
     $APPLICATION->IncludeComponent(
@@ -65,7 +65,7 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
             ]
         ]);
 
-        $result['status'] = $placeID ? 'success' : 'failed';
+        $response['status'] = $placeID ? 'success' : 'failed';
         CCommunicator::sendEmail('admin@eatonline.ru', 'Новое заведение', sprintf(
                 'На проекте Eatonline в городе %s создано заведение %s (ID: %s)',
                 $city['NAME'],
@@ -78,6 +78,45 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
             'error' => 'failed'
         ];
     }
-}
 
-echo json_encode($result);
+    echo json_encode($response);
+
+} elseif ($action == 'updatePlace') {
+
+    parse_str($request->get('fields'), $fields);
+
+    if ($place = CPlace::getInstance()->getPlaceByCode($fields['placeCode'])) {
+
+        CPlace::getInstance()->updateElementProperties($place['ID'],
+            [
+                'PLACE_ADRESS'          => empty($fields['placeAddress']) ? $place['PROPERTIES']['PLACE_ADRESS']['VALUE'] : $fields['placeAddress'],
+                'PLACE_TYPE'            => empty($fields['placeType']) ? $place['PROPERTIES']['PLACE_TYPE']['VALUE'] : $fields['placeType'],
+                'PLACE_KITCHENS'        => empty($fields['placeKitchens']) ? $place['PROPERTIES']['PLACE_KITCHENS']['VALUE'] : $fields['placeKitchens'],
+                'PLACE_COMPANY_NAME'    => empty($fields['companyName']) ? $place['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] : utf($fields['companyName']),
+                'PLACE_INN'             => empty($fields['companyINN']) ? $place['PROPERTIES']['PLACE_INN']['VALUE'] : $fields['companyINN'],
+                'PLACE_COMPANY_ADDRESS' => empty($fields['companyAddress']) ? $place['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] : utf($fields['companyAddress']),
+            ]);
+        $response = [
+            'status' => 'success'
+        ];
+
+    } else {
+        $response = [
+            'error' => sprintf('place "%s" not found!', $fields['placeName'])
+        ];
+    }
+
+    echo json_encode($response);
+
+} elseif ($action == 'deletePlace') {
+
+    $place = CPlace::getInstance()->getPlaceByCode($request->get('placeCode'));
+
+    if (empty($place['CODE'])) {
+        $response = ['status' => 'failed'];
+    } else {
+        CPlace::getInstance()->deleteElement($place['ID']);
+        $response = ['status' => 'success'];
+    }
+    echo json_encode($response);
+}

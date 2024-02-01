@@ -170,7 +170,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         </select>
     </div>
     <div class="right-menu__field _select">
-        <select name="placeCuisine">
+        <select name="placeKitchens">
             <option selected disabled>Принадлежность к кухне</option>
             <? foreach ($arResult['CUISINES'] as $cuisine): ?>
                 <option value="<?= $cuisine['CODE'] ?>"><?= $cuisine['NAME'] ?></option>

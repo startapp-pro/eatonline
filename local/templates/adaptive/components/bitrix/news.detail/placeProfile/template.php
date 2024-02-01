@@ -52,7 +52,7 @@ $this->setFrameMode(true);
         </select>
     </div>
     <div class="right-menu__field _select">
-        <select name="placeCuisine">
+        <select name="placeKitchens">
             <option selected>Принадлежность к кухне</option>
             <? foreach ($arResult['CUISINES'] as $cuisine): ?>
                 <option><?= $cuisine['NAME'] ?></option>

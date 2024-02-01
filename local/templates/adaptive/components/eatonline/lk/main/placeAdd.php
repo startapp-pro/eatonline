@@ -44,7 +44,7 @@
             </select>
         </div>
         <div class="lk-field _select">
-            <select name="placeCuisine">
+            <select name="placeKitchens">
                 <option selected disabled>Принадлежность к кухне</option>
                 <? foreach ($arResult['CUISINES'] as $cuisine): ?>
                     <option value="<?= $cuisine['CODE'] ?>"><?= $cuisine['NAME'] ?></option>
@@ -62,8 +62,4 @@
             <input name="companyAddress" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Юр. адрес" />
         </div>
         <button type="submit" class="lk-button js-save-new-place">Открыть ресторан</button>
-        <a href="#" class="lk-menu__bottom support">
-            <span>Написать в техподдержку</span>
-        </a>
-    </div>
 </div>
