@@ -63,7 +63,7 @@ $this->setFrameMode(true);
                 <input name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
             </div>
             <div class="lk-field _input">
-                <input name="address" value="<?= $arResult['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>" placeholder="Адрес" />
+                <input name="placeAddress" value="<?= $arResult['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>" placeholder="Адрес" />
             </div>
             <div class="lk-field _input">
                 <input name="placeName" value="<?= $arResult['NAME'] ?>" placeholder="Название ресторана" />
