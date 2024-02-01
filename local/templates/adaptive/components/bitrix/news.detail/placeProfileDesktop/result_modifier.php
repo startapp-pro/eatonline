@@ -5,5 +5,5 @@
  */
 
 $arResult['PLACE_TYPES'] = CPlace::getInstance()->getPlaceTypes();
-$arResult['CUISINES'] = CCuisines::getInstance()->getCuisines();
+$arResult['KITCHENS'] = CCuisines::getInstance()->getCuisines();
 $arResult['USER_DATA'] = CUserHelper::getInstance()->getUserData();

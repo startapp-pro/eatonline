@@ -80,7 +80,7 @@ $this->setFrameMode(true);
             <div class="lk-field _select">
                 <select name="placeKitchens">
                     <option selected disabled>Принадлежность к кухне</option>
-                    <? foreach ($arResult['CUISINES'] as $cuisine): ?>
+                    <? foreach ($arResult['KITCHENS'] as $cuisine): ?>
                         <option value="<?= $cuisine['ID'] ?>"<? if ($cuisine['ID'] == $arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'][0]) echo ' selected'?>><?= $cuisine['NAME'] ?></option>
                     <? endforeach; ?>
                 </select>
