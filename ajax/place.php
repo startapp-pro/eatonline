@@ -15,6 +15,10 @@ $request = Application::getInstance()->getContext()->getRequest();
 $action = $request->get('action') ? $request->get('action') : NULL;
 $response = [];
 
+if (!$USER->GetID()) {
+    header('Location: /');
+}
+
 if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
     $APPLICATION->IncludeComponent(
         'bitrix:news.detail',
@@ -97,7 +101,7 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
                 'PLACE_COMPANY_ADDRESS' => empty($fields['companyAddress']) ? $place['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] : CStringHelper::toWin($fields['companyAddress']),
             ]);
         $response = [
-            'status' => 'success'
+            'status' => $place
         ];
 
     } else {
