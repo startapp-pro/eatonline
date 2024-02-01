@@ -61,13 +61,13 @@ $this->setFrameMode(true);
     </div><br>
     <div class="right-menu__text">Юридическая информация</div>
     <div class="right-menu__field _input">
-        <input name="companyName" placeholder="Название ИП или ООО" />
+        <input name="companyName" value="<? $arResult['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] ?>" placeholder="Название ИП или ООО" />
     </div>
     <div class="right-menu__field _input">
-        <input name="companyINN" placeholder="Ваш ИНН" />
+        <input name="companyINN" value="<? $arResult['PROPERTIES']['PLACE_INN']['VALUE'] ?>" placeholder="Ваш ИНН" />
     </div>
     <div class="right-menu__field _input">
-        <input name="companyAddress" placeholder="Юр. адрес" />
+        <input name="companyAddress" value="<? $arResult['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] ?>" placeholder="Юр. адрес" />
     </div>
     <button type="submit" class="right-menu__button _disabled" disabled>Сохранено</button>
     <button type="submit" class="right-menu__button _without-bg">Удалить ресторан</button>

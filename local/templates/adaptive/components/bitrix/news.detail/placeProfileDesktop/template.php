@@ -87,13 +87,13 @@ $this->setFrameMode(true);
             </div>
             <span>Юридическая информация</span>
             <div class="lk-field _input">
-                <input name="companyName" value="<?= $arResult['USER_DATA']['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] ?>" placeholder="Название ИП или ООО" />
+                <input name="companyName" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] ?>" placeholder="Название ИП или ООО" />
             </div>
             <div class="lk-field _input">
-                <input name="companyINN" value="<?= $arResult['USER_DATA']['PROPERTIES']['PLACE_INN']['VALUE'] ?>" placeholder="Ваш ИНН" />
+                <input name="companyINN" value="<?= $arResult['PROPERTIES']['PLACE_INN']['VALUE'] ?>" placeholder="Ваш ИНН" />
             </div>
             <div class="lk-field _input">
-                <input name="companyAddress" value="<?= $arResult['USER_DATA']['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] ?>" placeholder="Юр. адрес" />
+                <input name="companyAddress" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] ?>" placeholder="Юр. адрес" />
             </div>
             <input name="placeCode" type="hidden" class="js-place-code" value="<?= $arResult['CODE'] ?>" />
             <button type="button" class="lk-button js-update-place">Сохранить</button>
