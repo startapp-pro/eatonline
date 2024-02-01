@@ -89,12 +89,12 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
 
         CPlace::getInstance()->updateElementProperties($place['ID'],
             [
-                'PLACE_ADRESS'          => empty($fields['placeAddress']) ? $place['PROPERTIES']['PLACE_ADRESS']['VALUE'] : $fields['placeAddress'],
+                'PLACE_ADRESS'          => empty($fields['placeAddress']) ? $place['PROPERTIES']['PLACE_ADRESS']['VALUE'] : CStringHelper::toWin($fields['placeAddress']),
                 'PLACE_TYPE'            => empty($fields['placeType']) ? $place['PROPERTIES']['PLACE_TYPE']['VALUE'] : $fields['placeType'],
                 'PLACE_KITCHENS'        => empty($fields['placeKitchens']) ? $place['PROPERTIES']['PLACE_KITCHENS']['VALUE'] : $fields['placeKitchens'],
-                'PLACE_COMPANY_NAME'    => empty($fields['companyName']) ? $place['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] : utf($fields['companyName']),
-                'PLACE_INN'             => empty($fields['companyINN']) ? $place['PROPERTIES']['PLACE_INN']['VALUE'] : $fields['companyINN'],
-                'PLACE_COMPANY_ADDRESS' => empty($fields['companyAddress']) ? $place['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] : utf($fields['companyAddress']),
+                'PLACE_COMPANY_NAME'    => empty($fields['companyName']) ? $place['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] : CStringHelper::toWin($fields['companyName']),
+                'PLACE_INN'             => empty($fields['companyINN']) ? $place['PROPERTIES']['PLACE_INN']['VALUE'] : CStringHelper::toWin($fields['companyINN']),
+                'PLACE_COMPANY_ADDRESS' => empty($fields['companyAddress']) ? $place['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] : CStringHelper::toWin($fields['companyAddress']),
             ]);
         $response = [
             'status' => 'success'

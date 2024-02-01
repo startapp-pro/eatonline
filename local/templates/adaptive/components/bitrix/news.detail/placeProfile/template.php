@@ -38,7 +38,7 @@ $this->setFrameMode(true);
     </div><br>
     <div class="right-menu__text">О ресторане</div>
     <div class="right-menu__field _input">
-        <input name="address" value="<? $arResult['PROPERTIES']['ADRESS']['VALUE'] ?>" placeholder="Адрес" />
+        <input name="placeAddress" value="<? $arResult['PROPERTIES']['ADRESS']['VALUE'] ?>" placeholder="Адрес" />
     </div>
     <div class="right-menu__field _input">
         <input name="placeName" value="<? $arResult['NAME'] ?>" placeholder="Название ресторана" />
