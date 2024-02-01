@@ -105,27 +105,6 @@ $(document).ready(function () {
         lk.toggleScreen(lk.menu.placeAdd)
     })
 
-    $(document).on('click', '.js-update-place', function(e) {
-        e.preventDefault();
-        $.ajax({
-            url: '/ajax/place.php',
-            method: 'post',
-            dataType: 'json',
-            data: {
-                action: 'updatePlace',
-                fields: $('.js-update-place-form').serialize()
-            },
-            beforeSend: function () {
-                eatonlineApp.showPreloader()
-            },
-            success: function (response) {
-
-                eatonlineApp.hidePreloader()
-                console.log(response)
-            }
-        })
-    })
-
     $(document).on('click', '.js-delete-place-popup-open', function(e) {
         e.preventDefault();
         eatonlineApp.showModal('delete-place');
