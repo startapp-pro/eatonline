@@ -67,14 +67,11 @@ $(document).ready(function () {
 
 // Закрыть все меню
     $('.js-mobile-menu').on('click', function (e) {
-        if ($('.left-menu').hasClass('active')) {
-            eatonlineApp.closeMenu();
+        eatonlineApp.closeMenu();
+        setTimeout(function(){
             $('.js-last-order').toggleClass('active')
-        } else {
-            setTimeout(function(){
-                $('.js-last-order').toggleClass('active')
-            }, 400);
-        }
+        }, 400);
+
     });
 // Закрытие окна - введите код
     $('.js-screen-code-check-close').on('click', function(e) {

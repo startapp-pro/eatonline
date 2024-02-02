@@ -45,13 +45,13 @@
     border-radius: 10px;
     background-color: #f24c4c;
     display: flex;
-    margin: 20px 0;
     width: 100%;
     justify-content: space-between;
     gap: 20px;
     padding: 0 20px;
 }
 .left-menu__last-order.active {
+    margin: 20px 0;
     height: auto;
     padding: 14px 20px;
 }
@@ -252,6 +252,7 @@
     background-color: #f5f4f2;
 }
 .right-menu__button._without-bg {
+    color: #21201f;
     background-color: #fff;
 }
 .right-menu__field {
