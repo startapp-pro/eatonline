@@ -123,4 +123,16 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
         $response = ['status' => 'success'];
     }
     echo json_encode($response);
+
+} elseif ($action == 'sendSupport') {
+
+    if (empty($text = $request->get('text'))) $response['error'] = 'wrongText';
+    if (empty($contact = $request->get('contact'))) $response['error'] = 'wrongContact';
+
+    if (empty($response['error'])) {
+        CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), 'Новое обращение в техподдержку!', CStringHelper::toUTF($text));
+        $response['status'] = 'success';
+    }
+
+    echo json_encode($response);
 }

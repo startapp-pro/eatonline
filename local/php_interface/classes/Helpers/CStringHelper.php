@@ -1,7 +1,7 @@
 <?php
 
 
-abstract class CStringHelper
+class CStringHelper
 {
     /**
      * Конвертирует строку из UTF-8 в WIN-1251
@@ -88,5 +88,16 @@ abstract class CStringHelper
 
         $value = strtr($string, $converter);
         return $value;
+    }
+
+    public static function isPhoneValid($phone)
+    {
+        $phone = preg_replace("/[^0-9]/", '', $phone);
+        return strlen($phone) == 11;
+    }
+
+    public static function isEmailValid($email)
+    {
+        return preg_match("/^([a-z0-9_-]+\.)*[a-z0-9_-]+@[a-z0-9_-]+(\.[a-z0-9_-]+)*\.[a-z]{2,6}$/i", $email) ? true : false;
     }
 }

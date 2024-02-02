@@ -119,6 +119,13 @@
     align-items: start;
     font: 400 14px/171% Inter, sans-serif;
 }
+.lk-field._wrong {
+    border: 1px solid #f00;
+}
+.lk-field._wrong:before {
+    position: absolute;
+    transition: 0.5s;
+}
 .lk-field input,select {
     width: 100%;
     height: 100%;

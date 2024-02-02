@@ -306,6 +306,45 @@ $(document).ready(function() {
         })
     })
 
+    $(document).on('click', '.js-send-to-support', function(e) {
+        e.preventDefault();
+        let contact = $('.js-support-contact')
+        let text = $('.js-support-text')
+        $.ajax({
+            url: '/ajax/place.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                action: 'sendSupport',
+                contact: contact.val(),
+                text: text.val()
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+
+                if (response.status === 'success') {
+                    eatonlineApp.showModal('support-modal')
+                } else {
+                    if (response.error === 'wrongContact') {
+                        $('.js-support-contact').parent().addClass('_wrong')
+                    }
+                    if (response.error === 'wrongText') {
+                        $('.js-support-text').parent().addClass('_wrong')
+                    }
+                }
+                console.log(response)
+            }
+        })
+    })
+
+    $(document).on('focus', '._wrong', function() {
+        $(this).removeClass('_wrong')
+    })
+
     // Проверка кода формы авторизации
     $('.js-check-auth-code').on('click', function (e) {
         e.preventDefault();

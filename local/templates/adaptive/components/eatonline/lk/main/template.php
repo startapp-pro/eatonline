@@ -63,16 +63,28 @@ $this->setFrameMode(true);
             <div class="lk-menu">
                 <span>Здесь вы можете задать нам любой вопрос, либо оставить пожелание по работе сервиса</span>
                 <div class="lk-field">
-                    <input name="name" placeholder="Телефон / email для обратной связи" />
+                    <input class="js-support-contact" name="contact" placeholder="Телефон / email для обратной связи" />
                 </div>
                 <div class="lk-field">
-                    <input name="name" placeholder="Сообщение..." />
+                    <input class="js-support-text" name="text" placeholder="Сообщение..." />
                 </div>
-                <button type="submit" class="lk-button js-save-new-place">Отправить</button>
+                <button type="submit" class="lk-button js-send-to-support">Отправить</button>
             </div>
         </div>
     </div>
     <div class="lk-screen js-screen-place-add">
         <? require_once 'placeAdd.php' ?>
+    </div>
+</div>
+<div id="support-modal" class="popup-window">
+    <a class="close-popup js-screen-support-close"></a>
+    <div class="popup__content">
+        <span class="h2">Ваше обращение успешно отправлено!</span>
+        <p>&nbsp</p>
+        <div class="addition-product-row flex align-center justify-center">
+            <div class="addition-product flex">
+                <a rel="nofollow" href="#" class="btn js-close-popup js-screen-support-close">Закрыть</a>
+            </div>
+        </div>
     </div>
 </div>
