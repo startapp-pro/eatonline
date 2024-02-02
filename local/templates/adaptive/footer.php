@@ -41,9 +41,15 @@
                         </p>
                     </div>
                 </div>
-                <div class="footer__main__bottom">
-                    <a rel="nofollow" class="js-login" href="#">Войти</a>
-                </div>
+                <? if ($USER->isAuthorized()): ?>
+                    <div class="footer__main__bottom">
+                        <b><?= $USER->getLogin() ?></b> <a rel="nofollow" class="js-logout" href="#">выход</a>
+                    </div>
+                <? else: ?>
+                    <div class="footer__main__bottom">
+                        <a rel="nofollow" class="js-login-form-open" href="#">Войти</a>
+                    </div>
+                <? endif; ?>
             </div>
         </div>
         <div class="footer__bottom">

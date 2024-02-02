@@ -219,7 +219,7 @@ $(document).ready(function() {
         })
     })
 
-    $('.js-login').on('click', function (e) {
+    $('.js-login-form-open').on('click', function (e) {
         e.preventDefault();
         eatonlineApp.showModal('auth');
         if (!eatonlineApp.isMobile.any()) {
