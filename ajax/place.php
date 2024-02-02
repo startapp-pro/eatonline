@@ -29,6 +29,7 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
             'IBLOCK_TYPE' => 'catalog',
             'PROPERTY_CODE' => [
                 'PLACE_TYPE',
+                'PLACE_KITCHENS',
                 'PLACE_ADRESS',
                 'PLACE_FREE_DELIVERY_FROM',
                 'PLACE_DELIVERY_PRICE',
@@ -101,7 +102,7 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
                 'PLACE_COMPANY_ADDRESS' => empty($fields['companyAddress']) ? $place['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] : CStringHelper::toWin($fields['companyAddress']),
             ]);
         $response = [
-            'status' => $place
+            'status' => $fields['placeCode']
         ];
 
     } else {

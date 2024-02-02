@@ -24,23 +24,23 @@ $this->setFrameMode(true);
     <a class="right-menu__back js-screen-place-close">назад</a>
     <div class="right-menu__title">Сведения о ресторане</div>
     <div class="right-menu__text">Контактные данные</div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
         <input name="name" value="<?= $arResult['USER_DATA']['NAME'] ?>" placeholder="Имя" />
     </div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
         <input name="mail" value="<?= $arResult['USER_DATA']['EMAIL'] ?>" placeholder="Почта" />
     </div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
         <input name="phone" value="<?= $arResult['USER_DATA']['PERSONAL_MOBILE'] ?>" placeholder="Телефон" />
-    </div>
-    <div class="right-menu__field _input">
-        <input name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
     </div><br>
     <div class="right-menu__text">О ресторане</div>
-    <div class="right-menu__field _input">
-        <input name="placeAddress" value="<?= $arResult['PROPERTIES']['ADRESS']['VALUE'] ?>" placeholder="Адрес" />
+    <div class="right-menu__field">
+        <input name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
     </div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
+        <input name="placeAddress" value="<?= $arResult['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>" placeholder="Адрес" />
+    </div>
+    <div class="right-menu__field">
         <input name="placeName" value="<?= $arResult['NAME'] ?>" placeholder="Название ресторана" />
     </div>
     <div class="right-menu__field _select">
@@ -55,20 +55,21 @@ $this->setFrameMode(true);
         <select name="placeKitchens">
             <option>Принадлежность к кухне</option>
             <? foreach ($arResult['KITCHENS'] as $cuisine): ?>
-                <option<? if ($cuisine['ID'] == $arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'][0]) echo ' selected'?>><?= $cuisine['NAME'] ?></option>
+                <option value="<?= $cuisine['ID'] ?>"<? if ($cuisine['ID'] == $arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'][0]) echo ' selected'?>><?= $cuisine['NAME'] ?></option>
             <? endforeach; ?>
         </select>
     </div><br>
     <div class="right-menu__text">Юридическая информация</div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
         <input name="companyName" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] ?>" placeholder="Название ИП или ООО" />
     </div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
         <input name="companyINN" value="<?= $arResult['PROPERTIES']['PLACE_INN']['VALUE'] ?>" placeholder="Ваш ИНН" />
     </div>
-    <div class="right-menu__field _input">
+    <div class="right-menu__field">
         <input name="companyAddress" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] ?>" placeholder="Юр. адрес" />
     </div>
+    <input name="placeCode" type="hidden" class="js-place-code" value="<?= $arResult['CODE'] ?>" />
     <button type="submit" class="right-menu__button js-update-place">Сохранить</button>
     <button type="submit" class="right-menu__button _without-bg js-delete-place">Удалить ресторан</button>
 </form>
