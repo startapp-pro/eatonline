@@ -3,6 +3,21 @@
 
 class CStringHelper
 {
+    public static $monthsRus = [
+        'Января',
+        'Февраля',
+        'Марта',
+        'Апреля',
+        'Мая',
+        'Июня',
+        'Июля',
+        'Августа',
+        'Сентября',
+        'Октября',
+        'Ноября',
+        'Декабря'
+    ];
+
     /**
      * Конвертирует строку из UTF-8 в WIN-1251
      * @param $string
@@ -99,5 +114,12 @@ class CStringHelper
     public static function isEmailValid($email)
     {
         return preg_match("/^([a-z0-9_-]+\.)*[a-z0-9_-]+@[a-z0-9_-]+(\.[a-z0-9_-]+)*\.[a-z]{2,6}$/i", $email) ? true : false;
+    }
+
+    public static function formatDateToDayMonth($date)
+    {
+        $day =  date('j', strtotime($date));
+        $month = date('n', strtotime($date));
+        return sprintf('%s %s', $day, self::$monthsRus[$month - 1]); // В массиве индексация с 0
     }
 }
