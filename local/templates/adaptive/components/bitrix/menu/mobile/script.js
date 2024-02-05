@@ -108,4 +108,40 @@ $(document).ready(function () {
         e.preventDefault();
         $(eatonlineApp.menu.place).toggleClass('active')
     });
+// Открытие списка акций
+    $(document).on('click', '.js-screen-promos-open', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/promo.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getPromos'
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                $('.js-promo-screens').html(response)
+                $(eatonlineApp.menu.promos).toggleClass('active')
+            }
+        })
+    });
+// Закрытие списка акций
+    $(document).on('click', '.js-screen-promos-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.promos).toggleClass('active')
+    });
+// Октрытие деталки акции
+    $(document).on('click', '.js-screen-promo-open', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.promo).toggleClass('active')
+    });
+// Закрытие деталки акции
+    $(document).on('click', '.js-screen-promo-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.promo).toggleClass('active')
+    });
 });

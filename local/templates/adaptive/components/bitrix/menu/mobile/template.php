@@ -36,7 +36,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                 <span class="left-menu__label">История заказов</span>
             </a>
         <? endif; ?>
-        <a class="left-menu__link _with-border">
+        <a href="/promo/" class="left-menu__link _with-border">
             <span class="left-menu__label">Акции</span>
         </a>
         <a class="left-menu__link _with-border js-service-screen-open">
@@ -141,11 +141,6 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__field _input">
         <input name="phone" value="<?= CUserHelper::getInstance()->getUserData()['PERSONAL_MOBILE'] ?>" placeholder="Телефон" />
     </div>
-<?/*
-<div class="right-menu__field _input">
-    <input name="city" placeholder="Город" />
-</div>
-*/?>
     <div class="right-menu__field _select">
         <select name="city">
             <option disabled>Город</option>
@@ -190,4 +185,5 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <button type="submit" class="right-menu__button js-save-new-place">Открыть ресторан</button>
 </form>
 <div class="js-place-screens"></div>
+<div class="js-promo-screens"></div>
 <div class="js-user-orders"></div>

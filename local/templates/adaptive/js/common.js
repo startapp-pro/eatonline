@@ -93,9 +93,9 @@ let eatonlineApp = {
             let item = $(this);
             let placeTitle = item.data('name').toLowerCase();
             if (placeTitle.indexOf(searchText) !== -1) {
-                item.css('display', 'block');
+                item.show();
             } else {
-                item.css('display', 'none');
+                item.hide();
             }
         });
     },
@@ -167,6 +167,8 @@ let eatonlineApp = {
         placeProfile:   '.js-screen-place-profile',
         place:          '.js-screen-place',
         userOrders:     '.js-user-orders',
+        promos:         '.js-screen-promos',
+        promo:          '.js-screen-promo',
     },
     open: function (item) {
         $(item.selector).addClass('active')
