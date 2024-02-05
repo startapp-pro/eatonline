@@ -218,8 +218,11 @@
     font-size: 7px;
   }
   .header {
+    position: sticky;
+    top: 0;
+    width: 100%;
     margin-bottom: 3rem;
-    z-index: 10;
+    z-index: 50;
   }
   .header .search-field {
     display: none;
@@ -507,9 +510,6 @@
     top: 100%;
     box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.3);
     width: 95%;
-  }
-  .header {
-    position: relative;
   }
   .header.show-search .search-field {
     display: flex !important;

@@ -145,6 +145,7 @@
     display: flex;
     overflow: hidden;
     transition: 0.5s;
+    top: 0;
     right: 0;
     position: absolute;
     width: 0;
@@ -153,7 +154,7 @@
     flex-direction: column;
     margin: 0 auto;
     z-index: 4;
-    padding: 74px 0 20px;
+    padding: 120px 0 20px;
     white-space: nowrap
 }
 .right-menu._dark {
@@ -161,25 +162,25 @@
 }
 .right-menu.active {
     width: 100%;
-    padding: 74px 20px 20px;
+    padding: 120px 20px 20px;
     overflow: auto;
 }
 .right-menu__back {
-    content: '';
+    align-items: center;
     display: flex;
-    margin-top: 43px;
+    margin: 10px 0;
     gap: 10px;
 }
 .right-menu__back:before {
     content: url(/local/templates/adaptive/img/arrow-left.svg);
-    width: 12px;
-    height: 10px;
+    width: 34px;
+    height: 34px;
 }
 .right-menu__title {
     color: #21201f;
     letter-spacing: -0.48px;
     align-self: stretch;
-    margin: 25px 0;
+    margin: 10px 0 20px;
     font: 700 24px/100% Inter, sans-serif;
 }
 .right-menu__info {
@@ -235,6 +236,8 @@
     font: 400 14px Inter, sans-serif;
 }
 .right-menu__button {
+    display: flex;
+    width: 100%;
     color: #fff;
     text-align: center;
     border: none;

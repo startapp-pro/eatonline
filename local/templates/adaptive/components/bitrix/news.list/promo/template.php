@@ -109,7 +109,7 @@
 </div>
 <div class="items-wrapper">
     <? foreach ($arResult['ITEMS'] as $arItem): ?>
-        <div class="eo-promo__item js-item" data-name="<?= $arItem['NAME'] ?>">
+        <a href="#" class="eo-promo__item js-item js-screen-promo-open" data-name="<?= $arItem['NAME'] ?>" data-code="<?= $arItem['CODE'] ?>">
             <div class="item-badges flex align-center">
                 <? if (true) : ?><div class="badge badge--outline"><?= $arResult['PLACES'][$arItem['PROPERTIES']['BANNER_PLACE']['VALUE']]['NAME'] ?></div><? endif; ?>
             </div>
@@ -122,6 +122,7 @@
             </div>
             <div class="item__card__title h2 font-700"><?= $arItem['NAME'] ?></div>
             <div><?= $arItem['PREVIEW_TEXT'] ?></div>
-        </div>
+        </a>
     <? endforeach; ?>
 </div>
+<div class="js-promo-detail"></div>

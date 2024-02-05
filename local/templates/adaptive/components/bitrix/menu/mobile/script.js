@@ -45,7 +45,9 @@ $(document).ready(function () {
 
                 eatonlineApp.hidePreloader()
                 $('.js-place-screens').html(response)
-                $(eatonlineApp.menu.placeProfile).toggleClass('active')
+                setTimeout(function () {
+                    $(eatonlineApp.menu.placeProfile).toggleClass('active')
+                }, 100)
             }
         })
     })
@@ -137,7 +139,26 @@ $(document).ready(function () {
 // Октрытие деталки акции
     $(document).on('click', '.js-screen-promo-open', function (e) {
         e.preventDefault();
-        $(eatonlineApp.menu.promo).toggleClass('active')
+        $.ajax({
+            url: '/ajax/promo.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getPromo',
+                itemCode: $(this).data('code'),
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                $('.js-promo-detail').html(response)
+                setTimeout(function () {
+                    $(eatonlineApp.menu.promo).toggleClass('active')
+                }, 100)
+            }
+        })
     });
 // Закрытие деталки акции
     $(document).on('click', '.js-screen-promo-close', function (e) {

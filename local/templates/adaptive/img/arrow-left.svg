@@ -1,4 +1,7 @@
-<svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 5H12" stroke="#21201F" stroke-width="1.2"/>
-<path d="M4.3418 0.707275L0.0917969 4.95728L4.3418 9.20728" stroke="#21201F" stroke-width="1.2"/>
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="17" cy="17" r="17" fill="#FFF"/>
+    <g transform="translate(11, 12)">
+        <path d="M0 5H12" stroke="#21201F" stroke-width="1.2"/>
+        <path d="M4.3418 0.707275L0.0917969 4.95728L4.3418 9.20728" stroke="#21201F" stroke-width="1.2"/>
+    </g>
 </svg>

@@ -238,6 +238,10 @@
     border: none;
     background: url(/local/templates/adaptive/img/search.svg) 15px center no-repeat;
 }
+.pale {
+    font-family: Inter, sans-serif;
+    opacity: 0.5;
+}
 
 @media (min-width: 767px) and (max-width: 1471px) {
     .select-city-cont {
