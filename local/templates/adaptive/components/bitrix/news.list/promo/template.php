@@ -113,7 +113,7 @@
             <div class="item-badges flex align-center">
                 <? if (true) : ?><div class="badge badge--outline"><?= $arResult['PLACES'][$arItem['PROPERTIES']['BANNER_PLACE']['VALUE']]['NAME'] ?></div><? endif; ?>
             </div>
-            <img alt="<?= $arItem['NAME'] ?>" loading="lazy" src="<?= $arItem['DETAIL_PICTURE']['SRC'] ?>" />
+            <img alt="<?= $arItem['NAME'] ?>" loading="lazy" src="<?= cropImage($arItem['DETAIL_PICTURE']['ID'], 300, 135, true) ?>" />
             <div class="eo-promo__about">
                 <span><?= $arResult['PLACES'][$arItem['PROPERTIES']['BANNER_PLACE']['VALUE']]['NAME'] ?></span>
                 <? if ($arItem['ACTIVE_TO']): ?>
