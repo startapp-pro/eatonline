@@ -49,6 +49,43 @@ if ($action == 'checkCode' && $code) {
     }
 }
 
+if ($action == 'getUserOrders') {
+
+    $APPLICATION->IncludeComponent(
+        'eatonline:orders.list',
+        'mobile',
+        [
+            'IBLOCK_ID' => CPromo::$iBlockId,
+            'IBLOCK_TYPE' => 'news',
+            'CACHE_TYPE' => 'A',
+            'CACHE_TIME' => '36000000',
+            'CACHE_FILTER' => 'N',
+            'CACHE_GROUPS' => 'Y',
+            'FIELD_CODE' => [
+                0 => 'CODE',
+                1 => 'NAME',
+                2 => 'PREVIEW_PICTURE',
+                3 => 'DETAIL_PICTURE',
+            ],
+            'PROPERTY_CODE' => [
+                'PLACE_TYPE',
+                'PLACE_KITCHENS',
+                'PLACE_ADRESS',
+                'PLACE_FREE_DELIVERY_FROM',
+                'PLACE_DELIVERY_PRICE',
+                'PLACE_WORK_TIME_TEXT',
+                'PLACE_INTERRIORS_WSIGN',
+                'PLACE_ZONES_INFO',
+                'PLACE_DELIVERY',
+                'PLACE_TAKEAWAY',
+                'PLACE_SCHEME',
+                'PLACE_MFIRST_PAGE',
+                'PLACE_COURIER_CARD'
+            ],
+        ]
+    );
+}
+
 // ќфромление заказа
 if ($action == 'placeAnOrder') {
 
