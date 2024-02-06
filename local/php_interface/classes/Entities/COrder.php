@@ -95,6 +95,7 @@ class COrder
     {
         if (is_null(self::$instance)) {
 
+            CModule::IncludeModule('sale');
             self::$instance = new self();
         }
 
@@ -191,7 +192,7 @@ class COrder
             if ($result->isSuccess()) {
                 $order->save();
             } else {
-                CEnvironment::dump($result->getErrorMessages());
+                Logger::dump($result->getErrorMessages());
             }
         }
 
@@ -248,7 +249,7 @@ class COrder
             if ($result->isSuccess()) {
                 $order->save();
             } else {
-                CEnvironment::dump($result->getErrorMessages());
+                Logger::dump($result->getErrorMessages());
             }
         }
     }
@@ -377,6 +378,29 @@ class COrder
             $orders[] = $arSales;
         }
         return $orders;
+    }
+
+    public function getUserOrders($userID = 0)
+    {
+        global $USER;
+        $arResult = [];
+
+        if (empty($userID)) {
+            $userID = $USER->GetID();
+        }
+
+        $parameters = [
+            'filter' => [
+                "USER_ID" => $userID
+            ],
+            'order' => ['DATE_INSERT' => 'ASC']
+        ];
+        $dbRes = \Bitrix\Sale\Order::getList($parameters);
+        while ($order = $dbRes->fetch())
+        {
+            $arResult[] = $order;
+        }
+        return $arResult;
     }
 
     public function getOrdersForPlace($placeName)

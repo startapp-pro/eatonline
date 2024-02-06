@@ -32,7 +32,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                     </div>
                 </div>
             <? endif; ?>
-            <a href="#" class="left-menu__link _with-border js-user-orders-open">
+            <a href="#" class="left-menu__link _with-border js-screen-orders-open">
                 <span class="left-menu__label">История заказов</span>
             </a>
         <? endif; ?>
@@ -186,4 +186,4 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
 </form>
 <div class="js-place-screens"></div>
 <div class="js-promo-screens"></div>
-<div class="js-user-orders"></div>
+<div class="js-user-orders-screen"></div>

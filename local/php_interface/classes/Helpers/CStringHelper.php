@@ -122,4 +122,12 @@ class CStringHelper
         $month = date('n', strtotime($date));
         return sprintf('%s %s', $day, self::$monthsRus[$month - 1]); // В массиве индексация с 0
     }
+
+    public static function formatOrderDate($date)
+    {
+        $day =  date('j', strtotime($date));
+        $month = date('n', strtotime($date));
+        $time = date('H:i', strtotime($date));
+        return sprintf('%s %s в %s', $day, self::$monthsRus[$month - 1], $time);
+    }
 }

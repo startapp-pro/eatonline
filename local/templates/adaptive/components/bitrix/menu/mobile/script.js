@@ -165,4 +165,37 @@ $(document).ready(function () {
         e.preventDefault();
         $(eatonlineApp.menu.promo).toggleClass('active')
     });
+// Открытие списка заказов
+    $(document).on('click', '.js-screen-orders-open', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/order.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getUserOrders'
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                $('.js-user-orders-screen').html(response)
+                setTimeout(function () {
+                    $(eatonlineApp.menu.userOrders).toggleClass('active')
+                }, 100)
+            }
+        })
+    });
+// Закрытие списка акций
+    $(document).on('click', '.js-user-orders-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.userOrders).toggleClass('active')
+    });
+// Открытие заказа
+    $(document).on('click', '.js-last-order-open', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.order).toggleClass('active')
+    });
 });
