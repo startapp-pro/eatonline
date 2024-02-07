@@ -169,7 +169,8 @@ let eatonlineApp = {
         userOrders:     '.js-user-orders',
         promos:         '.js-screen-promos',
         promo:          '.js-screen-promo',
-        order:          '.js-screen-order',
+        order:          '.js-user-order',
+        review:         '.js-screen-review',
     },
     open: function (item) {
         $(item.selector).addClass('active')

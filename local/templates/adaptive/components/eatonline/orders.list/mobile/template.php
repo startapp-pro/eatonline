@@ -9,7 +9,7 @@ $this->setFrameMode(true);
     <a class="right-menu__back js-user-orders-close">назад</a>
     <div class="right-menu__title">История заказов</div>
     <? foreach ($arResult as $order): ?>
-        <div class="eo-order">
+        <div class="eo-order js-screen-order-open" data-order-number="<?= $order['ACCOUNT_NUMBER'] ?>">
             <div class="eo-order__info">
                 <div class="eo-order__block strong">
                     <span><?= $order['PLACE_NAME'] ?></span>

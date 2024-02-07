@@ -112,9 +112,14 @@ class COrder
         return date("i мин s сек", mktime(0, 0, $seconds));
     }
 
-    public function getStatusName($status)
+    /**
+     * Метод для получения статуса для вывода на страницу
+     * @param $statusID
+     * @return string
+     */
+    public static function getStatusName($statusID)
     {
-        return self::$statusNames[$status];
+        return self::$statusNames[self::$orderStatuses[$statusID]];
     }
 
     /**

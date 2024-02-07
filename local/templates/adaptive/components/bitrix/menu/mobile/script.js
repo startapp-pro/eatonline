@@ -193,9 +193,43 @@ $(document).ready(function () {
         e.preventDefault();
         $(eatonlineApp.menu.userOrders).toggleClass('active')
     });
-// Открытие заказа
-    $(document).on('click', '.js-last-order-open', function (e) {
+// Открытие деталки заказа
+    $(document).on('click', '.js-screen-order-open', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/order.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getUserOrder',
+                orderNumber: $(this).data('order-number')
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                eatonlineApp.hidePreloader()
+                $('.js-user-order-screen').html(response)
+                setTimeout(function () {
+                    $(eatonlineApp.menu.order).toggleClass('active')
+                }, 100)
+            }
+        })
+    });
+// Закрытие экрана заказа
+    $(document).on('click', '.js-user-order-close', function (e) {
         e.preventDefault();
         $(eatonlineApp.menu.order).toggleClass('active')
+    });
+// Открыие формы отзыва
+    $(document).on('click', '.js-screen-review-open', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.review).toggleClass('active')
+    });
+// Закрытие формы отзыва
+    $(document).on('click', '.js-screen-review-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.review).toggleClass('active')
     });
 });

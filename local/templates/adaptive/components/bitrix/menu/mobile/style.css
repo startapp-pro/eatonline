@@ -297,6 +297,116 @@
     margin-top: 28px;
     font: 400 14px/171% Inter, sans-serif;
 }
+/* Стили окон заказов */
+.eo-order__head {
+     display: flex;
+     justify-content: space-between;
+     font-size: 12px;
+     font-weight: 400;
+     letter-spacing: -0.24px;
+     line-height: 200%;
+ }
+.eo-order__head-place {
+    font: 700 18px Inter, sans-serif;
+}
+.eo-order__field {
+    display: flex;
+    margin-top: 13px;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: -0.24px;
+    line-height: 200%;
+}
+.eo-order__field.with-line {
+    border-bottom: 1px solid rgba(82,92,105,.08);
+}
+.eo-order__field:last-child{
+    border-bottom: none;
+}
+.eo-order__buttons {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+}
+.eo-order__buttons-item {
+    border-radius: 20px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+    justify-content: space-between;
+    padding: 18px 20px;
+}
+.eo-order__buttons-item._repeat:after {
+    content: url(/local/templates/adaptive/img/repeat.svg);
+    width: 24px;
+    height: 24px;
+}
+.eo-order__buttons-item._message:after {
+    content: url(/local/templates/adaptive/img/message.svg);
+    width: 24px;
+    height: 24px;
+}
+.eo-order__buttons-item._receipt:after {
+    content: url(/local/templates/adaptive/img/receipt.svg);
+    width: 24px;
+    height: 24px;
+}
+.eo-order__buttons-item._paint:after {
+    content: url(/local/templates/adaptive/img/paint.svg);
+    width: 24px;
+    height: 24px;
+}
+.eo-order__place-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.eo-order__place-link:after {
+    content: url(/local/templates/adaptive/img/arrow.svg);
+    width: 8px;
+    height: 18px;
+}
+.eo-order__palette {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border-radius: 20px;
+    background-color: #fff;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 18px 20px;
+}
+.eo-order-dish {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+}
+.eo-order__title {
+    margin: 5px 0 10px;
+    font: 700 14px Inter, sans-serif;
+}
+.eo-order__dish-info {
+    max-width: 55%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 5px;
+    overflow: hidden;
+}
+.eo-order__detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+.eo-order__detail._with-line {
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(82,92,105,.08);
+}
 .z-6 {
     z-index: 6;
 }
