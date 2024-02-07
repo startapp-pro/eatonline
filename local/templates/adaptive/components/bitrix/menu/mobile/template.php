@@ -187,223 +187,25 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
 <? // Экран "Мои заведения"  ?>
 <div class="right-menu _dark flex flex-column z-7 js-screen-review">
     <a class="right-menu__back js-screen-review-close">назад</a>
-    <div class="div-2">
-        <div class="div-3">
-            <div class="right-menu__title js-order-place">Заведение</div>
-            <div class="right-menu__text js-order-number">Номер заказа</div>
-        </div>
-        <div class="div-8 js-order-date">Дата заказа</div>
+    <div class="eo-order__head-place js-order-place">Заведение</div>
+    <div class="eo-order__field pale">
+        <span>№ <span class="js-order-number">Номер заказа</span></span>
+        <span class="js-order-date">Дата заказа</span>
     </div>
-    <div class="div-9">
-        <div class="div-10">Ваша оценка заказа</div>
-        <div class="div-11">
-            <img
-                    loading="lazy"
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/cf8a0c9a3d158290f3ec31e7a6bf02de9a6a52f3f91c02808ae20ae9b3ab2dfc?"
-                    class="img-2"
-            />
-            <img
-                    loading="lazy"
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/cf8a0c9a3d158290f3ec31e7a6bf02de9a6a52f3f91c02808ae20ae9b3ab2dfc?"
-                    class="img-3"
-            />
-            <img
-                    loading="lazy"
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/cf8a0c9a3d158290f3ec31e7a6bf02de9a6a52f3f91c02808ae20ae9b3ab2dfc?"
-                    class="img-4"
-            />
-            <img
-                    loading="lazy"
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/cf8a0c9a3d158290f3ec31e7a6bf02de9a6a52f3f91c02808ae20ae9b3ab2dfc?"
-                    class="img-5"
-            />
-            <img
-                    loading="lazy"
-                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/eeae28a3007782c87efd0e1544e4458433455dafa8549d2bce11f4d31d89e035?"
-                    class="img-6"
-            />
+    <div class="eo-order__palette">
+        <div>Ваша оценка заказа</div>
+        <div class="eo-order__rating _with-line">
+            <? for ($i = 1; $i <= 5; $i++ ): ?>
+                <div class="star js-choose-rating" data-rating="<?= $i ?>"></div>
+            <? endfor; ?>
         </div>
-        <img
-                loading="lazy"
-                src="https://cdn.builder.io/api/v1/image/assets/TEMP/52d6cad9fa552b6bb01ba662387a3212fe5169b05eb0e6af57d8c916838a900e?"
-                class="img-7"
-        />
-        <div class="div-12">Ваш отзыв</div>
-        <div class="div-13">Напишите свой отзыв как можно подробнее...</div>
-        <button class="div-14">Оставить отзыв</button>
+        <label class="right-menu__text" for="review-text">Ваш отзыв</label>
+        <input class="js-place-rating" name="rating" type="hidden" value="0" />
+        <textarea rows="5" cols="33" name="text" id="review-text" placeholder="Напишите свой отзыв как можно подробнее..."></textarea>
+        <button class="right-menu__button _disabled js-send-review">Оставить отзыв</button>
     </div>
 </div>
 <div class="js-place-screens"></div>
 <div class="js-promo-screens"></div>
 <div class="js-user-orders-screen"></div>
 <div class="js-user-order-screen"></div>
-
-<style>
-    .div {
-        background-color: #f5f4f2;
-        display: flex;
-        max-width: 480px;
-        width: 100%;
-        flex-direction: column;
-        margin: 0 auto;
-    }
-    .div-2 {
-        align-self: center;
-        display: flex;
-        margin-top: 22px;
-        width: 100%;
-        max-width: 335px;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 20px;
-        color: #21201f;
-        font-weight: 400;
-        padding: 0 20px;
-    }
-    .div-3 {
-        align-self: start;
-        display: flex;
-        flex-direction: column;
-    }
-    .div-4 {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 14px;
-        white-space: nowrap;
-    }
-    .img {
-        aspect-ratio: 1;
-        object-fit: auto;
-        object-position: center;
-        width: 34px;
-        border-radius: 50%;
-    }
-    .div-5 {
-        font-family: Inter, sans-serif;
-        margin: auto 0;
-    }
-    .div-6 {
-        margin-top: 27px;
-        font: 700 18px Inter, sans-serif;
-    }
-    .div-7 {
-        letter-spacing: -0.24px;
-        margin-top: 9px;
-        font: 12px/200% Inter, sans-serif;
-    }
-    .div-8 {
-        text-align: right;
-        letter-spacing: -0.24px;
-        align-self: end;
-        margin-top: 87px;
-        font: 12px/200% Inter, sans-serif;
-    }
-    .div-9 {
-        border-radius: 20px;
-        background-color: #fff;
-        align-self: center;
-        display: flex;
-        margin-top: 28px;
-        width: 100%;
-        max-width: 335px;
-        flex-direction: column;
-        padding: 23px 20px;
-    }
-    .div-10 {
-        color: #21201f;
-        letter-spacing: -0.28px;
-        font: 400 14px/171% Inter, sans-serif;
-    }
-    .div-11 {
-        align-self: center;
-        display: flex;
-        margin-top: 18px;
-        width: 198px;
-        max-width: 100%;
-        gap: 7px;
-    }
-    .img-2 {
-        aspect-ratio: 1.03;
-        object-fit: auto;
-        object-position: center;
-        width: 100%;
-        fill: #f24c4c;
-        flex: 1;
-    }
-    .img-3 {
-        aspect-ratio: 1.03;
-        object-fit: auto;
-        object-position: center;
-        width: 100%;
-        fill: #f24c4c;
-        flex: 1;
-    }
-    .img-4 {
-        aspect-ratio: 1.03;
-        object-fit: auto;
-        object-position: center;
-        width: 100%;
-        fill: #f24c4c;
-        flex: 1;
-    }
-    .img-5 {
-        aspect-ratio: 1.03;
-        object-fit: auto;
-        object-position: center;
-        width: 100%;
-        fill: #f24c4c;
-        flex: 1;
-    }
-    .img-6 {
-        aspect-ratio: 1.03;
-        object-fit: auto;
-        object-position: center;
-        width: 100%;
-        fill: #ebeae8;
-        flex: 1;
-    }
-    .img-7 {
-        object-fit: auto;
-        object-position: center;
-        width: 100%;
-        stroke-width: 1px;
-        stroke: #e5e5e5;
-        margin-top: 33px;
-    }
-    .div-12 {
-        color: #21201f;
-        letter-spacing: -0.28px;
-        margin-top: 28px;
-        font: 400 14px/171% Inter, sans-serif;
-    }
-    .div-13 {
-        border-radius: 15px;
-        border: 1.5px solid #eee;
-        background-color: #fff;
-        margin-top: 20px;
-        color: #222;
-        padding: 20px 49px 83px 20px;
-        font: 400 14px/22px Inter, sans-serif;
-    }
-    .div-14 {
-        border-radius: 10px;
-        background-color: #f24c4c;
-        margin-top: 20px;
-        justify-content: center;
-        align-items: center;
-        color: #fff;
-        white-space: nowrap;
-        text-align: center;
-        padding: 25px 60px;
-        font: 400 14px Inter, sans-serif;
-    }
-    .div-15 {
-        background-color: #fff;
-        display: flex;
-        margin-top: 30px;
-        width: 100%;
-        padding-bottom: 28px;
-        flex-direction: column;
-    }
-</style>

@@ -23,7 +23,7 @@ $this->setFrameMode(true);
         </div>
         <div class="eo-order__field pale with-line">
             <span>Дата</span>
-            <span><?= CStringHelper::formatOrderDate($arResult['DATE_INSERT']) ?></span>
+            <span><?= $arResult['DATE_FORMATTED'] ?></span>
         </div>
         <div class="eo-order__field pale">
             <span>Статус</span>
@@ -42,7 +42,10 @@ $this->setFrameMode(true);
             <span>Чеки</span>
         </div>
         */ ?>
-        <div class="eo-order__buttons-item _paint js-screen-review-open">
+        <div class="eo-order__buttons-item _paint js-screen-review-open"
+             data-place-name="<?= $arResult['PLACE']['NAME'] ?>"
+             data-order-number="<?= $arResult['ACCOUNT_NUMBER'] ?>"
+             data-order-date="<?= $arResult['DATE_FORMATTED'] ?>">
             <span>Оставить отзыв</span>
         </div>
     </div>

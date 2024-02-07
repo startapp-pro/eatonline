@@ -100,6 +100,22 @@ $(document).ready(function () {
         e.preventDefault();
         $(eatonlineApp.menu.places).toggleClass('active')
     })
+// Выбор рейтинга заведения (заказа)
+    $('.js-choose-rating').on('click', function (e) {
+        e.preventDefault();
+
+        let stars = $('.js-choose-rating')
+        let changedRating = $(this).data('rating')
+
+        $.each(stars, function(name, item) {
+            if (changedRating >= $(item).data('rating')) {
+                $(item).addClass('active')
+                $('.js-place-rating').val(changedRating)
+            } else {
+                $(item).removeClass('active')
+            }
+        });
+    })
 // Закрытие профиля заведения
     $(document).on('click', '.js-screen-place-profile-close', function (e) {
         e.preventDefault();
@@ -225,6 +241,9 @@ $(document).ready(function () {
 // Открыие формы отзыва
     $(document).on('click', '.js-screen-review-open', function (e) {
         e.preventDefault();
+        $('.js-order-place').html($(this).data('place-name'))
+        $('.js-order-number').html($(this).data('order-number'))
+        $('.js-order-date').html($(this).data('order-date'))
         $(eatonlineApp.menu.review).toggleClass('active')
     });
 // Закрытие формы отзыва

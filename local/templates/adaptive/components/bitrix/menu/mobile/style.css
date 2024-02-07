@@ -307,6 +307,7 @@
      line-height: 200%;
  }
 .eo-order__head-place {
+    margin: 10px 0 0;
     font: 700 18px Inter, sans-serif;
 }
 .eo-order__field {
@@ -403,7 +404,35 @@
     justify-content: space-between;
     padding: 5px 0;
 }
-.eo-order__detail._with-line {
+.eo-order__label {
+    margin: 15px 0;
+}
+.star {
+    content: url(/local/templates/adaptive/img/star.svg);
+    width: 36px;
+    height: 36px;
+}
+.star.active {
+    content: url(/local/templates/adaptive/img/star-red.svg);
+}
+.eo-order__palette textarea {
+    opacity: 0.7;
+    margin-top: 10px;
+    font: 400 12px/200% Inter, sans-serif;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(82,92,105,.05);
+}
+.eo-order__rating {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    width: 100%;
+    max-width: 100%;
+    gap: 7px;
+}
+._with-line {
     padding-bottom: 15px;
     border-bottom: 1px solid rgba(82,92,105,.08);
 }

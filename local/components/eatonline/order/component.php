@@ -60,5 +60,6 @@ $arResult['DATE'] = $order->getField('DATE_INSERT')->toString();
 $arResult['STATUS'] = COrder::getStatusName($order->getField('STATUS_ID'));
 $arResult['DISHES'] = $dishes;
 $arResult['DISHES_COUNT'] = count($dishes);
+$arResult['DATE_FORMATTED'] = CStringHelper::formatOrderDate($arResult['DATE_INSERT']);
 
 $this->IncludeComponentTemplate();
