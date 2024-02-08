@@ -8,7 +8,7 @@ $this->setFrameMode(true);
     <a class="right-menu__back js-screen-city-select-close">назад</a>
     <div class="right-menu__title">Выберите город</div>
     <div class="eo-search _city-search _white">
-        <input class="js-search-city" placeholder="Найти акцию или ресторан">
+        <input class="js-search-city" placeholder="Найти город">
         <img src="/local/templates/adaptive/img/location.svg" />
     </div>
     <? foreach ($arResult['SECTIONS'] as $section): ?>
