@@ -26,7 +26,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                 <div class="left-menu__last-order js-last-order js-screen-order-open" data-order-number="<?= $arResult['CURRENT_ORDER']['ACCOUNT_NUMBER'] ?>">
                     <span>Статус заказа<br>№ <?= $arResult['CURRENT_ORDER']['ACCOUNT_NUMBER'] ?></span>
                     <div class="left-menu__last-order-right">
-                        <div><?= COrder::$statusNames[COrder::$orderStatuses[$arResult['CURRENT_ORDER']['STATUS_ID']]] ?></div>
+                        <div><?= COrder::getStatusName($arResult['CURRENT_ORDER']['STATUS_ID']) ?></div>
                         <img loading="lazy" src="/local/templates/adaptive/img/dish.svg" />
                         <img loading="lazy" src="/local/templates/adaptive/img/arrow-white.svg" />
                     </div>
