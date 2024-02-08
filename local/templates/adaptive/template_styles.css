@@ -225,9 +225,21 @@
 
 .eo-search {
     border-radius: 40px;
+    border-color: #F24C4C;
     background-color: #f5f4f2;
     margin: 20px 0;
     gap: 9px;
+}
+.eo-search._city-search img {
+    display: inline-block;
+    position: relative;
+    width: 22px;
+    height: 22px;
+    top: 7px;
+    right: 45px;
+}
+.eo-search._white {
+    background-color: #fff;
 }
 .eo-search input {
     font-family: Inter, sans-serif;
@@ -237,6 +249,21 @@
     padding: 20px 40px;
     border: none;
     background: url(/local/templates/adaptive/img/search.svg) 15px center no-repeat;
+}
+.eo-search__city-link {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+.eo-search__city-link._subcategory {
+    padding-left: 15px;
+    opacity: 0.7;
+}
+.eo-search__city-link._active:after{
+    content: url(/local/templates/adaptive/img/check.svg);
+}
+.eo-search__city-link {
+    padding: 10px 0;
 }
 .pale {
     font-family: Inter, sans-serif;

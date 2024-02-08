@@ -251,4 +251,32 @@ $(document).ready(function () {
         e.preventDefault();
         $(eatonlineApp.menu.review).toggleClass('active')
     });
+// Открытие формы выбора города
+    $(document).on('click', '.js-screen-city-select-open', function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/city.php',
+            method: 'post',
+            dataType: 'html',
+            data: {
+                action: 'getCityList'
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function (response) {
+
+                $('.js-city-select-screen').html(response)
+                eatonlineApp.hidePreloader()
+                setTimeout(function () {
+                    $(eatonlineApp.menu.citySelect).toggleClass('active')
+                }, 100)
+            }
+        })
+    });
+// Закрытие выбора города
+    $(document).on('click', '.js-screen-city-select-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.citySelect).toggleClass('active')
+    });
 });

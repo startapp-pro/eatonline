@@ -171,6 +171,7 @@ let eatonlineApp = {
         promo:          '.js-screen-promo',
         order:          '.js-user-order',
         review:         '.js-screen-review',
+        citySelect:     '.js-screen-city-select',
     },
     open: function (item) {
         $(item.selector).addClass('active')

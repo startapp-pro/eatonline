@@ -25,7 +25,7 @@ if ($cityCode && $action == 'changeCity') {
 if ($action == 'getCityList') {
     $APPLICATION->IncludeComponent(
         "bitrix:catalog.section.list",
-        "citySelect",
+        CEnvironment::isDesktop() ? 'citySelect' : 'citySelectMobile',
         array(
             "ADD_SECTIONS_CHAIN" => "N",
             "CACHE_GROUPS" => "N",

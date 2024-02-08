@@ -20,10 +20,6 @@ $arResult['USER_ORDERS'] = COrder::getInstance()->getOrders([
     'USER_ID' => $userID
 ]);
 
-$arResult['USER_PLACES'] = CPlace::getInstance()->getPlaces([
-    'PROPERTY_PLACE_ADMINS' => $USER->GetID()
-]);
-
 if ($lastOrder = COrder::getInstance()->getLastUserOrder($userID)) {
     if ($lastOrder->getField('STATUS_ID') !== 'F') $arResult['CURRENT_ORDER'] = $lastOrder->getFieldValues();
 }

@@ -61,7 +61,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                 <span class="left-menu__label">Войти</span>
             </a>
         <? endif; ?>
-        <a class="left-menu__link _with-border js-show-city-selector">
+        <a class="left-menu__link _with-border<?= CEnvironment::isDesktop() ? ' js-show-city-selector' : ' js-screen-city-select-open' ?>">
             <div class="left-menu__box">
                 <span class="left-menu__label">Город</span>
                 <span class="left-menu__label-after"><?= CCity::getInstance()->getCurrentCityName() ?></span>
@@ -209,3 +209,4 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
 <div class="js-promo-screens"></div>
 <div class="js-user-orders-screen"></div>
 <div class="js-user-order-screen"></div>
+<div class="js-city-select-screen"></div>
