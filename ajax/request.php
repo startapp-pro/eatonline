@@ -35,10 +35,28 @@ if ($request->get('sendFeedback')) {
     } else {
         $response['error'] = '002'; // ошибка добавления
     }
+
+    if (empty($response)) {
+        $response['error'] = '001'; // команда не найдена
+    }
+
+    echo json_encode($response);
 }
 
-if (empty($response)) {
-    $response['error'] = '001'; // команда не найдена
-}
+if ($request->get('action') == 'sendFeedback') {
 
-echo json_encode($response);
+    $phone = $request->get('phone');
+    $text = trim(CStringHelper::toWin($request->get('text')));
+    $text = preg_replace('/[^a-zA-Zа-яА-Я0-9\s\p{P}]/', '', $text);
+
+    if (CStringHelper::isPhoneValid($phone)) {
+        if ($text) {
+            CCommunicator::sendEmail('mmv.94@inbox.ru', 'Новое обращение в техподдержку eatonline', $text);
+            $response['success'] = 'Y';
+        } else {
+            $response['error'] = 'Не заполнен текст обращения!';
+        }
+    } else {
+        $response['error'] = 'Неправльно введён номер телефона!';
+    }
+}

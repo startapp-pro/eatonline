@@ -279,4 +279,74 @@ $(document).ready(function () {
         e.preventDefault();
         $(eatonlineApp.menu.citySelect).toggleClass('active')
     });
+// Открытие экрана техподдержки
+    $(document).on('click', '.js-screen-support-open', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.support).toggleClass('active')
+    });
+// Закрытие экрана техподдержки
+    $(document).on('click', '.js-screen-support-close', function (e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.support).toggleClass('active')
+    });
+
+    function ValidMail() {
+        var re = '/^[\w-\.]+@[\w-]+\.[a-z]{2,4}$/i';
+        var myMail = document.getElementById('email').value;
+        var valid = re.test(myMail);
+        if (valid) output = 'Адрес эл. почты введен правильно!';
+        else output = 'Адрес электронной почты введен неправильно!';
+        document.getElementById('message').innerHTML = output;
+        return valid;
+    }
+
+    $('.js-support-phone-input').on('input', function (e) {
+        e.preventDefault();
+        let re = /^[\d\+][\d\(\)\ -]{4,14}\d$/;
+        let phone = $(this).val()
+        let valid = re.test(phone);
+        if (valid) {
+            $(this).parent().removeClass('_invalid')
+            $('.js-send-support-message').removeClass('_disabled')
+        } else {
+            $(this).parent().addClass('_invalid')
+            $('.js-send-support-message').addClass('_disabled')
+        }
+    });
+
+    $('.js-send-support-message').on('click', function (e) {
+        e.preventDefault();
+
+        let phoneBlock = $('.js-support-phone-input');
+        let textBlock = $('.js-review-text');
+
+        if (phoneBlock.hasClass('_invalid')) {
+            alert('Телефон указан не верно!')
+        } else if (textBlock.val() === '' || textBlock.val() > 5) {
+            alert('Не заполнен текст отзыва!')
+        } else {
+            $.ajax({
+                url: '/ajax/request.php',
+                method: 'post',
+                dataType: 'html',
+                data: {
+                    action: 'sendFeedback',
+                    phone: phoneBlock.val(),
+                    text: textBlock.val(),
+                },
+                beforeSend: function () {
+                    eatonlineApp.showPreloader()
+                },
+                success: function (response) {
+
+                    $('.js-city-select-screen').html(response)
+                    eatonlineApp.hidePreloader()
+                    setTimeout(function () {
+                        alert('Ваше обращение отправлено!')
+                        $(eatonlineApp.menu.support).toggleClass('active')
+                    }, 100)
+                }
+            })
+        }
+    });
 });

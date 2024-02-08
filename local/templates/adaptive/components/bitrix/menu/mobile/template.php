@@ -67,7 +67,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
                 <span class="left-menu__label-after"><?= CCity::getInstance()->getCurrentCityName() ?></span>
             </div>
         </a>
-        <a class="left-menu__item support">
+        <a class="left-menu__item support js-screen-support-open">
             <span class="left-menu__label">Написать в техподдержку</span>
         </a>
     </div>
@@ -204,6 +204,19 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <textarea rows="5" cols="33" name="text" id="review-text" placeholder="Напишите свой отзыв как можно подробнее..."></textarea>
         <button class="right-menu__button _disabled js-send-review">Оставить отзыв</button>
     </div>
+</div>
+<? // Экран "Сообщение в техподдержку"  ?>
+<div class="right-menu flex flex-column z-7 js-screen-support">
+    <a class="right-menu__back js-screen-support-close">назад</a>
+    <div class="right-menu__title js-order-place">Написать в техподдержку</div>
+    <div class="right-menu__text">Здесь вы можете задать нам любой вопрос, либо оставить пожелание по работе сервиса</div>
+    <div class="right-menu__field">
+        <input type="tel" class="js-support-phone-input" placeholder="Номер телефона" />
+    </div>
+    <div class="right-menu__field">
+        <textarea rows="5" cols="33" name="text" class="js-review-text" placeholder="Текст обращения"></textarea>
+    </div>
+    <div class="right-menu__button js-send-support-message _disabled" disabled>Отправить</div>
 </div>
 <div class="js-place-screens"></div>
 <div class="js-promo-screens"></div>

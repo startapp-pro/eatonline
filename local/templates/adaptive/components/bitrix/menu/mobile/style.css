@@ -270,12 +270,22 @@
     align-items: start;
     font: 400 14px/171% Inter, sans-serif;
 }
-.right-menu__field input,select {
+.right-menu__field._invalid {
+    border: 1px solid #f24c4c;
+}
+.right-menu__field input,select,textarea {
     width: 100%;
     height: 100%;
     border: none;
     border-radius: 15px;
     padding: 25px;
+}
+.right-menu__field._input:after {
+    content: url(/local/templates/adaptive/img/pen.svg);
+    position: relative;
+    right: 40px;
+    height: 15px;
+    width: 15px;
 }
 .right-menu__field._input:after {
     content: url(/local/templates/adaptive/img/pen.svg);
