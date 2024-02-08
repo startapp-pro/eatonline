@@ -8,12 +8,12 @@ $this->setFrameMode(true);
     <a class="right-menu__back js-screen-city-select-close">назад</a>
     <div class="right-menu__title">Выберите город</div>
     <div class="eo-search _city-search _white">
-        <input class="js-search-text" placeholder="Найти акцию или ресторан">
+        <input class="js-search-city" placeholder="Найти акцию или ресторан">
         <img src="/local/templates/adaptive/img/location.svg" />
     </div>
     <? foreach ($arResult['SECTIONS'] as $section): ?>
         <a href="<?= sprintf('http://%s.%s/', $section['CODE'], CEnvironment::getParam('domainName')) ?>"
-           class="eo-search__city-link<? if ($section['IBLOCK_SECTION_ID'] > 0) echo ' _subcategory'; if (CCity::getInstance()->getCurrentCityID() == $section['ID']) echo ' _active'; ?>">
+           class="eo-search__city-link js-city-link<? if ($section['IBLOCK_SECTION_ID'] > 0) echo ' _subcategory'; if (CCity::getInstance()->getCurrentCityID() == $section['ID']) echo ' _active'; ?>" data-name="<?= $section['NAME'] ?>">
             <span class="left-menu__label"><?= $section['NAME'] ?></span>
         </a>
     <? endforeach; ?>

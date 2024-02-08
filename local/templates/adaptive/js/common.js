@@ -88,8 +88,8 @@ let eatonlineApp = {
         $('.popup-overlay').show();
         $('body').toggleClass('noscroll');
     },
-    search: function (searchText) {
-        $('.js-item').each(function () {
+    search: function (searchText, searchBlocksSelector = '.js-item') {
+        $(searchBlocksSelector).each(function () {
             let item = $(this);
             let placeTitle = item.data('name').toLowerCase();
             if (placeTitle.indexOf(searchText) !== -1) {
@@ -690,8 +690,12 @@ $(document).ready(function() {
         //Cart.reduceItemQuantity(itemID);
     });
 
-    $('.js-search-text').bind('input', function() {
+    $(document).on('input', '.js-search-text', function () {
         eatonlineApp.search($(this).val().toLowerCase())
+    });
+
+    $(document).on('input', '.js-search-city', function () {
+        eatonlineApp.search($(this).val().toLowerCase(), '.js-city-link')
     });
 
     $('.js-search-button').on('click', function (e) {
