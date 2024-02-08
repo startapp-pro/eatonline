@@ -31,7 +31,7 @@ $this->setFrameMode(true);
         </div>
     </div>
     <div class="eo-order__buttons">
-        <div class="eo-order__buttons-item _repeat">
+        <div class="eo-order__buttons-item _repeat js-repeat-order" data-order-number="<?= $arResult['ACCOUNT_NUMBER'] ?>">
             <span>Повторить заказ</span>
         </div>
         <? /*

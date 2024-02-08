@@ -1,6 +1,7 @@
 <?php
 use Bitrix\Main;
 use Bitrix\Sale\Order;
+use Bitrix\Sale;
 
 /**
  * Класс для работы с заказами
@@ -1011,5 +1012,70 @@ class COrder
      */
     public static function isOrderFinished(Order $order) {
         return $order->getField('STATUS_ID') == 'F';
+    }
+
+    /**
+     * Повторение заказа. В случае успеха возвращает ссылку на оформление
+     * (Это сделано для перехода на поддомен нужного города)
+     * @param $orderNumber
+     * @return bool
+     * @throws Main\ArgumentException
+     * @throws Main\ArgumentNullException
+     * @throws Main\ArgumentOutOfRangeException
+     * @throws Main\ArgumentTypeException
+     * @throws Main\NotImplementedException
+     * @throws Main\NotSupportedException
+     * @throws Main\ObjectNotFoundException
+     */
+    public function repeatOrder($orderNumber)
+    {
+        $order = $this->getUserOrderByNumber($orderNumber);
+
+        if ($order) {
+            CSaleBasket::DeleteAll(CSaleBasket::GetBasketUserID());
+
+            $orderBasket = $order->getBasket();
+
+            $basket = Sale\Basket::loadItemsForFUser(
+                Sale\Fuser::getId(),
+                Bitrix\Main\Context::getCurrent()->getSite()
+            );
+
+            foreach ($orderBasket as $orderItem) {
+
+                $productID = $orderItem->getProductId();
+                $quantity = $orderItem->getQuantity();
+
+                $basketItem = $basket->createItem(
+                    'catalog',
+                    $productID
+                );
+
+                $basketItem->setFields([
+                    'QUANTITY' => $quantity,
+                    'CURRENCY' => $order->getCurrency(),
+                    'LID' => $order->getSiteId(),
+                    'PRODUCT_PROVIDER_CLASS'=>'\CCatalogProductProvider',
+                ]);
+            }
+            $placeID = intval($order->getPropertyCollection()->getItemByOrderPropertyCode('PLACE_ID')->getValue());
+
+            if ($placeID) {
+                $placeFields = CPlace::getInstance()->getPlaceByID($placeID);
+                if ($placeFields['ACTIVE'] == 'Y') {
+                    $cityID = $placeFields['IBLOCK_SECTION_ID'];
+                    $city = CCity::getInstance()->searchCity($cityID);
+                    $basket->save();
+                    $result['link'] = sprintf('http://%s.%s/checkout/', $city['CODE'], CEnvironment::getParam('domainName'));
+                } else {
+                    $result['error'] = 'Place is not active';
+                }
+            } else {
+                $result['error'] = 'У заказа не установлен ID, восстановление невозможно.';
+            }
+        } else {
+            $result['error'] = 'Order not found';
+        }
+        return $result;
     }
 }

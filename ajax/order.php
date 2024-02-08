@@ -33,6 +33,7 @@ if ($action == 'getSMSCode' && $phone) {
     } else {
         $response['error'] = 'phone number was entered incorrectly';
     }
+    echo json_encode($response);
 }
 
 if ($action == 'checkCode' && $code) {
@@ -47,6 +48,7 @@ if ($action == 'checkCode' && $code) {
         $response['status'] = 'error';
         $response['error'] = false;
     }
+    echo json_encode($response);
 }
 
 if ($action == 'getUserOrders') {
@@ -119,6 +121,26 @@ if ($action == 'getUserOrder' && $orderNumber = $request->get('orderNumber')) {
             ],
         ]
     );
+}
+
+// Повторить заказ
+if ($action == 'repeatOrder') {
+    if ($USER->isAuthorized()) {
+        if ($orderNumber = $request->get('orderNumber')) {
+            if ($response = COrder::getInstance()->repeatOrder($orderNumber)) {
+                if (empty($response['error'])) {
+                    $response['success'] = 'Y';
+                }
+            } else {
+                $response['error'] = 'Error of repeating order';
+            }
+        } else {
+            $response['error'] = 'Order number does not exist';
+        }
+    } else {
+        $response['error'] = 'User is not authorized';
+    }
+    echo json_encode($response);
 }
 
 // Офромление заказа
@@ -285,6 +307,6 @@ if ($action == 'placeAnOrder') {
     } else {
         $response['ERROR'] = '003'; // Неправильно введен SMS код
     }
+    echo json_encode($response);
 }
 
-echo json_encode($response);

@@ -204,6 +204,35 @@ $(document).ready(function() {
         eatonlineApp.closeModal();
     });
 
+    $(document).on('click', '.js-repeat-order', function (e) {
+        e.preventDefault();
+        let orderNumber = $(this).data('order-number')
+        if (orderNumber !== undefined) {
+            $.ajax({
+                url: '/ajax/order.php',
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: 'repeatOrder',
+                    orderNumber: orderNumber,
+                },
+                beforeSend: function () {
+                    eatonlineApp.showPreloader()
+                },
+                success: function (response) {
+                    if (response.success === 'Y') {
+                        window.location.replace(response.link)
+                    } else {
+                        eatonlineApp.hidePreloader()
+                        alert(response.error)
+                    }
+                }
+            })
+        } else {
+            alert('Заказ не найден!')
+        }
+    })
+
     // Завершение сеанса
     $('.js-logout').on('click', function(e) {
         e.preventDefault();
