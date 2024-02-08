@@ -51,7 +51,7 @@ if ($request->get('action') == 'sendFeedback') {
 
     if (CStringHelper::isPhoneValid($phone)) {
         if ($text) {
-            CCommunicator::sendEmail('mmv.94@inbox.ru', 'Новое обращение в техподдержку eatonline', $text);
+            CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), 'Новое обращение в техподдержку eatonline', $text);
             $response['success'] = 'Y';
         } else {
             $response['error'] = 'Не заполнен текст обращения!';
