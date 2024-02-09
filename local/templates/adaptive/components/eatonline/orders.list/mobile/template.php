@@ -24,7 +24,7 @@ $this->setFrameMode(true);
                 <? foreach ($order['DISHES'] as $dish): ?>
                 <div class="eo-order__picture-container">
                     <? if ($dish['QUANTITY'] > 1): ?>
-                        <span class="eo-order__dish-counter pale">&#215;<?= $dish['QUANTITY'] ?></span>
+                        <span class="eo-order__dish-counter">&#215;<?= $dish['QUANTITY'] ?></span>
                     <? endif; ?>
                     <img alt="<?= $dish['NAME'] ?>" loading="lazy" src="<?= $dish['DETAIL_PICTURE'] ? $dish['DETAIL_PICTURE'] : '/local/templates/adaptive/img/no-image.svg' ?>" />
                 </div>
@@ -39,41 +39,3 @@ $this->setFrameMode(true);
         </div>
     <? endforeach; ?>
 </div>
-<style>
-    .eo-order {
-        border-radius: 20px;
-        background-color: #fff;
-        display: flex;
-        margin-top: 10px;
-        width: 100%;
-        flex-direction: column;
-        padding: 22px 20px;
-    }
-    .eo-order__info {
-        display: flex;
-        flex-direction: column;
-    }
-    .eo-order__block {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    .strong {
-        font: 700 14px/171% Inter, sans-serif;
-    }
-    .font-400 {
-        font: 400 12px/200% Inter, sans-serif;
-    }
-    .eo-order__pictures {
-        display: flex;
-        align-items: center;
-        margin-top: 13px;
-        width: 95px;
-    }
-    .eo-order__status {
-        color: #21201f;
-        letter-spacing: -0.24px;
-        margin-top: 13px;
-        font: 400 12px/200% Inter, sans-serif;
-    }
-</style>
