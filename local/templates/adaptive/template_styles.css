@@ -205,7 +205,10 @@
     text-decoration: none;
     display: inline-block;
 }
-
+.support {
+    padding: 14px 0;
+    border-top: 1px solid #e5e5e5;
+}
 .support:before {
     content: url(/local/templates/adaptive/img/support.svg);
     width: 50px;

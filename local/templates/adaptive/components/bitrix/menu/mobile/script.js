@@ -290,16 +290,6 @@ $(document).ready(function () {
         $(eatonlineApp.menu.support).toggleClass('active')
     });
 
-    function ValidMail() {
-        var re = '/^[\w-\.]+@[\w-]+\.[a-z]{2,4}$/i';
-        var myMail = document.getElementById('email').value;
-        var valid = re.test(myMail);
-        if (valid) output = 'Адрес эл. почты введен правильно!';
-        else output = 'Адрес электронной почты введен неправильно!';
-        document.getElementById('message').innerHTML = output;
-        return valid;
-    }
-
     $('.js-support-phone-input').on('input', function (e) {
         e.preventDefault();
         let re = /^[\d\+][\d\(\)\ -]{4,14}\d$/;
@@ -314,13 +304,40 @@ $(document).ready(function () {
         }
     });
 
+    $('.js-phone-input').on('input', function (e) {
+        e.preventDefault();
+        let re = /^[\d\+][\d\(\)\ -]{4,14}\d$/;
+        let phone = $(this).val()
+        let valid = re.test(phone);
+        if (valid) {
+            $(this).parent().removeClass('_invalid')
+        } else {
+            $(this).parent().addClass('_invalid')
+        }
+    });
+
+    $('.js-email-input').on('input', function (e) {
+        e.preventDefault();
+        let re = '/^[\w-\.]+@[\w-]+\.[a-z]{2,4}$/i';
+        let email = $(this).val()
+        let valid = re.test(email);
+        if (valid) {
+            $(this).parent().removeClass('_invalid')
+        } else {
+            $(this).parent().addClass('_invalid')
+        }
+    });
+
+// Отправка сообщения в поддержку
     $('.js-send-support-message').on('click', function (e) {
         e.preventDefault();
 
         let phoneBlock = $('.js-support-phone-input');
         let textBlock = $('.js-review-text');
 
-        if (phoneBlock.hasClass('_invalid')) {
+        if (phoneBlock.val() === '') {
+            alert('Телефон не указан!')
+        } else if (phoneBlock.parent().hasClass('_invalid')) {
             alert('Телефон указан не верно!')
         } else if (textBlock.val() === '' || textBlock.val() > 5) {
             alert('Не заполнен текст отзыва!')
@@ -330,7 +347,7 @@ $(document).ready(function () {
                 method: 'post',
                 dataType: 'html',
                 data: {
-                    action: 'sendFeedback',
+                    action: 'sendToSupport',
                     phone: phoneBlock.val(),
                     text: textBlock.val(),
                 },
@@ -349,4 +366,60 @@ $(document).ready(function () {
             })
         }
     });
+
+// Обнолвление пользователя
+    $('.js-update-user').on('click', function (e) {
+        e.preventDefault();
+
+        let userName  = $('.js-user-name').val();
+        let phoneBlock = $('.js-phone-input');
+        let userEmail = $('.js-user-email');
+
+        if (phoneBlock.hasClass('_invalid')) {
+            alert('Телефон указан не верно!')
+        } else if (userEmail.hasClass('_invalid')) {
+            alert('Email указан неверно!')
+        } else if (userName === '') {
+            alert('Не указано имя пользователя!')
+        } else {
+            $.ajax({
+                url: '/ajax/request.php',
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: 'updateUserFields',
+                    name: userName,
+                    phone: phoneBlock.val(),
+                    email: userEmail.val(),
+                },
+                beforeSend: function () {
+                    eatonlineApp.showPreloader()
+                },
+                success: function (response) {
+
+                    eatonlineApp.hidePreloader()
+
+                    if (response.success === 'Y') {
+                        alert('Поля успешно обновлены')
+                    } else if (response.error === '001') {
+                        alert('Неправильно указан телефон')
+                    } else if (response.error === '002') {
+                        alert('Неправильно указан email')
+                    } else if (response.error === '003') {
+                        alert('Не заполнено имя')
+                    }
+                }
+            })
+        }
+    });
+// Открыть экран "Личный кабинед"
+    $(document).on('click', '.js-screen-lk-open', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.lk).toggleClass('active')
+    })
+// Закрыть экран "Личный кабинед"
+    $(document).on('click', '.js-screen-lk-close', function(e) {
+        e.preventDefault();
+        $(eatonlineApp.menu.lk).toggleClass('active')
+    })
 });

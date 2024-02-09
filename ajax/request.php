@@ -43,7 +43,7 @@ if ($request->get('sendFeedback')) {
     echo json_encode($response);
 }
 
-if ($request->get('action') == 'sendFeedback') {
+if ($request->get('action') == 'sendToSupport') {
 
     $phone = $request->get('phone');
     $text = trim(CStringHelper::toWin($request->get('text')));
@@ -59,4 +59,34 @@ if ($request->get('action') == 'sendFeedback') {
     } else {
         $response['error'] = 'Неправльно введён номер телефона!';
     }
+    echo json_encode($response);
+}
+
+if ($request->get('action') == 'updateUserFields') {
+
+    $phone = $request->get('phone');
+    $email = $request->get('email');
+    $name = $request->get('name');
+    $name = trim(CStringHelper::toWin($request->get('name')));
+    $name = preg_replace('/[^a-zA-Zа-яА-Я]/', '', $name);
+
+    if (!CStringHelper::isPhoneValid($phone)) {
+        $response['error'] = '001';
+    } elseif (!CStringHelper::isEmailValid($email)) {
+        $response['error'] = '002';
+    } elseif (empty($name)) {
+        $response['error'] = '003';
+    } else {
+        $phone = preg_replace("/[^0-9]/", '', $phone);
+        $user = CUserHelper::findUserByPhone($phone);
+        $USER->Update($user['ID'], [
+//            'LOGIN' => $phone,
+//            'PERSONAL_MOBILE' => $phone,
+            'EMAIL' => $email,
+            'NAME' => $name,
+        ]);
+        $response['success'] = 'Y';
+    }
+
+    echo json_encode($response);
 }

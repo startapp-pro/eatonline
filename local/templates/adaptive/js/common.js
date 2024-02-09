@@ -173,6 +173,7 @@ let eatonlineApp = {
         review:         '.js-screen-review',
         citySelect:     '.js-screen-city-select',
         support:        '.js-screen-support',
+        lk:             '.js-screen-lk',
     },
     open: function (item) {
         $(item.selector).addClass('active')
@@ -202,6 +203,12 @@ $(document).ready(function() {
     });
 
     new Numbered('.js-support-phone-input', {
+        mask: '+7(___)___-__-__',
+        numbered: '_',
+        empty: '_'
+    });
+
+    new Numbered('.js-phone-input', {
         mask: '+7(___)___-__-__',
         numbered: '_',
         empty: '_'

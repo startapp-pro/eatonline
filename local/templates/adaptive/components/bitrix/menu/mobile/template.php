@@ -48,7 +48,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     </div>
     <div class="left-menu__bottom-block">
         <? if ($USER->GetID()): ?>
-            <a class="left-menu__link _with-border js-logout">
+            <a class="left-menu__link _with-border js-screen-lk-open">
                 <div class="left-menu__box">
                     <span class="left-menu__label"><b><?= $USER->GetParam('NAME') ?></b></span>
                     <span class="left-menu__label-after">Настройки профиля</span>
@@ -209,13 +209,37 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__title js-order-place">Написать в техподдержку</div>
     <div class="right-menu__text">Здесь вы можете задать нам любой вопрос, либо оставить пожелание по работе сервиса</div>
     <div class="right-menu__field">
-        <input type="tel" class="js-support-phone-input" placeholder="Номер телефона" />
+        <input type="tel" class="js-support-phone-input js-phone-input" placeholder="Номер телефона" />
     </div>
     <div class="right-menu__field">
         <textarea rows="5" cols="33" name="text" class="js-review-text" placeholder="Текст обращения"></textarea>
     </div>
     <div class="right-menu__button js-send-support-message _disabled" disabled>Отправить</div>
 </div>
+<? if ($USER->isAuthorized()): ?>
+<form class="right-menu flex flex-column justify-between js-screen-lk">
+    <div class="left-menu__top-block">
+        <a class="right-menu__back js-screen-lk-close">назад</a>
+        <div class="right-menu__field _lk _input">
+            <input name="userName" class="js-user-name" value="<?= CUserHelper::getInstance()->getUserData()['NAME'] ?>" placeholder="Имя" />
+        </div>
+        <div class="right-menu__field _lk">
+            <input name="userPhone" class="js-phone-input" value="<?= $arResult['USER_PHONE'] ?>" disabled>
+        </div>
+        <div class="right-menu__field _lk _input">
+            <input name="userEmail" class="js-user-email" value="<?= CUserHelper::getInstance()->getUserData()['EMAIL'] ?>">
+        </div>
+    </div>
+    <div class="left-menu__bottom-block">
+        <div class="right-menu__button js-update-user _white">Сохранить</div>
+        <div class="right-menu__button pale js-logout _without-bg">Выйти из профиля</div>
+        <br>
+        <a class="left-menu__item support  js-screen-support-open">
+            <span class="left-menu__label">Написать в техподдержку</span>
+        </a>
+    </div>
+</form>
+<? endif; ?>
 <div class="js-place-screens"></div>
 <div class="js-promo-screens"></div>
 <div class="js-user-orders-screen"></div>

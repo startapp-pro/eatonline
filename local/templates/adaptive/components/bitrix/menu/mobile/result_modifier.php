@@ -19,6 +19,8 @@ $arResult['CITIES'] = CCity::getInstance()->getAllCities();
 $arResult['USER_ORDERS'] = COrder::getInstance()->getOrders([
     'USER_ID' => $userID
 ]);
+$phone = CUserHelper::getInstance()->getUserData()['PERSONAL_MOBILE'];
+$arResult['USER_PHONE'] = strlen($phone) > 10 ? substr($phone,strlen($phone) - 10) : $phone;
 
 if ($lastOrder = COrder::getInstance()->getLastUserOrder($userID)) {
     if ($lastOrder->getField('STATUS_ID') !== 'F') $arResult['CURRENT_ORDER'] = $lastOrder->getFieldValues();

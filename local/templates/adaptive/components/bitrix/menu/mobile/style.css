@@ -14,7 +14,7 @@
 }
 .left-menu.active {
     width: 100%;
-    padding: 74px 20px 20px;
+    padding: 74px 20px 0;
     overflow: auto;
 }
 .left-menu__link,.left-menu__item {
@@ -154,7 +154,7 @@
     flex-direction: column;
     margin: 0 auto;
     z-index: 4;
-    padding: 84px 0 20px;
+    padding: 84px 0 0;
     white-space: nowrap
 }
 .right-menu._dark {
@@ -162,7 +162,7 @@
 }
 .right-menu.active {
     width: 100%;
-    padding: 84px 20px 20px;
+    padding: 84px 20px 0;
     overflow: auto;
 }
 .right-menu__back {
@@ -244,7 +244,7 @@
     border-radius: 15px;
     background-color: #f24c4c;
     align-self: stretch;
-    margin-top: 23px;
+    margin-top: 15px;
     justify-content: center;
     align-items: center;
     padding: 24px;
@@ -269,6 +269,23 @@
     justify-content: center;
     align-items: start;
     font: 400 14px/171% Inter, sans-serif;
+}
+.right-menu__field._lk {
+    border-radius: 0;
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    padding: 0;
+    margin: 0;
+}
+.right-menu__field._lk:last-child {
+    border-bottom: 1px solid #e5e5e5;
+}
+.right-menu__field._lk input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    padding: 25px;
 }
 .right-menu__field._invalid {
     border: 1px solid #f24c4c;
