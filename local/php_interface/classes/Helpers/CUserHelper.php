@@ -191,7 +191,23 @@ class CUserHelper
         return $placeUsers;
     }
 
+    /**
+     * Возвращает первое заведение пользователя
+     * @deprecated
+     * @param int $userID
+     * @return mixed
+     */
     public function getUserPlaceID($userID = 0)
+    {
+        return $this->getUserData($userID)['UF_PLACE'][0];
+    }
+
+    /**
+     * Получает ID заведний пользователя
+     * @param int $userID
+     * @return mixed
+     */
+    public function getUserPlacesID($userID = 0)
     {
         return $this->getUserData($userID)['UF_PLACE'];
     }
