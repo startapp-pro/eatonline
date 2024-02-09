@@ -3,9 +3,7 @@
  * @var $USER
  * @var $arResult
  */
-$this->setFrameMode(true);
 $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobile/script.js');
-// $this->addExternalJS(SITE_TEMPLATE_PATH . '/components/bitrix/menu/mobile/script.js');
 ?>
 <? // Главное меню  ?>
 <div class="left-menu">
