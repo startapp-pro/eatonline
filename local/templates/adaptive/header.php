@@ -88,8 +88,9 @@ if ($_REQUEST["src"]) {
 
 <div class="statusbar-overlay"></div>
 <div class="panel-overlay"></div>
+<? if (CEnvironment::isDesktop()): ?>
 <div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
-
+<? endif; ?>
 <div class="wrapper view-main">
     <!-- header-->
     <header class="header">
