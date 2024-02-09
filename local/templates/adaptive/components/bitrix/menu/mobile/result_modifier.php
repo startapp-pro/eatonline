@@ -19,7 +19,11 @@ $arResult['CITIES'] = CCity::getInstance()->getAllCities();
 $arResult['USER_ORDERS'] = COrder::getInstance()->getOrders([
     'USER_ID' => $userID
 ]);
-$phone = CUserHelper::getInstance()->getUserData()['PERSONAL_MOBILE'];
+$phone = CStringHelper::trimTelephone(CUserHelper::getInstance()->getUserData()['PERSONAL_MOBILE']);
+
+if (!$phone) {
+    $phone = CStringHelper::trimTelephone(CUserHelper::getInstance()->getUserData()['LOGIN']);
+}
 $arResult['USER_PHONE'] = strlen($phone) > 10 ? substr($phone,strlen($phone) - 10) : $phone;
 
 if ($lastOrder = COrder::getInstance()->getLastUserOrder($userID)) {
