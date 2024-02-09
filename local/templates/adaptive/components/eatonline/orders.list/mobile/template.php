@@ -21,14 +21,14 @@ $this->setFrameMode(true);
                 </div>
             </div>
             <div class="eo-order__block eo-order__pictures">
-                <div>
                 <? foreach ($order['DISHES'] as $dish): ?>
+                <div class="eo-order__picture-container">
                     <? if ($dish['QUANTITY'] > 1): ?>
-                        <span class="pale"><?= $dish['QUANTITY'] ?></span>
+                        <span class="eo-order__dish-counter pale">&#215;<?= $dish['QUANTITY'] ?></span>
                     <? endif; ?>
-                    <img alt="<?= $dish['NAME'] ?>" loading="lazy" src="<?= $dish['DETAIL_PICTURE'] ?>" />
-                <? endforeach; ?>
+                    <img alt="<?= $dish['NAME'] ?>" loading="lazy" src="<?= $dish['DETAIL_PICTURE'] ? $dish['DETAIL_PICTURE'] : '/local/templates/adaptive/img/no-image.svg' ?>" />
                 </div>
+                <? endforeach; ?>
                 <? if ($order['DISHES_COUNT'] > 5): ?>
                     <span class="pale">
                         +<?= $order['DISHES_COUNT'] - 5 ?>
