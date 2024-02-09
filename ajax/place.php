@@ -27,6 +27,10 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
             'ELEMENT_ID' => $placeID,
             'IBLOCK_ID' => CPlace::$iBlockId,
             'IBLOCK_TYPE' => 'catalog',
+            'CACHE_TYPE' => 'N',
+            'CACHE_TIME' => '0',
+            'CACHE_FILTER' => 'N',
+            'CACHE_GROUPS' => 'N',
             'PROPERTY_CODE' => [
                 'PLACE_TYPE',
                 'PLACE_KITCHENS',
