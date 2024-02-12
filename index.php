@@ -96,6 +96,7 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
                 13 => "PLACE_MIN_ORDER",
                 14 => "PREMIUM_FROM",
                 15 => "PREMIUM_FOR",
+                16 => 'PLACE_WITHOUT_ONLINE',
             ),
             "CHECK_DATES" => "Y",
             "DETAIL_URL" => "",
