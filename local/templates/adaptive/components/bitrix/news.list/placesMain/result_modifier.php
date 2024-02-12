@@ -66,6 +66,7 @@ foreach ($arResult['ITEMS'] as $item) {
     }
 
     $placeSoon = $item['PROPERTIES']['PLACE_COMINGSOON']['VALUE'];
+    $placeWithoutOnline = $item['PROPERTIES']['PLACE_WITHOUT_ONLINE']['VALUE'];
     $placeClosed = CPlaceHelper::isPlaceClosed($item['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $item['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
     $placeOutput = false;
 
@@ -73,7 +74,7 @@ foreach ($arResult['ITEMS'] as $item) {
         $placeOutput = checkOutputDays($item['PROPERTIES']['PLACE_OUTPUTS']['VALUE']);
     }
 
-    if ($placeSoon || $placeClosed || $placeOutput) {
+    if ($placeSoon || $placeClosed || $placeOutput || $placeWithoutOnline) {
         $arClosedPlaces[] = $item;
     } else {
         $arOpenPlaces[] = $item;
