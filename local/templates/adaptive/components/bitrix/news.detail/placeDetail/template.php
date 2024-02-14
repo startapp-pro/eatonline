@@ -116,23 +116,25 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                 </div>
                             </div>
                             <div class="main-img-head">
-                                <span class="main-img-subtitle"><?= implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"]) ?></span>
-                                <h1 class="h1 main-img-title"><?= trimCityName($arResult["NAME"]) ?></h1>
-                                <div class="raiting">
+                                <span class="main-img-subtitle _dark"><?= implode("-", $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"]) ?></span>
+                                <h1 class="h1 main-img-title _inline _dark"><?= trimCityName($arResult["NAME"]) ?></h1>
+                                <div>
+                                    <div class="raiting _dark">
                                     <span class="icon<?= empty($arResult['IS_PLACE_COMING_SOON'] || $placeClosed || !$arResult['REVIEWS']) ? ' green' : ' grey';?>">
                                         <svg>
                                             <use xlink:href="#icon-star"></use>
                                         </svg>
                                     </span>
-                                    <? if ($arResult['REVIEWS']): ?>
-                                        <div class="raiting__content"><b><?= $arResult['RATING'] ?></b> из 5</div>
-                                    <? else: ?>
-                                        <div class="raiting__content grey">Нет оценок</div>
-                                    <? endif; ?>
+                                        <? if ($arResult['REVIEWS']): ?>
+                                            <div class="raiting__content"><b><?= $arResult['RATING'] ?></b> из 5</div>
+                                        <? else: ?>
+                                            <div class="raiting__content grey">Нет оценок</div>
+                                        <? endif; ?>
+                                    </div>
                                 </div>
                             </div>
                             <div class="main-img-bottom flex justify-between align-center">
-                                <a rel="canonical" href="#feedbacks" class="product-testimonial-link flex align-center">
+                                <a rel="canonical" href="#feedbacks" class="product-testimonial-link _dark flex align-center">
                                     <? if ($arResult['REVIEWS_COUNT'] > 0): ?>
                                         Отзывы<span class="testimonial-num flex align-center"><?= $arResult['REVIEWS_COUNT'] ?></span>
                                     <? else: ?>

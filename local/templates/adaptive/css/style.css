@@ -617,7 +617,7 @@ b, strong {
 }
 
 .raiting {
-  display: flex;
+  display: inline-flex;
   align-items: center;
 }
 .raiting .icon {
@@ -760,11 +760,14 @@ b, strong {
   margin-left: 2rem;
   cursor: pointer;
   font-size: max(1.4rem, 12px);
+}
+._inline {
+  display: inline;
+}
+._dark {
+  background: rgba(0, 0, 0, 0.4);
   padding: 5px 16px;
   border-radius: 20px;
-}
-.info-block._dark {
-  background: rgba(0, 0, 0, 0.4);
 }
 .info-block.show .tip {
   display: block !important;
@@ -1057,10 +1060,9 @@ b, strong {
   justify-content: space-between;
 }
 .main-img-subtitle {
-  display: block;
+  display: table;
   font-size: 12px;
   color: #FFFFFF;
-  opacity: 0.5;
   margin-bottom:1em;
 }
 .main-img-title {
