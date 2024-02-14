@@ -36,6 +36,7 @@ $orderStatusName = COrder::$statusNames[$orderStatusCode];
 $basket = $order->getBasket();
 foreach ($basket as $basketItem) {
     $productsIDs[] = $basketItem->getField('PRODUCT_ID');
+    $basketItems[$basketItem->getField('PRODUCT_ID')] = intval($basketItem->getField('QUANTITY')); // Костыль чтоб вывести количество
 }
 
 // Если в заказ каким-то образом не записались блюда
@@ -94,7 +95,7 @@ $APPLICATION->AddChainItem('Статус заказа', '/checkout/');
                                         <img src="<?= cropImage($product['DETAIL_PICTURE'], 70, 70) ?>" alt="<?= $product['NAME'] ?>">
                                     </div>
                                     <div class="corf-inner-descript">
-                                        <span class="corf-inner-title"><?= $product['NAME'] ?></span>
+                                        <span class="corf-inner-title"><?= $product['NAME'] ?><? if ($basketItems[$product['ID']] > 1) echo sprintf(' (x%s)', $basketItems[$product['ID']])?></span>
                                         <div class="corf-inner-option flex">
                                             <span class="corf-prod-weight"><?= $product['CATALOG_WEIGHT'] ?> <?= $product['MEASURE'] ?></span>
                                         </div>
