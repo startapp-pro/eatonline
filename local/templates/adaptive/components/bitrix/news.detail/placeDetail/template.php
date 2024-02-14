@@ -139,15 +139,26 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                         Отзывов нет
                                     <? endif; ?>
                                 </a>
-                                <a rel="nofollow" href="#" class="info-block">
+                                <a rel="nofollow" href="#" class="info-block _dark">
                                     <div class="info">
                                         <span class="icon">
                                             <svg>
                                                 <use xlink:href="#icon-info"></use>
                                             </svg>
                                         </span>
+                                        <div class="tip">
+                                            <span class="close-tip show-mobile">
+                                                <svg>
+                                                    <use xlink:href="#icon-close"></use>
+                                                </svg>
+                                            </span>
+                                            <div class="h4 font-700"><?= $arResult["PROPERTIES"]["PLACE_TYPE"]["VALUE"][0] ?> <?= $arResult['NAME'] ?></div>
+                                            <p>
+                                                <?= $arResult['PREVIEW_TEXT'] ?>
+                                            </p>
+                                        </div>
                                     </div>
-                                    Информация
+                                    <span class="info-block-text">Информация</span>
                                 </a>
                             </div>
                         </div>

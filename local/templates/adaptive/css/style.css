@@ -760,6 +760,11 @@ b, strong {
   margin-left: 2rem;
   cursor: pointer;
   font-size: max(1.4rem, 12px);
+  padding: 5px 16px;
+  border-radius: 15px;
+}
+.info-block._dark {
+  background: rgba(0, 0, 0, 1);
 }
 .info-block.show .tip {
   display: block !important;
@@ -1089,7 +1094,7 @@ b, strong {
   margin-right:0.5em;
 }
 .info-block-text {
-  color:rgba(244,255,255,0.4);
+  color:rgba(244,255,255,1);
 }
 .main-img-content .info-block .info .icon {
   background-color: rgba(255,255,255,0.2);
