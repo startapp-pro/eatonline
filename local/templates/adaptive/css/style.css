@@ -761,10 +761,10 @@ b, strong {
   cursor: pointer;
   font-size: max(1.4rem, 12px);
   padding: 5px 16px;
-  border-radius: 15px;
+  border-radius: 20px;
 }
 .info-block._dark {
-  background: rgba(0, 0, 0, 1);
+  background: rgba(0, 0, 0, 0.4);
 }
 .info-block.show .tip {
   display: block !important;
