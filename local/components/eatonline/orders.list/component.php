@@ -14,6 +14,7 @@ CModule::IncludeModule('sale');
 $arResult = [];
 
 $dbResOrders = Order::getList([
+    'order' => ['ID' => 'DESC'],
     'filter' => [
         'USER_ID' => $USER->GetID(),
     ],
