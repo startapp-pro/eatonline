@@ -212,7 +212,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         <input type="tel" class="js-support-phone-input js-phone-input" placeholder="Номер телефона" />
     </div>
     <div class="right-menu__field">
-        <textarea rows="5" cols="33" name="text" class="js-review-text" placeholder="Текст обращения"></textarea>
+        <textarea rows="5" cols="33" name="text" class="js-support-text" placeholder="Текст обращения"></textarea>
     </div>
     <div class="right-menu__button js-send-support-message _disabled" disabled>Отправить</div>
 </div>

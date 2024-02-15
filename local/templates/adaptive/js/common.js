@@ -51,6 +51,9 @@ let eatonlineApp = {
             }
         });
     },
+    isMobile: function() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)
+    },
     // Проба обобщить запросы @todo довести до ума или убрать
     query: function (data, callback, type = 'json') {
         $.ajax({
@@ -135,26 +138,6 @@ let eatonlineApp = {
     hidePreloader: function () {
         $('.js-preloader').hide();
         $('body').removeClass('noscroll');
-    },
-    isMobile: {
-        Android: function() {
-            return navigator.userAgent.match(/Android/i);
-        },
-        BlackBerry: function() {
-            return navigator.userAgent.match(/BlackBerry/i);
-        },
-        iOS: function() {
-            return navigator.userAgent.match(/iPhone|iPad|iPod/i);
-        },
-        Opera: function() {
-            return navigator.userAgent.match(/Opera Mini/i);
-        },
-        Windows: function() {
-            return navigator.userAgent.match(/IEMobile/i);
-        },
-        any: function() {
-            return (eatonlineApp.isMobile.Android() || eatonlineApp.isMobile.BlackBerry() || eatonlineApp.isMobile.iOS() || eatonlineApp.isMobile.Opera() || eatonlineApp.isMobile.Windows());
-        }
     },
     menu: {
         main:           '.js-menu',
@@ -270,6 +253,69 @@ $(document).ready(function() {
     $('body').delegate('.close-popup, .popup-overlay, .close-popup-btn', 'click',function (e) {
         e.preventDefault();
         eatonlineApp.closeModal();
+    });
+
+// Валидация телефона
+    $('.js-support-phone-input').on('input', function (e) {
+        e.preventDefault();
+        if (eatonlineApp.validatePhone($(this).val())) {
+            $(this).parent().removeClass('_invalid')
+            $('.js-send-support-message').removeClass('_disabled')
+        } else {
+            $(this).parent().addClass('_invalid')
+            $('.js-send-support-message').addClass('_disabled')
+        }
+    });
+
+// Отправка сообщения в поддержку
+    $('.js-send-support-message').on('click', function (e) {
+        e.preventDefault();
+
+        let phoneBlock = $('.js-support-phone-input');
+        let textBlock = $('.js-support-text');
+
+        if (phoneBlock.val() === '') {
+            alert('Телефон не указан!')
+        } else if (phoneBlock.parent().hasClass('_invalid')) {
+            alert('Телефон указан не верно!')
+        } else if (textBlock.val() === '' || textBlock.val() > 5) {
+            alert('Не заполнен текст отзыва!')
+        } else {
+            $.ajax({
+                url: '/ajax/request.php',
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: 'sendToSupport',
+                    phone: phoneBlock.val(),
+                    text: textBlock.val(),
+                },
+                beforeSend: function () {
+                    eatonlineApp.showPreloader()
+                },
+                success: function (response) {
+
+                    eatonlineApp.hidePreloader()
+                    if (response.status === 'success') {
+                        if (eatonlineApp.isMobile()) {
+                            alert('Ваше обращение отправлено!')
+                            setTimeout(function () {
+                                $(eatonlineApp.menu.support).toggleClass('active')
+                            }, 100)
+                        } else {
+                            eatonlineApp.showModal('support-modal')
+                        }
+                    } else {
+                        if (response.error === 'wrongContact') {
+                            $('.js-support-contact').parent().addClass('_wrong')
+                        }
+                        if (response.error === 'wrongText') {
+                            $('.js-support-text').parent().addClass('_wrong')
+                        }
+                    }
+                }
+            })
+        }
     });
 
     $(document).on('click', '.js-get-auth-code', function (e) {
@@ -498,41 +544,6 @@ $(document).ready(function() {
             success: function (response) {
 
                 eatonlineApp.hidePreloader()
-                console.log(response)
-            }
-        })
-    })
-
-    $(document).on('click', '.js-send-to-support', function(e) {
-        e.preventDefault();
-        let contact = $('.js-support-contact')
-        let text = $('.js-support-text')
-        $.ajax({
-            url: '/ajax/place.php',
-            method: 'post',
-            dataType: 'json',
-            data: {
-                action: 'sendSupport',
-                contact: contact.val(),
-                text: text.val()
-            },
-            beforeSend: function () {
-                eatonlineApp.showPreloader()
-            },
-            success: function (response) {
-
-                eatonlineApp.hidePreloader()
-
-                if (response.status === 'success') {
-                    eatonlineApp.showModal('support-modal')
-                } else {
-                    if (response.error === 'wrongContact') {
-                        $('.js-support-contact').parent().addClass('_wrong')
-                    }
-                    if (response.error === 'wrongText') {
-                        $('.js-support-text').parent().addClass('_wrong')
-                    }
-                }
                 console.log(response)
             }
         })

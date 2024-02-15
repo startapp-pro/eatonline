@@ -63,12 +63,12 @@ $this->setFrameMode(true);
             <div class="lk-menu">
                 <span>Здесь вы можете задать нам любой вопрос, либо оставить пожелание по работе сервиса</span>
                 <div class="lk-field">
-                    <input class="js-support-contact" name="contact" placeholder="Телефон / email для обратной связи" />
+                    <input class="js-support-phone-input js-phone-input" name="contact" placeholder="Телефон / email для обратной связи" />
                 </div>
                 <div class="lk-field">
                     <input class="js-support-text" name="text" placeholder="Сообщение..." />
                 </div>
-                <button type="submit" class="lk-button js-send-to-support">Отправить</button>
+                <button type="submit" class="lk-button js-send-support-message _disabled">Отправить</button>
             </div>
         </div>
     </div>

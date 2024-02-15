@@ -188,11 +188,11 @@
 .js-screen-place-fields.active {
     position: relative;
 }
-/*  остыль дл€ нормального вывода длинного окна */
-.js-screen-support.active {
-    height: 80%;
-}
 
-@media (min-width: 767px) and (max-width: 1471px) {
+@media (min-width: 767px) {
+    /*  остыль дл€ нормального вывода длинного окна */
+    .js-screen-support.active {
+        height: 80%;
+    }
 
 }

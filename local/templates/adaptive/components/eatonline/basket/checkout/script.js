@@ -1,7 +1,7 @@
 // Процедура оформления заказа
 function placeAnOrder() {
 
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)) {
+    if (eatonlineApp.isMobile()) {
         yaCounter31773131.reachGoal('Zakazmob');
     } else {
         yaCounter31773131.reachGoal('Zakaz');
