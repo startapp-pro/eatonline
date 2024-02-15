@@ -131,7 +131,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__title">Добавить ресторан</div>
     <div class="right-menu__text">Контактные данные</div>
     <div class="right-menu__field _input">
-        <input name="name" value="<?= CUserHelper::getInstance()->getUserData()['NAME'] ?>" class="" placeholder="Имя" />
+        <input name="name" value="<?= CUserHelper::getInstance()->getUserData()['NAME'] ?>" placeholder="Имя" />
     </div>
     <div class="right-menu__field _input">
         <input name="mail" value="<?= CUserHelper::getInstance()->getUserData()['EMAIL'] ?>" placeholder="Почта" />
@@ -149,13 +149,13 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     </div><br>
     <div class="right-menu__text">О ресторане</div>
     <div class="right-menu__field _input">
-        <input name="address" placeholder="Адрес" />
+        <input class="js-field-validate js-new-place-name" name="address" placeholder="Адрес" />
     </div>
     <div class="right-menu__field _input">
-        <input name="placeName" placeholder="Название ресторана" />
+        <input class="js-field-validate js-new-place-name" name="placeName" placeholder="Название ресторана" />
     </div>
     <div class="right-menu__field _select">
-        <select name="placeType">
+        <select class="js-field-validate js-new-place-type" name="placeType">
             <option selected disabled>Тип заведения</option>
             <? foreach ($arResult['PLACE_TYPES'] as $placeType): ?>
                 <option value="<?= $placeType['ID'] ?>"><?= $placeType['VALUE'] ?></option>
@@ -163,7 +163,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
         </select>
     </div>
     <div class="right-menu__field _select">
-        <select name="placeKitchens">
+        <select class="js-field-validate js-new-place-kitchen" name="placeKitchens">
             <option selected disabled>Принадлежность к кухне</option>
             <? foreach ($arResult['CUISINES'] as $cuisine): ?>
                 <option value="<?= $cuisine['CODE'] ?>"><?= $cuisine['NAME'] ?></option>
@@ -172,13 +172,13 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     </div><br>
     <div class="right-menu__text">Юридическая информация</div>
     <div class="right-menu__field _input">
-        <input name="companyName" placeholder="Название ИП или ООО" />
+        <input class="js-field-validate js-new-place-company-name" name="companyName" placeholder="Название ИП или ООО" />
     </div>
     <div class="right-menu__field _input">
-        <input name="companyINN" placeholder="Ваш ИНН" />
+        <input class="js-field-validate js-new-place-company-inn" name="companyINN" placeholder="Ваш ИНН" />
     </div>
     <div class="right-menu__field _input">
-        <input name="companyAddress" placeholder="Юр. адрес" />
+        <input class="js-field-validate js-new-place-company-address" name="companyAddress" placeholder="Юр. адрес" />
     </div>
     <button type="submit" class="right-menu__button js-save-new-place">Открыть ресторан</button>
 </form>

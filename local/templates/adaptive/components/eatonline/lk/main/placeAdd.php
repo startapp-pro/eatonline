@@ -2,6 +2,8 @@
 /**
  * @var $arResult
  */
+$arResult['PLACE_TYPES'] = CPlace::getInstance()->getPlaceTypes();
+$arResult['KITCHENS'] = CCuisines::getInstance()->getCuisines();
 ?>
 <div class="lk-buttons">
     <a href="#" class="lk-buttons__back js-screen-place-add-close">
@@ -13,10 +15,10 @@
 </div>
 <div class="lk-container">
     <div class="lk-title">Добавить ресторан</div>
-    <div class="lk-menu">
+    <form class="lk-menu js-screen-addition-place">
         <span>Контактные данные</span>
         <div class="lk-field _input">
-            <input name="name" value="<?= $arResult['USER_DATA']['NAME'] ?>" placeholder="Имя" />
+            <input class="" name="name" value="<?= $arResult['USER_DATA']['NAME'] ?>" placeholder="Имя" />
         </div>
         <div class="lk-field _input">
             <input name="mail" value="<?= $arResult['USER_DATA']['EMAIL'] ?>" placeholder="Почта" />
@@ -26,17 +28,17 @@
         </div>
         <span>О ресторане</span>
         <div class="lk-field _input">
-            <input name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
+            <input class="js-field-validate" name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
         </div>
         <div class="lk-field _input">
-            <input name="address" placeholder="Адрес" />
+            <input class="js-field-validate" name="address" placeholder="Адрес" />
         </div>
         <div class="lk-field _input">
-            <input name="placeName" placeholder="Название ресторана" />
+            <input class="js-field-validate" name="placeName" placeholder="Название ресторана" />
         </div>
 
         <div class="lk-field _select">
-            <select name="placeType">
+            <select class="js-field-validate" name="placeType">
                 <option selected disabled>Тип заведения</option>
                 <? foreach ($arResult['PLACE_TYPES'] as $placeType): ?>
                     <option value="<?= $placeType['ID'] ?>"><?= $placeType['VALUE'] ?></option>
@@ -44,22 +46,23 @@
             </select>
         </div>
         <div class="lk-field _select">
-            <select name="placeKitchens">
+            <select class="js-field-validate" name="placeKitchens">
                 <option selected disabled>Принадлежность к кухне</option>
-                <? foreach ($arResult['CUISINES'] as $cuisine): ?>
-                    <option value="<?= $cuisine['CODE'] ?>"><?= $cuisine['NAME'] ?></option>
+                <? foreach ($arResult['KITCHENS'] as $kitchen): ?>
+                    <option value="<?= $kitchen['CODE'] ?>"><?= $kitchen['NAME'] ?></option>
                 <? endforeach; ?>
             </select>
         </div>
         <span>Юридическая информация</span>
         <div class="lk-field _input">
-            <input name="companyName" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Название ИП или ООО" />
+            <input class="js-field-validate" name="companyName" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Название ИП или ООО" />
         </div>
         <div class="lk-field _input">
-            <input name="companyINN" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Ваш ИНН" />
+            <input class="js-field-validate" name="companyINN" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Ваш ИНН" />
         </div>
         <div class="lk-field _input">
-            <input name="companyAddress" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Юр. адрес" />
+            <input class="js-field-validate" name="companyAddress" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Юр. адрес" />
         </div>
         <button type="submit" class="lk-button js-save-new-place">Открыть ресторан</button>
+    </form>
 </div>

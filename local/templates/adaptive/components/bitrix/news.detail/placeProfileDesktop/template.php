@@ -63,14 +63,14 @@ $this->setFrameMode(true);
                 <input name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
             </div>
             <div class="lk-field _input">
-                <input name="placeAddress" value="<?= $arResult['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>" placeholder="Адрес" />
+                <input class="js-field-validate" name="placeAddress" value="<?= $arResult['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>" placeholder="Адрес" />
             </div>
             <div class="lk-field _input">
-                <input name="placeName" value="<?= $arResult['NAME'] ?>" placeholder="Название ресторана" />
+                <input class="js-field-validate" name="placeName" value="<?= $arResult['NAME'] ?>" placeholder="Название ресторана" />
             </div>
 
             <div class="lk-field _select">
-                <select name="placeType">
+                <select class="js-field-validate" name="placeType">
                     <option>Тип заведения</option>
                     <? foreach ($arResult['PLACE_TYPES'] as $placeType): ?>
                         <option value="<?= $placeType['ID'] ?>"<? if ($placeType['ID'] == $arResult['PROPERTIES']['PLACE_TYPE']['VALUE_ENUM_ID'][0]) echo ' selected'?>><?= $placeType['VALUE'] ?></option>
@@ -78,7 +78,7 @@ $this->setFrameMode(true);
                 </select>
             </div>
             <div class="lk-field _select">
-                <select name="placeKitchens">
+                <select class="js-field-validate" name="placeKitchens">
                     <option selected disabled>Принадлежность к кухне</option>
                     <? foreach ($arResult['KITCHENS'] as $cuisine): ?>
                         <option value="<?= $cuisine['ID'] ?>"<? if ($cuisine['ID'] == $arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'][0]) echo ' selected'?>><?= $cuisine['NAME'] ?></option>
@@ -87,13 +87,13 @@ $this->setFrameMode(true);
             </div>
             <span>Юридическая информация</span>
             <div class="lk-field _input">
-                <input name="companyName" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] ?>" placeholder="Название ИП или ООО" />
+                <input class="js-field-validate" name="companyName" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_NAME']['VALUE'] ?>" placeholder="Название ИП или ООО" />
             </div>
             <div class="lk-field _input">
-                <input name="companyINN" value="<?= $arResult['PROPERTIES']['PLACE_INN']['VALUE'] ?>" placeholder="Ваш ИНН" />
+                <input class="js-field-validate" name="companyINN" value="<?= $arResult['PROPERTIES']['PLACE_INN']['VALUE'] ?>" placeholder="Ваш ИНН" />
             </div>
             <div class="lk-field _input">
-                <input name="companyAddress" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] ?>" placeholder="Юр. адрес" />
+                <input class="js-field-validate" name="companyAddress" value="<?= $arResult['PROPERTIES']['PLACE_COMPANY_ADDRESS']['VALUE'] ?>" placeholder="Юр. адрес" />
             </div>
             <input name="placeCode" type="hidden" class="js-place-code" value="<?= $arResult['CODE'] ?>" />
             <button type="button" class="lk-button js-update-place">Сохранить</button>

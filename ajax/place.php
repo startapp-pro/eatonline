@@ -51,41 +51,43 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
 } elseif ($action == 'createPlace') {
 
     parse_str($request->get('fields'), $fields);
-    $city = CCity::getInstance()->searchCity($fields['city']);
-
+    $city = CCity::getInstance()->searchCity(CStringHelper::toWin($fields['city']));
     if ($city['ID']) {
+        $placeName = CStringHelper::toWin(trim($fields['placeName']));
+        $placeAddress = CStringHelper::toWin(trim($fields['address']));
 
         $placeID = CPlace::getInstance()->addElement([
             'IBLOCK_ID' => CPlace::$iBlockId,
             'IBLOCK_SECTION_ID' => $city ? $city['ID'] : false,
-            'CODE' => strtolower(CStringHelper::translit(trim($fields['placeName'])) . '_' . CStringHelper::translit(trim($fields['address']))),
-            'ACTIVE' => 'N',
-            'NAME' => trim($fields['placeName']),
+            'CODE' => strtolower(CStringHelper::translit($placeName) . '_' . CStringHelper::translit($placeAddress)),
+            'ACTIVE' => 'Y',
+            'NAME' => $placeName,
             'PROPERTY_VALUES' => [
                 // 'PLACE_WITHOUT_ONLINE' => 74,
-                'PLACE_ADRESS' => $fields['address'],
+                'PLACE_ADRESS' => $placeAddress,
                 'PLACE_TYPE' => $fields['placeType'],
                 'PLACE_ADMIN_PHONES' => $fields['phone'],
                 'PLACE_ADMIN_EMAIL' => $fields['email'],
                 'PLACE_ADMINS' => [$USER->GetID()],
-                'PLACE_COMPANY_NAME' => $fields['companyName'],
+                'PLACE_COMPANY_NAME' => CStringHelper::toWin($fields['companyName']),
                 'PLACE_INN' => $fields['companyINN'],
-                'PLACE_COMPANY_ADDRESS' => $fields['companyAddress'],
+                'PLACE_COMPANY_ADDRESS' => CStringHelper::toWin($fields['companyAddress']),
             ]
         ]);
 
-        $response['status'] = $placeID ? 'success' : 'failed';
-        CCommunicator::sendEmail('admin@eatonline.ru', 'Новое заведение', sprintf(
-                'На проекте Eatonline в городе %s создано заведение %s (ID: %s)',
-                $city['NAME'],
-                $fields['placeName'],
-                $placeID)
-        );
+        $placeID ? $response['status'] = 'ok' : $response['error'] = '002';
+        CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), 'Новое заведение', sprintf(
+            'На проекте Eatonline в городе %s создано заведение %s (ID: %s)%sКонтактные данные: %s, телефон: %s',
+            $city['NAME'],
+            $placeName,
+            $placeID,
+            PHP_EOL,
+            CStringHelper::toWin($fields['name']),
+            CStringHelper::toWin($fields['phone'])
+        ));
 
     } else {
-        $response = [
-            'error' => 'failed'
-        ];
+        $response['error'] = '001';
     }
 
     echo json_encode($response);

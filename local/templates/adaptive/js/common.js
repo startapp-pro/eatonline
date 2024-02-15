@@ -312,25 +312,53 @@ $(document).ready(function() {
         }
     })
 
+    $('.js-field-validate').on('focus', function (e) {
+        $(this).parent().removeClass('_invalid')
+    })
+
     $('.js-save-new-place').on('click', function (e) {
         e.preventDefault();
-        $.ajax({
-            url: '/ajax/place.php',
-            method: 'post',
-            dataType: 'json',
-            data: {
-                action: 'createPlace',
-                fields: $('.js-screen-addition-place').serialize()
-            },
-            beforeSend: function () {
-                eatonlineApp.showPreloader()
-            },
-            success: function (response) {
+        let invalidFieldsCounter = 0;
 
-                eatonlineApp.hidePreloader()
-                console.log(response)
+        $('.js-field-validate').each(function(index, item) {
+            if (!$(item).val()) {
+                $(item).parent().addClass('_invalid')
+                invalidFieldsCounter++;
             }
-        })
+        });
+
+        if (invalidFieldsCounter > 0) {
+            alert('Пожалйста, заполните все поля!');
+        } else {
+            $.ajax({
+                url: '/ajax/place.php',
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: 'createPlace',
+                    fields: $('.js-screen-addition-place').serialize()
+                },
+                beforeSend: function () {
+                    eatonlineApp.showPreloader()
+                },
+                success: function (response) {
+                    eatonlineApp.hidePreloader()
+                    if (response.status === 'ok') {
+                        alert('Заведение успешно создано!')
+                        lk.toggleScreen(lk.menu.placeAdd)
+                        window.location.reload();
+                    } else {
+                        if (response.error === '001') {
+                            alert('Город не найден в базе')
+                        } else if (response.error === '002') {
+                            alert('Произошла ошибка создания заведения')
+                        } else {
+                            alert('Произошла неизвестная ошибка! Пожалуйста, обратитесь в техподдержку.')
+                        }
+                    }
+                }
+            })
+        }
     })
 
     $(document).on('click', '.js-update-place', function(e) {
