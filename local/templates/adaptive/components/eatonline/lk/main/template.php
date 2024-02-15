@@ -72,7 +72,7 @@ $this->setFrameMode(true);
             </div>
         </div>
     </div>
-    <div class="lk-screen js-screen-place-add">
+    <div class="lk-screen z-10 js-screen-place-add">
         <? require_once 'placeAdd.php' ?>
     </div>
 </div>
