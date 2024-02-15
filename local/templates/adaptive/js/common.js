@@ -226,6 +226,25 @@ let eatonlineApp = {
     }
 }
 
+let lk = {
+    init: function () {
+
+    },
+    menu: {
+        main:           '.js-screen-main',
+        support:        '.js-screen-support',
+        places:         '.js-screen-places',
+        place:          '.js-screen-place',
+        placeProfile:   '.js-screen-place-profile',
+        placeFields:    '.js-screen-place-fields',
+        placeAdd:       '.js-screen-place-add',
+        userOrders:     '.js-user-orders',
+    },
+    toggleScreen: function (selector) {
+        $(selector).toggleClass('active')
+    }
+}
+
 $(document).ready(function() {
 
     new Numbered('.js-auth-phone-input', {
@@ -931,5 +950,15 @@ $(document).ready(function() {
         $(this).next().slideToggle();
         $(this).toggleClass('active');
         $('.accordeon .accordeon-title').not($(this)).removeClass('active');
+    });
+
+
+    $(document).on('click', '.js-screen-support-open', function(e) {
+        e.preventDefault()
+        lk.toggleScreen(lk.menu.support)
+    });
+    $(document).on('click', '.js-screen-support-close', function(e) {
+        e.preventDefault()
+        lk.toggleScreen(lk.menu.support)
     });
 });
