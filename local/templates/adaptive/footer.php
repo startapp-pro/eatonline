@@ -43,7 +43,8 @@
                 </div>
                 <? if ($USER->isAuthorized()): ?>
                     <div class="footer__main__bottom">
-                        <b><?= $USER->getLogin() ?></b> <a rel="nofollow" class="js-logout" href="#">выход</a>
+                        <b><a rel="nofollow" href="<?= sprintf('%s/lk/', CEnvironment::getParam('fullSiteLink')) ?>">Личный кабинет</a></b><br><br>
+                        <a rel="nofollow" class="js-logout" href="#">выход</a>
                     </div>
                 <? else: ?>
                     <div class="footer__main__bottom">

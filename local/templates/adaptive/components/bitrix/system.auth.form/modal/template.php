@@ -12,8 +12,8 @@ CJSCore::Init();
     <span class="close-popup"></span>
     <div class="popup-window__container">
         <span class="h2">¬ход на сайт</span>
-        <input type="text" name="login" placeholder="Ёлектронна€ почта" />
-        <input type="password" name="password" placeholder="ѕароль">
+        <input class="js-login" type="email" name="login" placeholder="Ёлектронна€ почта" />
+        <input class="js-password" type="password" name="password" placeholder="ѕароль">
         <div class="popup-window__buttons">
             <div class="popup-window__buttons-remember">
                 <div class="grid-item">

@@ -248,6 +248,26 @@ $(document).ready(function() {
         }
     })
 
+    // Авторизация
+    $('.js-enter').on('click', function(e) {
+        e.preventDefault();
+        $.ajax({
+            url: '/ajax/auth.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                login: $('.js-login').val(),
+                password: $('.js-password').val(),
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+            success: function () {
+                window.location.replace('/')
+            }
+        })
+    })
+
     // Завершение сеанса
     $('.js-logout').on('click', function(e) {
         e.preventDefault();
