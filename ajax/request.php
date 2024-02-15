@@ -51,7 +51,7 @@ if ($request->get('action') == 'sendToSupport') {
 
     if (CStringHelper::isPhoneValid($phone)) {
         if ($text) {
-            CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), sprintf('Новое обращение в техподдержку от %s', $phone),  CStringHelper::toWin($text));
+            CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), sprintf('Новое обращение в техподдержку от %s', $phone), $text);
             $response['status'] = 'success';
         } else {
             $response['error'] = 'wrongText';
