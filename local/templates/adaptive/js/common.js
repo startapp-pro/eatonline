@@ -190,7 +190,56 @@ let eatonlineApp = {
         $('.js-screen-code-check').toggleClass('active')
         $('.js-auth-phone-span').html($('.js-auth-phone-input').val())
     },
-    checkCode: function (formBlock, phone) {
+    getCode: function (phone) {
+        return $.ajax({
+            url: '/ajax/auth.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                action: 'getSMSCode',
+                phone: phone
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            },
+        }).done(function (response) {
+            eatonlineApp.hidePreloader()
+                return response;
+            }).fail(function (xhr, ajaxOptions, thrownError) {
+                alert(thrownError);
+                alert('Ошибка выполнения скрипта');
+            });
+    },
+    checkCodeAndLogin: function (phone, codeSelector) {
+
+        let code = '';
+        $(codeSelector).each(function() {
+            code = code + $( this ).val();
+        });
+
+        return $.ajax({
+            url: '/ajax/auth.php',
+            method: 'post',
+            dataType: 'json',
+            data: {
+                action: 'checkCode',
+                code: code,
+                phone: phone,
+            },
+            beforeSend: function () {
+                eatonlineApp.showPreloader()
+            }
+        }).done(function (response) {
+            eatonlineApp.hidePreloader()
+            return response;
+        }).fail(function (xhr, ajaxOptions, thrownError) {
+            alert(thrownError);
+            alert('Ошибка выполнения скрипта');
+        });
+    },
+    validatePhone: function (phone) {
+        const regex = /^\+\d\(?([0-9]{3})\)([0-9]{3})-([0-9]{2})-([0-9]{2})$/;
+        return regex.test(phone)
     }
 }
 
@@ -214,10 +263,63 @@ $(document).ready(function() {
         empty: '_'
     });
 
+    $(document).on('focus', 'input', function () {
+        $(this).removeClass('_invalid')
+    })
+
     $('body').delegate('.close-popup, .popup-overlay, .close-popup-btn', 'click',function (e) {
         e.preventDefault();
         eatonlineApp.closeModal();
     });
+
+    $(document).on('click', '.js-get-auth-code', function (e) {
+        e.preventDefault();
+        let phone = $('.js-auth-phone-input')
+        if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
+            phone.addClass('_invalid')
+        } else {
+            eatonlineApp.getCode(phone.val()).done(function (response) {
+                if (response.status === 'success') {
+                    eatonlineApp.closeModal('auth')
+                    $('.js-auth-phone').html(response.phone);
+                    $('.js-auth-code:first').focus() // Почему-то не устанавливается, исправить
+                    eatonlineApp.showModal('interCode')
+                }
+            })
+        }
+    })
+
+    $(document).on('click', '.js-repeat-auth-code', function (e) {
+        e.preventDefault();
+        eatonlineApp.getCode($('.js-auth-phone-input').val()).done(function () {
+            $('.js-repeat-code-span').show()
+        })
+    })
+
+    $('.js-change-phone-desktop').on('click', function (e) {
+        e.preventDefault();
+        eatonlineApp.closeModal('interCode')
+        $('.js-auth-phone-input').val('')
+        eatonlineApp.showModal('auth')
+    })
+
+    $('.js-check-auth-code-desktop').on('click', function (e) {
+        e.preventDefault();
+        let button = $('.js-check-auth-code-desktop')
+        button.val('Авторизация...')
+        button.attr('disabled', 'disabled')
+        eatonlineApp.checkCodeAndLogin($('.js-auth-phone-input').val(),'.js-auth-code').done(function (response) {
+            if (response.status === 'success') {
+                eatonlineApp.closeModal('interCode')
+                window.location.reload()
+            } else {
+                button.removeAttr('disabled')
+                button.val('Вход')
+                $('.js-auth-code').addClass('_invalid')
+                $('.js-wrong-code').show()
+            }
+        })
+    })
 
     $(document).on('click', '.js-repeat-order', function (e) {
         e.preventDefault();
@@ -300,8 +402,7 @@ $(document).ready(function() {
 
         let phone = $('.js-auth-phone-input')
 
-        if (!phone.val()) {
-            // @todo Реализовать проверку телефона
+        if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
             phone.focus();
         } else {
             $.ajax({
@@ -472,7 +573,7 @@ $(document).ready(function() {
         });
     });
 
-    $('.js-code').on('keyup', function() {
+    $('.js-code,.js-auth-code').on('keyup', function() {
         $('.right-menu__code').removeClass('_wrong')
         let curTabIndex = parseInt($(this).attr('tabindex'));
         let nextTabIndex = curTabIndex + 1;
@@ -480,7 +581,7 @@ $(document).ready(function() {
         // $(this).next('.js-code').val('').focus();
     });
 
-    $('.js-code').on('focus', function () {
+    $('.js-code,.js-auth-code').on('focus', function () {
         $(this).val('')
     })
 

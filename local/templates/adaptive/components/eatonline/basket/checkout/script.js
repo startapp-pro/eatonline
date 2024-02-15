@@ -1,6 +1,12 @@
 // Процедура оформления заказа
 function placeAnOrder() {
 
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)) {
+        yaCounter31773131.reachGoal('Zakazmob');
+    } else {
+        yaCounter31773131.reachGoal('Zakaz');
+    }
+
     $('.js-order-delay-overlay').show();
     $('.js-order-preloader').removeClass('hidden');
     $('.js-order-submit').addClass('inactive');
@@ -46,12 +52,6 @@ function placeAnOrder() {
 }
 
 function getCode(phone) {
-
-    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|BB|PlayBook|IEMobile|Windows Phone|Kindle|Silk|Opera Mini/i.test(navigator.userAgent)) {
-        yaCounter31773131.reachGoal('Zakazmob');
-    } else {
-        yaCounter31773131.reachGoal('Zakaz');
-    }
     
     $.ajax({
         url: '/ajax/order.php',
@@ -164,6 +164,7 @@ $(document).ready(function() {
 
     // валидация полей и запрос SMS кода
     $('.js-get-code').on('click', function (e) {
+        e.preventDefault();
         if ($(this).hasClass('inactive')) return;
 
         // @todo сделать нормально
@@ -173,7 +174,7 @@ $(document).ready(function() {
 
         if (!name.val()) {
             name.focus();
-        } else if (!phone.val()) { // !phoneCheck.test(phone)
+        } else if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
             phone.focus();
         } else if (!address.val()) {
             address.focus();
@@ -184,8 +185,23 @@ $(document).ready(function() {
 
     $('.js-order-submit').on('click', function (e) {
         e.preventDefault();
-        if (!$(this).hasClass('inactive')) placeAnOrder(true);
-        // let phoneCheck = /\+\d{1}\(\d{3}\)\d{3}-\d{2}-\d{2}/;
+
+        if ($(this).hasClass('inactive')) return ;
+
+        // @todo сделать нормально
+        let name = $('.js-customer-name'),
+            phone = $('.js-customer-phone'),
+            address = $('.js-customer-address');
+
+        if (!name.val()) {
+            name.focus();
+        } else if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
+            phone.focus();
+        } else if (!address.val()) {
+            address.focus();
+        } else {
+            placeAnOrder();
+        }
     });
 
     $('.js-change-phone').on('click', function(e) {

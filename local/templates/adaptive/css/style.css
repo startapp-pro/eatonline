@@ -2311,6 +2311,7 @@ b, strong {
   text-decoration: none;
 }
 .sms-popup .code-input {
+  font: 700 24px/30px Inter, sans-serif;
   text-align: center;
   background-color: #ffffff;
   border: 1px solid;

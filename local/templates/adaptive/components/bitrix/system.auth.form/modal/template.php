@@ -7,25 +7,42 @@
  */
 CJSCore::Init();
 ?>
-<div id="auth" class="popup-window">
+<div id="auth" class="popup-window _auto">
     <form method="post" action="<?= $arResult["AUTH_URL"] ?>">
     <span class="close-popup"></span>
     <div class="popup-window__container">
-        <span class="h2">Вход на сайт</span>
-        <input class="js-login" type="email" name="login" placeholder="Электронная почта" />
-        <input class="js-password" type="password" name="password" placeholder="Пароль">
-        <div class="popup-window__buttons">
-            <div class="popup-window__buttons-remember">
-                <div class="grid-item">
-                    <div class="checkbox-wrap">
-                        <input id="rememberMe" type="checkbox" class="checkbox" name="rememberMe">
-                        <label for="rememberMe">Запомнить меня</label>
-                    </div>
-                </div>
-            </div>
-            <a href="#" class="popup-window__buttons-forgot js-forgot-pass">Забыли пароль?</a>
-        </div>
-        <button type="submit" class="popup-window__buttons-enter js-enter">Войти</button>
+        <span class="h2">Войти или зарегистрироваться</span>
+        <p>
+            Мы отрпавим на номер SMS-сообщение<br>с кодом подтверждения
+        </p>
+        <input class="js-auth-phone-input" name="login" placeholder="Введите номер" />
+        <button type="submit" class="popup-window__buttons-enter js-get-auth-code">Вход / регистрация</button>
     </div>
     </form>
+</div>
+<div id="interCode" class="sms-popup popup-window _auto">
+    <span class="close-popup"></span>
+    <div class="popup__content">
+        <span class="h2">Введите код из SMS</span>
+        <p>Код отправлен на номер <span class="js-auth-phone">8 800 80 80 80</span></p>
+        <div class="addition-subtitle-block">
+            <a class="js-change-phone-desktop" href="#">Изменить номер</a>
+        </div>
+        <p>
+            <input class="code-input js-auth-code" maxlength="1" tabindex="0" pattern="\d">
+            <input class="code-input js-auth-code" maxlength="1" tabindex="1" pattern="\d">
+            <input class="code-input js-auth-code" maxlength="1" tabindex="2" pattern="\d">
+            <input class="code-input js-auth-code" maxlength="1" tabindex="3" pattern="\d">
+        </p>
+        <p>
+            <span class="wrong-code js-wrong-code" style="display: none">Неверный код</span>
+        </p>
+        <p>
+            <span class="js-repeat-code-span" style="display: none">Код отправлен повторно</span>
+        </p>
+        <p>
+            <a class="js-repeat-auth-code" href="#">Отправить код повторно</a>
+        </p><br>
+        <button rel="nofollow" href="#" class="btn btn--full js-check-auth-code-desktop" tabindex="4">Вход</button>
+    </div>
 </div>

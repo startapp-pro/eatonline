@@ -21,6 +21,10 @@ $currentMinute = date('i');
 $openHour = $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] ? $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] : 9;
 $closeHour = $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] ? $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] : 21;
 
+if ($USER->isAuthorized()) {
+    $arResult['USER_DATA'] = CUserHelper::getInstance()->getUserData($USER->GetID());
+}
+
 // Если идет вторая половина часа - то заказывать будем предлагать уже через час
 if ($currentMinute > 29) $currentHour++;
 

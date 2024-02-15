@@ -48,10 +48,10 @@
                 <div class="form-block">
                     <div class="form-row">
                         <div class="input-wrapper">
-                            <input class="js-customer-name" type="text" placeholder="<?=GetMessage("INPUT_NAME")?>">
+                            <input class="js-customer-name" type="text" placeholder="<?=GetMessage("INPUT_NAME")?>" value="<? if ($arResult['USER_DATA']) echo $arResult['USER_DATA']['NAME'] ?>">
                         </div>
                         <div class="input-wrapper">
-                            <input class="js-customer-phone" type="tel" placeholder="<?=GetMessage("INPUT_PHONE")?>">
+                            <input class="js-customer-phone" type="tel" placeholder="<?=GetMessage("INPUT_PHONE")?>" value="<? if ($arResult['USER_DATA']) echo $arResult['USER_DATA']['PERSONAL_MOBILE'] ?>">
                         </div>
                     </div>
                     <div class="input-wrapper address">
@@ -211,7 +211,7 @@
             <? if ($arResult['IS_PLACE_CLOSED']): ?>
                 <span class="sidebar-total-title js-place-closed">Завдение закрыто!</span>
             <? else: ?>
-                <a rel="nofollow" href="#" class="btn <?= $USER->IsAdmin() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTIES']['PLACE_COMINGSOON']['VALUE'] || $arResult['IS_PLACE_CLOSED']) echo ' inactive' ?>">Заказать</a>
+                <a rel="nofollow" href="#" class="btn <?= $USER->isAuthorized() ? 'js-order-submit' : 'js-get-code' ?><? if ($arResult['NEED_TO_COMPLETE'] || $arResult['PLACE']['PROPERTIES']['PLACE_COMINGSOON']['VALUE'] || $arResult['IS_PLACE_CLOSED']) echo ' inactive' ?>">Заказать</a>
             <? endif; ?>
             <span class="text-colored js-wrong-phone-alert" style="display: none;">Не верно указан телефон!</span>
         </div>

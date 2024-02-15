@@ -23,6 +23,9 @@ if ($phone) {
 		if ($result['result'] == 'already' || $result['result'] == 'created') {
 		    $user = CUserHelper::findUserByPhone(CWebSMS::trimPhone($phone));
             $USER->Authorize($user['ID'], true);
+            $result['status'] = 'success';
+        } else {
+            $result['status'] = 'fail';
         }
 	} else {
 		$result = sentCheckingCode($phone, $debug);
