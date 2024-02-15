@@ -137,7 +137,7 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
     if (empty($contact = $request->get('contact'))) $response['error'] = 'wrongContact';
 
     if (empty($response['error'])) {
-        CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), 'Новое обращение в техподдержку!', CStringHelper::toUTF($text));
+        CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), 'Новое обращение в техподдержку!', CStringHelper::toWin($text));
         $response['status'] = 'success';
     }
 
