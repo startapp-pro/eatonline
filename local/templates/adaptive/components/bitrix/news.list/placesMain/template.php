@@ -246,7 +246,7 @@ $markersMap = allSvgMarkers();
                                         </div>
                                     <? endif; ?>
                                     <picture>
-                                        <? $img = cropImage($DISH["DETAIL_PICTURE"], 251, 180); ?>
+                                        <? $img = $DISH['DETAIL_PICTURE'] ? cropImage($DISH['DETAIL_PICTURE'], 251, 180) : $logo; ?>
                                         <source type="image/webp" srcset="<?= $img ?>">
                                         <img decoding="async" <?= CEnvironment::isMobile() ? 'loading="lazy"' : 'class="lazyload"' ?> data-src="<?= $img ?>" alt="<?= $arItem['NAME'] ?>">
                                     </picture>

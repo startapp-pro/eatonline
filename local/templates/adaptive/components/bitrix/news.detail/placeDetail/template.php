@@ -190,7 +190,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                         <a rel="nofollow" href="#" class="card__img">
                                             <div class="card__img__badges"></div>
                                             <picture>
-                                                <? $image = cropImage($dish["DETAIL_PICTURE"], 855, 350); ?>
+                                                <? $image = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) : cropImage($arResult['PROPERTIES']['PLACE_LOGO']['VALUE'], 400, 300); ?>
                                                 <source type="image/webp" srcset="<?= $image ?>">
                                                 <img decoding="async" loading="lazy" src="<?= $image ?>>" alt="">
                                             </picture>
