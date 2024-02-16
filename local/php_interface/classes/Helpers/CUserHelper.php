@@ -42,7 +42,7 @@ class CUserHelper
      *
      * @var array
      */
-    private static $groupsOfUsers = [
+    public static $groupsOfUsers = [
         'admin'                     => 1,
         'allUsers'                  => 2, // Все, в т.ч. неавторизованные
         'clients'                   => 5,
