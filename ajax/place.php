@@ -86,6 +86,25 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
             CStringHelper::toWin($fields['phone'])
         ));
 
+        // ≈сли у пользовател€ больше нет заведений @todo ”брать, заведение не должно хранитьс€ в пользователе
+        $userPlaces = CUserHelper::getInstance()->getUserPlacesID($USER->GetID());
+        $userPlaces[] = $placeID;
+        $USER->update($USER->GetID(), ['UF_PLACE' => $userPlaces]);
+
+        // ≈сли это первое заведение пользовател€ - записываем его в группу админов заведений
+        if (!CUserHelper::getInstance()->getUserPlacesID()) {
+            if (!CUserHelper::getInstance()->isUserPlaceAdmin() && !CUserHelper::getInstance()->isUserAdmin()) {
+                CUser::SetUserGroup(
+                    $USER->GetID(),
+                    array_merge(CUser::GetUserGroup($USER->GetID()),
+                        [
+                            CUserHelper::$groupsOfUsers['placeAdmin'],
+                            CUserHelper::$groupsOfUsers['placeEditor']
+                        ]
+                    ));
+            }
+        }
+
     } else {
         $response['error'] = '001';
     }
@@ -126,9 +145,22 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
     if (empty($place['CODE'])) {
         $response = ['status' => 'failed'];
     } else {
+
+        $userPlacesID = CUserHelper::getInstance()->getUserPlacesID($USER->GetID());
+        unset($userPlacesID[$place['ID']]);
+        $USER->update($USER->GetID(), $userPlacesID);
         CPlace::getInstance()->deleteElement($place['ID']);
+
+        // ≈сли у пользовател€ больше нет заведений @todo ”брать, заведение не должно хранитьс€ в пользователе
+        if ($userPlacesID && !CUserHelper::getInstance()->isUserAdmin()) {
+            CUser::SetUserGroup(
+                $USER->GetID(),
+                [
+                    CUserHelper::$groupsOfUsers['clients']
+                ]
+            );
+        }
         $response = ['status' => 'success'];
     }
     echo json_encode($response);
-
 }
