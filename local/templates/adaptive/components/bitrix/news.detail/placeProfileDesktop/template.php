@@ -22,7 +22,7 @@ $this->setFrameMode(true);
                     <a href="#" class="lk-menu__item js-screen-place-fields-open">
                         <span>Сведения о ресторане</span>
                     </a>
-                    <a href="<?= sprintf('%s/crm/places/?place=%s', CEnvironment::getParam('fullSiteLink'), $arResult['CODE']) ?>" class="lk-menu__item">
+                    <a href="<?= sprintf('%s/crm/%s/', CEnvironment::getParam('fullSiteLink'), $arResult['CODE']) ?>" class="lk-menu__item">
                         <span>Перейти в CRM</span>
                     </a>
                     <a href="tel:+79697771175" class="lk-menu__item">
