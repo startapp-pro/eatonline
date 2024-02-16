@@ -35,13 +35,11 @@ $(document).ready(function () {
             },
             beforeSend: function () {
                 eatonlineApp.showPreloader()
-            },
-            success: function (response) {
-
-                eatonlineApp.hidePreloader()
-                $(lk.menu.place).html(response)
-                lk.toggleScreen(lk.menu.placeProfile)
             }
+        }).done(function (response) {
+            eatonlineApp.hidePreloader()
+            $(lk.menu.place).html(response)
+            lk.toggleScreen(lk.menu.placeProfile)
         })
     })
     $(document).on('click', '.js-screen-place-close', function(e) {

@@ -241,7 +241,10 @@ let lk = {
         userOrders:     '.js-user-orders',
     },
     toggleScreen: function (selector) {
-        $(selector).toggleClass('active')
+        // Задержка для корректного отображения анимации
+        setTimeout(function () {
+            $(selector).toggleClass('active')
+        }, 5)
     }
 }
 
