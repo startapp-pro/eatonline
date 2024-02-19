@@ -75,7 +75,12 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
             ]
         ]);
 
-        $placeID ? $response['status'] = 'ok' : $response['error'] = '002';
+        if ($placeID) {
+            $response['status'] = 'ok';
+            $response['placeID'] = $placeID;
+        } else {
+            $response['error'] = '002';
+        }
         CCommunicator::sendEmail(CEnvironment::getParam('adminEmail'), 'Новое заведение', sprintf(
             'На проекте Eatonline в городе %s создано заведение %s (ID: %s)%sКонтактные данные: %s, телефон: %s',
             $city['NAME'],

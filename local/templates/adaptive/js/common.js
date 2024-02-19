@@ -529,22 +529,29 @@ $(document).ready(function() {
                 },
                 beforeSend: function () {
                     eatonlineApp.showPreloader()
-                },
-                success: function (response) {
-                    eatonlineApp.hidePreloader()
-                    if (response.status === 'ok') {
-                        alert('Заведение успешно создано!')
-                        lk.toggleScreen(lk.menu.placeAdd)
-                        window.location.reload();
-                    } else {
-                        if (response.error === '001') {
-                            alert('Город не найден в базе')
-                        } else if (response.error === '002') {
-                            alert('Произошла ошибка создания заведения')
-                        } else {
-                            alert('Произошла неизвестная ошибка! Пожалуйста, обратитесь в техподдержку.')
+                }
+            }).done(function (response) {
+                if (response.placeID !== undefined) {
+                    lk.toggleScreen(lk.menu.placeAdd)
+                    $.ajax({
+                        url: '/ajax/place.php',
+                        method: 'post',
+                        dataType: 'html',
+                        data: {
+                            action: 'getPlaceData',
+                            placeID: response.placeID
                         }
-                    }
+                    }).done(function (response) {
+                        $(lk.menu.place).html(response)
+                        lk.toggleScreen(lk.menu.placeProfile)
+                        eatonlineApp.hidePreloader()
+                    })
+                } else if (response.error === '001') {
+                    alert('Город не найден в базе')
+                } else if (response.error === '002') {
+                    alert('Произошла ошибка создания заведения')
+                } else {
+                    alert('Произошла неизвестная ошибка! Пожалуйста, обратитесь в техподдержку.')
                 }
             })
         }
