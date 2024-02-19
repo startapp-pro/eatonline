@@ -16,20 +16,28 @@ class slashCodeMigration extends CIBlockMigration
      */
     public function up()
     {
-        $arPlaces = ElementTable::getList([
-            'select' => ['ID', 'CODE', 'NAME', 'IBLOCK_SECTION_ID'],
-            'filter' => ['IBLOCK_ID' => CPlace::$iBlockId]
+        $entityClass = '\Bitrix\Iblock\Elements\ElementPlacesTable';
+
+        $elementsCollection = $entityClass::getList([
+            'filter' => ['IBLOCK_ID' => CPlace::$iBlockId],
+            'select' => [
+                'ID',
+                'NAME',
+                'CODE',
+                'PLACE_ADRESS',
+                'PLACE_ADMINS'
+            ],
         ])->fetchAll();
 
-        foreach ($arPlaces as $place) {
-            if (strpos($place['CODE'],'/') > 0) {
-                $newCode = strtolower(CStringHelper::translit(trim($place['NAME'])));
+        foreach ($elementsCollection as $elementObject) {
+            if (strpos($elementObject['CODE'],'/') > 0) {
+                $newCode = strtolower(CStringHelper::translit(trim($elementObject['NAME']) . '_' . trim($elementObject['IBLOCK_ELEMENTS_ELEMENT_PLACES_PLACE_ADRESS_VALUE'])));
                 $el = new CIBlockElement;
                 $arLoadProductArray = [
                     'CODE' => $newCode
                 ];
-                $el->Update($place['ID'], $arLoadProductArray);
-                Logger::consoleLog(sprintf('code %s has been changed to %s', $place['CODE'], $newCode));
+                $el->Update($elementObject['ID'], $arLoadProductArray);
+                Logger::consoleLog(sprintf('code %s has been changed to %s', $elementObject['CODE'], $newCode));
             }
         }
     }
