@@ -40,6 +40,6 @@ class Logger
 
     public static function consoleLog($text)
     {
-        echo sprintf('%s %s', date('d/m/Y H:i:s', time()), $text);
+        echo sprintf('%s %s%s', date('d/m/Y H:i:s', time()), $text, PHP_EOL);
     }
 }
