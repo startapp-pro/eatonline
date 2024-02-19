@@ -23,8 +23,12 @@ class slashCodeMigration extends CIBlockMigration
 
         foreach ($arPlaces as $place) {
             if (strpos($place['CODE'],'/') > 0) {
-                $newCode = CStringHelper::translit($place['NAME']);
-                CPlace::getInstance()->updateElement($place, ['CODE' => $newCode]);
+                $newCode = strtolower(CStringHelper::translit(trim($place['NAME'])));
+                $el = new CIBlockElement;
+                $arLoadProductArray = [
+                    'CODE' => $newCode
+                ];
+                $el->Update($place['ID'], $arLoadProductArray);
                 Logger::consoleLog(sprintf('code %s has been changed to %s', $place['CODE'], $newCode));
             }
         }
