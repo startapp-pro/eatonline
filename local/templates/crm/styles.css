@@ -409,8 +409,21 @@
     text-align: center;
     padding: 0 10px;
 }
-.place-name {
+.place-name._select select {
+    font-size: 1.8rem;
+    font-weight: 600;
     color:  var(--orange);
+    border: none;
+    width: 100%;
+    height: 100%;
+}
+.place-name._select:after {
+    content: url(/local/templates/adaptive/img/arrow-bottom.svg);
+    position: relative;
+    width: 14px;
+    height: 7px;
+    top: -6px;
+    left: 7px;
 }
 .place-balance {
     flex-direction: column;

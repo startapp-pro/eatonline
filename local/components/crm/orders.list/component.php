@@ -21,15 +21,13 @@ if (!empty($arParams['TAB'])) {
     $arResult['TAB'] = 0;
 }
 
-$placeID = $arParams['PLACE'];
+$placeData = CPlace::getInstance()->getPlaceByID($arParams['PLACE']);
 
 // Получение заказов @todo как нибудь отрефакторить под метод getOrders()
-$arResult['ORDERS'] = COrder::getInstance()->getOrdersForPlace(CUserHelper::getInstance()->getUserData()['WORK_COMPANY']);
-
-$placeData = CPlace::getInstance()->getPlaceByID($placeID);
+$arResult['ORDERS'] = COrder::getInstance()->getOrdersForPlace($placeData['ID']);
 
 $arResult['deliveryRest'] = $placeData['PROPERTIES']['PLACE_DELIVERY']['VALUE'];
 // Получение списка ответственных
-$arResult['RESPONSIBLE_USERS'] = CPlace::getResponsibleUsers($placeID);
+$arResult['RESPONSIBLE_USERS'] = $placeData['PROPERTIES']['PLACE_ADMINS']['VALUE'];
 
 $this->IncludeComponentTemplate();

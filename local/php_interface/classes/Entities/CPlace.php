@@ -145,7 +145,7 @@ class CPlace extends CIBlockRepository
         return $arCities;
     }
 
-    public static function getResponsibleUsers($placeID)
+    public static function getResponsibleUsers($usersID)
     {
         $arSpecUser = [];
 
@@ -155,7 +155,7 @@ class CPlace extends CIBlockRepository
                 'UF*',
             ],
             'filter' => [
-                'UF_PLACE' => $placeID,
+                'ID' => $usersID,
                 'ACTIVE' => 'Y'
             ]
         ]);
@@ -179,5 +179,65 @@ class CPlace extends CIBlockRepository
             return intval(($matches[1] + $matches[2]) / 2);
         }
         return intval($matches[1]);
+    }
+
+    public function addPlaceAdmin($placeID, $userID)
+    {
+        $this->updateElementProperties($placeID, ['PLACE_ADMINS' => $userID]);
+    }
+
+    /**
+     * Получает список заведений, админом которых явзяется пользователь
+     * @param null $userID
+     * @return array
+     */
+    public function getUserPlacesID($userID = NULL)
+    {
+        global $USER;
+        $arResult = [];
+
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId,
+            'PROPERTY_PLACE_ADMINS' => $userID == NULL ? $USER->GetID() : $userID
+        ];
+
+        $dbResult = $this->IBlockElementGateway::GetList(['SORT'=>'ASC'], $arFilter, false, false, ['ID', 'NAME', 'PROPERTY_PLACE_ADMINS']);
+        while($place = $dbResult->GetNext()) {
+            $arResult[] = $place['ID'];
+        }
+        return $arResult;
+    }
+
+    /**
+     * Возвращает первое заведение текущего пользователя
+     * @deprecated
+     * @param int $userID
+     * @return mixed
+     */
+    public function getUserPlaceID()
+    {
+        global $USER;
+        return self::getInstance()->getUserPlacesID($USER->GetID())['UF_PLACE'][0];
+    }
+
+    /**
+     * Получает список админов заведения
+     * @param $placeID
+     * @return array
+     */
+    public function getPlaceAdmins($placeID)
+    {
+        $arResult = [];
+
+        $arFilter = [
+            'IBLOCK_ID' => self::$iBlockId,
+            'ID' => $placeID
+        ];
+
+        $dbResult = $this->IBlockElementGateway::GetList(['SORT' => 'ASC'], $arFilter, false, false, ['ID', 'NAME', 'PROPERTY_PLACE_ADMINS']);
+        while ($place = $dbResult->GetNext()) {
+            $arResult[] = $place['PROPERTY_PLACE_ADMINS_VALUE'];
+        }
+        return $arResult;
     }
 }

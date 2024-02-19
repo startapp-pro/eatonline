@@ -29,7 +29,7 @@ if (in_array($action, COrder::$availableActions)) {
 }
 
 $arParams = [
-    'PLACE' => CUserHelper::getInstance()->getUserPlaceID()
+    'PLACE' => CPlace::getInstance()->getUserPlaceID()
 ];
 
 if (CEnvironment::isMobile()) {

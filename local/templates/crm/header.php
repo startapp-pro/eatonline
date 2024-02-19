@@ -3,9 +3,14 @@ use Bitrix\Main\Application;
 global $APPLICATION;
 global $USER;
 $arUser = CUserHelper::getInstance()->getUserData();
-$arPlace = CPlace::getInstance()->getPlaceByID((int)$arUser['UF_PLACE']);
+$arPlace = CPlace::getInstance()->getPlaceByCode($_REQUEST['place']);
+$userPlacesID = CPlace::getInstance()->getUserPlacesID();
+if (count($userPlacesID) > 1) {
+    $userPlaces = CPlace::getInstance()->getPlaces(['ID' => $userPlacesID]);
+}
 $CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
-$placeBalance =  $CPlaceBalance->getPlaceBalance($arPlace['ID']);
+$placeBalance = $CPlaceBalance->getPlaceBalance($arPlace['ID']);
+if (empty($placeBalance)) $placeBalance = 0;
 $debt = $placeBalance < 0;
 ?>
 <!DOCTYPE html>
@@ -20,7 +25,6 @@ $debt = $placeBalance < 0;
     <? $APPLICATION->ShowHead() ?>
     <title><? $APPLICATION->ShowTitle() ?></title>
 </head>
-
 <? $APPLICATION->ShowPanel();?>
 <body>
 <div class="wrapper">
@@ -29,40 +33,49 @@ $debt = $placeBalance < 0;
         <nav class="nav">
             <ul class="menu flex">
                 <li>
-                    <a href="/crm/" <? if ($_SERVER['REQUEST_URI'] == '/crm/') { ?> class="active"<? } ?>>Заказы</a>
+                    <a href="/crm/<?= $_REQUEST['place'] ?>/" <? if ($_SERVER['REQUEST_URI'] == '/crm/' . $_REQUEST['place'] . '/') { ?> class="active"<? } ?>>Заказы</a>
                 </li>
                 <? if (CUserHelper::getInstance()->isUserAdmin() || CUserHelper::getInstance()->isUserPlaceAdmin()): ?>
                 <li>
-                    <a href="/crm/place/" <? if (strpos($_SERVER['REQUEST_URI'], 'crm/place/') > 0) { ?> class="active"<? } ?>>Заведение</a>
+                    <a href="/crm/<?= $_REQUEST['place'] ?>/place/" <? if (strpos($_SERVER['REQUEST_URI'], '/place/') > 0) { ?> class="active"<? } ?>>Заведение</a>
                 </li>
                 <? endif; ?>
                 <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
                 <li>
-                    <a href="/crm/promotion/"<? if (strpos($_SERVER['REQUEST_URI'], 'crm/promotion/') > 0) { ?> class="active"<? } ?>>Акции</a>
+                    <a href="/crm/<?= $_REQUEST['place'] ?>/promotion/"<? if (strpos($_SERVER['REQUEST_URI'], '/promotion/') > 0) { ?> class="active"<? } ?>>Акции</a>
                 </li>
                 <? endif; ?>
                 <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
                 <li>
-                    <a href="/crm/analytic/" <? if (strpos($_SERVER['REQUEST_URI'],  'crm/analytic/') > 0) { ?> class="active"<? } ?> >Аналитика</a>
+                    <a href="/crm/<?= $_REQUEST['place'] ?>/analytic/" <? if (strpos($_SERVER['REQUEST_URI'],  '/analytic/') > 0) { ?> class="active"<? } ?> >Аналитика</a>
                 </li>
                 <? endif; ?>
             </ul>
         </nav>
 
-        <div class="place-name"><?= $arPlace['NAME'] ?></div>
+        <? if ($userPlaces): ?>
+        <div class="place-name _select">
+            <select class="js-place-selector">
+                <? foreach ($userPlaces as $place): ?>
+                    <option<? if ($place['CODE'] == $_REQUEST['place']) echo ' selected' ?> value="<?= sprintf('%s/crm/%s/', CEnvironment::getParam('fullSiteLink'), $place['CODE']) ?>"><?= $place['NAME'] ?></option>
+                <? endforeach; ?>
+            </select>
+        </div>
+        <? else: ?>
+            <div class="place-name"><?= $arPlace['NAME'] ?></div>
+        <? endif; ?>
         <? if (CUserHelper::getInstance()->isUserAdmin() || CUserHelper::getInstance()->isUserPlaceAdmin()): ?>
             <div class="place-balance"<?= $debt ? ' style="color: red"' : '' ?>>
                 <span><?= $debt ? sprintf('Задолженность: %s р.', $placeBalance) : sprintf("Баланс: %s р.", $placeBalance) ?></span>
                 <a class="js-btn" data-id="balanceReplenishment" href="#"><b><?= $debt ? 'Оплатить' : 'Пополнить' ?></b></a>
             </div>
         <? endif; ?>
-
         <ul class="menu flex">
             <li>
-                <a href="/crm/support/" <? if (strpos($_SERVER['REQUEST_URI'],  'crm/support/') > 0) { ?> class="active"<? } ?> >Поддержка</a>
+                <a href="/crm/<?= $_REQUEST['place'] ?>/support/" <? if (strpos($_SERVER['REQUEST_URI'],  'support/') > 0) { ?> class="active"<? } ?> >Поддержка</a>
             </li>
             <li>
-                <a href="/crm/settings/" <? if (strpos($_SERVER['REQUEST_URI'],  'crm/settings/') || strpos($_SERVER['REQUEST_URI'],  'crm/change/') > 0) { ?> class="active"<? } ?>>
+                <a href="/crm/<?= $_REQUEST['place'] ?>/settings/" <? if (strpos($_SERVER['REQUEST_URI'],  'settings/') || strpos($_SERVER['REQUEST_URI'],  'crm/change/') > 0) { ?> class="active"<? } ?>>
                     <span class="fa fa-user"></span>
                     <span class="user_data">
 						<span class="user_name"><?= $arUser['NAME'] ?></span>

@@ -409,13 +409,17 @@ class COrder
         return $arResult;
     }
 
-    public function getOrdersForPlace($placeName)
+    public function getOrdersForPlace($placeID)
     {
-        $arFilter = [
-            'PROPERTY_VAL_BY_CODE_PLACE' => $placeName,
-            '!STATUS_ID' => ['F', 'C']
-        ];
-        $dbSales = CSaleOrder::GetList(Array('ID'=>"ASC"), $arFilter, false, false, []); // Array('iNumPage' => $page, 'nPageSize' => 20)
+        $dbSales = \Bitrix\Sale\Order::getList([
+            'select' => ['*'],
+            'filter' => [
+                'PROPERTY.ORDER_PROPS_ID' => 19, // ID свойства PLACE_ID
+                'PROPERTY.VALUE' => $placeID,
+                '!STATUS_ID' => ['F', 'C']
+            ],
+            'order' => ['ID' => 'DESC']
+        ]);
         $orders = [];
         while ($arSales = $dbSales->Fetch()) {
 
@@ -926,7 +930,7 @@ class COrder
         );
 
         // Попытка отправить сообещение в telegram
-        $responsibleUsers = CPlace::getResponsibleUsers($place['ID']);
+        $responsibleUsers = CUserHelper::getUsersByID($place['PROPERTIES']['PLACE_USERS']['VALUE']);
         if ($responsibleUsers) {
             foreach ($responsibleUsers as $responsibleUser) {
                 if ($telegramChatID = $responsibleUser['UF_TELEGRAM_CHAT_ID']) {

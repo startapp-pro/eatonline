@@ -92,12 +92,12 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
         ));
 
         // ≈сли у пользовател€ больше нет заведений @todo ”брать, заведение не должно хранитьс€ в пользователе
-        $userPlaces = CUserHelper::getInstance()->getUserPlacesID($USER->GetID());
+        $userPlaces = CPlace::getInstance()->getUserPlacesID($USER->GetID());
         $userPlaces[] = $placeID;
         $USER->update($USER->GetID(), ['UF_PLACE' => $userPlaces]);
 
         // ≈сли это первое заведение пользовател€ - записываем его в группу админов заведений
-        if (!CUserHelper::getInstance()->getUserPlacesID()) {
+        if (!CPlace::getInstance()->getUserPlacesID()) {
             if (!CUserHelper::getInstance()->isUserPlaceAdmin() && !CUserHelper::getInstance()->isUserAdmin()) {
                 CUser::SetUserGroup(
                     $USER->GetID(),
@@ -151,7 +151,7 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
         $response = ['status' => 'failed'];
     } else {
 
-        $userPlacesID = CUserHelper::getInstance()->getUserPlacesID($USER->GetID());
+        $userPlacesID = CPlace::getInstance()->getUserPlacesID($USER->GetID());
         unset($userPlacesID[$place['ID']]);
         $USER->update($USER->GetID(), $userPlacesID);
         CPlace::getInstance()->deleteElement($place['ID']);

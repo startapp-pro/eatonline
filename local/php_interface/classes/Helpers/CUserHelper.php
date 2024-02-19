@@ -174,42 +174,26 @@ class CUserHelper
         return self::$currentUserData;
     }
 
-    public function getPlaceUsers($placeID)
+    public static function getUsersByID($usersID)
     {
-        $placeUsers = [];
-        $filter = ['UF_PLACE' => $placeID,'ACTIVE'=>'Y'];
-        $rsUsers = CUser::GetList(($by = 'NAME'), ($order = 'desc'), $filter);
-        $i=0;
+        $arSpecUser = [];
 
-        while ($arUser = $rsUsers->Fetch()) {
-            $rsUserus = CUser::GetByID($arUser['ID']);
-            $arGroups = CUser::GetUserGroup($arUser['ID']);
-            $placeUsers[$i] =  $rsUserus->Fetch();
-            $placeUsers[$i]['GROUPS']=$arGroups;
-            $i++;
+        $dbUser = \Bitrix\Main\UserTable::getList([
+            'select' => [
+                '*',
+                'UF*',
+            ],
+            'filter' => [
+                'ID' => $usersID,
+                'ACTIVE' => 'Y'
+            ]
+        ]);
+
+        while ($arUser = $dbUser->fetch()){
+            $arSpecUser[] = $arUser;
         }
-        return $placeUsers;
-    }
 
-    /**
-     * Возвращает первое заведение пользователя
-     * @deprecated
-     * @param int $userID
-     * @return mixed
-     */
-    public function getUserPlaceID($userID = 0)
-    {
-        return $this->getUserData($userID)['UF_PLACE'][0];
-    }
-
-    /**
-     * Получает ID заведний пользователя
-     * @param int $userID
-     * @return mixed
-     */
-    public function getUserPlacesID($userID = 0)
-    {
-        return $this->getUserData($userID)['UF_PLACE'];
+        return $arSpecUser;
     }
 
     /**

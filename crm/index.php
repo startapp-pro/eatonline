@@ -11,7 +11,8 @@ $request = Application::getInstance()->getContext()->getRequest();
 if (CUserHelper::getInstance()->checkCRMAccessPermission()) {
 
     $arParams = [
-        'PLACE' => CUserHelper::getInstance()->getUserPlaceID(),
+        // @todo от выборок на данном этапе нужно избавиться
+        'PLACE' => $request->get('place') ? CPlace::getInstance()->getPlaceByCode($request->get('place'))['ID'] : CPlace::getInstance()->getUserPlacesID()[0],
         'COMPONENT_CODE' => $request->get('componentCode'),
     ];
 

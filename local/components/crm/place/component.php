@@ -40,7 +40,7 @@ if (!empty($arParams['itemID'])) {
             'MODIFIED_BY'       => $USER->GetID(),
             'PROPERTY_VALUES'   => [
                 //'OLD_PRICE'         => $arParams['ChangeDishOldPrice'],
-                'DISH_PLACE'        => CUserHelper::getInstance()->getUserPlaceID(),
+                'DISH_PLACE'        => CPlace::getInstance()->getUserPlaceID(),
                 'DISH_BY_UNITS'     => $arParams['measure'], // Вес у других единицах
                 'DISH_RATING'       => $rating,  // Рейтинг блюда
                 //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
@@ -98,7 +98,7 @@ if ($arParams['action'] == 'add') {
     $rating = $rating < 100 ? $rating : 100;
 
     $arProps = [
-        'DISH_PLACE'         => CUserHelper::getInstance()->getUserPlaceID(),
+        'DISH_PLACE'         => CPlace::getInstance()->getUserPlaceID(),
         'DISH_BY_UNITS'      => $arParams['measure'], // Вес у других единицах
         'DISH_RATING'        => $rating,  // Рейтинг блюда
         //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес

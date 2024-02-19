@@ -15,7 +15,22 @@ if(!CModule::IncludeModule("iblock")) {
     return;
 }
 
-$arResult['USER'] = CUserHelper::getInstance()->getUserData();
-$arResult['PLACE_USERS'] = CUserHelper::getInstance()->getPlaceUsers($arResult['USER']['UF_PLACE']);
+// Обновление полей пользователя
+if ($_REQUEST['user']) {
+    foreach ($_REQUEST['user'] as $userID => $user) {
+
+        $USER->Update($userID, [
+            'NAME'            => $user['NAME'],
+            'LAST_NAME'       => $user['LAST_NAME'],
+            'EMAIL'           => $user['EMAIL'],
+            'PERSONAL_MOBILE' => $user['PERSONAL_MOBILE'],
+        ]);
+    }
+    $arResult['NOTICE']['TEXT'] = 'Данные успешно обновлены';
+    $arResult['NOTICE']['COLOR'] = 'green';
+}
+
+$arResult['USER'] = CUserHelper::getInstance()->getUserData($USER->GetID());
+$arResult['PLACE_USERS'] = CUserHelper::getUsersByID(CPlace::getInstance()->getPlaceAdmins($arParams['PLACE']));
 
 $this->IncludeComponentTemplate();

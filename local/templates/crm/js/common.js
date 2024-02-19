@@ -120,6 +120,10 @@ $(document).ready(function () {
 		});
 	});
 
+	$('.js-place-selector').on('change', function () {
+		document.location.href = $(this).val();
+	})
+
 	$('.js-not-work').on('change',function () {
 		if ($(this).is(':checked')) {
 			$(this).closest('.js-week-day').find('.js-time-work').val('Не работает')
