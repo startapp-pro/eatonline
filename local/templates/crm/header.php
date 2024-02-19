@@ -1,13 +1,11 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
-use Bitrix\Main\Application;
 global $APPLICATION;
 global $USER;
 $arUser = CUserHelper::getInstance()->getUserData();
 $arPlace = CPlace::getInstance()->getPlaceByCode($_REQUEST['place']);
 $userPlacesID = CPlace::getInstance()->getUserPlacesID();
-if (count($userPlacesID) > 1) {
-    $userPlaces = CPlace::getInstance()->getPlaces(['ID' => $userPlacesID]);
-}
+$userPlaces = CPlace::getInstance()->getPlaces(['ID' => $userPlacesID]);
+$_REQUEST['place'] ??= current($userPlaces)['CODE']; // Принудительно задаём код заведения, если маршрутизация не отработала
 $CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
 $placeBalance = $CPlaceBalance->getPlaceBalance($arPlace['ID']);
 if (empty($placeBalance)) $placeBalance = 0;
