@@ -379,7 +379,7 @@ $(document).ready(function() {
         eatonlineApp.checkCodeAndLogin($('.js-auth-phone-input').val(),'.js-auth-code').done(function (response) {
             if (response.status === 'success') {
                 eatonlineApp.closeModal('interCode')
-                window.location.reload()
+                window.location.href = 'https://eatonline.ru/lk/'
             } else {
                 button.removeAttr('disabled')
                 button.val('Вход')
@@ -517,7 +517,7 @@ $(document).ready(function() {
         });
 
         if (invalidFieldsCounter > 0) {
-            alert('Пожалйста, заполните все поля!');
+            alert('Пожалйста, заполните все обязательные поля!');
         } else {
             $.ajax({
                 url: '/ajax/place.php',
