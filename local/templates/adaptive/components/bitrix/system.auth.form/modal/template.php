@@ -46,3 +46,10 @@ CJSCore::Init();
         <button rel="nofollow" href="#" class="btn btn--full js-check-auth-code-desktop" tabindex="4">¬ход</button>
     </div>
 </div>
+<? if ($arParams['IS_ACTIVE']): ?>
+<script>
+    $(document).ready(function () {
+        eatonlineApp.showModal('auth')
+    })
+</script>
+<? endif; ?>

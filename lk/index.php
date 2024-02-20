@@ -16,7 +16,14 @@ if ($USER->GetID()) {
         false
     );
 } else {
-    header('location: /');
+    $APPLICATION->IncludeComponent(
+        'bitrix:system.auth.form',
+        'modal',
+        [
+            'IS_ACTIVE' => 'Y'
+        ],
+        false
+    );
 }
 ?>
 
