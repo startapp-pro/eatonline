@@ -18,13 +18,13 @@ $arResult['KITCHENS'] = CCuisines::getInstance()->getCuisines();
     <form class="lk-menu js-screen-addition-place">
         <span>Контактные данные</span>
         <div class="lk-field _input">
-            <input class="" name="name" value="<?= $arResult['USER_DATA']['NAME'] ?>" placeholder="Имя" />
+            <input class="" name="name" placeholder="Имя" />
         </div>
         <div class="lk-field _input">
-            <input name="mail" value="<?= $arResult['USER_DATA']['EMAIL'] ?>" placeholder="Почта" />
+            <input name="mail" placeholder="Почта" />
         </div>
         <div class="lk-field _input">
-            <input name="phone" value="<?= $arResult['USER_DATA']['PERSONAL_MOBILE'] ?>" placeholder="Телефон" />
+            <input name="phone" placeholder="Телефон" />
         </div>
         <span>О ресторане</span>
         <div class="lk-field _input">
@@ -55,13 +55,13 @@ $arResult['KITCHENS'] = CCuisines::getInstance()->getCuisines();
         </div>
         <span>Юридическая информация</span>
         <div class="lk-field _input">
-            <input class="js-field-validate" name="companyName" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Название ИП или ООО" />
+            <input name="companyName" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Название ИП или ООО" />
         </div>
         <div class="lk-field _input">
-            <input class="js-field-validate" name="companyINN" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Ваш ИНН" />
+            <input name="companyINN" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Ваш ИНН" />
         </div>
         <div class="lk-field _input">
-            <input class="js-field-validate" name="companyAddress" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Юр. адрес" />
+            <input name="companyAddress" value="<? $arResult['USER_DATA']['NAME'] ?>" placeholder="Юр. адрес" />
         </div>
         <button type="submit" class="lk-button js-save-new-place">Открыть ресторан</button>
     </form>
