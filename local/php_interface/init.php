@@ -3,6 +3,7 @@
 $path = $_SERVER['DOCUMENT_ROOT'];
 // Bootstrap
 require_once __DIR__ . '/bootstrap.php';
+CModule::IncludeModule('iblock');
 
 include_once($path."/func/system.php");
 include_once($path."/func/notifications.php");
@@ -19,6 +20,3 @@ include_once($path."/func/reviews.php");
 AddEventHandler('sale', 'OnSalePayOrder', ['COrder', 'orderPayed']);
 AddEventHandler('sale', 'OnSaleStatusOrderChange', ['COrder', 'onOrderStatusChanged']);
 AddEventHandler('sale', 'OnOrderAdd', ['COrder', 'sendMail']);
-
-// @todo проверить
-$GLOBALS["CURRENT_CITY"] = currentCity();
