@@ -4,8 +4,10 @@ global $USER;
 $arUser = CUserHelper::getInstance()->getUserData();
 $arPlace = CPlace::getInstance()->getPlaceByCode($_REQUEST['place']);
 $userPlacesID = CPlace::getInstance()->getUserPlacesID();
-$userPlaces = CPlace::getInstance()->getPlaces(['ID' => $userPlacesID]);
-$_REQUEST['place'] ??= current($userPlaces)['CODE']; // Принудительно задаём код заведения, если маршрутизация не отработала
+if ($userPlacesID) {
+    $userPlaces = CPlace::getInstance()->getPlaces(['ID' => $userPlacesID]);
+    $_REQUEST['place'] ??= current($userPlaces)['CODE']; // Принудительно задаём код заведения, если маршрутизация не отработала
+}
 $CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
 $placeBalance = $CPlaceBalance->getPlaceBalance($arPlace['ID']);
 if (empty($placeBalance)) $placeBalance = 0;
