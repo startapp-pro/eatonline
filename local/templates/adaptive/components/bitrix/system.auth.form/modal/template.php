@@ -29,10 +29,10 @@ CJSCore::Init();
             <a class="js-change-phone-desktop" href="#">Изменить номер</a>
         </div>
         <p>
-            <input class="code-input js-auth-code" maxlength="1" tabindex="0" pattern="\d">
-            <input class="code-input js-auth-code" maxlength="1" tabindex="1" pattern="\d">
-            <input class="code-input js-auth-code" maxlength="1" tabindex="2" pattern="\d">
-            <input class="code-input js-auth-code" maxlength="1" tabindex="3" pattern="\d">
+            <input name="code-0" class="code-input js-auth-code" maxlength="1" tabindex="0" pattern="\d">
+            <input name="code-1" class="code-input js-auth-code" maxlength="1" tabindex="1" pattern="\d">
+            <input name="code-2" class="code-input js-auth-code" maxlength="1" tabindex="2" pattern="\d">
+            <input name="code-3" class="code-input js-auth-code" maxlength="1" tabindex="3" pattern="\d">
         </p>
         <p>
             <span class="wrong-code js-wrong-code" style="display: none">Неверный код</span>
