@@ -5,8 +5,7 @@
  * @var $APPLICATION
  * @var $USER
  */
-$placeID = (int)CPlace::getInstance()->getUserPlaceID();
-$place = CPlace::getInstance()->getPlaceByID($placeID);
+$place = CPlace::getInstance()->getPlaceByID(CPlace::getInstance()->getPlaceByCode($_REQUEST['place'])['ID']);
 ?>
 </main>
 <? if ($APPLICATION->GetCurPage() == '/crm/' && $USER->IsAuthorized()): ?>
@@ -73,7 +72,7 @@ $place = CPlace::getInstance()->getPlaceByID($placeID);
                 <input id="balance" class="js-amount" type="number" value="<?= $debt ? -$placeBalance : 100 ?>" required>
             </div>
             <div class="btn-row flex flex--between">
-                <button class="btn-orange js-balance-replenishment" type="button" data-place="<?= $placeID ?>">Оплатить</button>
+                <button class="btn-orange js-balance-replenishment" type="button" data-place="<?= $place['ID'] ?>">Оплатить</button>
                 <a href="" class="btn-black" style="margin-left: 10px;" >Отмена</a>
             </div>
         </div>
@@ -106,7 +105,7 @@ $place = CPlace::getInstance()->getPlaceByID($placeID);
             </div>
         </form>
     </div>
-    <? $responsibleUsers = CUserHelper::getUsersByID(CPlace::getInstance()->getPlaceAdmins(CPlace::getInstance()->getPlaceByCode($_REQUEST['place'])['ID'])); ?>
+    <? $responsibleUsers = CUserHelper::getUsersByID(CPlace::getInstance()->getPlaceAdmins($place['ID'])); ?>
     <div class="popup" id="choose_employee">
         <div class="choose_employee-content">
             <h2>Выберите сотрудника,<br> который будет готовить заказ</h2>
