@@ -150,6 +150,7 @@
     display: none;
   }
   .main-img-content {
+    border-radius: 0 !important;
     padding: 2.8rem 2rem;
   }
   .item-badges-mobile .badge {
