@@ -1,13 +1,20 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 global $APPLICATION;
 global $USER;
-$arUser = CUserHelper::getInstance()->getUserData();
-$arPlace = CPlace::getInstance()->getPlaceByCode($_REQUEST['place']);
 $userPlacesID = CPlace::getInstance()->getUserPlacesID();
+
 if ($userPlacesID) {
     $userPlaces = CPlace::getInstance()->getPlaces(['ID' => $userPlacesID]);
     $_REQUEST['place'] ??= current($userPlaces)['CODE']; // Принудительно задаём код заведения, если маршрутизация не отработала
+    $arPlace = CPlace::getInstance()->getPlaceByCode($_REQUEST['place']);
 }
+
+if ($USER->isAuthorized() && !in_array($arPlace['ID'], $userPlacesID)) {
+    echo 'У вас нет доступа к этому заведению!';
+    exit();
+}
+
+$arUser = CUserHelper::getInstance()->getUserData();
 $CPlaceBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
 $placeBalance = $CPlaceBalance->getPlaceBalance($arPlace['ID']);
 if (empty($placeBalance)) $placeBalance = 0;
