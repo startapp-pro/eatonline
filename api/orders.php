@@ -114,6 +114,7 @@ switch ($_REQUEST["req"]) {
             if ($arOrder = $db_order->Fetch()) {
                 require_once('send_to_whatsapp.php');
                 sendToWhatsApp($ORDER_ID);
+                COrder::sendNotify($rawPhone, sprintf('Ваш заказ принят! Номер: %s', $ORDER_ID), $ORDER_ID, $_REQUEST['firbase_token'],$_REQUEST['device']);
 
                 echo json_encode(array("order" => (int)$arOrder["ACCOUNT_NUMBER"]));
             } else {

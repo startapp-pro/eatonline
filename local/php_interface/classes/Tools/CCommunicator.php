@@ -3,11 +3,14 @@
 use Bitrix\Main\ArgumentException;
 
 /**
- * Провайдер данных
+ * Провайдер сообщений
  * Class CCommunicator
  */
-abstract class CCommunicator
+class CCommunicator extends CApi
 {
+    const FIREBASE_TOKEN = 'AAAATWuiK-M:APA91bGIcns7FxaeJPJTI7qC4A7TvWaN-_mKXGj-cdWrKtcAVDvt7alnEwcq5RyWx9RjDiet78SWEB7TbMmdzXoI8iFWD7rNXjsC0z-B65PlFpxKeSHLi19p3AGROdhqsymyrpIluSH7';
+    const FIREBASE_API_KEY = 'AlzaSyCsEmlCrD9Gpv-RJUao5DJTplo7jSEMfXY';
+
     private static function delay($repeats)
     {
         if ($repeats < 4) {
@@ -192,7 +195,67 @@ abstract class CCommunicator
                 }
             }
         }
+    }
 
+    /**
+     * Отправяет пуш черезе сервис FireBase
+     * @param string $deviceToken
+     * @param string $title
+     * @param string $message
+     * @return mixed
+     */
+    public static function sendFirebasePush(string $deviceToken, string $title, string $message = '')
+    {
+        $headers = [
+            sprintf('Authorization: Bearer %s', self::FIREBASE_TOKEN),
+            'Content-Type:application/json',
+        ];
+
+        $post = [
+            'notification' => [
+                'title' => iconv('WINDOWS-1251', 'UTF-8', $title),
+                'body' => iconv('WINDOWS-1251', 'UTF-8', $message)
+            ],
+            'to' => $deviceToken
+        ];
+
+        return self::postQuery([
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_URL => 'https://fcm.googleapis.com/fcm/send',
+            CURLOPT_POSTFIELDS => json_encode($post)
+        ]);
+    }
+
+    /**
+     * Отправяет пуш черезе сервис FireBase на новый API
+     * @param string $deviceToken
+     * @param string $title
+     * @param string $message
+     * @return mixed
+     */
+    public function sendFirebasePushNew(string $deviceToken, string $title, string $message)
+    {
+        $headers = [
+            sprintf('Authorization: Bearer %s', self::FIREBASE_TOKEN),
+            'Content-Type:application/json',
+        ];
+
+        return self::postQuery([
+            CURLOPT_URL => 'https://fcm.googleapis.com/v1/projects/eatonline-1077/messages:send',
+            CURLOPT_POST => true,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_POSTFIELDS => json_encode([
+                'message' => [
+                    'token' => $deviceToken,
+                    'notification' =>[
+                        'title' => $title,
+                        'body' => $message
+                    ]
+                ],
+            ])
+        ]);
     }
 
     /**

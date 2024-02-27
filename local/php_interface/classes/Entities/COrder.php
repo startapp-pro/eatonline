@@ -645,7 +645,7 @@ class COrder
      * @param $orderID
      * @param $val
      */
-    public static function sendMail($orderID, $val)
+    public static function orderAddHandler($orderID, $val)
     {
         $db_order = CSaleOrder::GetList(
             array("DATE_UPDATE" => "DESC"),
@@ -885,18 +885,14 @@ class COrder
      * Отправляет уведомление о заказе (Пуш/СМС)
      * @param $deviceToken
      * @param $deviceType
-     * @param $orderNumber
+     * @param $orderNumber @todo убрать
      * @param $phone
      * @param $text
      */
     public static function sendNotify($phone, $text, $orderNumber, $deviceToken = '', $deviceType = '')
     {
         if (strlen($deviceToken) > 160) {
-            $arrNotification= [];
-            $arrNotification["body"] = $text;
-            $arrNotification["type"] = "order_canceled";
-            $arrNotification["orderId"] = $orderNumber;
-            sendFirebasePush($deviceToken, $arrNotification);
+            CCommunicator::sendFirebasePush($deviceToken, $text);
         } elseif (strlen($deviceToken) > 0) {
             sendPush($deviceType, "", $text, $deviceToken);
         } else {
