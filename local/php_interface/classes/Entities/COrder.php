@@ -809,7 +809,7 @@ class COrder
 
             $placeBalance = new CPlaceBalance(CEnvironment::getParam('balanceHLBlockID'));
             $placeBalance->updatePlaceBalance($place['ID'], $order->getPrice() * 0.1);
-            self::cancelNotify($order, $place, $deviceType);
+            self::cancelNotify($order, $place);
         }
     }
 
@@ -847,11 +847,9 @@ class COrder
         $deviceToken = $order->getField('COMMENTS');
 
         self::sendNotify(
-            $order->getField('ACCOUNT_NUMBER'),
-            utf($notifyText),
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
-            $deviceToken,
-            $deviceType
+            utf($notifyText),
+            $deviceToken
         );
     }
 
@@ -859,13 +857,12 @@ class COrder
      * Уведомление об отмене заказа
      * @param Order $order
      * @param array $place
-     * @param string $deviceType
      * @throws Main\ArgumentException
      * @throws Main\NotImplementedException
      * @throws Main\ObjectPropertyException
      * @throws Main\SystemException
      */
-    public static function cancelNotify(Bitrix\Sale\Order $order, array $place, string $deviceType)
+    public static function cancelNotify(Bitrix\Sale\Order $order, array $place)
     {
         $operatorPhone = "+".getOperatorPhone();
         $notifyText = "Заказ №".$order->getField('ACCOUNT_NUMBER')." отменен. Горячая линия ".$operatorPhone." (WhatsApp)";
@@ -873,28 +870,22 @@ class COrder
         $deviceToken = $order->getField('COMMENTS'); // @todo  <- Неочевидно, по возможности переделать
 
         self::sendNotify(
-            $order->getField('ACCOUNT_NUMBER'),
-            utf($notifyText),
             CStringHelper::trimTelephone(self::getInstance()->getPropertyValue($order, 'PHONE')),
-            $deviceToken,
-            $deviceType
+            utf($notifyText),
+            $deviceToken
         );
     }
 
     /**
      * Отправляет уведомление о заказе (Пуш/СМС)
      * @param $deviceToken
-     * @param $deviceType
-     * @param $orderNumber @todo убрать
      * @param $phone
      * @param $text
      */
-    public static function sendNotify($phone, $text, $orderNumber, $deviceToken = '', $deviceType = '')
+    public static function sendNotify($phone, $text, $deviceToken = '')
     {
-        if (strlen($deviceToken) > 160) {
+        if (strlen($deviceToken) > 0) {
             CCommunicator::sendFirebasePush($deviceToken, $text);
-        } elseif (strlen($deviceToken) > 0) {
-            sendPush($deviceType, "", $text, $deviceToken);
         } else {
             send_sms($phone, $text);
         }
@@ -941,12 +932,12 @@ class COrder
         // Попытка отправки сообщения на телефон @todo Приоритет должен быть в последнюю очередь
         if ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_PHONES_VALUE'] && !$messageHasBeenSent) {
             $message = utf($message);
-            self::sendNotify($placeAdminPhone, $message, $orderNumber);
+            self::sendNotify($placeAdminPhone, $message);
 
         // Попытка отправить сообщение в Whatsapp. @todo после добавления шаблона реализовать. Сейчас отправляет SMS
         } elseif ($placeAdminPhone = $place['PROPERTY_PLACE_ADMIN_WHATSAPP_VALUE'] && !$messageHasBeenSent) {
             $message = utf($message);
-            self::sendNotify($placeAdminPhone, $message, $orderNumber);
+            self::sendNotify($placeAdminPhone, $message);
         }
     }
 
