@@ -5,7 +5,9 @@
  * @var $APPLICATION
  * @var $USER
  */
-$place = CPlace::getInstance()->getPlaceByID(CPlace::getInstance()->getPlaceByCode($_REQUEST['place'])['ID']);
+if ($_REQUEST['place']) {
+    $place = CPlace::getInstance()->getPlaceByID(CPlace::getInstance()->getPlaceByCode($_REQUEST['place'])['ID']);
+}
 ?>
 </main>
 <? if ($APPLICATION->GetCurPage() == '/crm/' && $USER->IsAuthorized()): ?>
