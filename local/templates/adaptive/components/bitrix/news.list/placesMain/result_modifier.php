@@ -39,6 +39,7 @@ if ($_REQUEST['dishType']) {
 }
 
 $i = 0;
+$placesWithoutDishes = [];
 foreach ($arResult['ITEMS'] as $item) {
 
     if (array_key_exists($item['ID'], $arReviews)) {
