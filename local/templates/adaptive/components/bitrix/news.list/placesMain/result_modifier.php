@@ -74,15 +74,21 @@ foreach ($arResult['ITEMS'] as $item) {
         $placeOutput = checkOutputDays($item['PROPERTIES']['PLACE_OUTPUTS']['VALUE']);
     }
 
-    if ($placeSoon || $placeClosed || $placeOutput || $placeWithoutOnline) {
-        $arClosedPlaces[] = $item;
+    $placeHaveNotDishes = empty($item['DISHES']);
+
+    if ($placeHaveNotDishes) {
+        $placesWithoutDishes[] = $item;
     } else {
-        $arOpenPlaces[] = $item;
+        if ($placeSoon || $placeClosed || $placeOutput || $placeWithoutOnline) {
+            $arClosedPlaces[] = $item;
+        } else {
+            $arOpenPlaces[] = $item;
+        }
     }
     $i++;
 }
 
-$arResult['ITEMS'] = array_merge($arOpenPlaces, $arClosedPlaces);
+$arResult['ITEMS'] = array_merge($arOpenPlaces, $arClosedPlaces, $placesWithoutDishes);
 
 // ¬ывод баннера (пока только на десктопе)
 if (CEnvironment::isDesktop()) {
