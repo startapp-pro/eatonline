@@ -118,7 +118,9 @@ switch ($_REQUEST["req"]) {
                 sendToWhatsApp($ORDER_ID);
 
                 // Отправка уведомления клиенту
-                COrder::sendNotify($rawPhone, sprintf('Ваш заказ принят! Номер: %s', $ORDER_ID), $_REQUEST['firbase_token']);
+                $title = CStringHelper::toUTF('Новый заказ');
+                $message = CStringHelper::toUTF(sprintf('номер: %s', $ORDER_ID));
+                $response = CCommunicator::sendFirebasePush($_REQUEST['firebase_token'], $title, $message);
 
                 echo json_encode(array("order" => (int)$arOrder["ACCOUNT_NUMBER"]));
             } else {
