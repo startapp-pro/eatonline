@@ -25,12 +25,9 @@ if (in_array($action, COrder::$availableActions)) {
         COrder::getInstance()->$action($data['order']);
     }
 } elseif ($data['action'] != NULL) {
-    CEnvironment::dump('Action not found!', false);
+    Logger::dump('Action not found!', false);
 }
-
-$arParams = [
-    'PLACE' => CPlace::getInstance()->getUserPlaceID()
-];
+$arParams['PLACE'] = $data['placeCode'] ? CPlace::getInstance()->getPlaceByCode($data['placeCode'])['ID'] : CPlace::getInstance()->getUserPlaceID();
 
 if (CEnvironment::isMobile()) {
 

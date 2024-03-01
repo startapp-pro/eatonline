@@ -148,15 +148,16 @@ if ($_REQUEST['place']) {
 <script src="<?= SITE_TEMPLATE_PATH ?>/js/select2.full.min.js"></script>
 <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.maskedinput.min.js"></script>
 <script src="<?= SITE_TEMPLATE_PATH ?>/js/common.js?V=10.3"></script>
-
-<? if ($_SERVER['PHP_SELF'] == '/crm/index.php') { ?>
+<? if (empty($arParams['COMPONENT_CODE'])) { ?>
     <script>
         function refresh() {
-            let tab = $('.tab-list li a.active').data('content');
             $.ajax({
                 url: "/ajax/crm/request.php",
                 cache: false,
-                data: 'tab=' + tab,
+                data: {
+                    tab: $('.tab-list li a.active').data('content'),
+                    placeCode: $('.js-place-selector').data('place-code')
+                },
                 success: function (html) {
                     $("main").html(html);
 

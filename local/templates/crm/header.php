@@ -62,7 +62,7 @@ $debt = $placeBalance < 0;
 
         <? if ($userPlaces): ?>
         <div class="place-name _select">
-            <select class="js-place-selector">
+            <select class="js-place-selector" data-place-code="<?= $_REQUEST['place'] ?>">
                 <? foreach ($userPlaces as $place): ?>
                     <option<? if ($place['CODE'] == $_REQUEST['place']) echo ' selected' ?> value="<?= sprintf('%s/crm/%s/', CEnvironment::getParam('fullSiteLink'), $place['CODE']) ?>"><?= $place['NAME'] ?></option>
                 <? endforeach; ?>
