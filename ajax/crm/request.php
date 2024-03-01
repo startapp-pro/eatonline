@@ -16,6 +16,7 @@ if(!CModule::IncludeModule('iblock')) {
 $data = CEnvironment::getRequest();
 
 $action = sprintf('%sState', $data['action']);
+$_REQUEST['place'] ??= $data['placeCode'];
 
 if (in_array($action, COrder::$availableActions)) {
     // Если мы принимаем заказ, нужно назначить ответственного

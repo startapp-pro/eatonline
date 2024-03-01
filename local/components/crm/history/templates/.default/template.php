@@ -10,7 +10,7 @@
 ?>
 
 <h2 class="title">История заказов</h2>
-<form method="post" action="/crm/history/">
+<form method="post" action="/crm/<?= $_REQUEST['place'] ?>/history/">
     <div class="filter-row flex flex--center">
         <span class="filter-row__text">Начиная с</span>
         <div class="date">
@@ -21,11 +21,9 @@
             <input value="<?= $arParams['to'] ?>" name="to" class="input" type="text" id="date2">
         </div>
     </div>
-
     <div class="btn-container text-center" style="margin-bottom: 30px;">
         <button name="action" type="submit" class="btn-orange">Выбрать</button>
     </div>
-
 </form>
 <div class="history-block row-block flex flex--wrap">
     <? foreach($arResult['STATUSES'] as $tabStatus): ?>

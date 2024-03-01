@@ -172,9 +172,9 @@
     <? endforeach; ?>
 
     <div class="bottom-fixed-line">
-        <a href="/crm/history.php" class="">История</a>
+        <a href="/crm/<?= $_REQUEST['place'] ?>/history/" class="">История</a>
         <span class="time_now"></span>
-        <a href="/crm/settings.php?mob=Y">Профиль</a>
+        <a href="/crm/<?= $_REQUEST['place'] ?>/settings/?mob=Y">Профиль</a>
     </div>
 </div>
 <script>

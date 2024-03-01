@@ -65,6 +65,11 @@ function addimg(context) {
 
 $(document).ready(function () {
 
+	// Календарь
+	$( "#date1, #date2, #date3, #date4" ).datepicker({
+		dateFormat: 'dd-mm-yy'
+	});
+
 	let mainBlock = $('main');
 	let textarea = $('input,textarea');
 

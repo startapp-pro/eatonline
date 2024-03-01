@@ -10,7 +10,7 @@ if ($_REQUEST['place']) {
 }
 ?>
 </main>
-<? if ($APPLICATION->GetCurPage() == '/crm/' && $USER->IsAuthorized()): ?>
+<? if (!$arParams['COMPONENT_CODE'] && $USER->IsAuthorized()): ?>
     <div class="legend__time">
         <span class="time_now"></span>
         <span class="delivery__legend">
@@ -23,7 +23,7 @@ if ($_REQUEST['place']) {
             <i class="redB dot"></i> 20 минут
         </span>
         <a href="https://telegram.me/eatonlinebot?start=<?= base64_encode($USER->getId()) ?>" class="btn-white" target="_blank">Перейти к боту</a>
-        <a href="/crm/history/" class="btn-white">История</a>
+        <a href="/crm/<?= $place['CODE'] ?>/history/" class="btn-white">История</a>
     </div>
 <? endif; ?>
 <footer class="footer">

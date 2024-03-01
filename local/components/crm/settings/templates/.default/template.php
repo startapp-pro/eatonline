@@ -166,21 +166,21 @@
                 <div class="input-row flex flex--between">
                     <div class="input-wrapper">
                         <span>Имя</span>
-                        <input type="text" name="users[<?=$arResult['USER']['ID']?>][NAME]" class="input" value="<?=$arResult['USER']['NAME']?>">
+                        <input type="text" name="user[<?=$arResult['USER']['ID']?>][NAME]" class="input" value="<?=$arResult['USER']['NAME']?>">
                     </div>
                     <div class="input-wrapper">
                         <span>Номер телефона</span>
-                        <input type="text" class="input" name="users[<?=$arResult['USER']['ID']?>][PERSONAL_MOBILE]" value="<?=$arResult['USER']['PERSONAL_MOBILE']?>">
+                        <input type="text" class="input" name="user[<?=$arResult['USER']['ID']?>][PERSONAL_MOBILE]" value="<?=$arResult['USER']['PERSONAL_MOBILE']?>">
                     </div>
                 </div>
                 <div class="input-row flex flex--between">
                     <div class="input-wrapper">
                         <span>Фамилия</span>
-                        <input type="text" class="input" name="users[<?=$arResult['USER']['ID']?>][LAST_NAME]" value="<?=$arResult['USER']['LAST_NAME']?>">
+                        <input type="text" class="input" name="user[<?=$arResult['USER']['ID']?>][LAST_NAME]" value="<?=$arResult['USER']['LAST_NAME']?>">
                     </div>
                     <div class="input-wrapper">
                         <span>E-mail</span>
-                        <input type="text" class="input"  name="users[<?=$arResult['USER']['ID']?>][EMAIL]" value="<?=$arResult['USER']['EMAIL']?>">
+                        <input type="text" class="input"  name="user[<?=$arResult['USER']['ID']?>][EMAIL]" value="<?=$arResult['USER']['EMAIL']?>">
                     </div>
                 </div>
                 <div class="btn-container text-center">

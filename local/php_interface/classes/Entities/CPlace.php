@@ -217,7 +217,7 @@ class CPlace extends CIBlockRepository
     public function getUserPlaceID()
     {
         global $USER;
-        return self::getInstance()->getUserPlacesID($USER->GetID())['UF_PLACE'][0];
+        return self::getInstance()->getUserPlacesID($USER->GetID())[0];
     }
 
     /**

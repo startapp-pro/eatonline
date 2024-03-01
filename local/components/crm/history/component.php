@@ -14,15 +14,15 @@ use Bitrix\Main\Type\DateTime;
 $request = Application::getInstance()->getContext()->getRequest();
 
 if ($request->get('otv') != NULL) {
-    CEnvironment::dump('OTV');
+    Logger::dump('OTV');
 }
 
 if ($request->get('status') != NULL) {
-    CEnvironment::dump('STATUS_ID');
+    Logger::dump('STATUS_ID');
 }
 
 if ($request->get('done') != NULL) {
-    CEnvironment::dump('DONE');
+    Logger::dump('DONE');
 }
 
 $arFilter = [
