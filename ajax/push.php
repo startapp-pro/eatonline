@@ -21,8 +21,8 @@ $request->get('android') == 'false' ?: $devices[] = 170; // 170 - ID раздела and
 $request->get('ios') == 'false' ?: $devices[] = 169; // 169 - ID раздела ios
 $debug = $request->get('debug') == 'true';
 
-$title = $request->get('title') ? $request->get('title') : NULL;
-$message = $request->get('message') ? $request->get('message') : NULL;
+$title = $request->get('title') ? $request->get('title') : '';
+$message = $request->get('message') ? $request->get('message') : '';
 
 if ($action == 'sendPushes') {
 
