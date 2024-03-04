@@ -31,6 +31,7 @@ class CApi
         }
 
         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, $method);
 
         $response = curl_exec($curl);
         curl_close($curl);
