@@ -56,8 +56,8 @@ if ($action == 'sendPushes') {
                     $title,
                     $message
                 );
+                $response['success'] == 1 ? $result['sended']++ : $result['failed']++;
             }
-            $response['success'] == 1 ? $result['sended']++ : $result['failed']++;
         }
 
         $result['status'] = 'success';
