@@ -15,6 +15,11 @@ $this->setFrameMode(true);
                     <a href="#" class="lk-menu__item js-screen-places-open">
                         <span class="left-menu__label">Мои рестораны</span>
                     </a>
+                    <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
+                        <a href="#" class="lk-menu__item js-screen-pushes-open">
+                            <span class="left-menu__label">Отправка пушей</span>
+                        </a>
+                    <? endif; ?>
                 </div>
             </div>
             <a href="#" class="lk-menu__bottom support js-screen-support-open">
@@ -69,6 +74,34 @@ $this->setFrameMode(true);
                     <input class="js-support-text" name="text" placeholder="Сообщение..." />
                 </div>
                 <button type="submit" class="lk-button js-send-support-message _disabled">Отправить</button>
+            </div>
+        </div>
+    </div>
+    <div class="lk-screen js-screen-pushes">
+        <div class="lk-buttons js-buttons">
+            <a href="#" class="lk-buttons__back js-screen-pushes-close">
+                <span>Назад</span>
+            </a>
+            <a href="#" class="lk-buttons__exit js-logout">
+                <span>Выйти</span>
+            </a>
+        </div>
+        <div class="lk-container">
+            <div class="lk-title">Отправка пуш уведомлений</div>
+            <div class="lk-menu">
+                <input id="android" type="checkbox" class="js-android" name="android" />
+                <label for="android">Android</label><br>
+                <input id="ios" type="checkbox" class="js-ios" name="ios" />
+                <label for="ios">ios</label><br>
+                <input id="debug" type="checkbox" class="js-debug" name="debug" checked />
+                <label for="debug">Отладка</label>
+                <div class="lk-field">
+                    <input class="js-push-title" name="title" placeholder="Заголовок" />
+                </div>
+                <div class="lk-field">
+                    <input class="js-push-message" name="message" placeholder="Сообщение..." />
+                </div>
+                <button type="submit" class="lk-button js-send-push">Отправить</button>
             </div>
         </div>
     </div>

@@ -238,6 +238,7 @@ let lk = {
         placeProfile:   '.js-screen-place-profile',
         placeFields:    '.js-screen-place-fields',
         placeAdd:       '.js-screen-place-add',
+        pushes:         '.js-screen-pushes',
         userOrders:     '.js-user-orders',
     },
     toggleScreen: function (selector) {

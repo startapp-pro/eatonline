@@ -65,6 +65,58 @@ $(document).ready(function () {
         lk.toggleScreen(lk.menu.placeFields)
     });
 
+    $(document).on('click', '.js-screen-pushes-open', function(e) {
+        e.preventDefault()
+        lk.toggleScreen(lk.menu.pushes)
+    });
+    $(document).on('click', '.js-screen-pushes-close', function(e) {
+        e.preventDefault()
+        lk.toggleScreen(lk.menu.pushes)
+    });
+
+    // Экран "Профиль заведения"
+    $('.js-send-push').on('click', function (e) {
+        e.preventDefault()
+
+        let android = $('.js-android').prop('checked')
+        let ios = $('.js-ios').prop('checked')
+        let debug = $('.js-debug').prop('checked')
+        let title = $('.js-push-title').val()
+        let message = $('.js-push-message').val()
+        console
+
+        if (!android && !ios && !debug) {
+            alert('Выберите устройства, на которые отправить пуш!')
+        } else if (!title && !message) {
+            alert('Введите данные для отправки!')
+        } else {
+            $.ajax({
+                url: '/ajax/push.php',
+                method: 'post',
+                dataType: 'json',
+                data: {
+                    action: 'sendPushes',
+                    android: android,
+                    ios: ios,
+                    title: title,
+                    message: message,
+                    debug: debug,
+                },
+                beforeSend: function () {
+                   // eatonlineApp.showPreloader()
+                }
+            }).done(function (response) {
+                eatonlineApp.hidePreloader()
+                if (response.status === 'success') {
+                    alert('Уведомления отправлены! Успешно: ' + response.sended + ' Ошибок: ' + response.fails)
+                } else {
+                    console.log(response)
+                    alert('Ошибка отправки!')
+                }
+            })
+        }
+    })
+
     // Экран "добавление заведения"
     $('.js-screen-place-add-open').on('click', function (e) {
         e.preventDefault()
