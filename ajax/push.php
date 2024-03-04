@@ -48,7 +48,6 @@ if ($action == 'sendPushes') {
                 $title,
                 $message
             );
-            Logger::dump($response);
             $response['success'] == 1 ? $result['sended']++ : $result['fails']++;
         } else {
             foreach ($tokens as $deviceType => $token) {
