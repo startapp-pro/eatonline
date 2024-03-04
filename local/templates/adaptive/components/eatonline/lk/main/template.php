@@ -89,11 +89,11 @@ $this->setFrameMode(true);
         <div class="lk-container">
             <div class="lk-title">Отправка пуш уведомлений</div>
             <div class="lk-menu">
-                <input id="android" type="checkbox" class="js-android" name="android" />
+                <input id="android" type="checkbox" class="js-android" name="android" checked />
                 <label for="android">Android</label><br>
-                <input id="ios" type="checkbox" class="js-ios" name="ios" />
+                <input id="ios" type="checkbox" class="js-ios" name="ios" checked />
                 <label for="ios">ios</label><br>
-                <input id="debug" type="checkbox" class="js-debug" name="debug" checked />
+                <input id="debug" type="checkbox" class="js-debug" name="debug" />
                 <label for="debug">Отладка</label>
                 <div class="lk-field">
                     <input class="js-push-title" name="title" placeholder="Заголовок" />
