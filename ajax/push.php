@@ -45,9 +45,10 @@ if ($action == 'sendPushes') {
         if ($debug) {
             $response = CCommunicator::sendFirebasePush(
                 'e5q6eQ1Dkpg:APA91bEoypFw0Pd3a0sZQzS2mT4Agbsveo5Ki8enmY62cFew7MlqDI-GNiXJ2J2MpqIorzuvhbUFTc7pHMRUpe-DYP2GBW7ZISBtbGFOJS40VSk9UHIS3PcSorj6e3dh22T5mgfl2lgb',
-                CStringHelper::toWin($title),
-                CStringHelper::toWin($message)
+                $title,
+                $message
             );
+            Logger::dump($response);
             $response['success'] == 1 ? $result['sended']++ : $result['fails']++;
         } else {
             foreach ($tokens as $deviceType => $token) {
