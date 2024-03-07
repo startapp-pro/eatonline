@@ -20,3 +20,4 @@ include_once($path."/func/reviews.php");
 AddEventHandler('sale', 'OnSalePayOrder', ['COrder', 'orderPayed']);
 AddEventHandler('sale', 'OnSaleStatusOrderChange', ['COrder', 'onOrderStatusChanged']);
 AddEventHandler('sale', 'OnOrderAdd', ['COrder', 'orderAddHandler']);
+AddEventHandler("main", "OnAfterUserAuthorize", ["CEnvironment", "OnAfterUserAuthorizeHandler"]);

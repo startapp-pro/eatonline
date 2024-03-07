@@ -257,4 +257,13 @@ class CEnvironment
         }
         return $result;
     }
+
+    /**
+     * Редирект после автризации пользователя в lk
+     * @param $arUser
+     */
+    public static function OnAfterUserAuthorizeHandler($arUser)
+    {
+        LocalRedirect('/lk/');
+    }
 }
