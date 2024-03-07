@@ -12,7 +12,7 @@ $this->setFrameMode(true);
     <a href="#" class="left-menu__item _light justify-between js-screen-place-open">
         <span class="left-menu__label">Сведения о ресторане</span>
     </a>
-    <a href="<?= sprintf('%s/crm/place/%s/', CEnvironment::getParam('fullSiteLink'), $arResult['CODE']) ?>" class="left-menu__item _light justify-between js-screen-place-profile-open">
+    <a href="<?= sprintf('%s/crm/%s/place/', CEnvironment::getParam('fullSiteLink'), $arResult['CODE']) ?>" class="left-menu__item _light justify-between js-screen-place-profile-open">
         <span class="left-menu__label">Перейти в CRM</span>
     </a>
     <a href="tel:+79697771175" class="left-menu__item _light justify-between js-screen-place-profile-open">
