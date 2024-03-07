@@ -180,7 +180,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
     <div class="right-menu__field _input">
         <input class="js-field-validate js-new-place-company-address" name="companyAddress" placeholder="Юр. адрес" />
     </div>
-    <button type="submit" class="right-menu__button js-save-new-place">Открыть ресторан</button>
+    <button type="submit" class="right-menu__button js-save-new-place">Открыть ресторан</button><br>
 </form>
 <? // Экран "Мои заведения"  ?>
 <div class="right-menu _dark flex flex-column z-7 js-screen-review">

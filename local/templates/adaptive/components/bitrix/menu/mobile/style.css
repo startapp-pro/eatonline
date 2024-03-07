@@ -14,7 +14,7 @@
 }
 .left-menu.active {
     width: 100%;
-    padding: 74px 20px 0;
+    padding: 74px 20px 20px;
     overflow: auto;
 }
 .left-menu__link,.left-menu__item {
@@ -190,6 +190,7 @@
     font: 400 14px/157% Inter, sans-serif;
 }
 .right-menu__text {
+    width: 90vw;
     white-space: normal;
     color: #21201f;
     letter-spacing: -0.28px;
@@ -259,6 +260,7 @@
     background-color: #fff;
 }
 .right-menu__field {
+    width: 90vw;
     cursor: pointer;
     color: #21201f;
     letter-spacing: -0.28px;
