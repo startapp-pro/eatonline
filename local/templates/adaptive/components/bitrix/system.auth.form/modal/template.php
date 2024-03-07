@@ -19,6 +19,30 @@ CJSCore::Init();
         <button type="submit" class="popup-window__buttons-enter js-get-auth-code">Вход / регистрация</button>
     </div>
     </form>
+    <div class="popup-window__container">
+        <? if($arResult["AUTH_SERVICES"] && COption::GetOptionString("main", "allow_socserv_authorization", "Y") != "N"):?>
+        <p class="login_as"><?=GetMessage("LOGIN_AS_USER")?></p>
+        <?$APPLICATION->IncludeComponent("bitrix:socserv.auth.form", "icons",
+            array(
+                "AUTH_SERVICES"=>$arResult["AUTH_SERVICES"],
+                "SUFFIX"=>"form",
+            ),
+            $component,
+            array("HIDE_ICONS"=>"Y")
+        );?>
+        <?$APPLICATION->IncludeComponent("bitrix:socserv.auth.form", "",
+            array(
+                "AUTH_SERVICES"=>$arResult["AUTH_SERVICES"],
+                "AUTH_URL"=>$arResult["AUTH_URL"],
+                "POST"=>$arResult["POST"],
+                "POPUP"=>"Y",
+                "SUFFIX"=>"form",
+            ),
+            $component,
+            array("HIDE_ICONS"=>"Y")
+        );?>
+        <?endif?>
+    </div>
 </div>
 <div id="interCode" class="sms-popup popup-window _auto">
     <span class="close-popup"></span>
