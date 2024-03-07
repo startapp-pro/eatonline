@@ -7,7 +7,7 @@
  */
 CJSCore::Init();
 ?>
-<div id="auth" class="popup-window _auto active">
+<div id="auth" class="popup-window _auto">
     <form method="post" action="<?= $arResult["AUTH_URL"] ?>">
     <span class="close-popup"></span>
     <div class="popup-window__container">
