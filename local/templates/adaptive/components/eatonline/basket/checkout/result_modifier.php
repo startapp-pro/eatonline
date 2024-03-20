@@ -4,10 +4,10 @@
  */
 // @todo сделать нормально, множественным свойством
 $paymentTypes = [
-    'courierCash' => $arResult['PLACE']['PROPERTIES']['PLACE_CASH']['VALUE'] ? 'Наличными курьеру' : NULL,
-    'courierCard' => $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_CARD']['VALUE'] ? 'Картой курьеру' : NULL,
-    'card' => $arResult['PLACE']['PROPERTIES']['PLACE_ACQUIRING']['VALUE'] ? 'Онлайн оплата' : NULL,
-    'sberPay' => $arResult['PLACE']['PROPERTIES']['PLACE_SBER_ONLINE']['VALUE'] ? 'Сбербанк онлайн' : NULL,
+    '0' => $arResult['PLACE']['PROPERTIES']['PLACE_CASH']['VALUE'] ? 'Наличными курьеру' : NULL,
+    '1' => $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_CARD']['VALUE'] ? 'Картой курьеру' : NULL,
+    '8' => $arResult['PLACE']['PROPERTIES']['PLACE_ACQUIRING']['VALUE'] ? 'Онлайн оплата' : NULL,
+    '10' => $arResult['PLACE']['PROPERTIES']['PLACE_SBER_ONLINE']['VALUE'] ? 'Сбербанк онлайн' : NULL,
 ];
 
 foreach ($paymentTypes as $paymentType => $paymentName) {

@@ -185,7 +185,7 @@
                     <li data-payment="<?= $paymentType ?>"><?= $paymentName ?></li>
                 <? endforeach; ?>
             </ul>
-            <input name="paymentType" type="hidden" value="courierCash"/>
+            <input name="paymentType" type="hidden" value="<?= array_keys($arResult['PLACE']['PAYMENT_TYPES'])[0] ?>" />
         </div>
         <div class="pay-detail">
             <p>Детали:</p>

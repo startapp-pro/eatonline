@@ -160,13 +160,12 @@ if ($action == 'placeAnOrder') {
         $address = CStringHelper::toWin($request->get('address'));
         $deliveryDay = $request->get('deliveryDay') == 'today' ? 'сегодня' : 'завтра';
         $deliveryTime = $request->get('deliveryTime') ? $request->get('deliveryTime') : 'Как можно быстрее';
-        $paymentType = intval($request->get('paymentType'));
+        $paySystemID = intval($request->get('paymentType'));
         $comments = strval($request->get('comment'));
         $platform = CEnvironment::isMobile() ? 'mobile' : 'desktop';
         $orderType = $request->get('orderType') == 'delivery' ? 0 : 1;
         $persons = $request->get('persons');
         $orderPrice = CCart::getInstance()->getCart()->getPrice();
-        $paySystemID = 1;
 
         if ($USER->IsAuthorized()) {
             $userID = $USER->GetID();
@@ -191,7 +190,7 @@ if ($action == 'placeAnOrder') {
             $address,
             $deliveryDay,
             $deliveryTime,
-            $paymentType
+            $paySystemID
         );
 
         $orderFields = array(
