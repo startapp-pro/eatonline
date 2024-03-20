@@ -83,7 +83,6 @@ $(document).ready(function () {
         let debug = $('.js-debug').prop('checked')
         let title = $('.js-push-title').val()
         let message = $('.js-push-message').val()
-        console
 
         if (!android && !ios && !debug) {
             alert('Выберите устройства, на которые отправить пуш!')

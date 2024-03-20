@@ -723,7 +723,6 @@ $(document).ready(function() {
         }
     }).on('click', 'ul>li', function () {
         let parent = $(this).closest('.select');
-        console.log($(this).data('payment'));
         parent.removeClass('is-open').find('.placeholder').text($(this).text());
         parent.find('input[type=hidden]').attr('value', $(this).data('payment'));
     });
