@@ -102,6 +102,11 @@ END RESETT CSS
   font-weight: 700; }
 @font-face {
   font-family: "OpenSans";
+  src: url("../font/OpenSans/OpenSans-SemiBold.woff") format("woff");
+  font-style: normal;
+  font-weight: 600; }
+@font-face {
+  font-family: "OpenSans";
   src: url("font/OpenSans/OpenSans-Regular.woff") format("woff");
   font-style: normal;
   font-weight: 400; }
