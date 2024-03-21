@@ -30,15 +30,13 @@ class slashCodeMigration extends CIBlockMigration
         ])->fetchAll();
 
         foreach ($elementsCollection as $elementObject) {
-            if (strpos($elementObject['CODE'],'/') > 0) {
-                $newCode = strtolower(CStringHelper::translit(trim($elementObject['NAME']) . '_' . trim($elementObject['IBLOCK_ELEMENTS_ELEMENT_PLACES_PLACE_ADRESS_VALUE'])));
-                $el = new CIBlockElement;
-                $arLoadProductArray = [
-                    'CODE' => $newCode
-                ];
-                $el->Update($elementObject['ID'], $arLoadProductArray);
-                Logger::consoleLog(sprintf('code %s has been changed to %s', $elementObject['CODE'], $newCode));
-            }
+            $newCode = strtolower(CStringHelper::translit(trim($elementObject['NAME']) . '_' . trim($elementObject['IBLOCK_ELEMENTS_ELEMENT_PLACES_PLACE_ADRESS_VALUE'])));
+            $el = new CIBlockElement;
+            $arLoadProductArray = [
+                'CODE' => $newCode
+            ];
+            $el->Update($elementObject['ID'], $arLoadProductArray);
+            Logger::consoleLog(sprintf('code %s has been changed to %s', $elementObject['CODE'], $newCode));
         }
     }
 
