@@ -91,30 +91,36 @@
                     </div>
                     <div class="grid-item">
                         <div class="time-select-block">
-                            <div class="time-select flex align-center justify-between">
-                                Выберите время
-                                <span class="icon icon-arrow-down">
-                                    <svg><use xlink:href="#icon-arrow-down"></use></svg>
-                                </span>
-                            </div>
-                            <div class="time-block">
-                                <div class="time-list-wrap">
-                                    <ul class="time-list">
-                                        <? for ($i = $arResult['OPEN_HOUR']+1; $i <= $arResult['CLOSE_HOUR']; $i++): ?>
-                                        <? $time = date('H:i', mktime($i,00)) ?>
-                                        <li class="<?= $arResult['ALLOWED_HOURS'] && $i < $arResult['CURRENT_HOUR'] ? 'js-disabled-today' : '' ?>">
-                                            <div class="time-unite">
-                                                <input type="radio" name="time" id="time-<?= $i ?>" value="<?= $time ?>" <?= ($i == $arResult['CURRENT_HOUR']) || (is_null($arResult['ALLOWED_HOURS']) && $i == $arResult['OPEN_HOUR']+1)  ? ' checked' : '' ?>>
-                                                <label for="time-<?= $i ?>"><?= $time ?></label>
-                                            </div>
-                                        </li>
-                                        <? endfor; ?>
-                                    </ul>
+                            <? if ($arResult['ALLOWED_HOURS']): ?>
+                                <div class="time-select flex align-center justify-between">
+                                    Выберите время
+                                    <span class="icon icon-arrow-down">
+                                        <svg><use xlink:href="#icon-arrow-down"></use></svg>
+                                    </span>
                                 </div>
-                                <div class="btn-wrapper">
-                                    <a rel="nofollow" href="#" class="btn js-close-time-list">Выбрать</a>
+                                <div class="time-block">
+                                    <div class="time-list-wrap">
+                                        <ul class="time-list">
+                                            <? for ($i = $arResult['OPEN_HOUR'] + 1; $i <= $arResult['CLOSE_HOUR']; $i++): ?>
+                                            <? $time = date('H:i', mktime($i,00)) ?>
+                                            <li class="<?= $arResult['ALLOWED_HOURS'] && $i < $arResult['CURRENT_HOUR'] ? 'js-disabled-today' : '' ?>">
+                                                <div class="time-unite">
+                                                    <input type="radio" name="time" id="time-<?= $i ?>" value="<?= $time ?>" <?= ($i == $arResult['CURRENT_HOUR']) || (is_null($arResult['ALLOWED_HOURS']) && $i == $arResult['OPEN_HOUR']+1)  ? ' checked' : '' ?>>
+                                                    <label for="time-<?= $i ?>"><?= $time ?></label>
+                                                </div>
+                                            </li>
+                                            <? endfor; ?>
+                                        </ul>
+                                    </div>
+                                    <div class="btn-wrapper">
+                                        <a rel="nofollow" href="#" class="btn js-close-time-list">Выбрать</a>
+                                    </div>
                                 </div>
-                            </div>
+                            <? else: ?>
+                                <div class="time-select flex align-center justify-between">
+                                    Заведение закрыто
+                                </div>
+                            <? endif; ?>
                         </div>
                     </div>
                 </div>

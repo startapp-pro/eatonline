@@ -17,9 +17,19 @@ foreach ($paymentTypes as $paymentType => $paymentName) {
 }
 
 $currentHour = date('H') + 1;
-$currentMinute = date('i');
-$openHour = $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] ? $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] : 9;
-$closeHour = $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] ? $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] : 21;
+$currentMinute = intval(date('i'));
+
+if ($arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE']) {
+
+    $currentDay = date('N');
+    $placeScheduleToday = $arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE'][$currentDay - 1];
+    preg_match("/^([0-9]{2}):([0-9]{2})-([0-9]{2}):([0-9]{2})/", $placeScheduleToday, $matches);
+    $openHour = (int)$matches[1];
+    $closeHour = (int)$matches[3];
+} else {
+    $openHour = $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] ? $arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'] : 9;
+    $closeHour = $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] ? $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'] : 21;
+}
 
 if ($USER->isAuthorized()) {
     $arResult['USER_DATA'] = CUserHelper::getInstance()->getUserData($USER->GetID());
@@ -31,10 +41,24 @@ if ($currentMinute > 29) $currentHour++;
 $arResult['CURRENT_HOUR'] = $currentHour;
 $arResult['OPEN_HOUR'] = $openHour;
 $arResult['CLOSE_HOUR'] = $closeHour;
-$arResult['ALLOWED_HOURS'] = ($currentHour < $closeHour) ? $closeHour - $currentHour : NULL;
+
+if ($openHour < $closeHour) { // «акрытие до полуночи
+    $arResult['ALLOWED_HOURS'] = ($currentHour < $closeHour) && ($currentHour > $openHour) ? $closeHour - $currentHour : NULL;
+} else { // «акрытие после полуночи
+
+    if ($currentHour < $openHour && $currentHour > $closeHour) { // ≈сли текущий час находитс€ между закрытием и открытием (в нерабочее врем€)
+        $arResult['ALLOWED_HOURS'] = NULL;
+    } elseif ($currentHour < $closeHour) { // ≈сли текущий час меньше часа закрыти€
+        $arResult['OPEN_HOUR'] = $currentHour;
+        $arResult['ALLOWED_HOURS'] = $closeHour - $currentHour;
+    } elseif ($currentHour >= $openHour) { // ≈сли текущий час больше часа открыти€
+        $arResult['CLOSE_HOUR'] = 24 + $closeHour;
+        $arResult['ALLOWED_HOURS'] = 24 - $currentHour + $closeHour;
+    }
+}
 
 // ѕроверка - рабочий ли сейчас день у заведени€
-$arResult['IS_PLACE_CLOSED'] = checkOutputDays($arResult['PLACE']['PROPERTIES']['PLACE_OUTPUTS']['VALUE']);
+$arResult['IS_PLACE_CLOSED'] = checkOutputDays($arResult['PLACE']['PROPERTIES']['PLACE_OUTPUTS']['VALUE']) || is_null($arResult['ALLOWED_HOURS']);
 if (!$arResult['IS_PLACE_CLOSED']) {
     // ≈сли рабочий - провер€ем расписание и часы работы
     $arResult['IS_PLACE_CLOSED'] = CPlaceHelper::isPlaceClosed($arResult['PLACE']['PROPERTIES']['PLACE_OPEN_HOUR']['VALUE'], $arResult['PLACE']['PROPERTIES']['PLACE_CLOSE_HOUR']['VALUE'], $arResult['PLACE']['PROPERTIES']['PLACE_WORK_TIME']['VALUE']);
