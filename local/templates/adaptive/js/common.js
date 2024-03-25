@@ -699,6 +699,7 @@ $(document).ready(function() {
     $('.js-close-time-list').on('click', function (e) {
         e.preventDefault();
         $('.time-select').click();
+        $('.time-select').html($('input[name="time"]:checked').val());
     });
 
     // Работа с выбором времени доставки
