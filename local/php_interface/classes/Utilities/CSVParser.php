@@ -385,6 +385,64 @@ class CSVParser extends CParser
         }
     }
 
+    public function parseToFile()
+    {
+        Logger::consoleLog('CSVParser has been initiated' . PHP_EOL);
+
+        $items = $this->showItemsArray();
+        $places = [];
+
+        $buffer = fopen($this->fileName . '_rewrited.csv', 'w');
+        $i = 0;
+
+        foreach ($items as $number => $item) {
+
+            if ($number == 0) continue; // Первая строка - названия полей
+            $phones = [];
+
+            if (preg_match('/(\d+)/', $item['WHATSAPP_1'], $matches)) {
+                $phones['WHATSAPP_1'] = $matches[1];
+            }
+
+            if (preg_match('/(\d+)/', $item['WHATSAPP_2'], $matches)) {
+                $phones['WHATSAPP_2'] = $matches[1];
+            }
+
+            if (preg_match('/(\d+)/', $item['WHATSAPP_3'], $matches)) {
+                $phones['WHATSAPP_3'] = $matches[1];
+            }
+
+            if (preg_match('/(\d+)/', $item['PHONE_1'], $matches)) {
+                $phones['PHONE_1'] = $matches[1];
+            }
+
+            if (preg_match('/(\d+)/', $item['PHONE_2'], $matches)) {
+                $phones['PHONE_2'] = $matches[1];
+            }
+
+            if (preg_match('/(\d+)/', $item['PHONE_3'], $matches)) {
+                $phones['PHONE_3'] = $matches[1];
+            }
+
+            $phones = array_unique($phones);
+
+            foreach ($phones as $phoneType => $phone) {
+                $places[] = [
+                    'NUM' => ++$i,
+                    'NAME' => CStringHelper::toUTF(trim($item['NAME'])),
+//                    'ADDRESS' => $item['ADDRESS'],
+                    'PHONE' => $phone,
+//                    'TYPE' => $phoneType
+                ];
+            }
+        }
+
+        foreach($places as $place) {
+            fputcsv($buffer, $place, ';');
+        }
+        fclose($buffer);
+    }
+
     /**
      * Облегченная выборка всех элементов для парсера
      * @return array
