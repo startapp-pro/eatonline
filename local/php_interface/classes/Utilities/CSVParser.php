@@ -30,9 +30,9 @@ class CSVParser extends CParser
         10 => 'REGION',          // Район
         11 => 'COUNTRY',         // Страна
         12 => 'SCHEDULE',        // Часы работы PLACE_WORK_TIME
-        13 => '',                // Часовой пояс
+        13 => 'TIME_ZONE',       // Часовой пояс
         14 => 'RANK',            // Рейтинг
-        15 => '',                // Количество отзывов
+        15 => 'FEEDBACKS_COUNT', // Количество отзывов
         16 => 'PHONE_1',         // Телефон 1
         17 => 'PHONE_2',         // Телефон 2
         18 => 'PHONE_3',         // Телефон 3
@@ -40,8 +40,8 @@ class CSVParser extends CParser
         20 => 'EMAIL_2',         // Почтовый ящик 2
         21 => 'EMAIL_3',         // Почтовый ящик 3
         22 => 'SITE_1',          // Сайт 1
-        23 => '',                // Сайт 2
-        24 => '',                // Сайт 3
+        23 => 'SITE_2',          // Сайт 2
+        24 => 'SITE_3',          // Сайт 3
         25 => '',                // Instagram 1
         26 => '',                // Instagram 2
         27 => '',                // Instagram 3
@@ -385,6 +385,9 @@ class CSVParser extends CParser
         }
     }
 
+    /**
+     * Скрипт для формирования списка заведений с полями Имя-телефон для рассылки
+     */
     public function parseToFile()
     {
         Logger::consoleLog('CSVParser has been initiated' . PHP_EOL);
@@ -439,6 +442,81 @@ class CSVParser extends CParser
 
         foreach($places as $place) {
             fputcsv($buffer, $place, ';');
+        }
+        fclose($buffer);
+    }
+
+    /**
+     * Метод для формирования CSV из данных парсера по компаниям такси
+     */
+    public function parseTaxi()
+    {
+        $items = $this->showItemsArray();
+        $companies = [];
+
+        $buffer = fopen($this->fileName . '_rewrited.csv', 'w');
+
+        $companies[] = [
+            'Наименование',
+            'Описание',
+            'Рубрики',
+            'Адрес',
+            'Комментарий к адресу',
+            'Почтовый индекс',
+            'Микрорайон',
+            'Район',
+            'Город',
+            'Округ',
+            'Регион',
+            'Страна',
+            'Часы работы',
+            'Часовой пояс',
+            'Рейтинг',
+            'Количество отзывов',
+            'Телефон 1',
+            'Телефон 2',
+            'Телефон 3',
+            'E-mail 1',
+            'E-mail 2',
+            'E-mail 3',
+            'Веб-сайт 1',
+            'Веб-сайт 2',
+            'Веб-сайт 3',
+        ];
+        foreach ($items as $number => $item) {
+
+            if ($number == 0) continue; // Первая строка - названия полей
+            $companies[] = [
+                0 => CStringHelper::toWin(trim($item['NAME'])),
+                1 => CStringHelper::toWin(trim($item['DESCRIPTION'])),
+                2 => CStringHelper::toWin(trim($item['CATEGORIES'])),
+                3 => CStringHelper::toWin(trim($item['ADDRESS'])),
+                4 => CStringHelper::toWin(trim($item['ADDRESS_COMMENT'])),
+                5 => CStringHelper::toWin($item['POSTAL_CODE']),
+                6 => CStringHelper::toWin(trim($item['MICRO_DISTRICT'])),
+                7 => CStringHelper::toWin(trim($item['DISTRICT'])),
+                8 => CStringHelper::toWin(trim($item['CITY'])),
+                9 => CStringHelper::toWin(trim($item['NEIGHBOURHOOD'])),
+                10 => CStringHelper::toWin(trim($item['REGION'])),
+                11 => CStringHelper::toWin(trim($item['COUNTRY'])),
+                12 => CStringHelper::toWin($item['SCHEDULE']),
+                13 => CStringHelper::toWin($item['TIME_ZONE']),
+                14 => CStringHelper::toWin(strval($item['RANK'])),
+                15 => CStringHelper::toWin($item['FEEDBACKS_COUNT']),
+                16 => CStringHelper::toWin($item['PHONE_1']),
+                17 => CStringHelper::toWin($item['PHONE_2']),
+                18 => CStringHelper::toWin($item['PHONE_3']),
+                19 => CStringHelper::toWin($item['EMAIL_1']),
+                20 => CStringHelper::toWin($item['EMAIL_2']),
+                21 => CStringHelper::toWin($item['EMAIL_3']),
+                22 => CStringHelper::toWin($item['SITE_1']),
+                23 => CStringHelper::toWin($item['SITE_2']),
+                24 => CStringHelper::toWin($item['SITE_3']),
+            ];
+        }
+
+        foreach($companies as $company) {
+            fputcsv($buffer, $company, ';');
         }
         fclose($buffer);
     }
