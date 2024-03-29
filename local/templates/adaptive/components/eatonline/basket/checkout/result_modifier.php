@@ -1,11 +1,12 @@
 <? if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true) die();
 /**
+ * @var $USER
  * @var $arResult
  */
 // @todo сделать нормально, множественным свойством
 $paymentTypes = [
-    '0' => $arResult['PLACE']['PROPERTIES']['PLACE_CASH']['VALUE'] ? 'Наличными курьеру' : NULL,
-    '1' => $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_CARD']['VALUE'] ? 'Картой курьеру' : NULL,
+    '1' => $arResult['PLACE']['PROPERTIES']['PLACE_CASH']['VALUE'] ? 'Наличными курьеру' : NULL,
+    '3' => $arResult['PLACE']['PROPERTIES']['PLACE_COURIER_CARD']['VALUE'] ? 'Картой курьеру' : NULL,
     '8' => $arResult['PLACE']['PROPERTIES']['PLACE_ACQUIRING']['VALUE'] ? 'Онлайн оплата' : NULL,
     '10' => $arResult['PLACE']['PROPERTIES']['PLACE_SBER_ONLINE']['VALUE'] ? 'Сбербанк онлайн' : NULL,
 ];
