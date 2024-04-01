@@ -152,7 +152,7 @@ class CTelegramAPI
                     }
 
                     if ($placeID = stripcslashes($params[2])) {
-                        CPlace::getInstance()->updateElementProperties($placeID, $chatID);
+                        CPlace::getInstance()->savePlaceTelegramChatID($placeID, $chatID);
                     }
 
                     if (CUserHelper::getInstance()->isUserPlaceAdmin($userID)) {
