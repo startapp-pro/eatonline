@@ -240,4 +240,9 @@ class CPlace extends CIBlockRepository
         }
         return $arResult;
     }
+
+    public function savePlaceTelegramChatID($placeID, $chatID)
+    {
+        $this->updateElementProperties($placeID, ['PLACE_TELEGRAM' => $chatID]);
+    }
 }
