@@ -89,6 +89,7 @@ class CPlaceHelper
     /**
      * @param $placeName
      * @return array
+     * @deprecated у заведений могут быть одинаковые имена, что может вызвать пербои при работе с данным методом
      */
     public static function getPlaceByName($placeName)
     {
@@ -101,7 +102,7 @@ class CPlaceHelper
                 'ID',
                 'CODE',
                 'NAME',
-                'PROPERTY_PLACE_ADMIN',
+                'PROPERTY_PLACE_ADMINS',
                 'PROPERTY_PLACE_ADMIN_WHATSAPP',
                 'PROPERTY_PLACE_CONTACT_PHONE',
                 'PROPERTY_PLACE_ADMIN_PHONES',
