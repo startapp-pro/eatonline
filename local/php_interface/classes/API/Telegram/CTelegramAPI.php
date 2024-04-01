@@ -1,8 +1,10 @@
 <?php
 
 use Bitrix\Main\ArgumentException;
+use Bitrix\Main\NotImplementedException;
 use Bitrix\Main\ObjectPropertyException;
 use Bitrix\Main\SystemException;
+use Bitrix\Sale\Order;
 
 /**
  * Кастомная Api для работы с ботом telegram
@@ -15,38 +17,24 @@ class CTelegramAPI
 
     public const adminChatID = '-950181096';
     public const MESSAGE_GREETINGS = 'Рады приветствовать в системе Eatonline!';
+    public const MESSAGE_ACCEPTED_ORDERS = 'Принятые заказы: ';
+    public const MESSAGE_ACCEPTED_ORDERS_NOT_FOUND = 'Активных заказов нет.';
     public const MESSAGE_INPUT_ORDER_NUMBER = 'Введите номер заказа.';
-    public const MESSAGE_ORDER_ASK = 'Вам пришел заказ?';
     public const MESSAGE_NEW_ORDER = 'У вас новый заказ, приступили к приготовлению!';
     public const MESSAGE_ORDER_DELIVERING = 'Ваш заказ передан службе доставки, и скоро будет у вас!';
     public const MESSAGE_ORDER_ASKING = 'Вы получили заказ?';
     public const MESSAGE_HELP = 'Помощь.';
     public const MESSAGE_DEFAULT = 'Неизвестная команда';
-    public const MESSAGE_ACCESS_DENIED = 'Доступ к данным заказа запрещен';
+    public const MESSAGE_ACCESS_DENIED = 'Доступ к данным заказа запрещен!';
     public const MESSAGE_ORDER_NOT_FOUND = 'Заказ не найден';
     public const MESSAGE_NOT_REGISTERED_CHAT_ID = 'Не зарегистрирован ID чата, обратитесь в поддержку';
+    public const MESSAGE_COMMENT_CHANGED = 'Комментарий к заказу успешно изменён';
+    public const MESSAGE_ENTER_COMMENT = 'Введите новый комментарий';
+    public const ERR_MESSAGE_COMMENT_TOO_LARGE = 'Комментарий слишком длинный (макс.192 символа), постарайтесь уместить в ограничение';
+    public const ERR_MESSAGE_TIME_IS_UP = 'Время редактирования вышло';
 
     public const MESSAGE_ORDER_ACCEPTED = 'Заказ принят в работу, уведомление отправлено клиенту.';
     public const MESSAGE_ORDER_CANCELED = 'Заказ отменен, уведомление отправлено клиенту.';
-
-    private static $commands = [
-
-        // Команды получения статуса заказа
-        'статус заказа' => 'getOrderStatus',
-        'getStatus' => 'getOrderStatus',
-
-        // Команды изменения статуса заказа
-        'accept'    => 'acceptState',
-        'waiting'   => 'waitingState',
-        'process'   => 'processState',
-        'cancel'    => 'cancelState',
-        'ready'     => 'readyState',
-        'delivery'  => 'deliveryState',
-        'finish'    => 'finishState',
-
-        // Команды на установление заказа "оплачен"
-        'payed'     => 'setOrderPayed',
-    ];
 
     protected static $instance = null;
 
@@ -70,16 +58,16 @@ class CTelegramAPI
     public function init()
     {
         $incomingMessage = '';
-        $chat_id = self::adminChatID;
+        $chatID = self::adminChatID;
         $sendData = [];
         $data = json_decode(file_get_contents('php://input'), true);
 
         if (array_key_exists('message', $data)) {
-            $chat_id = $data['message']['chat']['id'];
-            $incomingMessage = $data['message']['text'];
+            $chatID = $data['message']['chat']['id'];
+            $incomingMessage = CStringHelper::toWin($data['message']['text']);
 
         } elseif (array_key_exists('callback_query', $data)) {
-            $chat_id = $data['callback_query']['message']['chat']['id'];
+            $chatID = $data['callback_query']['message']['chat']['id'];
             $incomingMessage = $data['callback_query']['data'];
         }
 
@@ -92,94 +80,217 @@ class CTelegramAPI
                 }
         */
         // @todo пока на коленке, возможно придумается вариант поинтереснее - без конструкции switch
-        $sendData['chat_id'] = $chat_id;
+        $sendData['chat_id'] = $chatID;
 
-        switch ($incomingMessage) {
-            case (preg_match('/^\/start(.+)$/', $incomingMessage, $matches) ? true : false):
+        $userData = CUserHelper::getUserByChatID($chatID);
 
-                if ($userID = base64_decode(stripcslashes($matches[1]))) {
-                    CUserHelper::saveUserChatID($userID, $chat_id);
-                }
+        // Проверка наличия начатого диалога и если не пришел аналогичный запрос
+        if ($userData['UF_WAITING_ANSWER']) {
 
-                if (CUserHelper::getInstance()->isUserPlaceAdmin($userID)) {
-                    $justKeyboard = $this->getKeyBoard([[
-                        ['text' => 'Управление заказом'],
-                        ['text' => 'Помощь']
-                    ]]);
-                } else {
-                    $justKeyboard = $this->getKeyBoard([[
-                        ['text' => 'Параметры'],
-                        ['text' => 'Помощь']
-                    ]]);
-                }
+            switch ($userData['UF_WAITING_ANSWER']) {
 
-                $sendData['text'] = self::MESSAGE_GREETINGS;
-                $sendData['reply_markup'] = $justKeyboard;
-                $this->requestToTelegram($sendData, 'sendMessage');
-                break;
-            case 'S':
-                $sendData['text'] = self::MESSAGE_INPUT_ORDER_NUMBER;
-                $this->requestToTelegram($sendData, 'sendMessage');
-                break;
-            case 'Параметры':
-                $sendData['text'] = self::MESSAGE_ORDER_ASKING;
-                $this->requestToTelegram($sendData, 'sendMessage');
-                break;
-            case 'Помощь':
-                $sendData['text'] = self::MESSAGE_HELP;
-                $this->requestToTelegram($sendData, 'sendMessage');
-                break;
-            case 'askOrder':
+                // Обновление заказа
+                case 'updateOrderComment':
 
-                $inlineKeyboard = $this->getInlineKeyBoard([[
-                    ['text' => 'Принять', 'callback_data' => 'answer_yes'],
-                    ['text' => 'Отменить', 'callback_data' => 'answer_nop']
-                ]]);
+                $order = COrder::getInstance()->getLastUserOrder($userData['ID']);
 
-                $sendData['text'] = self::MESSAGE_ORDER_ASK;
-                $sendData['reply_markup'] = $inlineKeyboard;
-                $this->requestToTelegram($sendData, 'sendMessage');
-                break;
-            case (preg_match('/^answer_([\d]{5,})_(yes|nop)/', $incomingMessage, $matches) ? true : false):
+                CEnvironment::log('tel.DESC', $order->getField('USER_DESCRIPTION'), '/local/php_interface/classes/API/Telegram/telegram.log');
+                CEnvironment::log('tel.MESS', $incomingMessage, '/local/php_interface/classes/API/Telegram/telegram.log');
 
-                $orderID = $matches[2];
-                $answer = $matches[3];
+                if (COrder::isOrderAccepted($order) || COrder::isOrderProcessing($order)) {
 
-                if ($answer == 'yes') {
-                    COrder::getInstance()->processState($orderID);
-                    $sendData['text'] = self::MESSAGE_ORDER_ACCEPTED;
-                } else {
-                    COrder::getInstance()->cancelState($orderID);
-                    $sendData['text'] = self::MESSAGE_ORDER_CANCELED;
-                }
-                $this->requestToTelegram($sendData, 'sendMessage');
-                break;
-            case (preg_match('/^[\d]{5,}$/', $incomingMessage) ? true : false) :
+                    if (mb_strlen($incomingMessage) < 192) {
 
-                if ($user = CUserHelper::getUserByChatID($chat_id)) { // Нашли пользователя?
+                        $order->setField('USER_DESCRIPTION', $incomingMessage);
+                        $order->save();
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_COMMENT_CHANGED);
 
-                    if ($order = COrder::getInstance()->getUserOrderByNumber($incomingMessage)) { // Наши заказ с таким номером?
+                        $collection = $order->getPropertyCollection();
+                        $propPlace = $collection->getItemByOrderPropertyCode('PLACE');
+                        $placeFields = CPlaceHelper::getPlaceByName($propPlace->getValue());
+                        $placeAdmin = CUserHelper::getInstance()->getUserData($placeFields['PROPERTY_PLACE_ADMIN_VALUE']);
 
-                        if ($order->getUserId() == $user['ID']) { // Это действительно заказ этого пользователя?
-
-                            $sendData['text'] = 'Статус заказа: ' . COrder::getInstance()->getOrderStatus($incomingMessage);
-
-                        } else { // Если заказ другого пользотваеля
-                            $sendData['text'] = self::MESSAGE_ACCESS_DENIED . $incomingMessage;
+                        // Если у заведения зарегистрирован ID чата телеграмм - отправляем уведомление об измененном комменте
+                        if ($placeChatID = $placeAdmin['UF_TELEGRAM_CHAT_ID']) {
+                            $this->sendMessage($placeChatID, sprintf('Клиент обновил комментарий к заказу №%s: %s', $order->getField('ACCOUNT_NUMBER'), $incomingMessage));
+                        } else {
+                            $fields = [
+                                'ORDER_NUMBER' => $order->getField('ACCOUNT_NUMBER'),
+                                'NEW_COMMENT'  => $incomingMessage
+                            ];
+                            CWhatsappAPI::sendCommentChange($placeFields['PROPERTY_PLACE_ADMIN_WHATSAPP'], $fields);
                         }
-                    } else { // Если такого заказа не существует
-                        $sendData['text'] = self::MESSAGE_ORDER_NOT_FOUND;
+
+                        // Очистка поля диалога
+                        CUserHelper::getInstance()->setBotCommand($userData['ID'], '');
+
+                    } else {
+                        // Комментарий слишком длинный
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::ERR_MESSAGE_COMMENT_TOO_LARGE);
                     }
-                } else { // Пользователь с таким ID чата не найден
-                    $sendData['text'] = self::MESSAGE_NOT_REGISTERED_CHAT_ID;
+                } else {
+                    // Время редактирования вышло (Статус заказа не "принят" и не "в процессе"
+                    $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::ERR_MESSAGE_TIME_IS_UP);
+
+                    CUserHelper::getInstance()->setBotCommand($userData['ID'], '');
                 }
+                $this->requestToTelegram($sendData, 'sendMessage');
                 break;
-            default:
-                $sendData['text'] = self::MESSAGE_DEFAULT;
-                $this->requestToTelegram($sendData, "sendMessage");
-                break;
+            }
+
+        } else {
+
+            // Ответные реакции бота
+            switch ($incomingMessage) {
+
+                // Старт (регистрация чата, отправка меню)
+                case (preg_match('/^\/start=(.+)&(\d+)$/', $incomingMessage, $matches) ? true : false):
+
+                    if ($userID = base64_decode(stripcslashes($matches[1]))) {
+                        CUserHelper::saveUserChatID($userID, $chatID);
+                    }
+
+                    if ($placeID = base64_decode(stripcslashes($matches[2]))) {
+                        CPlace::getInstance()->updateElementProperties($placeID, $chatID);
+                    }
+
+                    if (CUserHelper::getInstance()->isUserPlaceAdmin($userID)) {
+
+                        $activeOrders = iconv('WINDOWS-1251', 'UTF-8', 'Оформленные заказы');
+
+                        $justKeyboard = $this->getKeyBoard([[
+                            ['text' => $activeOrders]
+                        ]]);
+                    } else {
+
+                        $orderStatus = iconv('WINDOWS-1251', 'UTF-8', 'Статус заказа');
+                        $changeComment = iconv('WINDOWS-1251', 'UTF-8', 'Изменить комментарий');
+
+                        $justKeyboard = $this->getKeyBoard([[
+                            ['text' => $orderStatus, 'callback_data' => COrder::getInstance()->getLastUserOrder($userID)],
+                            ['text' => $changeComment]
+                        ]]);
+                    }
+
+                    $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_GREETINGS);
+                    $sendData['reply_markup'] = $justKeyboard;
+                    $this->requestToTelegram($sendData, 'sendMessage');
+                    break;
+
+                //Помощь
+                case iconv('WINDOWS-1251', 'UTF-8', 'Помощь'): // Жуткие костыли с кодировкой
+                    $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_HELP);
+                    $this->requestToTelegram($sendData, 'sendMessage');
+                    break;
+
+                // Вывод активных заказов для заведения
+                case iconv('WINDOWS-1251', 'UTF-8', 'Активные заказы'):
+
+                    $orders = COrder::getInstance()->getOrders([
+                        'PROPERTY_VAL_BY_CODE_PLACE' => CUserHelper::getInstance()->getUserData($userData['ID'])['WORK_COMPANY'],
+                        'STATUS_ID' => ['N'],
+                    ]);
+
+                    if (count($orders) > 0) {
+
+                        $activeOrders = [];
+                        foreach ($orders as $order) {
+                            $activeOrders[] = [
+                                'text' => iconv('WINDOWS-1251', 'UTF-8', $order['ACCOUNT_NUMBER']),
+                                'callback_data' => $order['ACCOUNT_NUMBER']
+                            ];
+                        }
+
+                        $sendData['reply_markup'] = $this->getInlineKeyBoard([$activeOrders]);
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_ACCEPTED_ORDERS);
+
+                    } else {
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_ACCEPTED_ORDERS_NOT_FOUND);
+                    }
+
+                    $this->requestToTelegram($sendData, 'sendMessage');
+                    break;
+
+                // Изменить комментарий последнего заказа
+                case (preg_match('/^Изменить комментарий/', $incomingMessage) ? true : false):
+
+                    if ($order = COrder::getInstance()->getLastUserOrder($userData['ID'])) {
+
+                        if (COrder::isOrderAccepted($order) || COrder::isOrderProcessing($order)) {
+
+                            $comment = $order->getField('USER_DESCRIPTION');
+                            $message = sprintf('Ваш прошлый комментарий: %s. %s', $comment, self::MESSAGE_ENTER_COMMENT);
+
+                            CUserHelper::getInstance()->setBotCommand($userData['ID'], 'updateOrderComment');
+                        } else {
+                            $message = self::ERR_MESSAGE_TIME_IS_UP;
+                        }
+                    } else {
+                        $message = self::MESSAGE_ORDER_NOT_FOUND;
+                    }
+
+                    $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', $message);
+
+                    $this->requestToTelegram($sendData, 'sendMessage');
+                    break;
+
+                // Ответ заведения на оформленный заказ (принять/отклонить)
+                case (preg_match('/^answer_(.+)_(yes|nop)/', $incomingMessage, $matches) ? true : false):
+
+                    $orderID = base64_decode($matches[1]);
+                    $answer = $matches[2];
+
+                    // @todo Сделать обработку для защиты от несанкционированного доступа!
+
+                    if ($answer == 'yes') {
+                        COrder::getInstance()->processState($orderID);
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_ORDER_ACCEPTED);
+                    } else {
+                        COrder::getInstance()->cancelState($orderID);
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_ORDER_CANCELED);
+                    }
+                    $this->requestToTelegram($sendData, 'sendMessage');
+                    break;
+
+                // Узнать статус заказа по номеру
+                case (preg_match('/^[\d]{5,}$/', $incomingMessage) ? true : false) :
+
+                    if ($user = CUserHelper::getUserByChatID($chatID)) { // Нашли пользователя?
+
+                        if ($order = COrder::getInstance()->getUserOrderByNumber($incomingMessage)) { // Наши заказ с таким номером?
+
+                            if ($order->getUserId() == $user['ID']) { // Это действительно заказ этого пользователя?
+
+                                $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', 'Статус заказа №' . $incomingMessage . ': ' . COrder::$statusNames[COrder::getInstance()->getOrderStatus($incomingMessage)]);
+
+                            } else { // Если заказ другого пользотваеля
+                                $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_ACCESS_DENIED);
+                            }
+                        } else { // Если такого заказа не существует
+                            $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_ORDER_NOT_FOUND);
+                        }
+                    } else { // Пользователь с таким ID чата не найден
+                        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_NOT_REGISTERED_CHAT_ID);
+                    }
+                    $this->requestToTelegram($sendData, "sendMessage");
+                    break;
+
+                // Отправка статуса заказа
+                case (preg_match('/^Статус заказа/', $incomingMessage) ? true : false):
+                    $order = COrder::getInstance()->getLastUserOrder($userData['ID']);
+                    $statusID = $order->getField('STATUS_ID');
+                    $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', 'Статус заказа №' . $incomingMessage . ': ' . COrder::$statusNames[COrder::$orderStatuses[$statusID]]);
+                    break;
+
+                default:
+                    CEnvironment::log('telegram', $incomingMessage, '/local/php_interface/classes/API/Telegram/telegram.log');
+                    $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', self::MESSAGE_DEFAULT);
+                    $this->requestToTelegram($sendData, "sendMessage");
+                    break;
+            }
         }
-        $sendData['text'] = CStringHelper::toUTF($sendData['text']);
+
+        $sendData['text'] = iconv('WINDOWS-1251', 'UTF-8', $sendData['text']);
         $this->setFileLog($sendData);
     }
 
@@ -187,15 +298,26 @@ class CTelegramAPI
      * Отправляет сообщение в чат телеграм. При ошибке - отчитывается в лог
      * @param $chatID
      * @param $text
+     * @param $keyboard
      * @return array|bool
      */
-    public function sendMessage($chatID, $text)
+    public function sendMessage($chatID, $text, $keyboard = false)
     {
         $query = [
             'chat_id' 	=> $chatID,
-            'text'  	=> iconv('WINDOWS-1251', 'UTF-8', $text),
-            'parse_mode' => 'html'
+            'text'  	=> iconv('WINDOWS-1251', 'UTF-8', $text)
         ];
+
+        if ($keyboard) {
+
+            $accept = iconv('WINDOWS-1251', 'UTF-8', 'Принять');
+            $cancel = iconv('WINDOWS-1251', 'UTF-8', 'Отменить');
+
+            $query['reply_markup'] = $this->getInlineKeyBoard([[
+                ['text' => $accept, 'url' => sprintf('tel:%s', '79220242417')],
+                ['text' => $cancel, 'url' => sprintf('https://eatonline.ru/status/%s/', 55555)]
+            ]]);
+        }
 
         $response = $this->requestToTelegram($query, 'sendMessage');
 
@@ -206,52 +328,51 @@ class CTelegramAPI
         return $response;
     }
 
-    public function askAboutNewOrder(\Bitrix\Sale\Order $order, $messageFields)
+    /**
+     * Отправляет уведомление заведению о новом заказе
+     * @param $telegramChatID
+     * @param Order $order
+     * @param $messageFields
+     * @return false|mixed
+     */
+    public function askAboutNewOrder($telegramChatID, Order $order, $messageFields)
     {
-        $collection = $order->getPropertyCollection();
-        $propPlace = $collection->getItemByOrderPropertyCode('PLACE');
-        $placeFields = CPlaceHelper::getPlaceByName($propPlace->getValue());
-        $placeAdmin = CUserHelper::getInstance()->getUserData($placeFields['PROPERTY_PLACE_ADMIN_VALUE']);
+        $message = sprintf(
+            'Добрый день! В %s поступил заказ №%s, на %s, к %s.%s',
+            $messageFields['PLACE_NAME'],
+            $order->getField('ACCOUNT_NUMBER'),
+            $messageFields['CLIENT_DAY'],
+            $messageFields['CLIENT_TIME'],
+            PHP_EOL
+        );
 
-        // Если у заведения зарегистрирован ID чата телеграмм - отправляем уведомление о новом заказе
-        if ($telegramChatID = $placeAdmin['UF_TELEGRAM_CHAT_ID']) {
+        $comment = $messageFields['COMMENT'] ? $messageFields['COMMENT'] : 'Нет';
 
-            $message = sprintf(
-                'Добрый день! В %s поступил заказ №%s, на %s, к %s.%s',
-                $placeFields['NAME'],
-                $order->getField('ACCOUNT_NUMBER'),
-                $messageFields['CLIENT_DAY'],
-                $messageFields['CLIENT_TIME'],
-                PHP_EOL
-            );
+        $message .= $messageFields['DISHES'] . PHP_EOL;
+        $message .= 'Итого: ' . $messageFields['PRICE'] . 'р. ' . PHP_EOL;
+        $message .= $messageFields['PAY_SYSTEM'] . PHP_EOL;
+        $message .= 'Клиент: ' . PHP_EOL;
+        $message .= $messageFields['CLIENT_NAME'] . ' ' . $messageFields['CLIENT_PHONE'] . PHP_EOL;
+        $message .= 'Комментарий к заказу: ' . $comment . PHP_EOL;
+        $message .= 'Обязательно свяжитесь с клиентом для подтверждения заказа - чтобы клиент не волновался и знал, что заказ принят в работу';
+/*
+        $accept = iconv('WINDOWS-1251', 'UTF-8', 'Принять');
+        $cancel = iconv('WINDOWS-1251', 'UTF-8', 'Отменить');
 
-            $comment = $messageFields['COMMENT'] ? $messageFields['COMMENT'] : 'Нет';
+        $encodedOrderID = base64_encode($order->getId());
 
-            $message .= $messageFields['DISHES'] . PHP_EOL;
-            $message .= 'Итого: ' . $messageFields['PRICE'] . 'р. ' . PHP_EOL;
-            $message .= $messageFields['PAY_SYSTEM'] . PHP_EOL;
-            $message .= 'Клиент: ' . PHP_EOL;
-            $message .= $messageFields['CLIENT_NAME'] . ' ' . $messageFields['CLIENT_PHONE'] . PHP_EOL;
-            $message .= 'Комментарий к заказу: ' . $comment . PHP_EOL;
-            $message .= 'Обязательно свяжитесь с клиентом для подтверждения заказа - чтобы клиент не волновался и знал, что заказ принят в работу';
+        $inlineKeyboard = $this->getInlineKeyBoard([[
+            ['text' => $accept, 'callback_data' => sprintf('answer_%s_yes', $encodedOrderID)],
+            ['text' => $cancel, 'callback_data' => sprintf('answer_%s_nop', $encodedOrderID)]
+        ]]);
+*/
+        $sendData = [
+            'chat_id' => $telegramChatID,
+            'text' => iconv('WINDOWS-1251', 'UTF-8', $message),
+            // 'reply_markup' => $inlineKeyboard,
+        ];
 
-            $accept = iconv('WINDOWS-1251', 'UTF-8', 'Принять');
-            $cancel = iconv('WINDOWS-1251', 'UTF-8', 'Отменить');
-
-            $inlineKeyboard = $this->getInlineKeyBoard([[
-                ['text' => $accept, 'callback_data' => sprintf('answer_%s_yes', $order->getId())],
-                ['text' => $cancel, 'callback_data' => sprintf('answer_%s_nop', $order->getId())]
-            ]]);
-
-            $sendData = [
-                'chat_id' => $telegramChatID,
-                'text' => iconv('WINDOWS-1251', 'UTF-8', $message),
-                'reply_markup' => $inlineKeyboard,
-            ];
-
-            return $this->requestToTelegram($sendData, "sendMessage");
-        }
-        return false;
+        return $this->requestToTelegram($sendData, "sendMessage");
     }
 
     /**
@@ -278,41 +399,6 @@ class CTelegramAPI
         $this->requestToTelegram($sendData, "sendMessage");
     }
 
-    /** Меняем клавиатуру Vote
-     * @param $data
-     * @param $emoji
-     * @param $callback_query_id
-     */
-    private function changeVote($data, $emoji, $callback_query_id)
-    {
-        $text = $this->requestToTelegram($data, 'editMessageReplyMarkup')
-            ? CStringHelper::toUTF('Вы проголосовали ') . hex2bin($emoji)
-            : CStringHelper::toUTF('Непредвиденная ошибка, попробуйте позже.');
-
-        $this->requestToTelegram([
-            'callback_query_id' => $callback_query_id,
-            'text' => $text,
-            'cache_time' => 30,
-        ], 'answerCallbackQuery');
-    }
-
-    /**
-     * Устанавливаем новые значения Vote
-     * @param $data
-     * @return string
-     */
-    private function setParams($data)
-    {
-        $params = explode("_", $data);
-        $params[1] ? $params[2]++ : $params[3]++;
-        $arr[] = $this->getInlineKeyBoard([[
-            ['text' => hex2bin('F09F918D') . ' ' . $params[2], 'callback_data' => 'vote_1_' . $params[2] . '_' . $params[3]],
-            ['text' => hex2bin('F09F918E') . ' ' . $params[3], 'callback_data' => 'vote_0_' . $params[2] . '_' . $params[3]]
-        ]]);
-        $arr[] = $params[1] ? 'F09F918D' : 'F09F918E';
-        return $arr;
-    }
-
     /**
      * Кнопки в сообщении
      * @param $data
@@ -321,8 +407,8 @@ class CTelegramAPI
     private function getInlineKeyBoard($data)
     {
         $inlineKeyboard = array(
-            "inline_keyboard" => $data,
-            "one_time_keyboard" => true
+            'inline_keyboard' => $data,
+            'resize_keyboard' => true,
         );
         return json_encode($inlineKeyboard);
     }
@@ -334,10 +420,10 @@ class CTelegramAPI
      */
     private function getKeyBoard($data)
     {
-        $keyboard = array(
+        $keyboard = [
             "keyboard" => $data,
             "resize_keyboard" => true
-        );
+        ];
         return json_encode($keyboard);
     }
 
