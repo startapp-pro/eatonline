@@ -99,7 +99,6 @@ if ($arParams['action'] == 'add') {
 
     $arProps = [
         'DISH_PLACE'         => $arParams['PLACE'],
-        'DISH_BY_UNITS'      => $arParams['measure'], // Вес у других единицах
         'DISH_RATING'        => $rating,  // Рейтинг блюда
         //'DISH_BY_WEIGHT'    => $arParams['measure'], // На развес
         //'DISH_DET_WEIGHT'    => $arParams['measure'],// Расшифровка веса
@@ -107,6 +106,8 @@ if ($arParams['action'] == 'add') {
         //'ADDONS'            => $propertyAddons,
         //'OLD_PRICE'         => $arParams['AddNewDishOldPrice']
     ];
+
+    empty($arParams['measure']) ?: $arProps['DISH_BY_UNITS'] = $arParams['measure']; // Вес у других единицах
 
     $arFields = array(
         'ACTIVE'            => 'Y',

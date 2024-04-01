@@ -438,6 +438,7 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
                         <div class="weight edit-element">
                             <label for="selectMeasure"></label>
                             <select name="measure" id="selectMeasure" class="measure">
+                                <option value="0">гр.</option>
                                 <? foreach ($arResult['MEASURE_TYPES'] as $measureType): ?>
                                     <option value="<?= $measureType['ID'] ?>"><?= $measureType['VALUE'] ?></option>
                                 <? endforeach; ?>
