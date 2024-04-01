@@ -144,9 +144,9 @@ class CTelegramAPI
             switch ($incomingMessage) {
 
                 // Старт (регистрация чата, отправка меню)
-                case (preg_match('/^\/start=(.+)$/', $incomingMessage, $matches) ? true : false):
+                case (preg_match('/^\/start(.+)$/', $incomingMessage, $matches) ? true : false):
 
-                    preg_match('/^(\d+)&(\d+)$/', base64_decode($matches), $params);
+                    preg_match('/^(\d+)&(\d+)$/', base64_decode($matches[1]), $params);
                     if ($userID = stripcslashes($params[1])) {
                         CUserHelper::saveUserChatID($userID, $chatID);
                     }
