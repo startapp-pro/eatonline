@@ -22,7 +22,7 @@ if ($_REQUEST['place']) {
             <i class="blackB dot"></i> Часа
             <i class="redB dot"></i> 20 минут
         </span>
-        <a href="https://telegram.me/eatonlinebot?start=<?= base64_encode($USER->getId()) ?>&<?= base64_encode($place['ID']) ?>" class="btn-white" target="_blank">Перейти к боту</a>
+        <a href="https://telegram.me/eatonlinebot?start=<?= base64_encode($USER->getId() . '&' . $place['ID']) ?>" class="btn-white" target="_blank">Перейти к боту</a>
         <a href="/crm/<?= $place['CODE'] ?>/history/" class="btn-white">История</a>
     </div>
 <? endif; ?>

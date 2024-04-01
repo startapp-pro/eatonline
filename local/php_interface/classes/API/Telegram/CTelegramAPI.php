@@ -144,13 +144,14 @@ class CTelegramAPI
             switch ($incomingMessage) {
 
                 // Старт (регистрация чата, отправка меню)
-                case (preg_match('/^\/start=(.+)&(\d+)$/', $incomingMessage, $matches) ? true : false):
+                case (preg_match('/^\/start=(.+)$/', $incomingMessage, $matches) ? true : false):
 
-                    if ($userID = base64_decode(stripcslashes($matches[1]))) {
+                    preg_match('/^(\d+)&(\d+)$/', base64_decode($matches), $params);
+                    if ($userID = stripcslashes($params[1])) {
                         CUserHelper::saveUserChatID($userID, $chatID);
                     }
 
-                    if ($placeID = base64_decode(stripcslashes($matches[2]))) {
+                    if ($placeID = stripcslashes($params[2])) {
                         CPlace::getInstance()->updateElementProperties($placeID, $chatID);
                     }
 
