@@ -284,8 +284,11 @@ if ($action == 'placeAnOrder') {
                     'COMMENT'           => $orderFields['USER_DESCRIPTION'],
                 ];
 
-                // Пробуем отправить сообщение в telegram
-                $telegramResponse = CTelegramAPI::getInstance()->askAboutNewOrder($order, $messageFields);
+                // Если у заведения зарегистрирован ID чата телеграмм - отправляем уведомление о новом заказе
+                if ($place['PROPERTIES']['PLACE_TELEGRAM']['VALUE']) {
+                    // Пробуем отправить сообщение в telegram
+                    $telegramResponse = CTelegramAPI::getInstance()->askAboutNewOrder($place['PROPERTIES']['PLACE_TELEGRAM']['VALUE'], $order, $messageFields);
+                }
 
                 if (!$telegramResponse['ok']) {
                     // Если в telegram не улетело - пишем в whatsapp
