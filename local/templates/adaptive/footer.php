@@ -56,10 +56,10 @@
         <div class="footer__bottom">
             <div class="container flex align-center justify-between">
                 <div class="footer__bottom__left">
-                    ©2012-<?= date("Y") ?>, eatonline.ru<br> <a href="#" target="_blank">Х ѕолитика конфиденциальности</a> <a
+                    ©2012-<?= date("Y") ?>, eatonline.ru<br> <a href="/static_pages/privacy.html" target="_blank">Х ѕолитика конфиденциальности</a> <a
                             rel="nofollow"
                             href="http://eatonline.ru/agreement" target="_blank">Х ”слови€ использовани€</a> <a
-                            rel="nofollow" href="#" target="_blank">Х ѕублична€
+                            rel="nofollow" href="/static_pages/offer.html" target="_blank">Х ѕублична€
                         оферта</a>
                 </div>
                 <div class="footer__bottom__right">
