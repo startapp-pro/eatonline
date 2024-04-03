@@ -166,6 +166,8 @@ if ($action == 'placeAnOrder') {
         $orderType = $request->get('orderType') == 'delivery' ? 0 : 1;
         $persons = $request->get('persons');
         $orderPrice = CCart::getInstance()->getCart()->getPrice();
+        
+        if (empty($paySystemID) || IS_NULL($paySystemID)) $paySystemID = 1;
 
         if ($USER->IsAuthorized()) {
             $userID = $USER->GetID();
