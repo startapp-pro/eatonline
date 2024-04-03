@@ -197,7 +197,7 @@ $(document).ready(function() {
             name.focus();
         } else if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
             phone.focus();
-        } else if (!address.val()) {
+        } else if (!address.val() && $('#delivery').is(':checked')) {
             address.focus();
         } else {
             placeAnOrder();
