@@ -107,11 +107,8 @@ class TaxiParser extends CParser
                 }
             }
             $i++;
-            if ($i > 10) {
-                fclose($buffer);
-                CFG::dump($this->items);
-            }
         }
+        fclose($buffer);
     }
 
     public static function convertString($string)
