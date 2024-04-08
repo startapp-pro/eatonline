@@ -3147,7 +3147,7 @@ a.ui-button:active,
             flex: none;
     width: 7em;
     height: 5em;
-    background: transparent url("../img/empty-photo.png") left top no-repeat;
+    background: transparent url("/local/templates/crm/img/empty-photo.png") left top no-repeat;
     background-size: contain;
     position: absolute;
     top: 10px;

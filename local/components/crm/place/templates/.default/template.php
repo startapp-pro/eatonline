@@ -376,7 +376,7 @@ color: #A6A6A6;">Блюда в данной категории не показываются пользователям</p>
 <div class="popup" id="add-new-product">
     <form method="post" class="js-add-dish-form">
         <div class="add-new__img">
-            <img class="addimg2" src="img/product.png" alt="">
+            <img class="addimg2" src="/local/templates/crm/img/empty-photo.png" alt="">
             <div class="file file--orange">
                 <input onclick="uploadImg(); return false;" type="button" id="file1">
                 <label for="file1" class="btn-orange btn--lt">
