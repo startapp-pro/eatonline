@@ -6,7 +6,6 @@ class TaxiParser extends CParser
     private $dom;
     private $url;
     private $rules;
-    private $fileName;
     private $items = [];
     private $fields = [
         'CITY' => 'Населённый пункт',
@@ -29,85 +28,81 @@ class TaxiParser extends CParser
 
         $this->url = $url;
         $this->dom = $this->getLinkContent($url);
-        $this->fileName = $_SERVER['DOCUMENT_ROOT'] . '/taxi.csv';
         $this->items = [];
         $this->rules = [
             'MENU' => '.col-xs-12 ul li a',
         ];
     }
 
-    public function parse()
+    public function parse($cityNumber)
     {
         $cities = $this->_findLinks($this->rules['MENU']);
-        $buffer = fopen($this->fileName, 'w');
+        $buffer = fopen(sprintf('%s/local/parser/%s_taxi.csv', $_SERVER['DOCUMENT_ROOT'], strtolower($cities[$cityNumber]['name'])), 'w');
+        Logger::print($cities[$cityNumber]['name'], false);
         fputcsv($buffer, $this->fields, ';');
-        $i = 0;
+        $link = sprintf('%s%s/', $this->url, str_replace('/', '', $cities[$cityNumber]['link']));
+        if (strpos($link, '#') === false) { // Если ссылка не вяляется указателем
 
-        // Проход по городам
-        foreach ($cities as $city) {
-            $link = sprintf('%s%s/', $this->url, str_replace('/', '', $city['link']));
-            if (strpos($link, '#') === false) { // Если ссылка не вяляется указателем
+            $pageContent = $this->getLinkContent($link);
+            $categoriesEntry = $pageContent->find('.page_item');
 
-                $pageContent = $this->getLinkContent($link);
-                $categoriesEntry = $pageContent->find('.page_item');
+            foreach ($categoriesEntry as $i => $row) {
 
-                foreach ($categoriesEntry as $i => $row) {
+                $ent = pq($row);
 
-                    $ent = pq($row);
+                $this->items[$i] = [
+                    'CITY' => $cities[$cityNumber]['name'],
+                    'NAME' => self::convertString(trim($ent->find('.taxi-name a')->text())),
+                ];
 
-                    $this->items[$i] = [
-                        'CITY' => $city['name'],
-                        'NAME' => self::convertString(trim($ent->find('.taxi-name a')->text())),
-                    ];
+                // Разбор ссылок на телефоны
+                $taxiLinks = $ent->find('a');
+                foreach ($taxiLinks as $linkRow) {
 
-                    // Разбор ссылок на телефоны
-                    $taxiLinks = $ent->find('a');
-                    foreach ($taxiLinks as $linkRow) {
+                    $link = strtolower(self::convertString(pq($linkRow)->attr('href')));
 
-                        $link = strtolower(self::convertString(pq($linkRow)->attr('href')));
-
-                        // Обработка телефонов (их может быть несколько, тогда записываем через ,)
-                        if (strpos($link, 'el:') > 0) {
-                            $phone = preg_replace("/[^0-9]/", '', $link);
-                            if (empty($this->items[$i]['PHONES'])) {
-                                $this->items[$i]['PHONES'] = $phone;
-                            } else {
-                                $this->items[$i]['PHONES'] = sprintf('%s, %s', $this->items[$i]['PHONES'], $phone);
-                            }
-                        }
-                        if (strpos($link, 'wa') !== false) $this->items[$i]['WHATSAPP'] = preg_replace("/[^0-9]/", '', $link);
-
-                        if (strpos($link, 'telegram')) $this->items[$i]['TELEGRAM'] = $link;
-                    }
-
-                    // Если какие то данные не указаны - нужно записать пустые строки, чтобы не рушить структуру CSV
-                    if (empty($this->items[$i]['PHONES'])) $this->items[$i]['PHONES'] = '';
-                    if (empty($this->items[$i]['WHATSAPP'])) $this->items[$i]['WHATSAPP'] = '';
-                    if (empty($this->items[$i]['TELEGRAM'])) $this->items[$i]['TELEGRAM'] = '';
-
-                    // Разбор информации о компании
-                    $taxiInfo = $ent->find('.taxi-info li');
-                    foreach ($taxiInfo as $k => $infoRow) {
-
-                        $span = self::convertString(trim(pq($infoRow)->find('span')->text()));
-                        if ($k == 0) {
-                            $this->items[$i]['SCHEDULE'] = $span;
-                        }
-                        if ($k == 1) {
-                            $this->items[$i]['PRICE'] = $span;
-                        }
-                        if ($k == 2) {
-                            $this->items[$i]['RATE'] = $span;
-                        }
-                        if ($k > 2) {
-                            $this->items[$i]['OTHER'] .= $span;
+                    // Обработка телефонов (их может быть несколько, тогда записываем через ,)
+                    if (strpos($link, 'el:') > 0) {
+                        $phone = preg_replace("/[^0-9]/", '', $link);
+                        if (empty($this->items[$i]['PHONES'])) {
+                            $this->items[$i]['PHONES'] = $phone;
+                        } else {
+                            $this->items[$i]['PHONES'] = sprintf('%s, %s', $this->items[$i]['PHONES'], $phone);
                         }
                     }
-                    fputcsv($buffer, $this->items[$i], ';');
+                    if (strpos($link, 'wa') !== false) $this->items[$i]['WHATSAPP'] = preg_replace("/[^0-9]/", '', $link);
+
+                    if (strpos($link, 'telegram')) $this->items[$i]['TELEGRAM'] = $link;
                 }
+
+                // Если какие то данные не указаны - нужно записать пустые строки, чтобы не рушить структуру CSV
+                if (empty($this->items[$i]['PHONES'])) $this->items[$i]['PHONES'] = '';
+                if (empty($this->items[$i]['WHATSAPP'])) $this->items[$i]['WHATSAPP'] = '';
+                if (empty($this->items[$i]['TELEGRAM'])) $this->items[$i]['TELEGRAM'] = '';
+
+                // Разбор информации о компании
+                $taxiInfo = $ent->find('.taxi-info li');
+                foreach ($taxiInfo as $k => $infoRow) {
+
+                    $span = self::convertString(trim(pq($infoRow)->find('span')->text()));
+                    if ($k == 0) {
+                        $this->items[$i]['SCHEDULE'] = $span;
+                    }
+                    if ($k == 1) {
+                        $this->items[$i]['PRICE'] = $span;
+                    }
+                    if ($k == 2) {
+                        $this->items[$i]['RATE'] = $span;
+                    }
+                    if ($k > 2) {
+                        $this->items[$i]['OTHER'] .= $span;
+                    }
+                }
+                fputcsv($buffer, $this->items[$i], ';');
             }
-            $i++;
+
         }
+
         fclose($buffer);
     }
 
