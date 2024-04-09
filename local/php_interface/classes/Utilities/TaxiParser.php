@@ -37,7 +37,7 @@ class TaxiParser extends CParser
     public function parse($cityNumber)
     {
         $cities = $this->_findLinks($this->rules['MENU']);
-        $buffer = fopen(sprintf('%s/local/parser/%s_taxi.csv', $_SERVER['DOCUMENT_ROOT'], strtolower($cities[$cityNumber]['name'])), 'w');
+        $buffer = fopen(sprintf('%s/local/parser/%s_taxi.csv', $_SERVER['DOCUMENT_ROOT'], CStringHelper::translit($cities[$cityNumber]['name'])), 'w');
         Logger::print($cities[$cityNumber]['name'], false);
         fputcsv($buffer, $this->fields, ';');
         $link = sprintf('%s%s/', $this->url, str_replace('/', '', $cities[$cityNumber]['link']));
