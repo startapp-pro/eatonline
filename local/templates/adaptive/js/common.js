@@ -158,6 +158,9 @@ let eatonlineApp = {
         support:        '.js-screen-support',
         lk:             '.js-screen-lk',
     },
+    data: {
+        authPhone : ''
+    },
     open: function (item) {
         $(item.selector).addClass('active')
     },
@@ -342,12 +345,15 @@ $(document).ready(function() {
     });
 
     $(document).on('click', '.js-get-auth-code', function (e) {
+
         e.preventDefault();
-        let phone = $('.js-auth-phone-input')
-        if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
-            phone.addClass('_invalid')
+        let phoneBlock = $(this).parent().find('.js-auth-phone-input')
+        eatonlineApp.data.authPhone = phoneBlock.val();
+
+        if (!eatonlineApp.data.authPhone || !eatonlineApp.validatePhone(eatonlineApp.data.authPhone)) {
+            phoneBlock.addClass('_invalid')
         } else {
-            eatonlineApp.getCode(phone.val()).done(function (response) {
+            eatonlineApp.getCode(eatonlineApp.data.authPhone).done(function (response) {
                 if (response.status === 'success') {
                     eatonlineApp.closeModal('auth')
                     $('.js-auth-phone').html(response.phone);
@@ -375,15 +381,15 @@ $(document).ready(function() {
     $('.js-check-auth-code-desktop').on('click', function (e) {
         e.preventDefault();
         let button = $('.js-check-auth-code-desktop')
-        button.val('Авторизация...')
+        button.text('Авторизация...')
         button.attr('disabled', 'disabled')
-        eatonlineApp.checkCodeAndLogin($('.js-auth-phone-input').val(),'.js-auth-code').done(function (response) {
+        eatonlineApp.checkCodeAndLogin(eatonlineApp.data.authPhone,'.js-auth-code').done(function (response) {
             if (response.status === 'success') {
                 eatonlineApp.closeModal('interCode')
                 window.location.href = 'https://eatonline.ru/lk/'
             } else {
                 button.removeAttr('disabled')
-                button.val('Вход')
+                button.text('Вход')
                 $('.js-auth-code').addClass('_invalid')
                 $('.js-wrong-code').show()
             }
@@ -469,10 +475,11 @@ $(document).ready(function() {
     $('.js-show-input-code-form').on('click', function (e) {
         e.preventDefault();
 
-        let phone = $('.js-auth-phone-input')
+        let phoneBlock = $(this).parent().find('.js-auth-phone-input')
+        eatonlineApp.data.authPhone = phoneBlock.val()
 
-        if (!phone.val() || !eatonlineApp.validatePhone(phone.val())) {
-            phone.focus();
+        if (!eatonlineApp.data.authPhone || !eatonlineApp.validatePhone(eatonlineApp.data.authPhone)) {
+            phoneBlock.focus();
         } else {
             $.ajax({
                 url: '/ajax/auth.php',
@@ -480,7 +487,7 @@ $(document).ready(function() {
                 dataType: 'json',
                 data: {
                     action: 'getSMSCode',
-                    phone: phone.val()
+                    phone: eatonlineApp.data.authPhone
                 },
                 beforeSend: function () {
                     eatonlineApp.showPreloader()
@@ -494,7 +501,7 @@ $(document).ready(function() {
                         $('.js-wrong-phone-alert').hide();
                         eatonlineApp.showInputCodeForm();
                     } else {
-                        phone.focus();
+                        phoneBlock.focus();
                         $('.js-wrong-phone-alert').show();
                     }
                 }

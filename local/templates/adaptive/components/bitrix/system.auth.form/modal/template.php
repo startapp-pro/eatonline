@@ -37,7 +37,7 @@ CJSCore::Init();
         <?endif?>
     </div>
 </div>
-<div id="interCode" class="sms-popup popup-window _auto">
+<div id="interCode" class="sms-popup popup-window">
     <span class="close-popup"></span>
     <div class="popup__content">
         <span class="h2">¬ведите код из SMS</span>
