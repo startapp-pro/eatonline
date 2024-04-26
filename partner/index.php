@@ -25,7 +25,7 @@ global $USER;
                 <p class="p1">Eatonline - это сервис заказа готовых блюд из кафе и ресторанов.</p>
                 <p class="p2">Дополнительный канал продаж<br>для вашего бизнеса.</p>
                 <div class="button">
-                    <a href="#block-four" class="btn more_btn btn-primary">Оставить заявку</a>
+                    <a onclick="yaCounter31773131.reachGoal('zayavka_partner');" href="mailto:aleksandr-direktov@yandex.ru" class="btn more_btn btn-primary">Оставить заявку</a>
                 </div>
             </div>
             <div class="block-one_right">
@@ -142,7 +142,7 @@ global $USER;
                 <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/ipad1_se.png" alt="ipad1_se">
             </div>
             <div class="buttonRequest">
-                <a href="#formHeadWrap" class="btn more_btn btn-primary">Оставить заявку</a>
+                <a href="mailto:aleksandr-direktov@yandex.ru" onclick="yaCounter31773131.reachGoal('zayavka_partner');" class="btn more_btn btn-primary">Оставить заявку</a>
             </div>
             <div class="aboutCosget">
                 <p>Узнать о сервисе<br>Eatonline <a href="/about/">подробнее</a></p>
@@ -211,7 +211,7 @@ global $USER;
                         <textarea placeholder="Комментарий" name="comment"></textarea>
                     </div>
                     <div class="submitButton">
-                        <input type="button" value="Отправить" name="registration" class="registration_submit_mobile js-submit-form" id="submit">
+                        <input onclick="yaCounter31773131.reachGoal('zayavka_partner');" type="button" value="Отправить" name="registration" class="registration_submit_mobile js-submit-form" id="submit">
                     </div>
                     <div class="securityPolicy">
                         <p>Нажимая на кнопку «Отправить», вы<br> соглашаетесь <a href="https://eatonline.ru/personal.php">политикой обработки<br> персональных данных.</a></p>
