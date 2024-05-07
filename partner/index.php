@@ -130,6 +130,26 @@ global $USER;
                 </div>
                 <div class="string4"></div>
             </div>
+            <div class="block-four" id="block-five">
+                <div class="head">
+                    <p class="big">Варианты размещения с нами</p>
+                </div>
+                <div class="cards_three">
+                    <div class="card">
+                        Бесплатное размещение
+                    </div>
+                    <div class="card">
+                        Баннерное размещение
+                    </div>
+                    <div class="card">
+                        Поднятие и выделение кафе/ресторана
+                    </div>
+                </div>
+                <div class="submitButton">
+                    <a href="#" class="btn more_btn btn-primary">Добавить ресторан бесплатно</a>
+                </div>
+                <div class="string4"></div>
+            </div>
         </div>
     </div>
     <div class="content-mobile">

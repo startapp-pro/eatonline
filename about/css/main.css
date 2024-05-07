@@ -880,6 +880,32 @@ textarea.popup__input{
 
 
 
+  .block-four .cards_three {
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    justify-content: space-evenly;
+    margin-bottom: 55px;
+  }
+  @media (max-width: 1279px) {
+    .block-four .cards_three {
+      flex-direction: column;
+    }
+    .block-four .cards_three .card {
+
+    }
+  }
+  .block-four .cards_three .card {
+    margin-top: 10px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: normal;
+    text-align: center;
+    color: #494949;
+  }
   .containers .block-one {
     display: -webkit-box;
     display: -moz-box;
