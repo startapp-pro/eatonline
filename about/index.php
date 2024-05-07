@@ -22,10 +22,10 @@ $APPLICATION->SetAdditionalCSS('/about/css/main.css');
                     <p class="p2">Заказывайте еду в приложении или на сайте</p>
                     <p class="p2_mobile">Заказывайте еду на сайте<br><span class="ws"> или в приложении</span></p>
                     <div class="block-one_left_mobile_se">
-                        <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_one_mobile_se.png" alt="iphone_one_mobile_se">
+                        <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/phone1.png" alt="phone1">
                     </div>
                     <div class="block-one_left_mobile_8p">
-                        <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_one_mobile_8p.png" alt="iphone_one_mobile_8p">
+                        <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/phone1.png" alt="phone1">
                     </div>
                     <a class="app_store" href="https://itunes.apple.com/us/app/eatonine/id982213880"><img src="/local/templates/adaptive/img/appStore.svg" alt="app_store"></a>
                     <a class="app_store" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl"><img src="/local/templates/adaptive/img/googleMarket.svg" alt="google_play"></a>
@@ -33,7 +33,7 @@ $APPLICATION->SetAdditionalCSS('/about/css/main.css');
                     <p class="lh_mobile">Сервис доступен на iOS<br>и<a class="p3" href="/"> на компьютере</a></p>
                 </div>
                 <div class="block-one_right">
-                    <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_one.png" alt="iphone_one">
+                    <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/phone1.png" alt="phone1">
                 </div>
             </div>
             <div class="more">
@@ -95,7 +95,7 @@ $APPLICATION->SetAdditionalCSS('/about/css/main.css');
                             <p class="bold">Без проблем</p>
                             <p class="norm">Мы ценим наших пользователей. Ваши данные<br> хранятся в зашифрованном виде, а если будут<br> проблемы с заказом — мы быстро разберемся.</p>
                             <div class="img-wrap">
-                                <img class="fadeIn wow" src="img/iphone_two.png" alt="iphone_two">
+                                <img class="fadeIn wow" src="img/phone2.png" alt="phone2">
                             </div>
                         </div>
                         <div class="block-three_content_right">
@@ -157,10 +157,10 @@ $APPLICATION->SetAdditionalCSS('/about/css/main.css');
                                     <div class="faq_string4"></div>
                             </div>
                             <div class="img-wrap_se">
-                                <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_two_mobile_se.png" alt="iphone_two_mobile_se">
+                                <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/phone2.png" alt="phone2">
                             </div>
                             <div class="img-wrap_8p">
-                                <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/iphone_two_mobile_8p.png" alt="iphone_two_mobile_8p">
+                                <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/phone2.png" alt="phone2">
                             </div>
                             <div class="string_mobile"></div>
                         </div>
