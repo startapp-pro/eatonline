@@ -146,7 +146,7 @@ global $USER;
                     </div>
                 </div>
                 <div class="submitButton">
-                    <a href="#" class="btn more_btn btn-primary">Добавить ресторан бесплатно</a>
+                    <a href="/lk/" class="registration_submit_active">Добавить ресторан бесплатно</a>
                 </div>
                 <div class="string4"></div>
             </div>
@@ -239,7 +239,17 @@ global $USER;
                 </form>
             </div>
             <div class="string-mobile"></div>
+            <div class="excell">
+                <p class="h1">Варианты размещения с нами</p>
+                <p class="excell-head">- Бесплатное размещение</p>
+                <p class="excell-head">- Баннерное размещение</p>
+                <p class="excell-head">- Поднятие и выделение кафе/ресторана</p>
+            </div>
+            <div class="buttonRequest">
+                <a href="/lk/" class="btn more_btn btn-primary">Добавить ресторан бесплатно</a>
+            </div>
         </div>
+        <div class="string4"></div>
     </div>
     <div class="block-info">
         <p>
