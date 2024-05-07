@@ -90,6 +90,9 @@
   .dropdown__content {
     width: 280px;
   } */
+  .header__center {
+    display: none;
+  }
 }
 @media (max-width: 768px) {
   html {

@@ -120,6 +120,32 @@ if ($_REQUEST["src"]) {
                     </ul>
                 <? endif; ?>
             </div>
+            <div class="header__center flex align-center justify-evenly">
+                <div class="header__center-block">
+                    <div class="h3 font-700">Контакты</div>
+                    <p>
+                        Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                    </p>
+                </div>
+                <div class="header__center-block">
+                    <div class="h3 font-700">Открыть франшизу</div>
+                    <p>
+                        Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                    </p>
+                </div>
+                <div class="header__center-block">
+                    <div class="h3 font-700">Основное</div>
+                    <p>
+                        <a rel="author" href="<?= CEnvironment::getParam('fullSiteLink') ?>/about/">О нас</a>
+                    </p>
+                    <p>
+                        <a rel="nofollow" href="<?= CEnvironment::getParam('fullSiteLink') ?>/status/">Что с моим заказом?</a>
+                    </p>
+                    <p>
+                        <a rel="canonical" href="<?= CEnvironment::getParam('fullSiteLink') ?>/partner/">Информация для партнеров</a>
+                    </p>
+                </div>
+            </div>
             <div class="header__right flex align-center">
                 <div class="search-btn show-mobile">
 						<span class="icon icon--lg grey">
