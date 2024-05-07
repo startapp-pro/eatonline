@@ -7,7 +7,7 @@ foreach ($fields as $key => $field) {
 }
 
 $result = mail(
-    'mmv.94@inbox.ru', // boost@bk.ru
+    'boost@bk.ru',
     'Новая заявка',
     sprintf(
         "Имя: %s\n
