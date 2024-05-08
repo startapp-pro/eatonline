@@ -45,8 +45,8 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
             "VIEW_MODE" => "TILE",
             "SHOW_PARENT_NAME" => "N",
             "SECTION_URL" => "",
-            "CACHE_TYPE" => "Y",
-            "CACHE_TIME" => "36000000",
+            "CACHE_TYPE" => "N",
+            "CACHE_TIME" => "1800",
             "CACHE_GROUPS" => "Y",
             "ADD_SECTIONS_CHAIN" => "N",
             "HIDE_SECTION_NAME" => "N"
