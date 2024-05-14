@@ -51,7 +51,16 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
 } elseif ($action == 'createPlace') {
 
     parse_str($request->get('fields'), $fields);
-    $city = CCity::getInstance()->searchCity(CStringHelper::toWin($fields['city']));
+
+    $arCities = CCity::getInstance()->getAllCities();
+    $needleCityName = strtolower(CStringHelper::toWin($fields['city']));
+    foreach ($arCities as $arCity) {
+        if (strtolower($arCity['NAME']) == $needleCityName) {
+            $city = $arCity;
+            break;
+        }
+    }
+
     if ($city['ID']) {
         $placeName = CStringHelper::toWin(trim($fields['placeName']));
         $placeAddress = CStringHelper::toWin(trim($fields['address']));

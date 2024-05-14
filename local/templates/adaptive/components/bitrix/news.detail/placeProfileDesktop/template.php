@@ -60,7 +60,7 @@ $this->setFrameMode(true);
             </div>
             <span>О ресторане</span>
             <div class="lk-field _input">
-                <input name="city" value="<?= CCity::getInstance()->getCurrentCityName() ?>" placeholder="Город" />
+                <input name="city" value="<?= $arResult['PLACE_CITY_NAME'] ?>" placeholder="Город" />
             </div>
             <div class="lk-field _input">
                 <input class="js-field-validate" name="placeAddress" value="<?= $arResult['PROPERTIES']['PLACE_ADRESS']['VALUE'] ?>" placeholder="Адрес" />
