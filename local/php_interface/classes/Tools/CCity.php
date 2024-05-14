@@ -107,6 +107,28 @@ class CCity
         return self::getCurrentCity()['NAME'];
     }
 
+    public function getCityByID($cityID)
+    {
+        $arResult = [];
+        $arFilter = [
+            'IBLOCK_ID' => CPlace::$iBlockId,
+            'ID' => $cityID
+        ];
+
+        $rs = CIBlockSection::GetList(
+            ['SECTION' => 'ASC'],
+            $arFilter,
+            false,
+            ['ID', 'CODE', 'NAME'],
+            false
+        );
+
+        if ($res = $rs->GetNext()) {
+            $arResult = $res;
+        }
+        return $arResult;
+    }
+
     private function _getCityCodeFromURL()
     {
         $cityCode = '';
