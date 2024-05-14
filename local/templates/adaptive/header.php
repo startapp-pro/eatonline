@@ -37,6 +37,7 @@ CJSCore::Init(array("fx"));
     <meta name="msapplication-TileImage" content="/include/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 */ ?>
+    <link rel="canonical" href="https://<?= $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] ?>"/>
     <?
     echo '<meta http-equiv="Content-Type" content="text/html; charset=' . LANG_CHARSET . '"' . (true ? ' /' : '') . '>' . "\n";
     $APPLICATION->ShowMeta("robots", false, true);
