@@ -113,8 +113,6 @@
 		})(document, window, "yandex_metrika_callbacks");
 	</script> <noscript><div><img src="https://mc.yandex.ru/watch/31773131" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 	<!-- /Yandex.Metrika counter -->
-    <script src="https://api-maps.yandex.ru/2.1/?apikey=dbeee137-f1da-4ad4-85b6-9056f9062283&lang=ru_RU"></script>
-    <!--script src="<?//=SITE_TEMPLATE_PATH?>/js/jquery.maskedinput.js"></script-->
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.magnific-popup.min.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/jquery.cookie.js"></script>
     <script src="<?=SITE_TEMPLATE_PATH?>/js/numbered.js"></script>

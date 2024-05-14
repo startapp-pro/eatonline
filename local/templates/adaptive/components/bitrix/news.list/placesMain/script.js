@@ -1,62 +1,64 @@
-document.addEventListener("DOMContentLoaded", function (event) {
+function init(mapCenter, mapOfPlaces) {
+    let map = new ymaps.Map('map', {
+        center: [mapCenter['LAT'], mapCenter['LON']],
+        zoom: mapCenter['ZOOM'],
+        controls: ['fullscreenControl', 'zoomControl']
+    });
 
-    function init() {
-        var map = new ymaps.Map('map', {
-            center: [mapCenter['LAT'], mapCenter['LON']],
-            zoom: mapCenter['ZOOM'],
-            controls: ['fullscreenControl', 'zoomControl']
-        });
+    map.behaviors.disable('scrollZoom');
 
-        map.behaviors.disable('scrollZoom');
-
-        var PlaceMark;
-        var coord;
-        var baloons = new Array();
-        function makeBallon(name, type, address, logo, link) {
-            var markup = '';
-            markup += '<a href="place' + link + '/" class="marker-baloon js-get-place">';
-            markup += '<div class="marker-place-logo"><img src="' + logo + '"></div>';
-            markup += '<div class="marker-type-name">';
-            markup += '<div class="marker-place-name">' + name + '</div>';
-            markup += '<div class="marker-place-type">' + type + '</div></div>';
-            markup += '<div class="marker-place-address">' + address + '</div></a>';
-            return markup;
-        }
-
-        for (var i = 0, length = mapOfPlaces.length; i < length; i++) {
-            coord = mapOfPlaces[i].PLACE_ON_MAP.split(',');
-            PlaceMark = new ymaps.Placemark([coord[0], coord[1]], {
-                hintContent: mapOfPlaces[i].NAME,
-                balloonContent: makeBallon(mapOfPlaces[i].NAME, mapOfPlaces[i].PLACE_TYPE, mapOfPlaces[i].PLACE_ADRESS, mapOfPlaces[i].LOGO_SRC, mapOfPlaces[i].DETAIL_PAGE_URL)
-            }, {
-                iconLayout: 'default#image',
-                iconImageHref: mapOfPlaces[i].MARKER,
-                iconImageSize: [40, 54],
-                iconImageOffset: [-20, -54]
-            });
-            baloons[mapOfPlaces[i].ID] = PlaceMark;
-            map.geoObjects.add(PlaceMark);
-        }
+    let PlaceMark;
+    let coord;
+    let baloons = new Array();
+    function makeBallon(name, type, address, logo, link) {
+        let markup = '';
+        markup += '<a href="place' + link + '/" class="marker-baloon js-get-place">';
+        markup += '<div class="marker-place-logo"><img src="' + logo + '"></div>';
+        markup += '<div class="marker-type-name">';
+        markup += '<div class="marker-place-name">' + name + '</div>';
+        markup += '<div class="marker-place-type">' + type + '</div></div>';
+        markup += '<div class="marker-place-address">' + address + '</div></a>';
+        return markup;
     }
 
-    ymaps.ready(init);
+    for (let i = 0, length = mapOfPlaces.length; i < length; i++) {
+        coord = mapOfPlaces[i].PLACE_ON_MAP.split(',');
+        PlaceMark = new ymaps.Placemark([coord[0], coord[1]], {
+            hintContent: mapOfPlaces[i].NAME,
+            balloonContent: makeBallon(mapOfPlaces[i].NAME, mapOfPlaces[i].PLACE_TYPE, mapOfPlaces[i].PLACE_ADRESS, mapOfPlaces[i].LOGO_SRC, mapOfPlaces[i].DETAIL_PAGE_URL)
+        }, {
+            iconLayout: 'default#image',
+            iconImageHref: mapOfPlaces[i].MARKER,
+            iconImageSize: [40, 54],
+            iconImageOffset: [-20, -54]
+        });
+        baloons[mapOfPlaces[i].ID] = PlaceMark;
+        map.geoObjects.add(PlaceMark);
+    }
+}
 
-    $('.js-get-place').on('click', function(e) {
-        e.preventDefault();
-        console.log('was');
-    })
+document.addEventListener("DOMContentLoaded", function (event) {
 
-    // Закрыть карту
-    $('.close-card').on('click', function(e) {
-        e.preventDefault()
-
-        // $(this).closest('.card-map').hide()
-        // $('.on-map').removeClass('on-map--overlay')
-    })
-
-    // Открытие карты
+    // Переключатель карты
     $('#openMap, #list').change(function() {
         if ($('#openMap').is(':checked')) {
+            // Если карты ещё не загружены -
+            if (typeof ymaps !== "object") {
+                $.getScript('https://api-maps.yandex.ru/2.1/?apikey=dbeee137-f1da-4ad4-85b6-9056f9062283&lang=ru_RU').done(function () {
+                    $.ajax({
+                        url: '/ajax/getMap.php',
+                        method: 'post',
+                        dataType: 'json',
+                        data: {},
+                        beforeSend: function () {
+                            eatonlineApp.showPreloader()
+                        },
+                    }).done(function (response) {
+                        eatonlineApp.hidePreloader()
+                        ymaps.ready(init(response.mapCenter, response.mapData));
+                    })
+                })
+            }
             $('.on-map').show() // .addClass('on-map--overlay');
             $('.items-wrapper').addClass('hidden')
             // $('.card-map').show()
