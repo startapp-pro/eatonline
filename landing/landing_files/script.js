@@ -1,5 +1,15 @@
 $(document).ready(function($) {
 
+    if ($.cookie('cookie-accepted') !== 'Y') {
+        $('.js-cookie-alert').addClass('cookie-alert--visible')
+    }
+
+    $('.js-cookie-accept').on('click', function (e) {
+        e.preventDefault();
+        $.cookie('cookie-accepted', 'Y')
+        $('.cookie-alert').removeClass('cookie-alert--visible')
+    })
+
     new Numbered('.js-phone-input', {
         mask: '+7(___)___-__-__',
         numbered: '_',
