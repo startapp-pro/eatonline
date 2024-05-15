@@ -60,9 +60,9 @@ class CSVParser extends CParser
         40 => '',                // Viber 1
         41 => '',                // Viber 2
         42 => '',                // Viber 3
-        43 => '',                // Telegram 1
-        44 => '',                // Telegram 2
-        45 => '',                // Telegram 3
+        43 => 'TELEGRAM_1',      // Telegram 1
+        44 => 'TELEGRAM_2',      // Telegram 2
+        45 => 'TELEGRAM_3',      // Telegram 3
         46 => '',                // Youtube 1
         47 => '',                // Youtube 2
         48 => '',                // Youtube 3
@@ -395,7 +395,7 @@ class CSVParser extends CParser
         $items = $this->showItemsArray();
         $places = [];
 
-        $buffer = fopen($this->fileName . '_rewrited.csv', 'w');
+        $buffer = fopen($this->fileName . '_rewrited2.csv', 'w');
         $i = 0;
 
         foreach ($items as $number => $item) {
@@ -432,6 +432,7 @@ class CSVParser extends CParser
             foreach ($phones as $phoneType => $phone) {
                 $places[] = [
                     'NUM' => ++$i,
+                    'CITY' => $item['CITY'],
                     'NAME' => CStringHelper::toUTF(trim($item['NAME'])),
 //                    'ADDRESS' => $item['ADDRESS'],
                     'PHONE' => $phone,
@@ -458,60 +459,32 @@ class CSVParser extends CParser
 
         $companies[] = [
             'Наименование',
-            'Описание',
-            'Рубрики',
-            'Адрес',
-            'Комментарий к адресу',
-            'Почтовый индекс',
-            'Микрорайон',
-            'Район',
             'Город',
-            'Округ',
-            'Регион',
-            'Страна',
-            'Часы работы',
-            'Часовой пояс',
-            'Рейтинг',
-            'Количество отзывов',
             'Телефон 1',
             'Телефон 2',
             'Телефон 3',
             'E-mail 1',
             'E-mail 2',
             'E-mail 3',
-            'Веб-сайт 1',
-            'Веб-сайт 2',
-            'Веб-сайт 3',
+            'Телеграм 1',
+            'Телеграм 2',
+            'Телеграм 3'
         ];
         foreach ($items as $number => $item) {
 
             if ($number == 0) continue; // Первая строка - названия полей
             $companies[] = [
-                0 => CStringHelper::toWin(trim($item['NAME'])),
-                1 => CStringHelper::toWin(trim($item['DESCRIPTION'])),
-                2 => CStringHelper::toWin(trim($item['CATEGORIES'])),
-                3 => CStringHelper::toWin(trim($item['ADDRESS'])),
-                4 => CStringHelper::toWin(trim($item['ADDRESS_COMMENT'])),
-                5 => CStringHelper::toWin($item['POSTAL_CODE']),
-                6 => CStringHelper::toWin(trim($item['MICRO_DISTRICT'])),
-                7 => CStringHelper::toWin(trim($item['DISTRICT'])),
-                8 => CStringHelper::toWin(trim($item['CITY'])),
-                9 => CStringHelper::toWin(trim($item['NEIGHBOURHOOD'])),
-                10 => CStringHelper::toWin(trim($item['REGION'])),
-                11 => CStringHelper::toWin(trim($item['COUNTRY'])),
-                12 => CStringHelper::toWin($item['SCHEDULE']),
-                13 => CStringHelper::toWin($item['TIME_ZONE']),
-                14 => CStringHelper::toWin(strval($item['RANK'])),
-                15 => CStringHelper::toWin($item['FEEDBACKS_COUNT']),
-                16 => CStringHelper::toWin($item['PHONE_1']),
-                17 => CStringHelper::toWin($item['PHONE_2']),
-                18 => CStringHelper::toWin($item['PHONE_3']),
-                19 => CStringHelper::toWin($item['EMAIL_1']),
-                20 => CStringHelper::toWin($item['EMAIL_2']),
-                21 => CStringHelper::toWin($item['EMAIL_3']),
-                22 => CStringHelper::toWin($item['SITE_1']),
-                23 => CStringHelper::toWin($item['SITE_2']),
-                24 => CStringHelper::toWin($item['SITE_3']),
+                CStringHelper::toWin(trim($item['NAME'])),
+                CStringHelper::toWin(trim($item['CITY'])),
+                CStringHelper::toWin($item['PHONE_1']),
+                CStringHelper::toWin($item['PHONE_2']),
+                CStringHelper::toWin($item['PHONE_3']),
+                CStringHelper::toWin($item['EMAIL_1']),
+                CStringHelper::toWin($item['EMAIL_2']),
+                CStringHelper::toWin($item['EMAIL_3']),
+                CStringHelper::toWin($item['TELEGRAM_1']),
+                CStringHelper::toWin($item['TELEGRAM_2']),
+                CStringHelper::toWin($item['TELEGRAM_3'])
             ];
         }
 
