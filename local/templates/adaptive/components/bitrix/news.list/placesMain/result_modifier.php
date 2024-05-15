@@ -25,16 +25,22 @@ if ($_REQUEST['dishType']) {
     $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $section['ID']);
     $IPROPERTY  = $ipropValues->getValues();
 
+    $title = CSEO::checkTitleForCurrentLink();
+    $title ??= $IPROPERTY['SECTION_META_TITLE'];
+
+    $description = CSEO::checkDescriptionForCurrentLink();
+    $description ??= $IPROPERTY['SECTION_META_DESCRIPTION'];
+
     if ($IPROPERTY['SECTION_META_TITLE']) {
-        $APPLICATION->SetPageProperty("title", $IPROPERTY['SECTION_META_TITLE']);
-        $APPLICATION->SetTitle($IPROPERTY['SECTION_META_TITLE']);
+        $APPLICATION->SetPageProperty("title", $title);
+        $APPLICATION->SetTitle($title);
     }
 
     if ($IPROPERTY['SECTION_META_KEYWORDS']) {
         $APPLICATION->SetPageProperty("keywords", $IPROPERTY['SECTION_META_KEYWORDS']);
     }
-    if ($IPROPERTY['SECTION_META_DESCRIPTION']) {
-        $APPLICATION->SetPageProperty("description", $IPROPERTY['SECTION_META_DESCRIPTION']);
+    if ($description) {
+        $APPLICATION->SetPageProperty("description", $description);
     }
 }
 
