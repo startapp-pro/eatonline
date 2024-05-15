@@ -31,16 +31,16 @@ if ($_REQUEST['dishType']) {
     $description = CSEO::checkDescriptionForCurrentLink();
     $description ??= $IPROPERTY['SECTION_META_DESCRIPTION'];
 
-    if ($IPROPERTY['SECTION_META_TITLE']) {
+    if ($title) {
         $APPLICATION->SetPageProperty("title", $title);
         $APPLICATION->SetTitle($title);
+    }
+    if ($description) {
+        $APPLICATION->SetPageProperty("description", $description);
     }
 
     if ($IPROPERTY['SECTION_META_KEYWORDS']) {
         $APPLICATION->SetPageProperty("keywords", $IPROPERTY['SECTION_META_KEYWORDS']);
-    }
-    if ($description) {
-        $APPLICATION->SetPageProperty("description", $description);
     }
 }
 
