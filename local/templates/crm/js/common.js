@@ -137,6 +137,13 @@ $(document).ready(function () {
 		}
 	});
 
+	$('.js-telegram-copy').on('click',function (e) {
+		e.preventDefault()
+		navigator.clipboard.writeText($('.js-telegram-link').attr('href')).then(function() {
+			alert('—сылка скопирована!')
+		});
+	});
+
 	$('.js-add-dish').on('click',function () {
 
 		let data = $('.js-add-dish-form').serializeArray();
