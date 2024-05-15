@@ -1,6 +1,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru" lang="ru">
     <head>
-        <title>Политика конифиденциальности - eatonline</title>
+        <title>Политика конфиденциальности - EatOnline</title>
         <meta http-equiv=Content-Type content="text/html; charset=windows-1251">
         <link rel="canonical" href="https://<?= $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] ?>" />
     </head>
