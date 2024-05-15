@@ -78,6 +78,47 @@ class CCity
         return false;
     }
 
+    private static $ignoreCityWords = [
+        'г.',
+        'с.',
+        'город',
+        'село',
+        'поселок',
+        'посёлок',
+        'поселение',
+        'пгт',
+    ];
+
+    /**
+     * Ищет город в базе
+     * @param $cityName
+     * @return array|false|null
+     */
+    public function searchNameDB($cityName)
+    {
+        $cityName = strtolower($cityName);
+        // Вычёркиваем игнорируемые слова из навзвания
+        foreach (self::$ignoreCityWords as $cityWord) {
+            $cityName = str_replace($cityWord, '', $cityName);
+        }
+        // Если после обработок название есть - открываем файл и ищем
+        if ($cityName) {
+            try {
+                $handle = fopen($_SERVER['DOCUMENT_ROOT'] . '/local/parser/cities.csv', 'r');
+                while ($nameRow = fgetcsv($handle, 1000, ';')) { // Проверять разделитель
+                    if (strpos(strtolower($nameRow[0]), $cityName) !== false) { // @todo подумать над preg_match("/\b$cityName\b/", strtolower($nameRow[0]))
+                        fclose($handle);
+                        return $nameRow[0];
+                    }
+                }
+                fclose($handle);
+            } catch (Exception $e) {
+                Logger::log($e->getMessage());
+            }
+        }
+        return false;
+    }
+
     public static function getInstance()
     {
         if (is_null(self::$instance)) {
@@ -85,6 +126,23 @@ class CCity
         }
 
         return self::$instance;
+    }
+
+    /**
+     * Создаёт город (раздел в ИБ заведений)
+     * @param $cityName
+     * @return array
+     */
+    public static function add($cityName)
+    {
+        $newCityFields = [
+            'ACTIVE' => 'Y',
+            'IBLOCK_ID' => CPlace::$iBlockId,
+            'NAME' => ucfirst(strtolower($cityName)),
+            'CODE' => CStringHelper::translit(strtolower($cityName))
+        ];
+        $newCityFields['ID'] = CPlace::getInstance()->addSection($newCityFields);
+        return $newCityFields;
     }
 
     public function getCurrentCity()

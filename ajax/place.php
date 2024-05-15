@@ -55,13 +55,19 @@ if ($action == 'getPlaceData' && $placeID = $request->get('placeID')) {
     $arCities = CCity::getInstance()->getAllCities();
     $needleCityName = strtolower(CStringHelper::toWin($fields['city']));
     foreach ($arCities as $arCity) {
-        if (strtolower($arCity['NAME']) == $needleCityName) {
+        if (strtolower($arCity['NAME']) == strtolower($needleCityName)) {
             $city = $arCity;
             break;
         }
     }
 
+    // Если в базе городов найдено совпадение - добавляем раздел в битрикс
+    if (($city == NULL || empty($city)) && CCity::getInstance()->searchNameDB($needleCityName)) {
+        $city = CCity::add($needleCityName);
+    }
+
     if ($city['ID']) {
+
         $placeName = CStringHelper::toWin(trim($fields['placeName']));
         $placeAddress = CStringHelper::toWin(trim($fields['address']));
 
