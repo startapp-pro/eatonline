@@ -2,6 +2,8 @@
     <head>
         <title>Политика конфиденциальности - EatOnline</title>
         <meta http-equiv=Content-Type content="text/html; charset=windows-1251">
+        <meta name="title" content="Станьте партнером EatOnline - Присоединяйтесь к нам сегодня">
+        <meta name="description" content="Политика конфиденциальности - EatOnline">
         <link rel="canonical" href="https://<?= $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] ?>" />
     </head>
     <body>
