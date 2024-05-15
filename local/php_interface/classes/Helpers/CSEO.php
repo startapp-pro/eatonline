@@ -36,7 +36,7 @@ class CSEO
      * @var string[]
      */
     private static $titlesForLinks = [
-        'https://eatonline.ru/' => 'Заказать пасту в Анапе - Доставка от 30 минут | EatOnline',
+        'https://eatonline.ru/' => 'Доставка еды в Анапе от 30 минут - пицца, суши, бургеры | EatOnline',
         'https://eatonline.ru/dishes/pasta/' => 'Заказать пасту в Анапе - Доставка от 30 минут | EatOnline',
         'https://eatonline.ru/dishes/dostavka_supov/' => 'Доставка супов в Анапе - Заказать онлайн | EatOnline',
         'https://eatonline.ru/dishes/bizness_lunch/' => 'Бизнес ланч с доставкой в Анапе - Заказать онлайн | EatOnline',
