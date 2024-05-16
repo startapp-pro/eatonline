@@ -931,7 +931,16 @@ $(document).ready(function() {
     // Переключение попапа корзины на мобилке
     $(document).on('click', '.js-top-cart', function(e) {
         e.preventDefault();
-        if (!$(this).hasClass('header-cart--not-empty')) return;
+        if (!$(this).hasClass('header-cart--not-empty')) {
+            if ($(this).hasClass('js-non-auth')) {
+                $('.js-login-form-open').click();
+            } else {
+                $('.js-lets-buy-popup').toggleClass('active');
+                $('.popup-overlay').show();
+                $('body').addClass('noscroll');
+            }
+            return;
+        }
         $('.js-cart-popup').toggleClass('active');
         $('.popup-overlay').show();
         $('body').addClass('noscroll');

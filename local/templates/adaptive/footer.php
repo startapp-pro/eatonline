@@ -21,6 +21,18 @@
             </div>
         </div>
     </div>
+        <div class="popup-window js-lets-buy-popup">
+            <span class="close-popup"></span>
+            <div class="popup__content">
+                <span class="h2">Корзина пуста</span><br>
+                <p>Выберите ресторан и блюда для заказа!</p><br>
+                    <div class="addition-product-row flex align-center justify-center">
+                        <div class="addition-product flex">
+                            <a rel="nofollow" href="#" class="btn js-close-popup">ОК</a>
+                        </div>
+                    </div>
+            </div>
+        </div>
     <? endif; ?>
     <footer class="footer">
         <div class="footer__body">
