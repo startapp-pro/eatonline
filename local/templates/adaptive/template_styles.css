@@ -295,6 +295,52 @@
     border: 1px solid #f24c4c !important;
 }
 
+.app-window {
+    opacity: 0;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    width: 100%;
+    bottom: 72px;
+    transition: transform 200ms, opacity 200ms;
+}
+.app-window.visible {
+    opacity: 1;
+}
+.app-window-close {
+    top: 0.5em;
+}
+.app-window__container {
+    position: relative;
+    background: url(/local/templates/adaptive/img/banner-apps.jpg) center no-repeat;
+    background-size: 100%;
+    display: flex;
+    border-radius: 20px;
+    width: 800px;
+    height: 100px;
+}
+.app-window__content {
+    padding: 0 32px;
+    color: #fff;
+    opacity: 1;
+    width: 100%;
+}
+.app-window__title {
+    font: 800 16px / 20px 'Widget Font', sans-serif;
+    height: 20px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 530px;
+}
+
+.app-window__text {
+    margin-top: 6px;
+    font: 500 14px / 21px 'Widget Font', sans-serif;
+    color: #BABABA;
+    overflow: hidden;
+    max-height: 44px;
+}
+
 @media (min-width: 767px) and (max-width: 1471px) {
     .select-city-cont {
         padding: 50px 65px 52px 70px;

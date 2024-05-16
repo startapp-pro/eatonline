@@ -1,6 +1,27 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
     </main>
     <!-- content-->
+    <? if (empty($_COOKIE['app-window-closed'])): ?>
+    <div class="app-window visible js-app-window">
+        <div class="app-window__container">
+            <span class="close-popup app-window-close js-close-app-window"></span>
+            <div class="app-window__content flex align-center justify-around">
+                <div class="fpsmart__content">
+                    <div class="app-window__title">Скачай мобильное приложение!</div>
+                    <div class="app-window__text">Получай промокоды, скидки <br>и акции раньше других!</div>
+                </div>
+                <p class="store-links">
+                    <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
+                        <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
+                    </a>
+                    <a rel="nofollow" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl">
+                        <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <? endif; ?>
     <footer class="footer">
         <div class="footer__body">
             <div class="container">

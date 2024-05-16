@@ -923,6 +923,11 @@ $(document).ready(function() {
         $('body').removeClass('noscroll');
     });
 
+    $('.js-close-app-window').on('click', function () {
+        $.cookie('app-window-closed', 'Y')
+        $('.js-app-window').removeClass('visible')
+    })
+
     // Переключение попапа корзины на мобилке
     $(document).on('click', '.js-top-cart', function(e) {
         e.preventDefault();
