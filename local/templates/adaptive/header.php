@@ -129,7 +129,7 @@ if ($_REQUEST["src"]) {
                     </p>
                 </div>
                 <div class="header__center-block">
-                    <div class="h3 font-700"><a rel="nofollow" href="/landing/index.html">Открыть франшизу</a></div>
+                    <div class="h3 font-700"><a rel="nofollow" href="/partner/">Открыть франшизу</a></div>
                 </div>
                 <div class="header__center-block">
                     <div class="h3 font-700">Основное</div>
