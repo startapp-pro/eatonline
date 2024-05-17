@@ -2,7 +2,7 @@
     </main>
     <!-- content-->
     <? if (empty($_COOKIE['app-window-closed'])): ?>
-    <div class="app-window visible js-app-window">
+    <div class="app-window<? if (CEnvironment::isDesktop()) echo ' visible' ?> js-app-window">
         <div class="app-window__container">
             <span class="close-popup app-window-close js-close-app-window"></span>
             <div class="app-window__content flex align-center justify-around">
@@ -14,7 +14,7 @@
                     <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
                         <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
                     </a>
-                    <a rel="nofollow" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl">
+                    <a rel="nofollow" href="https://play.google.com/store/apps/details?id=is.ru.eatonline">
                         <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
                     </a>
                 </p>
@@ -68,7 +68,7 @@
                             <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
                                 <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
                             </a>
-                            <a rel="nofollow" href="https://play.google.com/store/apps/details?id=biz.ibschool.eatonl">
+                            <a rel="nofollow" href="https://play.google.com/store/apps/details?id=is.ru.eatonline">
                                 <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
                             </a>
                         </p>
