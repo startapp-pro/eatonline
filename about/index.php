@@ -6,7 +6,7 @@
 
 use Bitrix\Main\Page\Asset;
 
-Asset::getInstance()->addString('<title>Станьте партнером EatOnline - Присоединяйтесь к нам сегодня</title>');
+$APPLICATION->setPageProperty('title', '<meta name="title">Станьте партнером EatOnline - Присоединяйтесь к нам сегодня</meta>');
 Asset::getInstance()->addString('<meta name="title">Станьте партнером EatOnline - Присоединяйтесь к нам сегодня</meta>');
 Asset::getInstance()->addString('<link rel="apple-touch-icon" href="'.SITE_TEMPLATE_PATH.'/img/favicon/apple-touch-icon.png">');
 Asset::getInstance()->addString('<link rel="apple-touch-icon" sizes="72x72" href="'.SITE_TEMPLATE_PATH.'/img/favicon/apple-touch-icon-72x72.png">');
