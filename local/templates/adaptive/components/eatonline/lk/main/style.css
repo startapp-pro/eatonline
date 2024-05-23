@@ -194,5 +194,27 @@
     .js-screen-support.active {
         height: 80%;
     }
+}
 
+@media (max-width: 767px) {
+
+    .lk-menu {
+        width: 98%;
+        padding: 0 0 20px;
+        white-space: normal;
+    }
+    .lk-buttons {
+        padding: 0 14px 16px;
+    }
+    .lk-screen.active {
+        width: 98%;
+    }
+    .lk-title {
+        margin-top: auto;
+        white-space: normal;
+    }
+    .lk-container {
+        width: 100%;
+        margin: 0 auto;
+    }
 }

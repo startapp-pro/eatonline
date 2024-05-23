@@ -23,12 +23,12 @@ $(document).ready(function () {
         $(eatonlineApp.menu.addPlace).toggleClass('active')
     })
 // Открытие окна - мои рестораны
-    $('.js-screen-places-open').on('click', function(e) {
+    $('.js-mobile-screen-places-open').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.places).toggleClass('active')
     })
 // Открытие окна - мои рестораны
-    $('.js-screen-place-profile-open').on('click', function(e) {
+    $('.js-mobile-screen-place-profile-open').on('click', function(e) {
         e.preventDefault();
         $.ajax({
             url: '/ajax/place.php',
@@ -52,12 +52,12 @@ $(document).ready(function () {
         })
     })
 // Открытие окна "Сведения о ресторане"
-    $(document).on('click', '.js-screen-place-open', function (e) {
+    $(document).on('click', '.js-mobile-screen-place-open', function (e) {
         e.preventDefault();
         $(eatonlineApp.menu.place).toggleClass('active')
     });
 // Открытие окна - мои рестораны
-    $('.js-screen-place-open').on('click', function(e) {
+    $('.js-mobile-screen-place-open').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.place).toggleClass('active')
     })
@@ -96,7 +96,7 @@ $(document).ready(function () {
         $(eatonlineApp.menu.addPlace).toggleClass('active')
     })
 // Закрытие окна - мои рестораны
-    $('.js-screen-places-close').on('click', function(e) {
+    $('.js-mobile-screen-places-close').on('click', function(e) {
         e.preventDefault();
         $(eatonlineApp.menu.places).toggleClass('active')
     })
@@ -117,7 +117,7 @@ $(document).ready(function () {
         });
     })
 // Закрытие профиля заведения
-    $(document).on('click', '.js-screen-place-profile-close', function (e) {
+    $(document).on('click', '.js-mobile-screen-place-profile-close', function (e) {
         e.preventDefault();
         $(eatonlineApp.menu.placeProfile).toggleClass('active')
     });

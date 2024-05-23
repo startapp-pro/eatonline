@@ -41,7 +41,7 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
             <span class="left-menu__label">О сервисе</span>
         </a>
         <? if ($arResult['PLACES']): ?>
-            <a class="left-menu__link _with-border js-screen-places-open">
+            <a class="left-menu__link _with-border js-mobile-screen-places-open">
                 <span class="left-menu__label">Мои заведения</span>
             </a>
         <? endif; ?>
@@ -116,10 +116,10 @@ $this->addExternalJS(SITE_TEMPLATE_PATH . '/adaptive/components/bitrix/menu/mobi
 </div>
 <? // Экран "Мои заведения"  ?>
 <div class="right-menu _dark flex flex-column z-7 js-screen-places">
-    <a class="right-menu__back js-screen-places-close">назад</a>
+    <a class="right-menu__back js-mobile-screen-places-close">назад</a>
     <div class="right-menu__title">Мои рестораны</div>
     <? foreach ($arResult['PLACES'] as $place): ?>
-        <a href="#" data-place-id="<?= $place['ID'] ?>" class="left-menu__item _light justify-between js-screen-place-profile-open">
+        <a href="#" data-place-id="<?= $place['ID'] ?>" class="left-menu__item _light justify-between js-mobile-screen-place-profile-open">
             <span class="left-menu__label"><?= $place['NAME'] ?></span>
         </a>
     <? endforeach; ?>

@@ -12,7 +12,7 @@ $this->setFrameMode(true);
             <div class="lk-title">Личный кабинет</div>
             <div class="lk-menu">
                 <div class="lk-menu__top">
-                    <a href="#" class="lk-menu__item js-screen-places-open">
+                    <a href="#" class="lk-menu__item <?= CEnvironment::isDesktop() ? ' js-screen-places-open' : 'js-mobile-screen-places-open' ?>">
                         <span class="left-menu__label">Мои рестораны</span>
                     </a>
                     <? if (CUserHelper::getInstance()->isUserAdmin()): ?>
@@ -27,6 +27,7 @@ $this->setFrameMode(true);
             </a>
         </div>
     </div>
+    <? if (CEnvironment::isDesktop()): ?>
     <div class="lk-screen js-screen-places">
         <div class="lk-buttons js-buttons">
             <a href="#" class="lk-buttons__back js-screen-places-close">
@@ -77,6 +78,7 @@ $this->setFrameMode(true);
             </div>
         </div>
     </div>
+    <? endif; ?>
     <div class="lk-screen js-screen-pushes">
         <div class="lk-buttons js-buttons">
             <a href="#" class="lk-buttons__back js-screen-pushes-close">
@@ -87,7 +89,7 @@ $this->setFrameMode(true);
             </a>
         </div>
         <div class="lk-container">
-            <div class="lk-title">Отправка пуш уведомлений</div>
+            <div class="lk-title">Отправка пуш</div>
             <div class="lk-menu">
                 <input id="android" type="checkbox" class="js-android" name="android" checked />
                 <label for="android">Android</label><br>
