@@ -13,7 +13,7 @@ CJSCore::Init();
     <div class="popup-window__container">
         <span class="h2">Войти или зарегистрироваться</span>
         <p>
-            Мы отрпавим на номер SMS-сообщение<br>с кодом подтверждения
+            Мы отправим на номер SMS-сообщение<br>с кодом подтверждения
         </p>
         <input class="js-auth-phone-input" name="login" placeholder="Введите номер" />
         <button type="submit" class="popup-window__buttons-enter js-get-auth-code">Вход / регистрация</button>

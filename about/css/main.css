@@ -878,8 +878,13 @@ textarea.popup__input{
   }
 
 
-
-
+  .block-info__list {
+    padding: 15px;
+    background: none;
+  }
+  .block-info__list option {
+    padding: 10px;
+  }
   .block-four .cards_three {
     display: -webkit-box;
     display: -moz-box;
@@ -892,9 +897,6 @@ textarea.popup__input{
     .block-four .cards_three {
       flex-direction: column;
     }
-    .block-four .cards_three .card {
-
-    }
   }
   .block-four .cards_three .card {
     margin-top: 10px;
@@ -904,6 +906,7 @@ textarea.popup__input{
     line-height: normal;
     text-align: center;
     color: #494949;
+    width: 33%;
   }
   .containers .block-one {
     display: -webkit-box;

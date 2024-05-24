@@ -21,19 +21,19 @@
             </div>
         </div>
     </div>
-        <div class="popup-window js-lets-buy-popup">
-            <span class="close-popup"></span>
-            <div class="popup__content">
-                <span class="h2">Корзина пуста</span><br>
-                <p>Выберите ресторан и блюда для заказа!</p><br>
-                    <div class="addition-product-row flex align-center justify-center">
-                        <div class="addition-product flex">
-                            <a rel="nofollow" href="#" class="btn js-close-popup">ОК</a>
-                        </div>
-                    </div>
+    <? endif; ?>
+    <div class="popup-window js-lets-buy-popup">
+        <span class="close-popup"></span>
+        <div class="popup__content">
+            <span class="h2">Корзина пуста</span><br>
+            <p>Выберите ресторан и блюда для заказа!</p><br>
+            <div class="addition-product-row flex align-center justify-center">
+                <div class="addition-product flex">
+                    <a rel="nofollow" href="#" class="btn js-close-popup">ОК</a>
+                </div>
             </div>
         </div>
-    <? endif; ?>
+    </div>
     <footer class="footer">
         <div class="footer__body">
             <div class="container">
@@ -47,7 +47,10 @@
                     <div class="footer__main__item">
                         <div class="h3 font-700">Открыть франшизу</div>
                         <p>
-                            Эл. почта:<br> <a rel="nofollow" href="mailto:admin@eatonline.ru">admin@eatonline.ru</a>
+                            <a rel="nofollow" href="mailto:admin@eatonline.ru">Оставить заявку</a>
+                        </p>
+                        <p>
+                            <a rel="nofollow" href="<?= CEnvironment::getParam('fullFiteLink') ?>/lk/">Добавить ресторан бесплатно</a>
                         </p>
                     </div>
                     <div class="footer__main__item">

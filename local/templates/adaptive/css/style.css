@@ -234,7 +234,12 @@ b, strong {
   gap: 4rem;
 }
 .header__center {
+  margin: 0 15px;
   width: 100%;
+}
+.header__center-block {
+  margin: 0 5px;
+  text-align: center;
 }
 .header .logo {
   width: 8.7rem;
