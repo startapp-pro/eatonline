@@ -340,6 +340,9 @@
     overflow: hidden;
     max-height: 44px;
 }
+.app-store-link {
+    display: none;
+}
 
 @media (min-width: 767px) and (max-width: 1471px) {
     .select-city-cont {
@@ -363,5 +366,78 @@
         width: 15px;
         height: 15px;
         left: 20px;
+    }
+}
+@media (max-width: 767px) {
+    .app-window {
+        position: sticky;
+        top: 0;
+        height: 0;
+        border-radius: 0;
+        padding: 0;
+        /*transform: translateY(100px);*/
+        opacity: 0;
+        touch-action: none;
+        box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);
+        background: #444243 url(img/background-banner-mobile.jpg) center right / 700px 103px no-repeat;
+        display: flex;
+        box-sizing: border-box;
+        color: #fff;
+        transition: transform 200ms, height 200ms;
+        text-decoration: none;
+        z-index: 999999;
+    }
+    .app-window__container {
+        height: auto;
+        background-image: none;
+        border-radius: 0;
+        width: 100%;
+    }
+    .app-window__content {
+        padding: 0;;
+    }
+    .app-window__title {
+        white-space: normal;
+        height: 32px;
+        width: 220px;
+        font: 800 14px / 18px 'Widget Font', sans-serif;
+    }
+    .app-window__text {
+        margin-top: 10px;
+        font: 500 14px / 16px 'Widget Font', sans-serif
+    }
+    .app-window__logo {position: absolute;
+        top: 12px;
+        right: 55px;
+        width: 43px;
+        height: 43px;
+        border-radius: 9px;
+        transform: rotate(-17deg);
+    }
+    .app-window__label {
+        position: absolute;
+        text-align: center;
+        font: 400 10px / 11px "Widget Font", sans-serif;
+        top: 55px;
+        right: 34px;
+        width: 63px;
+        height: 22px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        transform: rotate(-17deg);
+        white-space: pre-wrap;
+        color: #fff;
+    }
+    .app-store-link {
+        display: block;
+    }
+    .app-window__links {
+        display: none;
+    }
+    .app-window.visible {
+        position: relative;
+        top: -14px;
+        height: 100px;
+        padding: 14px 0;
     }
 }

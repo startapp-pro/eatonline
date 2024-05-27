@@ -1,27 +1,6 @@
 <?if(!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true)die();?>
     </main>
     <!-- content-->
-    <? if (empty($_COOKIE['app-window-closed'])): ?>
-    <div class="app-window<? if (CEnvironment::isDesktop()) echo ' visible' ?> js-app-window">
-        <div class="app-window__container">
-            <span class="close-popup app-window-close js-close-app-window"></span>
-            <div class="app-window__content flex align-center justify-around">
-                <div class="fpsmart__content">
-                    <div class="app-window__title">Скачай мобильное приложение!</div>
-                    <div class="app-window__text">Получай промокоды, скидки <br>и акции раньше других!</div>
-                </div>
-                <p class="store-links">
-                    <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
-                        <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
-                    </a>
-                    <a rel="nofollow" href="https://play.google.com/store/apps/details?id=is.ru.eatonline">
-                        <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
-                    </a>
-                </p>
-            </div>
-        </div>
-    </div>
-    <? endif; ?>
     <div class="popup-window js-lets-buy-popup">
         <span class="close-popup"></span>
         <div class="popup__content">
@@ -33,6 +12,16 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div id="contactForm" class="popup-window js-contact">
+        <span class="close-popup"></span>
+        <form class="popup-window__container">
+            <span class="h2">Мы вам перезвоним!</span><br>
+            <p>Оставьте свой номер, менеджер свяжется с Вами.</p><br>
+            <input name="name" placeholder="Контактное лицо" />
+            <input name="phone" class="js-auth-phone-input" placeholder="Введите номер" /><br>
+            <button type="submit" class="popup-window__buttons-enter js-send-contact">Отправить</button>
+        </form>
     </div>
     <footer class="footer">
         <div class="footer__body">
@@ -47,7 +36,7 @@
                     <div class="footer__main__item">
                         <div class="h3 font-700">Открыть франшизу</div>
                         <p>
-                            <a rel="nofollow" href="mailto:admin@eatonline.ru">Оставить заявку</a>
+                            <a rel="nofollow" class="js-contact" href="#">Оставить заявку</a>
                         </p>
                         <p>
                             <a rel="nofollow" href="<?= CEnvironment::getParam('fullFiteLink') ?>/lk/">Добавить ресторан бесплатно</a>

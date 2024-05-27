@@ -93,8 +93,33 @@ if ($_REQUEST["src"]) {
 <div id="panel"><? $APPLICATION->ShowPanel(); ?></div>
 <? endif; ?>
 <div class="wrapper view-main">
-    <!-- header-->
     <header class="header">
+        <!-- header-->
+        <? if (empty($_COOKIE['app-window-closed'])): ?>
+            <div class="app-window visible js-app-window" data-link="<?= CEnvironment::isIOS() ? 'https://itunes.apple.com/us/app/eatonine/id982213880' : 'https://play.google.com/store/apps/details?id=is.ru.eatonline'  ?>">
+                <div class="app-window__container">
+                    <span class="close-popup app-window-close js-close-app-window"></span>
+                    <div class="app-window__content flex align-center justify-around">
+                        <div class="fpsmart__content">
+                            <div class="app-window__title">Скачай мобильное приложение!</div>
+                            <div class="app-window__text">Получай промокоды, скидки <br>и акции раньше других!</div>
+                        </div>
+                        <p class="app-window__links store-links">
+                            <a rel="nofollow" href="https://itunes.apple.com/us/app/eatonine/id982213880">
+                                <img src="<?= SITE_TEMPLATE_PATH ?>/img/appStore.svg" alt="" loading="lazy">
+                            </a>
+                            <a rel="nofollow" href="https://play.google.com/store/apps/details?id=is.ru.eatonline">
+                                <img src="<?= SITE_TEMPLATE_PATH ?>/img/googleMarket.svg" alt="" loading="lazy">
+                            </a>
+                        </p>
+                        <div class="app-store-link">
+                            <img class="app-window__logo" src="/favicon.ico">
+                            <span class="app-window__label">Eatonline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <? endif; ?>
         <div class="container container--full flex align-center justify-between">
             <div class="header__left flex align-center">
                 <a href="#" data-panel="left" class="menu-link link open-panel js-mobile-menu">

@@ -9,26 +9,19 @@ define('NO_AGENT_CHECK', true);
 
 $request = Application::getInstance()->getContext()->getRequest()->getValues();
 
+$mess = $request['name'] ? sprintf('Имя: %s%s', CStringHelper::toWin($request['name']), PHP_EOL) : '';
+$mess .= $request['placeName'] ? sprintf('Название заведения: %s%s', CStringHelper::toWin($request['placeName']), PHP_EOL) : '';
+$mess .= $request['placePage'] ? sprintf('Сайт заведения: %s%s', CStringHelper::toWin($request['placePage']), PHP_EOL) : '';
+$mess .= $request['phone'] ? sprintf('Номер телефона: %s%s', CStringHelper::toWin($request['phone']), PHP_EOL) : '';
+$mess .= $request['city'] ? sprintf('Город: %s%s', CStringHelper::toWin($request['city']), PHP_EOL) : '';
+$mess .= $request['email'] ? sprintf('Электронная почта: %s%s', CStringHelper::toWin($request['email']), PHP_EOL) : '';
+$mess .= $request['placeAddress'] ? sprintf('Адрес заведения: %s%s', CStringHelper::toWin($request['placeAddress']), PHP_EOL) : '';
+$mess .= $request['comment'] ? sprintf('Комментарий: %s%s', CStringHelper::toWin($request['comment']), PHP_EOL) : '';
+
 $result = mail(
     'boost@bk.ru',
     'Новая заявка',
-    sprintf(
-"Имя: %s\n
-Название заведения: %s\n
-Сайт заведения: %s\n
-Номер телефона: %s\n
-Город: %s\n
-Электронная почта: %s\n
-Адрес заведения: %s\n
-Комментарий: %s\n",
-$request['name'] ? CStringHelper::toWin($request['name']) : 'не указано',
-$request['placeName'] ? CStringHelper::toWin($request['placeName']) : 'не указано',
-$request['placePage'] ? CStringHelper::toWin($request['placePage']) : 'не указан',
-$request['phone'] ? $request['phone'] : 'не указан',
-$request['city'] ? CStringHelper::toWin($request['city']) : 'не указан',
-$request['email'] ? CStringHelper::toWin($request['email']) : 'не указана',
-$request['placeAddress'] ? CStringHelper::toWin($request['placeAddress']) : 'не указан',
-$request['comment'] ? CStringHelper::toWin($request['comment']) : 'не указан'
-));
+    $mess
+);
 
 echo json_encode(['success' => $result]);

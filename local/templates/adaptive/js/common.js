@@ -1,3 +1,58 @@
+(function(){
+
+    let ajaxPagerLoadingClass   = 'ajax-pager-loading',
+        ajaxPagerWrapClass      = 'ajax-pager-wrap',
+        ajaxPagerLinkClass      = 'ajax-pager-link',
+        ajaxWrapAttribute       = 'wrapper-class',
+        ajaxPagerLoadingTpl     = ['<span class="' + ajaxPagerLoadingClass + '">',
+            'Загрузка…',
+            '</span>'].join(''),
+        busy = false,
+
+        attachPagination = function (wrapperClass){
+            let $wrapper = $('.' + wrapperClass),
+                $window  = $(window);
+
+            if($wrapper.length && $('.' + ajaxPagerWrapClass).length){
+                $window.on('scroll', function() {
+                    if(($window.scrollTop() + $window.height()) >
+                        ($wrapper.offset().top + $wrapper.height()) && !busy) {
+                        busy = true;
+                        $('.' + ajaxPagerLinkClass).click();
+                    }
+                });
+            }
+        },
+
+        ajaxPagination = function (e){
+            e.preventDefault();
+
+            busy = true;
+            let wrapperClass = $('.'+ajaxPagerLinkClass).data(ajaxWrapAttribute),
+                $wrapper = $('.' + wrapperClass),
+                $link = $(this);
+
+            if($wrapper.length){
+                $('.' + ajaxPagerWrapClass).append(ajaxPagerLoadingTpl);
+                $.get($link.attr('href'), {'AJAX_PAGE' : 'Y'}, function(data) {
+                    $('.' + ajaxPagerWrapClass).remove();
+                    $wrapper.append(data);
+                    attachPagination(wrapperClass);
+                    busy = false;
+                });
+            }
+        };
+
+    $(function() {
+        if($('.'+ajaxPagerLinkClass).length
+            && $('.'+ajaxPagerLinkClass).data(ajaxWrapAttribute).length){
+            attachPagination($('.'+ajaxPagerLinkClass).data(ajaxWrapAttribute));
+            $(document).on('click', '.' + ajaxPagerLinkClass, ajaxPagination);
+        }
+    });
+
+})();
+
 let eatonlineApp = {
     sendRequest: function (data) {
         if (typeof data.dataType === undefined) data.dataType = 'json';
@@ -923,9 +978,41 @@ $(document).ready(function() {
         $('body').removeClass('noscroll');
     });
 
+    $('.js-contact').on('click', function (e) {
+        e.preventDefault();
+        eatonlineApp.showModal('contactForm');
+    })
+    $('.js-send-contact').on('click', function (e) {
+        e.preventDefault();
+
+        let form = $(this).parents('form:first');
+        $.ajax({
+            url: '/ajax/mail.php',
+            method: 'post',
+            dataType: 'json',
+            data: form.serializeArray(),
+            success: function (response) {
+                if (typeof response.success !== undefined) {
+                    eatonlineApp.closeModal();
+                    alert('Заявка успешно отправлена!');
+                } else {
+                    alert('Ошибка отправки, пожалуйста, обратитесь в техподдержку!');
+                }
+            }
+        });
+    });
+
+    $('.js-app-window').on('click', function (e) {
+        e.preventDefault();
+        if (!$(this).hasClass('js-close-app-window')) {
+            document.location = $(this).data('link')
+        }
+    })
+
     $('.js-close-app-window').on('click', function () {
         $.cookie('app-window-closed', 'Y')
         $('.js-app-window').removeClass('visible')
+        return false;
     })
 
     // Переключение попапа корзины на мобилке
