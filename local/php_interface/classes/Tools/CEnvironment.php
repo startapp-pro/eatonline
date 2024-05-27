@@ -79,6 +79,14 @@ class CEnvironment
     }
 
     /**
+     * Запрос с устройства IOS?
+     */
+    public static function isIOS()
+    {
+        return preg_match('/iPhone|iPad|iPod/i', $_SERVER ['HTTP_USER_AGENT']);
+    }
+
+    /**
      * Проверяет, пришел ли запрос с ПК
      * @return bool
      */
