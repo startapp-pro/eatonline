@@ -52,3 +52,6 @@ Disallow: /local/
 Disallow: /crm/
 Disallow: /mob/
 Disallow: /dev.php
+Disallow: *?*
+Disallow: *mtype*
+Disallow: *status*
