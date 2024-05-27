@@ -3,6 +3,15 @@
  * @var $APPLICATION
  * @var $arResult
  */
+if ($arResult['ACTIVE'] == 'N') {
+    Bitrix\Iblock\Component\Tools::process404(
+        'Не найден',
+        true,
+        true,
+        true,
+        false
+    );
+}
 $arResult['DISHES'] = CDishes::getInstance()->getDishesForPlaceBySections($arResult['ID']);
 $arResult['CATEGORIES'] = [];
 
