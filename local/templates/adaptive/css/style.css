@@ -405,6 +405,7 @@ b, strong {
 }
 .dropdown__content {
   position: absolute;
+  height: 240px;
   top: calc(100% + 2rem);
   right: 0;
   border-radius: var(--border-radius);
@@ -412,7 +413,7 @@ b, strong {
   box-shadow: 0px 108px 43px rgba(0, 0, 0, 0.01), 0px 61px 36px rgba(0, 0, 0, 0.02), 0px 27px 27px rgba(0, 0, 0, 0.04), 0px 7px 15px rgba(0, 0, 0, 0.04), 0px 0px 0px rgba(0, 0, 0, 0.05);
   width: 30rem;
   padding: 1rem 0;
-  overflow: hidden;
+  overflow: auto;
   background-color: #fff;
   display: none;
   z-index: 10;
