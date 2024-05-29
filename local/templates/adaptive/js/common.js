@@ -1012,6 +1012,9 @@ $(document).ready(function() {
     $('.js-close-app-window').on('click', function () {
         $.cookie('app-window-closed', 'Y')
         $('.js-app-window').removeClass('visible')
+        setTimeout(function () {
+            $('.js-app-window').remove()
+        }, 100)
         return false;
     })
 

@@ -39,7 +39,7 @@
                             <a rel="nofollow" class="js-contact" href="#">Оставить заявку</a>
                         </p>
                         <p>
-                            <a rel="nofollow" href="<?= CEnvironment::getParam('fullFiteLink') ?>/lk/">Добавить ресторан бесплатно</a>
+                            <a rel="nofollow" href="<?= CEnvironment::getParam('fullSiteLink') ?>/lk/?action=add-restaurant">Добавить ресторан бесплатно</a>
                         </p>
                     </div>
                     <div class="footer__main__item">

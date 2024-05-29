@@ -151,7 +151,10 @@ if ($_REQUEST["src"]) {
                     <div class="h3 font-700"><a rel="nofollow" href="/partner/">Информация для<br> партнёров</a></div>
                 </div>
                 <div class="header__center-block">
-                    <div class="h3 font-700"><a rel="nofollow" href="<?= CEnvironment::getParam('fullSiteLink') ?>/about/">Добавить ресторан<br> бесплатно</a></div>
+                    <div class="h3 font-700"><a rel="nofollow" href="<?= CEnvironment::getParam('fullSiteLink') ?>/lk/?action=add-restaurant">Добавить ресторан<br> бесплатно</a></div>
+                </div>
+                <div class="header__center-block">
+                    <div class="h3 font-700"><a rel="nofollow" href="<?= CEnvironment::getParam('fullSiteLink') ?>/about/">О проекте</a></div>
                 </div>
             </div>
             <div class="header__right flex align-center">

@@ -107,7 +107,7 @@ $this->setFrameMode(true);
             </div>
         </div>
     </div>
-    <div class="lk-screen z-10 js-screen-place-add">
+    <div class="lk-screen z-10 js-screen-place-add<? if ($_REQUEST['action'] == 'add-restaurant') echo ' active' ?>">
         <? require_once 'placeAdd.php' ?>
     </div>
 </div>
