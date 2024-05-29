@@ -52,7 +52,13 @@ table {
 a,
 a:hover {
   text-decoration: none;
+  color: var(--main-color)
 }
+
+/*Выделение посещённых ссылок*/
+/*a:not([rel=tag]):visited {*/
+/*  color: var(--main-color)*/
+/*}*/
 
 * {
   box-sizing: border-box;
