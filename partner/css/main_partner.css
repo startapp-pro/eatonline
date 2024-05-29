@@ -23,7 +23,8 @@ table {
 
 a,
 a:hover {
-  text-decoration: none; }
+  text-decoration: none;
+  color: var(--main-color)}
 
 * {
   box-sizing: border-box;

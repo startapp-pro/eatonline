@@ -49,6 +49,7 @@ table {
 a,
 a:hover {
   text-decoration: none;
+  color: var(--main-color)
 }
 
 * {
