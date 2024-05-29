@@ -248,9 +248,6 @@ b, strong {
 .header .logo img {
   width: 100%;
 }
-.header a:visited {
-    color: var(--main-color)
-}
 
 .search-field {
   border-radius: var(--border-radius);
