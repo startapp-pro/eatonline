@@ -344,6 +344,15 @@
 .app-store-link {
     display: none;
 }
+.promotion-link {
+    width: 100px;
+    position: fixed;
+    border-radius: var(--border-radius);
+    z-index: 999;
+    bottom: 75px;
+    right: 50px;
+    overflow: hidden;
+}
 
 @media (min-width: 767px) and (max-width: 1471px) {
     .select-city-cont {
