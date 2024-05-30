@@ -405,7 +405,7 @@ b, strong {
 }
 .dropdown__content {
   position: absolute;
-  height: 240px;
+  height: 390px;
   top: calc(100% + 2rem);
   right: 0;
   border-radius: var(--border-radius);
