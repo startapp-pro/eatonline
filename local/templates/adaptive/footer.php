@@ -94,7 +94,7 @@
         </div>
     </footer>
     <a class="promotion-link visible" href="/landing/index.html">
-        <img src="<?= SITE_TEMPLATE_PATH ?>/img/zectop.jpg" alt="Заказать полное продвижение">
+        <img src="<?= SITE_TEMPLATE_PATH ?>/img/promotion-button.png" alt="Заказать полное продвижение">
     </a>
     <div id="overlay" class="hidden"></div>
     <div id="citySelector" class="popup-window">
