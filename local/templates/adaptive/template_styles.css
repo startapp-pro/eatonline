@@ -344,6 +344,21 @@
 .app-store-link {
     display: none;
 }
+.promotion-link {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 15px;
+    position: fixed;
+    border-radius: var(--border-radius);
+    z-index: 999;
+    bottom: 75px;
+    left: 50px;
+    overflow: hidden;
+}
+.promotion-link:hover {
+    color: white;
+    background: var(--main-color);
+}
 
 @media (min-width: 767px) and (max-width: 1471px) {
     .select-city-cont {
@@ -440,5 +455,10 @@
         top: -14px;
         height: 100px;
         padding: 14px 0;
+    }
+    .promotion-link {
+        left: 10px;
+        bottom: 10px;
+        border-radius: 20px;
     }
 }

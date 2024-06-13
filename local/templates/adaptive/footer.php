@@ -93,6 +93,9 @@
             </div>
         </div>
     </footer>
+    <a class="promotion-link visible" href="https://zectop.com/">
+        <span>&#128640; Заказать полное продвижение</span>
+    </a>
     <div id="overlay" class="hidden"></div>
     <div id="citySelector" class="popup-window">
         <div class="order-preloader js-order-preloader"></div>
