@@ -1,0 +1,7 @@
+/bitrix
+/upload
+/.idea
+/*.htaccess
+/.gitignore
+/local/php_interface/include/config/eatonline_override.php
+/.access.php
