@@ -24,7 +24,7 @@ function sentCheckingCode ($phone, $debug = false) {
 			writeToLog("sent_code for:".$phone, $sessionArr["CODE"]);
 		} else {
 			$smstext = "код подтверждения ".$sessionArr["CODE"];
-            send_sms_aero($phone, $smstext);
+            send_sms($phone, $smstext);
 		}
 
 		$resendTime = delayForRepeatCode($sessionArr["REPEATS"]);
@@ -46,7 +46,7 @@ function sentCheckingCode ($phone, $debug = false) {
 				writeToLog("sent_code for:".$phone, $sessionArr["CODE"]);
 			} else {
 				$smstext = "код подтверждения ".$sessionArr["CODE"];
-                send_sms_aero($phone, $smstext);
+                send_sms($phone, $smstext);
 			}
 
 			$resendTime = delayForRepeatCode($sessionArr["REPEATS"]);
