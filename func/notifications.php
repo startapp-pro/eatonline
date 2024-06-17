@@ -144,7 +144,22 @@ function send_sms($to, $msg) {
 			return 1; 
 		}
 	}
-} 
+}
+
+function send_sms_aero($to, $msg)
+{
+    if (!checkForBan($to)) {
+        if (COption::GetOptionString("askaron.settings", "UF_SMS_SERVICE") == "3") {
+            include_once $_SERVER["DOCUMENT_ROOT"] . '/local/includes/SmsaeroApiV2.class.php';
+            $smsaero_api = new SmsaeroApiV2('1relax@bk.ru', 'VZoQSjkq5sxq5NFx96yaYbkVy3U6', '1relax');
+            $smsaero_api->send($to, $msg, 'DIRECT');
+            return true;
+        } elseif (COption::GetOptionString("askaron.settings", "UF_SMS_SERVICE") == "4") {
+            send_sms_aero($to, $msg);
+            return 1;
+        }
+    }
+}
 
 
 function send_cheap_sms($to, $msg) { 
