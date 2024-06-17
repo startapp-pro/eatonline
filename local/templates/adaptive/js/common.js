@@ -439,8 +439,9 @@ $(document).ready(function() {
         button.text('Авторизация...')
         button.attr('disabled', 'disabled')
         eatonlineApp.checkCodeAndLogin(eatonlineApp.data.authPhone,'.js-auth-code').done(function (response) {
+            console.log(response)
             if (response.status === 'success') {
-                eatonlineApp.closeModal('interCode')
+                // eatonlineApp.closeModal('interCode')
                 window.location.href = 'https://eatonline.ru/lk/'
             } else {
                 button.removeAttr('disabled')
