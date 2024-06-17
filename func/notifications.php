@@ -153,7 +153,7 @@ function send_sms_aero($to, $msg)
             include_once $_SERVER["DOCUMENT_ROOT"] . '/local/php_interface/include/SmsaeroApiV2.class.php';
             $smsaero_api = new SmsaeroApiV2('1relax@bk.ru', 'VZoQSjkq5sxq5NFx96yaYbkVy3U6', 'eatonline');
             $smsaero_api->send($to, $msg, 'DIRECT');
-            return true;
+            return 123;
         } elseif (COption::GetOptionString("askaron.settings", "UF_SMS_SERVICE") == "4") {
             send_sms_aero($to, $msg);
             return 1;
