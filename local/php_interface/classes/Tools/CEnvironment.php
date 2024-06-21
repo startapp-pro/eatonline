@@ -272,6 +272,6 @@ class CEnvironment
      */
     public static function OnAfterUserAuthorizeHandler($arUser)
     {
-        LocalRedirect('/lk/');
+        //if (!defined('ADMIN_SECTION')) LocalRedirect('/lk/');
     }
 }

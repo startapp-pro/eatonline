@@ -439,10 +439,9 @@ $(document).ready(function() {
         button.text('Авторизация...')
         button.attr('disabled', 'disabled')
         eatonlineApp.checkCodeAndLogin(eatonlineApp.data.authPhone,'.js-auth-code').done(function (response) {
-            console.log(response)
-            if (response.status === 'success') {
-                // eatonlineApp.closeModal('interCode')
-                window.location.href = 'https://eatonline.ru/lk/'
+            if (response.result === 'already' || response.result === 'created') {
+                eatonlineApp.closeModal('interCode')
+                window.location.reload()
             } else {
                 button.removeAttr('disabled')
                 button.text('Вход')
@@ -669,7 +668,7 @@ $(document).ready(function() {
             data: data,
             success: function(response) {
                 if (response.result === 'already' || response.result === 'created') {
-                    location.reload();
+                    window.location.reload();
                 } else {
                     $('.right-menu__code').addClass('_wrong')
                 }
