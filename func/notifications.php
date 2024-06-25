@@ -197,13 +197,47 @@ function sendVoiceMessage($to, $msg) {
 	return $id;
 }
 
+function sendVoiceMessageRedSms($to, $msg) {
+	$login = 'eatonline';
+	$ts = 'ts-value-' . time();
+	$api_key = 'sCSHtfxIZcGyxmFZTlXwIzPx';
+	$secret = md5($ts . $api_key);
+
+	$ch = curl_init();
+
+	curl_setopt($ch, CURLOPT_URL, 'https://cp.redsms.ru/api/message');
+	curl_setopt($ch, CURLOPT_POST, 1);
+	curl_setopt($ch, CURLOPT_HTTPHEADER, [
+	    'login: ' . $login,
+	    'ts: ' . $ts,
+	    'secret: ' . $secret,
+	    'Content-type: application/json'
+	]);
+	curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+	    'route' => 'voice',
+	    'from' => '79587091516',
+	    'to' => '+'.$to,
+	    'text' => $msg
+	]));
+	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+	$response = curl_exec($ch);
+	$info = curl_getinfo($ch);
+
+	curl_close($ch);
+
+	$response_data = json_decode($response);
+	// print_r($info['http_code']);
+	// print_r($response_data);
+}
+
 
 function getMessageDeliveryStatusDescription($statusId) {
 	switch ($statusId) {
 	case 6:
-		return "äîñòàâëåíî";
+		return "Ã¤Ã®Ã±Ã²Ã Ã¢Ã«Ã¥Ã­Ã®";
 	default:
-		return "íå èçâåñòåí";
+		return "Ã­Ã¥ Ã¨Ã§Ã¢Ã¥Ã±Ã²Ã¥Ã­";
 	}
 }
 

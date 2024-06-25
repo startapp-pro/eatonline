@@ -16,6 +16,8 @@ function sentCheckingCode ($phone, $debug = false) {
 	
 	if (!$_SESSION[$sessionKey]) {
 		$sessionArr["CODE"] = rand(1000, 9999);
+		$sessionArr["CODE_STR"] = $sessionArr["CODE"]." ";
+		$sessionArr["CODE_STR"] = $sessionArr["CODE_STR"][0].' '.$sessionArr["CODE_STR"][1].' '.$sessionArr["CODE_STR"][2].' '.$sessionArr["CODE_STR"][3];
 		$sessionArr["LAST_SEND_TIME"] = time();
 		$sessionArr["REPEATS"] = 1;
 		$_SESSION[$sessionKey] = $sessionArr;
@@ -23,8 +25,8 @@ function sentCheckingCode ($phone, $debug = false) {
 		if ($debug) {
 			writeToLog("sent_code for:".$phone, $sessionArr["CODE"]);
 		} else {
-			$smstext = "код подтверждения ".$sessionArr["CODE"];
-            send_sms($phone, $smstext);
+			$smstext = "код подтверждения ".$sessionArr["CODE_STR"]." повторяю ".$sessionArr["CODE_STR"];
+            sendVoiceMessageRedSms($phone, $smstext);
 		}
 
 		$resendTime = delayForRepeatCode($sessionArr["REPEATS"]);
@@ -39,14 +41,16 @@ function sentCheckingCode ($phone, $debug = false) {
 			} else {
 				$sessionArr["CODE"] = $_SESSION[$sessionKey]["CODE"];
 			}
+			$sessionArr["CODE_STR"] = $sessionArr["CODE"]." ";
+			$sessionArr["CODE_STR"] = $sessionArr["CODE_STR"][0].' '.$sessionArr["CODE_STR"][1].' '.$sessionArr["CODE_STR"][2].' '.$sessionArr["CODE_STR"][3];
 
 			$_SESSION[$sessionKey] = $sessionArr;
 
 			if ($debug) {
 				writeToLog("sent_code for:".$phone, $sessionArr["CODE"]);
 			} else {
-				$smstext = "код подтверждения ".$sessionArr["CODE"];
-                send_sms($phone, $smstext);
+				$smstext = "код подтверждения ".$sessionArr["CODE_STR"]." повторяю ".$sessionArr["CODE_STR"];
+                sendVoiceMessageRedSms($phone, $smstext);
 			}
 
 			$resendTime = delayForRepeatCode($sessionArr["REPEATS"]);
