@@ -126,7 +126,7 @@ global $USER;
                             <input type="button" value="Отправить" name="registration" class="registration_submit js-submit-form" id="submit">
                         </div>
                         <div class="policy">
-                            <p>Нажимая на кнопку «Отправить», вы<br> соглашаетесь <a href="#" class="">политикой обработки<br> персональных данных</a></p>
+                            <p>Нажимая на кнопку «Отправить», вы<br> соглашаетесь <a href="https://eatonline.ru/static-pages/privacy-web.php" target="_blank" class="">политикой обработки<br> персональных данных</a></p>
                         </div>
                     </form>
                 </div>
@@ -239,7 +239,7 @@ global $USER;
                         <input onclick="yaCounter31773131.reachGoal('zayavka_partner');" type="button" value="Отправить" name="registration" class="registration_submit_mobile js-submit-form" id="submit">
                     </div>
                     <div class="securityPolicy">
-                        <p>Нажимая на кнопку «Отправить», вы<br> соглашаетесь <a href="https://eatonline.ru/personal.php">политикой обработки<br> персональных данных.</a></p>
+                        <p>Нажимая на кнопку «Отправить», вы<br> соглашаетесь <a href="https://eatonline.ru/static-pages/privacy-web.php"  target="_blank">политикой обработки<br> персональных данных.</a></p>
                     </div>
                 </form>
             </div>
