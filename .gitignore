@@ -1,3 +1,7 @@
+/ahrefs_ae59e71d157823ca121969f410315814123054419368375b576414b958107858
+/*.xml
+/*.txt
+/*.log
 /bitrix
 /upload
 /.idea
@@ -5,3 +9,12 @@
 /.gitignore
 /local/php_interface/include/config/eatonline_override.php
 /.access.php
+/local/parsedPlaces/*
+/local/php_interface/classes/phpquery
+/vendor
+/mapi_2/android_error_log.txt
+/operator_log
+/privacy.pdf
+/web.config
+/yandex_a49315cfa1960951.html
+/local/parser/ZOON
