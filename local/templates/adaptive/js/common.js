@@ -231,14 +231,15 @@ let eatonlineApp = {
         $('.js-screen-code-check').toggleClass('active')
         $('.js-auth-phone-span').html($('.js-auth-phone-input').val())
     },
-    getCode: function (phone) {
+    getCode: function (phone, sms) {
         return $.ajax({
             url: '/ajax/auth.php',
             method: 'post',
             dataType: 'json',
             data: {
                 action: 'getSMSCode',
-                phone: phone
+                phone: phone,
+                sms: sms
             },
             beforeSend: function () {
                 eatonlineApp.showPreloader()
@@ -408,7 +409,7 @@ $(document).ready(function() {
         if (!eatonlineApp.data.authPhone || !eatonlineApp.validatePhone(eatonlineApp.data.authPhone)) {
             phoneBlock.addClass('_invalid')
         } else {
-            eatonlineApp.getCode(eatonlineApp.data.authPhone).done(function (response) {
+            eatonlineApp.getCode(eatonlineApp.data.authPhone, false).done(function (response) {
                 if (response.status === 'success') {
                     eatonlineApp.closeModal('auth')
                     $('.js-auth-phone').html(response.phone);
@@ -421,7 +422,7 @@ $(document).ready(function() {
 
     $(document).on('click', '.js-repeat-auth-code', function (e) {
         e.preventDefault();
-        eatonlineApp.getCode($('.js-auth-phone-input').val()).done(function () {
+        eatonlineApp.getCode($('.js-auth-phone-input').val(), true).done(function () {
             $('.js-repeat-code-span').show()
         })
     })

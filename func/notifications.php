@@ -146,6 +146,43 @@ function send_sms($to, $msg) {
 	}
 }
 
+function send_sms_redsms($to, $msg) {
+	if (!checkForBan($to)) {
+		$login = 'eatonline';
+		$ts = 'ts-value-' . time();
+		$api_key = 'sCSHtfxIZcGyxmFZTlXwIzPx';
+		$secret = md5($ts . $api_key);
+
+
+		$ch = curl_init();
+
+		curl_setopt($ch, CURLOPT_URL, 'https://cp.redsms.ru/api/message');
+		curl_setopt($ch, CURLOPT_POST, 1);
+		curl_setopt($ch, CURLOPT_HTTPHEADER, [
+		    'login: ' . $login,
+		    'ts: ' . $ts,
+		    'secret: ' . $secret,
+		    'Content-type: application/json'
+		]);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+		    'route' => 'sms',
+		    'from' => 'eatonline',
+		    'to' => '+'.$to,
+		    'text' => $msg
+		]));
+		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+		$response = curl_exec($ch);
+		$info = curl_getinfo($ch);
+
+		curl_close($ch);
+
+		$response_data = json_decode($response);
+	//	 print_r($info['http_code']);
+	//	 print_r($response_data);
+	}
+}
+
 function send_sms_aero($to, $msg)
 {
     if (!checkForBan($to)) {
@@ -195,6 +232,39 @@ function sendVoiceMessage($to, $msg) {
 	preg_match("/packet_id\s*=\s*[0-9]+/i", $u, $arr_id );
 	$id = preg_replace("/packet_id\s*=\s*/i", "", @strval($arr_id[0]) );
 	return $id;
+}
+
+function sendVoiceCodeRedSms($to, $code) {
+	$login = 'eatonline';
+	$ts = 'ts-value-' . time();
+	$api_key = 'sCSHtfxIZcGyxmFZTlXwIzPx';
+	$secret = md5($ts . $api_key);
+
+	$ch = curl_init();
+
+	curl_setopt($ch, CURLOPT_URL, 'https://cp.redsms.ru/api/message');
+	curl_setopt($ch, CURLOPT_POST, 1);
+	curl_setopt($ch, CURLOPT_HTTPHEADER, [
+	    'login: ' . $login,
+	    'ts: ' . $ts,
+	    'secret: ' . $secret,
+	    'Content-type: application/json'
+	]);
+	curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+	    'route' => 'fcall',
+	    'to' => '+'.$to,
+	    'text' => $code
+	]));
+	curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+	$response = curl_exec($ch);
+	$info = curl_getinfo($ch);
+
+	curl_close($ch);
+
+	$response_data = json_decode($response);
+	 //print_r($info['http_code']);
+	 //print_r($response_data);
 }
 
 function sendVoiceMessageRedSms($to, $msg) {

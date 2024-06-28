@@ -16,6 +16,8 @@ $action = $request->get('action') ? $request->get('action') : NULL;
 $phone  = $request->get('phone')  ? $request->get('phone')  : NULL;
 $code   = $request->get('code')   ? $request->get('code')   : NULL;
 $debug  = $request->get('debug') || $USER->IsAdmin() ? $request->get('debug')  : NULL;
+$sms = $request->get('sms') == 'true' ? true : false;
+
 
 if ($phone) {
 	if ($code) {
@@ -28,7 +30,7 @@ if ($phone) {
             $result['status'] = 'fail';
         }
 	} else {
-		$result = sentCheckingCode($phone, $debug);
+		$result = sentCheckingCode($phone, $debug, $sms);
 
         $result['status'] = 'success';
         $result['phone'] = $phone;

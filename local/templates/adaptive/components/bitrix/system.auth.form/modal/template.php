@@ -13,7 +13,7 @@ CJSCore::Init();
     <div class="popup-window__container">
         <span class="h2">Войти или зарегистрироваться</span>
         <p>
-            Мы позвоним на ваш номер<br>и сообщим код подтверждения
+            Вам придет звонок, введите последние 4 цифры номера
         </p>
         <input class="js-auth-phone-input" name="login" placeholder="Введите номер" />
         <button type="submit" class="popup-window__buttons-enter js-get-auth-code">Вход / регистрация</button>
@@ -40,8 +40,8 @@ CJSCore::Init();
 <div id="interCode" class="sms-popup popup-window">
     <span class="close-popup"></span>
     <div class="popup__content">
-        <span class="h2">Введите код из звонка</span>
-        <p>Звонок с кодом сделан на номер <span class="js-auth-phone">8 800 80 80 80</span></p>
+        <span class="h2">Введите код</span>
+        <p>Код отправлен на номер <span class="js-auth-phone">8 800 80 80 80</span></p>
         <div class="addition-subtitle-block">
             <a class="js-change-phone-desktop" href="#">Изменить номер</a>
         </div>
@@ -58,7 +58,7 @@ CJSCore::Init();
             <span class="js-repeat-code-span" style="display: none">Код отправлен повторно</span>
         </p>
         <p>
-            <a class="js-repeat-auth-code" href="#">Сообщить код повторно</a>
+            <a class="js-repeat-auth-code" href="#">Отправить код в смс</a>
         </p><br>
         <button rel="nofollow" href="#" class="btn btn--full js-check-auth-code-desktop" tabindex="4">Вход</button>
     </div>
