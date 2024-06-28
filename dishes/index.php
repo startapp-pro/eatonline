@@ -1,4 +1,5 @@
 <?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+
 global $APPLICATION;
 
 $title = "Заказ и бесплатная доставка еды ".cityName($GLOBALS["CURRENT_CITY"])."&#127829;";
@@ -14,8 +15,8 @@ if ($mobile) {
 	$APPLICATION->SetPageProperty("main_page", true);
 	$APPLICATION->SetPageProperty("data_page", "home");
 }
-
 require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php");
+
 ?>
 <div class="container">
     <?
