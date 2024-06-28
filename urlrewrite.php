@@ -10,7 +10,7 @@ $arUrlRewrite=array (
   ),
   2 =>
   array (
-    'CONDITION' => '#^/dishes/([a-z0-9-_]+)/?(.+)#',
+    'CONDITION' => '#^/dishes/([a-zA-Z0-9-_]+)/?(.+)#',
     'RULE' => 'dishType=$1',
     'PATH' => '/index.php',
     'SORT' => 100,
