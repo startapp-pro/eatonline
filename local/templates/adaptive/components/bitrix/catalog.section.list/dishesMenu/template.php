@@ -3,10 +3,19 @@
  * @var $arResult
  */
 $this->setFrameMode(true);
+$pageTitle = "Блюда";
+
+foreach ($arResult['SECTIONS'] as $section) {
+    if (strpos($_SERVER['REQUEST_URI'], "/dishes/$section[CODE]") !== false && !empty($section['UF_NAME_CHEGO'])) {
+        $pageTitle = "Доставка ".strtolower($section['UF_NAME_CHEGO']);
+        break;
+    }
+}
 ?>
 
 <div class="main-menu-wrapper">
-    <div class="h1">Блюда</div>
+    
+    <h1 class="h1"><?=$pageTitle ?></h1>
     <div class="main-menu-block flex align-center justify-between">
         <ul class="menu-category">
             <li><a rel="tag" href="/">Все</a></li>

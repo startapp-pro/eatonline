@@ -40,7 +40,8 @@ require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_after.php
             "SECTION_USER_FIELDS" => array(
                 0 => "UF_DTYPE_COL_ICON",
                 1 => "UF_DTYPE_CATEGORY",
-                2 => "",
+                2 => "UF_NAME_CHEGO",
+                3 => "",
             ),
             "VIEW_MODE" => "TILE",
             "SHOW_PARENT_NAME" => "N",
