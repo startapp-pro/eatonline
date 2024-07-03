@@ -1,0 +1,23 @@
+.eo-auth__block {
+    padding-top: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.eo-auth__icon {
+    margin-right: 5px;
+    width: 36px;
+    height: 36px;
+    background-color: #cecece;
+    border-radius: 3px;
+}
+
+.eo-auth__icon.google:hover {
+    background-color: #dc4e41;
+}
+.eo-auth__icon.vkontakte:hover {
+    background-color: #4178a9;
+}
+.eo-auth__icon:hover {
+    background-color: #000;
+}

@@ -1,14 +1,47 @@
-<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php"); 
+<?require($_SERVER["DOCUMENT_ROOT"]."/bitrix/modules/main/include/prolog_before.php");
+/**
+ * @var $APPLICATION
+ * @var $USER
+ */
 
-if ($_REQUEST["phone"]) {
-	if ($_REQUEST["code"]) {
-		$result = checkCode($_REQUEST["phone"], $_REQUEST["code"]);
+define("NO_KEEP_STATISTIC", "Y");
+define("NO_AGENT_STATISTIC","Y");
+define("NOT_CHECK_PERMISSIONS", true);
+
+use Bitrix\Main\Application;
+
+$request = Application::getInstance()->getContext()->getRequest();
+
+$action = $request->get('action') ? $request->get('action') : NULL;
+$phone  = $request->get('phone')  ? $request->get('phone')  : NULL;
+$code   = $request->get('code')   ? $request->get('code')   : NULL;
+$debug  = $request->get('debug') || $USER->IsAdmin() ? $request->get('debug')  : NULL;
+$sms = $request->get('sms') == 'true' ? true : false;
+
+
+if ($phone) {
+	if ($code) {
+		$result = checkCode($phone, $code);
+		if ($result['result'] == 'already' || $result['result'] == 'created') {
+		    $user = CUserHelper::findUserByPhone(CWebSMS::trimPhone($phone));
+            $USER->Authorize($user['ID'], true);
+            $result['status'] = 'success';
+        } else {
+            $result['status'] = 'fail';
+        }
 	} else {
-		$result = sentCheckingCode($_REQUEST["phone"]);
+		$result = sentCheckingCode($phone, $debug, $sms);
+
+        $result['status'] = 'success';
+        $result['phone'] = $phone;
 	}
 	echo json_encode($result);
+} elseif ($action == 'logout') {
+    $USER->Logout();
+    $result['status'] = 'success';
+    echo json_encode($result);
 } elseif ($_REQUEST["login"] && $_REQUEST["password"]) {
-	
+
 	global $USER;
 	if (!is_object($USER)) $USER = new CUser;
 	$arAuthResult = $USER->Login($_REQUEST["login"], $_REQUEST["password"], "Y", "Y");
@@ -33,7 +66,3 @@ if ($_REQUEST["phone"]) {
 } else {
 	echo json_encode(Array("error" => "unknown request"));
 }
-
-
-
-?>

@@ -13,5 +13,4 @@ $row = $res->Fetch();
 
 <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor<?=$row["VALUE"]?>&amp;width=1000&amp;height=700&amp;lang=ru_RU&amp;scroll=true&amp;apikey=dbeee137-f1da-4ad4-85b6-9056f9062283"></script>
 
-</script>
 </body></html>

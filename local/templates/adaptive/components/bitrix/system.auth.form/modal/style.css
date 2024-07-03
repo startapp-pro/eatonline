@@ -1,0 +1,67 @@
+
+.popup-window__container {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0 10px;
+    padding: 0 30px 0 30px;
+}
+.popup-window__container .h2 {
+    font: 700 24px Inter;
+    margin-bottom: 10px;
+}
+.popup-window__container input {
+    color: #21201f;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    border-radius: 15px;
+    border: 1px solid #e5e5e5;
+    background-color: #fff;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: start;
+    padding: 24px 60px 24px 20px;
+    font: 400 15px/160% Inter, sans-serif;
+}
+
+@media (max-width: 991px) {
+    .popup-window__container input {
+        max-width: 100%;
+        padding: 24px 60px 24px 20px;
+    }
+}
+
+.popup-window__buttons {
+    display: flex;
+    margin-top: 20px;
+    width: 100%;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.popup-window__buttons-remember {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.popup-window__buttons-forgot {
+    color: #f24c4c;
+    letter-spacing: -0.3px;
+    text-decoration-line: underline;
+    margin: auto 0;
+    font: 400 15px Inter, sans-serif;
+}
+
+.popup-window__buttons-enter {
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 15px;
+    border: 0;
+    background-color: #f24c4c;
+    margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+    padding: 26px 60px;
+    font: 400 15px Inter, sans-serif;
+}

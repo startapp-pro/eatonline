@@ -1,0 +1,436 @@
+.promo_list {
+    display: flex;
+    padding: 20px 50px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.promo_card {
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    border: 1px solid #aaa;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    margin-right: 15px;
+}
+
+.promo_card .titles {
+    color: #F24C4C;
+    text-align: center;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 9px;
+}
+
+.promo_card .imgContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.imgContainer .delete_img {
+    background: url(img/live_feed_sprite.png) no-repeat 6px -20px, rgba(0, 0, 0, .7);
+    cursor: pointer;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    top: 35px;
+    width: 20px;
+    border-radius: 50%;
+}
+
+.imgContainer .delete_img:hover {
+    background-position: 6px 6px;
+}
+
+.promo_card .promo_img {
+    max-height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-top: 5px;
+    width: 100%;
+}
+
+
+
+.promo_card h3 {
+    font-size: 18px;
+    font-weight: 600;     
+    height: 35px;
+}
+
+.promo_card input {
+    border: 1px solid;
+    height: 22px;
+}
+
+.promo_card li, .promo_card select {
+    font-size: 14px;
+    margin: 10px;
+}
+
+.promo_card li:nth-child(even) {
+    margin: 0 15px;
+}
+
+.promo_card .sum {
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border-top: 1px solid #aaa;
+    height: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.promo_card .sum select {
+    width: 145px;
+}
+
+.promo_card .sum span {
+    color: #F24C4C;
+}
+
+.promo_card .buttons {
+    position: relative;
+}
+
+.promo_card .buttons button {
+    font-size: 14px;
+    padding: 5px 15px;
+    min-width: 0;
+}
+
+.promo_card .delete {
+    display: inline;
+    color: #fff;
+}
+
+.promo_card .errors {
+    position: absolute;
+    width: 100%;
+    text-align: right;
+    top: -25px;
+    color: tomato;
+}
+
+.promo_add {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto;
+}
+
+.promo_popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 110;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.promo_popup #close {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    font-size: 22px;
+}
+
+.promo_popup #close:hover {
+    color: #F24C4C;
+    cursor: pointer;
+}
+
+.promo_popup #close::before {
+    content: '\f00d';
+    font-family: 'FontAwesome';
+    font-weight: 400;
+}
+
+.promo_new {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: min-content;
+    border: 1px solid #aaa;
+    padding: 20px 35px;
+    border-radius: 15px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    max-height: 1000px;
+    background-color: #fff;
+    position: relative;
+}
+
+.promo_new h3 {
+    font-size: 22px;
+    padding-bottom: 15px;
+}
+
+.imgInputUpdate {
+    width: 100%;
+    text-align: center;
+}
+
+.img_name {
+    position: relative;
+    display: flex;
+    align-items: center;
+    line-height: 19px;
+    justify-content: space-evenly;
+}
+
+.del-but {
+    background: url(img/live_feed_sprite.png) no-repeat 7px -20px;
+    cursor: pointer;
+    height: 20px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 20px;
+}
+
+.del-but:hover {
+    background-position: 7px 6px;
+}
+
+.promo_new form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.promo_new #logic {
+    margin: 10px;
+    font-weight: bold;
+}
+
+.promo_new #logic select {
+    display: none;
+}
+
+.promo_new label {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+}
+
+.promo_new .removeString {   
+    padding-top: 5px;
+}
+
+.promo_new .removeString:hover {
+    cursor: pointer;
+    color: #F24C4C;
+}
+
+.promo_new input, .promo_new select, .promo_new button {
+    border: none;
+    outline: none;
+    background-color: #e9e9e9;
+    padding: 5px;
+    height: 30px;
+    margin-top: 5px;
+    border-radius: 3px;
+    width: 250px;
+}
+
+.promoType {
+    display: none;
+}
+
+#promoBody .promoType {
+    display: block;
+}
+
+/* dish_update */
+.links-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.links-block .checkbox {
+    margin-bottom: 8px;
+    color: #F24C4C;
+    margin-left: 21px;
+    width: 200px;
+}
+
+.links-block .checkbox label::after {
+    left: -172px;
+    margin-left: 0;
+}
+
+.fa-tag-icon:before {
+    content: '';
+    display: inline-block;
+    position: relative;
+    width: 14px;
+    color: var(--orange);
+    height: 14px;
+    background-image: url(/local/templates/crm/img/tag.svg);
+}
+
+.links-block a {
+    margin-bottom: 8px;
+}
+
+.old-price-container {
+    margin-left: 22px;
+    padding: 3px 0;
+}
+
+.old-price-element {
+    position: relative;
+    font-size: 1.8rem;
+}
+
+.old-price-element:before {
+    border-bottom: 2px solid red;
+    position: absolute;
+    content: "";
+    top: -4px;
+    left: -8px;
+    width: 110%;
+    height: 50%;
+    transform: rotate(-12deg);
+}
+
+.old-price-input {
+    background-color: transparent;
+    font-size: 1.8rem;
+    height: 25px;
+    width: 40px;
+    margin: 0;
+    border: 0;
+}
+
+.popup-product__addons {
+    width: 100%;
+    font-size: 1.8rem;
+    padding: 0 2rem;
+}
+
+.popup-product__addons input {
+    font-size: 1.8rem;
+}
+
+.button {
+    font-weight: 600;
+    border: 0;
+    border-radius: 10px;
+    padding: 2px 12px;
+    margin-right: -10px;
+    cursor: pointer;
+}
+
+.basis-title, .addon-title {
+    font-weight: 600;
+    font-size: 1.8rem;
+    padding: 12px 6px;
+}
+
+._margin {
+    margin: 10px 0;
+}
+
+._dark {
+    background: #eee;
+    color: #a6a6a6;
+}
+
+._center {
+    text-align: center;
+}
+
+.checkbox-right {
+    margin: auto 0;
+    font-weight: 600;
+}
+.checkbox-right input {
+    display: none;
+}
+.checkbox-right input:checked + label::before {
+    content: '\f00c';
+}
+.checkbox-right label {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: 400;
+    cursor: pointer;
+    -webkit-transition: all .2s;
+    transition: all .2s;
+}
+.checkbox-right label::before {
+    content: "";
+    font-family: 'FontAwesome';
+    -webkit-box-flex: 0;
+    -ms-flex: none;
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    font-size: 1.1em;
+    background-color: #EEEEEE;
+    border-radius: 3px;
+    margin-right: 1em;
+    color: #F24C4C;
+    position: relative;
+    -webkit-transition: all .2s;
+    transition: all .2s;
+}
+.checkbox-right label:hover {
+    color: var(--orange);
+}
+.place-name,.place-balance {
+    display: -webkit-flex;
+    display: -moz-flex;
+    display: -ms-flex;
+    display: -o-flex;
+    display: flex;
+    -ms-align-items: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: 500;
+    text-align: center;
+    padding: 0 10px;
+}
+.place-name._select select {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color:  var(--orange);
+    border: none;
+    width: 100%;
+    height: 100%;
+}
+.place-name._select:after {
+    content: url(/local/templates/adaptive/img/arrow-bottom.svg);
+    position: relative;
+    width: 14px;
+    height: 7px;
+    top: -6px;
+    left: 7px;
+}
+.place-balance {
+    flex-direction: column;
+    padding: 8px;
+}
+.measure,.selector {
+    padding: 5px;
+    border: none;
+    font-size: 16px;
+}

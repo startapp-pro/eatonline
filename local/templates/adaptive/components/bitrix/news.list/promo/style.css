@@ -1,0 +1,45 @@
+.eo-promo__item {
+    position: relative;
+    margin: 30px 0;
+}
+.eo-promo__item-detail {
+    position: relative;
+}
+.eo-promo__item-detail img {
+    border-radius: calc(var(--border-radius) * 2);
+    max-height: 200px;
+    width: 100%;
+}
+.eo-promo__item.badge {
+    position: absolute;
+    left: 4rem;
+    top: 0;
+    transform: translateY(-50%);
+    gap: 10px;
+    z-index: 2;
+}
+.eo-promo__item img {
+    width: 100%;
+    max-height: 200px;
+    border-radius: calc(var(--border-radius) * 2);
+}
+.eo-promo__about {
+    justify-content: space-between;
+    align-self: center;
+    display: flex;
+    margin-top: 8px;
+    width: 100%;
+    gap: 20px;
+    line-height: 167%;
+}
+.eo-promo__about.detail {
+    justify-content: space-between;
+    align-self: center;
+    display: flex;
+    margin: 8px 0 16px;
+    width: 100%;
+}
+.eo-promo__about span {
+    font-family: Inter, sans-serif;
+    opacity: 0.5;
+}

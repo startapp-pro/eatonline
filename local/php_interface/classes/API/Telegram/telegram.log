@@ -1,0 +1,9 @@
+Host: eatonline.ru
+Date: 2024-04-01 20:32:50
+Module: telegram
+/start MSYzNDg=
+#0: CEnvironment::log
+	/home/eatonline/public_html/eatonline.ru/local/php_interface/classes/API/Telegram/CTelegramAPI.php:288
+#1: CTelegramAPI->init
+	/home/eatonline/public_html/eatonline.ru/api/telegram/index.php:3
+----------

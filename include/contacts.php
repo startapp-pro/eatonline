@@ -1,6 +1,5 @@
 <h3>Контакты</h3>
-<!--p>Заказ по телефону / горячая линия: <a href="tel:88002009113">8 800 200-911-3</a></p-->
-<p>По вопросам качества и сотрудничества: <a href="tel:+<?=getAdminPhone();?>"><?=getAdminPhone(true);?></a></p>
+
 <p>Электронная почта: <a href="mailto:admin@eatonline.ru">admin@eatonline.ru</a></p>
 <br/>
 
