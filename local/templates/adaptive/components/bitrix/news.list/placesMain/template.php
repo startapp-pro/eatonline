@@ -139,7 +139,50 @@ $markersMap = allSvgMarkers();
             $placeWorkTime = $arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'][CDateTimeHelper::getCurrentWeekDay()-1] ?: $placeWorkTime = $arItem["PROPERTIES"]["PLACE_WORK_TIME_TEXT"]["VALUE"];
         }
         $placeRating = $arItem['RATING'];
+
+        $logo = cropImage($arItem["PROPERTIES"]["PLACE_LOGO"]["VALUE"], 298, 264);
         ?>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Россия, <?=$arResult['CITIES'][$arItem['IBLOCK_SECTION_ID']]['NAME']?>",
+        <?if ($arItem["PROPERTIES"]["PLACE_ADRESS"]["VALUE"]) echo '"streetAddress": "'.$arItem["PROPERTIES"]["PLACE_ADRESS"]["VALUE"].'",' ?>
+      },
+      <?if (!empty($arItem['RATING'])){?>
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "<?=$arItem['RATING']?>",
+        "reviewCount": "<?=$arItem['REVIEWS_COUNT']?>"
+      },
+      <?}?>
+      <?if (!empty($logo)) {?>"logo": "<?=$logo?>",<?}?>
+      "name": "<?=trimCityName($arItem["NAME"])?>",
+      <?if (!empty($arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'])){?>
+      "openingHours": [
+        <?if (!empty($arItem['PROPERTIES']['PLACE_WORK_TIME'])){?>
+            <?foreach ($arItem['PROPERTIES']['PLACE_WORK_TIME']['VALUE'] as $num => $value) {?>
+                <?if ($value != 'N'){?>
+                    "<?=$arItem['PROPERTIES']['PLACE_WORK_TIME']['DESCRIPTION'][$num]?> <?=$value?>",
+                <?}?>
+            <?}?>
+        <?}?>
+      ],
+      <?} elseif ($arItem['PROPERTIES']['PLACE_WORK_TIME_TEXT']['VALUE']){?>
+        "openingHours": "<?=$arItem['PROPERTIES']['PLACE_WORK_TIME_TEXT']['VALUE']?>",
+
+        <?}?>
+      <?if (!empty($arItem['PROPERTIES']['PLACE_KITCHENS']['VALUE'])){?>
+          "servesCuisine": [
+            <? foreach ($arItem['PROPERTIES']['PLACE_KITCHENS']['VALUE'] as $id): ?>
+                    "<?= $arResult['COUCINES'][$id]['NAME'] ?>",
+                <? endforeach; ?>
+          ],
+        <?}?>
+    }
+    </script>
     <div id="<?=$arItem["ID"]?>" data-name="<?= $arItem["NAME"] ?>" class="item js-item<?= empty($placeSoon || $placeOutput || $placeClosed) ? '' : ' closed';?>" data-id="<?=$arItem["ID"]?>">
         <div class="item-badges flex align-center">
             <div class="badge badge--outline"><?=implode("-", $arItem["PROPERTIES"]["PLACE_TYPE"]["VALUE"]);?></div>
@@ -170,7 +213,6 @@ $markersMap = allSvgMarkers();
                             </div>
                             <a rel="canonical" href="/place<?= $arItem["DETAIL_PAGE_URL"] ?>/" class="item__card__logo">
                                 <picture>
-                                    <?$logo = cropImage($arItem["PROPERTIES"]["PLACE_LOGO"]["VALUE"], 298, 264);?>
                                     <source type="image/webp" srcset="<?=$logo?>">
                                     <img decoding="async" loading="lazy" src="<?=$logo?>" alt="<?=$arItem["PROPERTIES"]["PLACE_TYPE"]["VALUE"][0]." ".trimCityName($arItem["NAME"])?>">
                                 </picture>

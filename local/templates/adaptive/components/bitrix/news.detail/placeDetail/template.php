@@ -36,8 +36,50 @@ if (!$placeClosed) {
 
 $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
 $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !== CCart::getInstance()->getCurrentPlaceID();
-?>
 
+$logo = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) : cropImage($arResult['PROPERTIES']['PLACE_LOGO']['VALUE'], 400, 300);
+?>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Россия, <?=$arResult['CITIES'][$arResult['IBLOCK_SECTION_ID']]['NAME']?>",
+        <?if ($arResult["PROPERTIES"]["PLACE_ADRESS"]["VALUE"]) echo '"streetAddress": "'.$arResult["PROPERTIES"]["PLACE_ADRESS"]["VALUE"].'",' ?>
+      },
+      <?if (!empty($arResult['RATING']) && $arResult['RATING']!='nan'){?>
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "<?=$arResult['RATING']?>",
+        "reviewCount": "<?=$arResult['REVIEWS_COUNT']?>"
+      },
+      <?}?>
+      <?if (!empty($logo)) {?>"logo": "<?=$logo?>",<?}?>
+      "name": "<?=trimCityName($arResult["NAME"])?>",
+      <?if (!empty($arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE'])){?>
+      "openingHours": [
+        <?if (!empty($arResult['PROPERTIES']['PLACE_WORK_TIME'])){?>
+            <?foreach ($arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE'] as $num => $value) {?>
+                <?if ($value != 'N'){?>
+                    "<?=$arResult['PROPERTIES']['PLACE_WORK_TIME']['DESCRIPTION'][$num]?> <?=$value?>",
+                <?}?>
+            <?}?>
+        <?}?>
+      ],
+      <?} elseif ($arResult['PROPERTIES']['PLACE_WORK_TIME_TEXT']['VALUE']){?>
+        "openingHours": "<?=$arResult['PROPERTIES']['PLACE_WORK_TIME_TEXT']['VALUE']?>",
+
+        <?}?>
+      <?if (!empty($arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'])){?>
+          "servesCuisine": [
+            <? foreach ($arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'] as $id): ?>
+                    "<?= $arResult['COUCINES'][$id]['NAME'] ?>",
+                <? endforeach; ?>
+          ],
+        <?}?>
+    }
+    </script>
 <div class="main-content">
     <div class="container">
         <? $APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
@@ -190,9 +232,8 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                         <a rel="nofollow" href="#" class="card__img">
                                             <div class="card__img__badges"></div>
                                             <picture>
-                                                <? $image = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) : cropImage($arResult['PROPERTIES']['PLACE_LOGO']['VALUE'], 400, 300); ?>
-                                                <source type="image/webp" srcset="<?= $image ?>">
-                                                <img decoding="async" loading="lazy" src="<?= $image ?>>" alt="">
+                                                <source type="image/webp" srcset="<?= $logo ?>">
+                                                <img decoding="async" loading="lazy" src="<?= $logo ?>>" alt="">
                                             </picture>
                                         </a>
                                         <div class="card__content">

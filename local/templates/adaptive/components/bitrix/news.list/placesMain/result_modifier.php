@@ -116,3 +116,12 @@ while ($arItem = $dbCategories->fetch()) {
 }
 
 $arResult['CATEGORIES'] = $categories;
+
+$tmp = CCuisines::getInstance()->getCuisines();
+if (!empty($tmp)) 
+    foreach ($tmp as $cat) {
+        $arResult['COUCINES'][$cat['ID']] = $cat;
+    }
+
+
+$arResult['CITIES'] = citiesInfo();

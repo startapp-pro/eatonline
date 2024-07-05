@@ -12,6 +12,13 @@ if ($arResult['ACTIVE'] == 'N') {
         false
     );
 }
+$tmp = CCuisines::getInstance()->getCuisines();
+if (!empty($tmp)) 
+    foreach ($tmp as $cat) {
+        $arResult['COUCINES'][$cat['ID']] = $cat;
+    }
+
+
 $arResult['DISHES'] = CDishes::getInstance()->getDishesForPlaceBySections($arResult['ID']);
 $arResult['CATEGORIES'] = [];
 
@@ -47,3 +54,5 @@ foreach ($arResult['REVIEWS'] as $review) {
 $arResult['REVIEWS_COUNT'] = count($arResult['REVIEWS']);
 $arResult['RATING'] = number_format(array_sum($placeEvals)/count($placeEvals), 1, '.', ',');
 $arResult['MAX_RATING'] = max($placeEvals);
+
+$arResult['CITIES'] = citiesInfo();
