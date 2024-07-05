@@ -11,6 +11,12 @@ foreach ($arResult['SECTIONS'] as $section) {
         break;
     }
 }
+foreach ($arResult['HIDDEN_SECTIONS'] as $section) {
+    if (strpos($_SERVER['REQUEST_URI'], "/dishes/$section[CODE]") !== false && !empty($section['UF_NAME_CHEGO'])) {
+        $pageTitle = "Доставка ".strtolower($section['UF_NAME_CHEGO']);
+        break;
+    }
+}
 ?>
 
 <div class="main-menu-wrapper">
