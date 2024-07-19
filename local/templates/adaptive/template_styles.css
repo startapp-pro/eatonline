@@ -350,7 +350,7 @@
     padding: 15px;
     position: fixed;
     border-radius: var(--border-radius);
-    z-index: 999;
+    z-index: 999999;
     bottom: 75px;
     left: 50px;
     overflow: hidden;

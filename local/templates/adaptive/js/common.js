@@ -876,6 +876,49 @@ $(document).ready(function() {
         $('.header').toggleClass('show-search')
     })
 
+    // Marketplaces buttons behavior
+    document.querySelector('.js-app-window').addEventListener('click', function(event) {
+        if (!event.target.closest('.app-store-link') && !event.target.closest('.google-play-link')) {
+            window.location.href = this.getAttribute('data-link');
+        }
+    });
+    document.querySelector('.app-store-link').addEventListener('click', function(event) {
+        event.stopPropagation();
+    });
+    document.querySelector('.google-play-link').addEventListener('click', function(event) {
+        event.stopPropagation();
+    });
+
+    // Hide search form on click outside
+    $(document).on('click', function(event) {
+        if (!$(event.target).closest('.dish-search-form, .search-btn').length) {
+            $('.header').removeClass('show-search');
+        }
+    });
+
+    // Behavior of block left-menu depending on the visibility of block app-window
+    function checkAppWindowVisibility() {
+        if ($('.app-window').hasClass('visible')) {
+            $('.left-menu').css('top', '100px');
+        } else {
+            $('.left-menu').css('top', '');
+        }
+    }
+
+    checkAppWindowVisibility();
+
+    const observer = new MutationObserver(function(mutationsList) {
+        for (let mutation of mutationsList) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                checkAppWindowVisibility();
+            }
+        }
+    });
+
+    observer.observe(document.querySelector('.app-window'), {
+        attributes: true
+    });
+
     // Accordeon
     $('.acc__head').on('click', function () {
         $(this).closest('.acc-item').toggleClass('active');
