@@ -36,8 +36,50 @@ if (!$placeClosed) {
 
 $APPLICATION->AddChainItem($arResult['NAME'], '/' . $arResult['CODE']);
 $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !== CCart::getInstance()->getCurrentPlaceID();
-?>
 
+$logo = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) : cropImage($arResult['PROPERTIES']['PLACE_LOGO']['VALUE'], 400, 300);
+?>
+<script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Россия, <?=$arResult['CITIES'][$arResult['IBLOCK_SECTION_ID']]['NAME']?>",
+        <?if ($arResult["PROPERTIES"]["PLACE_ADRESS"]["VALUE"]) echo '"streetAddress": "'.$arResult["PROPERTIES"]["PLACE_ADRESS"]["VALUE"].'",' ?>
+      },
+      <?if (!empty($arResult['RATING']) && $arResult['RATING']!='nan'){?>
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "<?=$arResult['RATING']?>",
+        "reviewCount": "<?=$arResult['REVIEWS_COUNT']?>"
+      },
+      <?}?>
+      <?if (!empty($logo)) {?>"logo": "<?=$logo?>",<?}?>
+      "name": "<?=trimCityName($arResult["NAME"])?>",
+      <?if (!empty($arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE'])){?>
+      "openingHours": [
+        <?if (!empty($arResult['PROPERTIES']['PLACE_WORK_TIME'])){?>
+            <?foreach ($arResult['PROPERTIES']['PLACE_WORK_TIME']['VALUE'] as $num => $value) {?>
+                <?if ($value != 'N'){?>
+                    "<?=$arResult['PROPERTIES']['PLACE_WORK_TIME']['DESCRIPTION'][$num]?> <?=$value?>",
+                <?}?>
+            <?}?>
+        <?}?>
+      ],
+      <?} elseif ($arResult['PROPERTIES']['PLACE_WORK_TIME_TEXT']['VALUE']){?>
+        "openingHours": "<?=$arResult['PROPERTIES']['PLACE_WORK_TIME_TEXT']['VALUE']?>",
+
+        <?}?>
+      <?if (!empty($arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'])){?>
+          "servesCuisine": [
+            <? foreach ($arResult['PROPERTIES']['PLACE_KITCHENS']['VALUE'] as $id): ?>
+                    "<?= $arResult['COUCINES'][$id]['NAME'] ?>",
+                <? endforeach; ?>
+          ],
+        <?}?>
+    }
+    </script>
 <div class="main-content">
     <div class="container">
         <? $APPLICATION->IncludeComponent("bitrix:breadcrumb","",Array(
@@ -190,9 +232,8 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                         <a rel="nofollow" href="#" class="card__img">
                                             <div class="card__img__badges"></div>
                                             <picture>
-                                                <? $image = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) : cropImage($arResult['PROPERTIES']['PLACE_LOGO']['VALUE'], 400, 300); ?>
-                                                <source type="image/webp" srcset="<?= $image ?>">
-                                                <img decoding="async" loading="lazy" src="<?= $image ?>>" alt="">
+                                                <source type="image/webp" srcset="<?= $logo ?>">
+                                                <img decoding="async" loading="lazy" src="<?= $logo ?>>" alt="">
                                             </picture>
                                         </a>
                                         <div class="card__content">
@@ -204,7 +245,7 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                                             </div>
                                             <div class="card__content__price h3 font-700 js-price" data-price="<?= $dish['CATALOG_PRICE_1'] ?>"><?= $dish['CATALOG_PRICE_1'] ?> &#8381</div>
                                             <? if (!$arResult['IS_PLACE_CLOSED'] && !$arResult['IS_PLACE_COMING_SOON'] && !$arResult['PLACE_WITHOUT_ONLINE'] && $arResult['ACTIVE'] == 'Y'): ?>
-                                                <a rel="nofollow" href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
+                                            <a rel="nofollow" href="#" class="btn btn--light js-product-preselection" data-modal="addition-product">+ Добавить</a>
                                             <? endif; ?>
                                         </div>
                                     </div>
@@ -215,43 +256,43 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                 <? endforeach; ?>
             </div>
             <? if (!CEnvironment::isMobile()): ?>
-                <div id="js-cart-view" class="sidebar-corf js-cart-view">
-                    <?
+            <div id="js-cart-view" class="sidebar-corf js-cart-view">
+                <?
                     CCart::getInstance()->getView('small');
-                    ?>
-                </div>
+                ?>
+            </div>
             <? endif; ?>
         </div>
     </div>
     <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['VALUE'])): ?>
-        <section class="place-faq-section section" data-cont="place-faq">
-            <div class="container">
-                <div class="place-faq-section-block block-with-bp">
-                    <div class="place-faq-section-title section-title">
-                        <span>Частые вопросы</span>
-                        о заведении <?= $arResult['NAME'] ?> в г.<?= CCity::getInstance()->getCurrentCityName() ?>
-                    </div>
-                    <div class="place-faq-block">
-                        <div class="accordeon">
-                            <? foreach ($arResult['PROPERTIES']['PLACE_FAQ']['VALUE'] as $key => $faq): ?>
-                                <div class="accordeon-item">
-                                    <? if (!empty($faq)): ?>
-                                        <div class="accordeon-title">
-                                            <?= $faq ?>
-                                        </div>
-                                    <? endif; ?>
-                                    <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][$key])): ?>
-                                        <div class="accordeon-body">
-                                            <?= $arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][$key] ?>
-                                        </div>
-                                    <? endif; ?>
-                                </div>
-                            <? endforeach; ?>
-                        </div>
+    <section class="place-faq-section section" data-cont="place-faq">
+        <div class="container">
+            <div class="place-faq-section-block block-with-bp">
+                <div class="place-faq-section-title section-title">
+                    <span>Частые вопросы</span>
+                    о заведении <?= $arResult['NAME'] ?> в г.<?= CCity::getInstance()->getCurrentCityName() ?>
+                </div>
+                <div class="place-faq-block">
+                    <div class="accordeon">
+                        <? foreach ($arResult['PROPERTIES']['PLACE_FAQ']['VALUE'] as $key => $faq): ?>
+                            <div class="accordeon-item">
+                                <? if (!empty($faq)): ?>
+                                    <div class="accordeon-title">
+                                        <?= $faq ?>
+                                    </div>
+                                <? endif; ?>
+                                <? if (!empty($arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][$key])): ?>
+                                    <div class="accordeon-body">
+                                        <?= $arResult['PROPERTIES']['PLACE_FAQ']['DESCRIPTION'][$key] ?>
+                                    </div>
+                                <? endif; ?>
+                            </div>
+                        <? endforeach; ?>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
     <? endif; ?>
     <? if ($arResult['REVIEWS']): ?>
         <section id="feedbacks" class="testimonials">
@@ -260,9 +301,9 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
                     <div class="testimonial__aside">
                         <span class="h1">Отзывы</span>
                         <?
-                        // @todo блок временно убран, так как нужны соответствующе поля для заполнения на стороне клиентов
-                        if (false):
-                            ?>
+                            // @todo блок временно убран, так как нужны соответствующе поля для заполнения на стороне клиентов
+                            if (false):
+                        ?>
                             <div class="progress" id="scroll-to">
                                 <div class="progress-item">
                                     <div class="progress-item-head flex justify-between align-center">
@@ -397,27 +438,27 @@ $otherPlaceFlag = CCart::getInstance()->getCurrentPlaceID() && $arResult['ID'] !
     </div>
 </div>
 <? if ($otherPlaceFlag): ?>
-    <? // Дубль попапа, не очень хорошо. По клику стирает корзину и перезагружает корзину ?>
-    <div class="popup-overlay js-clear-cart" style="display: block;"></div>
-    <div class="popup-window new-place-alert addition-product active">
-        <div class="popup__content">
+<? // Дубль попапа, не очень хорошо. По клику стирает корзину и перезагружает корзину ?>
+<div class="popup-overlay js-clear-cart" style="display: block;"></div>
+<div class="popup-window new-place-alert addition-product active">
+    <div class="popup__content">
         <span class="h2">У вас остались товары в корзине заведения:<br>
             <a><?= CCart::getInstance()->getCurrentPlaceName() ?></a></span>
-            <p>Если хотите продолжить - корзина с товарами будет очищена!</p>
-            <div class="addition-product-row flex align-center justify-center">
-                <div class="addition-product flex">
-                    <a rel="nofollow" href="/place/<?= CCart::getInstance()->getCurrentPlaceCode() ?>/" class="btn">Перейти</a>
-                    <a rel="nofollow" href="#" class="btn js-clear-cart">Остаться</a>
-                </div>
+        <p>Если хотите продолжить - корзина с товарами будет очищена!</p>
+        <div class="addition-product-row flex align-center justify-center">
+            <div class="addition-product flex">
+                <a rel="nofollow" href="/place/<?= CCart::getInstance()->getCurrentPlaceCode() ?>/" class="btn">Перейти</a>
+                <a rel="nofollow" href="#" class="btn js-clear-cart">Остаться</a>
             </div>
         </div>
     </div>
+</div>
 <? endif; ?>
 
 <div class="js-bottom-order-panel">
-    <? if (CEnvironment::isMobile()) {
-        CCart::getInstance()->getView('mobile');
-    } ?>
+<? if (CEnvironment::isMobile()) {
+    CCart::getInstance()->getView('mobile');
+} ?>
 </div>
 <?
 $phone = $arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE'] ? formatTelephone($arResult['PROPERTIES']['PLACE_ADMIN_PHONES']['VALUE']) : formatTelephone($arResult['PROPERTIES']['PLACE_ADMIN_WHATSAPP']['VALUE']);
