@@ -877,17 +877,25 @@ $(document).ready(function() {
     })
 
     // Marketplaces buttons behavior
-    document.querySelector('.js-app-window').addEventListener('click', function(event) {
-        if (!event.target.closest('.app-store-link') && !event.target.closest('.google-play-link')) {
-            window.location.href = this.getAttribute('data-link');
-        }
-    });
-    document.querySelector('.app-store-link').addEventListener('click', function(event) {
-        event.stopPropagation();
-    });
-    document.querySelector('.google-play-link').addEventListener('click', function(event) {
-        event.stopPropagation();
-    });
+    if ($('.js-app-window').length) {
+        $('.js-app-window').on('click', function (event) {
+            if (!$(event.target).closest('.app-store-link').length && !$(event.target).closest('.google-play-link').length) {
+                window.location.href = $(this).attr('data-link');
+            }
+        });
+    }
+
+    if ($('.app-store-link').length) {
+        $('.app-store-link').on('click', function (event) {
+            event.stopPropagation();
+        });
+    }
+
+    if ($('.google-play-link').length) {
+        $('.google-play-link').on('click', function (event) {
+            event.stopPropagation();
+        });
+    }
 
     // Hide search form on click outside
     $(document).on('click', function(event) {
