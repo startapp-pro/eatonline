@@ -232,8 +232,9 @@ $logo = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) :
                                         <a rel="nofollow" href="#" class="card__img">
                                             <div class="card__img__badges"></div>
                                             <picture>
-                                                <source type="image/webp" srcset="<?= $logo ?>">
-                                                <img decoding="async" loading="lazy" src="<?= $logo ?>>" alt="">
+                                                <? $image = $dish['DETAIL_PICTURE'] ? cropImage($dish["DETAIL_PICTURE"], 400, 300) : cropImage($arResult['PROPERTIES']['PLACE_LOGO']['VALUE'], 400, 300); ?>
+                                                <source type="image/webp" srcset="<?= $image ?>">
+                                                <img decoding="async" loading="lazy" src="<?= $image ?>>" alt="">
                                             </picture>
                                         </a>
                                         <div class="card__content">
