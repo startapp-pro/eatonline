@@ -197,6 +197,7 @@ b, strong {
 }
 .btn:hover {
   background: var(--main-color-hover);
+  color: #fff;
 }
 .btn--light {
   background: var(--light-grey);
@@ -307,6 +308,7 @@ b, strong {
 }
 .header-cart:hover {
   background-color: var(--main-color-hover);
+  color: #fff;
 }
 .header-cart:hover .icon {
   color: #fff;
