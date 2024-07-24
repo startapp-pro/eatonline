@@ -39,10 +39,21 @@ function init(mapCenter, mapOfPlaces) {
 
 document.addEventListener("DOMContentLoaded", function (event) {
 
+    function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function d() {
+        console.log('d start');
+        await sleep(2000);
+        console.log('d end');
+    }
+
     // Переключатель карты
     $('#openMap, #list').change(function() {
         if ($('#openMap').is(':checked')) {
             // Если карты ещё не загружены -
+            d();
             if (typeof ymaps !== "object") {
                 $.getScript('https://api-maps.yandex.ru/2.1/?apikey=dbeee137-f1da-4ad4-85b6-9056f9062283&lang=ru_RU').done(function () {
                     $.ajax({
