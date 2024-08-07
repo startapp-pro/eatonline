@@ -686,22 +686,6 @@ if (count($domains) > 2) {
             </table>
         <? endif; ?>
     <? } ?>
-    <?
-        $placeTypes = [
-            'sushi_bars' => 'суши-барах',
-            'cafe' => 'кафе',
-            'pizzerias' => 'пиццериях',
-            'restaurant' => 'ресторанах'
-        ];
-        foreach ($placeTypes as $placeTypeCode => $placeType) {
-            if (strpos($_SERVER['REQUEST_URI'], $placeTypeCode)) {
-                $APPLICATION->SetPageProperty("description", sprintf('Заказать еду в %s города %s и Краснодарском крае с доставкой? Лучшие предложения Краснодарского края на eatonline.ru. Только вкусные и свежие блюда по доступным ценам',
-                    $placeType,
-                    CCity::getInstance()->getCurrentCityName()
-                ));
-            }
-        }
-    ?>
 </div>
 <script type="application/ld+json">
     {
