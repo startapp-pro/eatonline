@@ -36,7 +36,8 @@ class CSEOHelper
 
     public static function getCurrentURL()
     {
-        return sprintf('http://%s%s', $_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI']);
+        $protocol = (!empty($_SERVER['HTTPS']) && 'off' !== strtolower($_SERVER['HTTPS']) ? "https://" : "http://");
+        return sprintf('%s%s%s', $protocol, $_SERVER['HTTP_HOST'], $_SERVER['REQUEST_URI']);
     }
 
     /**
