@@ -68,8 +68,14 @@ CJSCore::Init(array("fx"));
         Asset::getInstance()->addCss(sprintf('%s/assets/vendor/hamburgers/hamburgers.min.css', SITE_TEMPLATE_PATH));
     }
 
-    $APPLICATION->SetPageProperty("description", GetMessage("SITE_DESCRIPTION"));
     //$APPLICATION->AddHeadScript(SITE_TEMPLATE_PATH."/script.js");
+    if ($title = CSEOHelper::getPageTitle()) $APPLICATION->SetPageProperty('title', $title);
+
+    $description = CSEOHelper::getPageDescription();
+    if (!$description) $description = GetMessage("SITE_DESCRIPTION");
+    $APPLICATION->SetPageProperty('description', $description) ;
+
+    if ($keyWords = CSEOHelper::getPageKeyWords()) $APPLICATION->SetPageProperty('keywords', $keyWords);
     ?>
     <title><? $APPLICATION->ShowTitle() ?></title>
     <? Asset::getInstance()->addJs(sprintf('%s/js/googleAnalytics.js', SITE_TEMPLATE_PATH)); ?>

@@ -25,10 +25,8 @@ if ($_REQUEST['dishType']) {
     $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $section['ID']);
     $IPROPERTY  = $ipropValues->getValues();
 
-    $title = CSEO::checkTitleForCurrentLink();
     $title ??= $IPROPERTY['SECTION_META_TITLE'];
 
-    $description = CSEO::checkDescriptionForCurrentLink();
     $description ??= $IPROPERTY['SECTION_META_DESCRIPTION'];
 
     if ($title) {
