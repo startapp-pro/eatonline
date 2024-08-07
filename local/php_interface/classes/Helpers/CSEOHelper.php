@@ -14,7 +14,7 @@ class CSEOHelper
      */
     private static function getPageSEOData()
     {
-        $fileName = sprintf('%s/%s', $_SERVER['DOCUMENT_ROOT'], '/local/php_interface/include/seoinfo.csv');
+        $fileName = sprintf('%s/%s', $_SERVER['DOCUMENT_ROOT'], '/include/seoinfo.csv');
         $url = self::getCurrentURL();
 
         if ($handle = fopen($fileName, 'r')) {
@@ -67,6 +67,6 @@ class CSEOHelper
     public static function getPageKeyWords()
     {
         if (is_null(self::$pageData)) self::$pageData = self::getPageSEOData();
-        return self::$pageData['description'] ? self::$pageData['description'] : false;
+        return self::$pageData['keywords'] ? self::$pageData['keywords'] : false;
     }
 }
