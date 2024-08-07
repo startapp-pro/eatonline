@@ -14,32 +14,6 @@ $arReviews = CReviews::getInstance()->getReviews();
 if ($_REQUEST['dishType']) {
     $arFilter['dishType'] = $_REQUEST['dishType'];
     $APPLICATION->AddChainItem('Блюда', '/'. $arFilter['dishType']);
-
-    $section = CIBlockSection::GetList(
-        [],
-        ['IBLOCK_ID' => CDishes::$iBlockId, 'CODE' => $arFilter['dishType']],
-        false,
-        ['ID', 'CODE']
-    )->Fetch();
-
-    $ipropValues = new \Bitrix\Iblock\InheritedProperty\SectionValues(CEnvironment::getParam('dishesIBlockID'), $section['ID']);
-    $IPROPERTY  = $ipropValues->getValues();
-
-    $title ??= $IPROPERTY['SECTION_META_TITLE'];
-
-    $description ??= $IPROPERTY['SECTION_META_DESCRIPTION'];
-
-    if ($title) {
-        $APPLICATION->SetPageProperty("title", $title);
-        $APPLICATION->SetTitle($title);
-    }
-    if ($description) {
-        $APPLICATION->SetPageProperty("description", $description);
-    }
-
-    if ($IPROPERTY['SECTION_META_KEYWORDS']) {
-        $APPLICATION->SetPageProperty("keywords", $IPROPERTY['SECTION_META_KEYWORDS']);
-    }
 }
 
 $i = 0;
