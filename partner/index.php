@@ -27,7 +27,7 @@ global $USER;
                 <p class="p1">Eatonline - это сервис заказа готовых блюд из кафе и ресторанов.</p>
                 <p class="p2">Дополнительный канал продаж<br>для вашего бизнеса.</p>
                 <div class="button">
-                    <a onclick="yaCounter31773131.reachGoal('zayavka_partner');" href="mailto:aleksandr-direktov@yandex.ru" class="btn btn-primary">Оставить заявку</a>
+                    <a onclick="yaCounter31773131.reachGoal('zayavka_partner');" href="mailto:Eatonline2024@yandex.ru" class="btn btn-primary">Оставить заявку</a>
                 </div>
             </div>
             <div class="block-one_right">
@@ -167,7 +167,7 @@ global $USER;
                 <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/ipad1.png" alt="ipad1_se">
             </div>
             <div class="buttonRequest">
-                <a href="mailto:aleksandr-direktov@yandex.ru" onclick="yaCounter31773131.reachGoal('zayavka_partner');" class="btn btn-primary">Оставить заявку</a>
+                <a href="mailto:Eatonline2024@yandex.ru" onclick="yaCounter31773131.reachGoal('zayavka_partner');" class="btn btn-primary">Оставить заявку</a>
             </div>
             <div class="aboutCosget">
                 <p>Узнать о сервисе<br>Eatonline <a href="/about/">подробнее</a></p>
