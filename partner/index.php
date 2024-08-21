@@ -164,7 +164,7 @@ global $USER;
                 <p class="h2">Дополнительный канал продаж <br>для вашего бизнеса.</p>
             </div>
             <div class="wrapImg-ipad">
-                <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/ipad1_se.png" alt="ipad1_se">
+                <img class="fadeIn wow" data-wow-duration="1s" data-wow-delay="0.1s" src="img/ipad1.png" alt="ipad1_se">
             </div>
             <div class="buttonRequest">
                 <a href="mailto:aleksandr-direktov@yandex.ru" onclick="yaCounter31773131.reachGoal('zayavka_partner');" class="btn more_btn btn-primary">Оставить заявку</a>
