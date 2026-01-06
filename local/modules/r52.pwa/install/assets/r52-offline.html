@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Страница без сети</title>
+  <style>
+    body {
+      margin: 0;
+    }
+
+    .offline-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .offline-page__inner {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 50px 15px;
+    }
+
+    .offline-page__logo{
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .offline-page__information {
+        font-family: sans-serif;
+        text-align: center;
+    }
+
+    .offline-page__information{
+        font-size: 18px;
+    }
+
+    .offline-page__logo,
+    .offline-page__i-title,
+    .offline-page__i-subtitle {
+        font-weight: 700;
+        line-height: 130%;
+        font-family: sans-serif;
+    }
+
+    .offline-page__i-title,
+    .offline-page__i-subtitle{
+      margin: 30px 0 15px;
+    }
+
+    .offline-page__i-title {
+        font-size: 25px;
+    }
+
+    .offline-page__i-subtitle {
+        font-size: 20px;
+    }
+
+    .offline-page__i-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .offline-page__i-list li + li {
+        margin-top: 8px;
+    }
+
+    @media (min-width: 768px) {
+        .offline-page__i-title {
+            font-size: 40px;
+        }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="offline-page">
+    <div class="offline-page__inner">
+      <div class="offline-page__logo">
+        Наименование организации
+      </div>
+      <div class="offline-page__information">
+        <h1 class="offline-page__i-title">Страница без сети</h1>
+        <p>Ваше веб-приложение сейчас не в сети. Попробуйте зайти позже.</p>
+        <h4 class="offline-page__i-subtitle">Для связи:</h4>
+        <ul class="offline-page__i-list">
+          <li><a href="tel:+71111111111">+7 (111) 111-11-11</a></li>
+          <li><a href="tel:+72222222222">+7 (222) 222-22-22</a></li>
+          <li><a href="mailto:example@mail.ru">example@mail.ru</a></li>
+          <li><a href="mailto:example@yandex.ru">example@yandex.ru</a></li>
+          <li>Адрес организации адрес организации адрес организации...</li>
+          <li><b>пн-пт:</b> 8:00 - 18:00, <b>сб-вс:</b> выходной</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>

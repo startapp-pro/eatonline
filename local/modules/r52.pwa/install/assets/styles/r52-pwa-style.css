@@ -1,0 +1,41 @@
+
+#installLikeApp{
+  --r52-btn-bg-color: #047044;
+  --r52-btn-bg-hover-color: #009759;
+  --r52-btn-txt-color: #ffffff;
+  --r52-btn-txt-size: 18px;
+  --r52-btn-radius: 30px;
+  --r52-btn-ver-pdg: 15px;
+  --r52-btn-hor-pdg: 30px;
+  --r52-btn-bot-indent: 15px;
+
+    position: fixed;
+    z-index: 100;
+    left: 50%;
+    bottom: var(--r52-btn-bot-indent);
+    transform: translateX(-50%);
+    margin: 0 auto;
+    padding: var(--r52-btn-ver-pdg) var(--r52-btn-hor-pdg);
+    border: none;
+    border-radius: var(--r52-btn-radius);
+    background-color: var(--r52-btn-bg-color);
+    box-shadow: 0 0 8px 0px rgb(0 0 0 / 20%);
+    color: var(--r52-btn-txt-color);
+    font-size: var(--r52-btn-txt-size);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+}
+
+#installLikeApp:hover,
+#installLikeApp:focus{
+    background-color: var(--r52-btn-bg-hover-color);
+    color:#fff;
+}
+
+#installLikeApp.active,
+#confirmNotifications.active {
+  opacity: 1;
+  visibility: visible;
+}

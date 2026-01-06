@@ -78,7 +78,6 @@ CJSCore::Init(array("fx"));
     if ($keyWords = CSEOHelper::getPageKeyWords()) $APPLICATION->SetPageProperty('keywords', $keyWords);
     ?>
     <title><? $APPLICATION->ShowTitle() ?></title>
-    <? Asset::getInstance()->addJs(sprintf('%s/js/googleAnalytics.js', SITE_TEMPLATE_PATH)); ?>
     <script type="text/javascript">(window.Image ? (new Image()) : document.createElement('img')).src = 'https://vk.com/rtrg?p=VK-RTRG-151787-7cUWa';</script>
 </head>
 <? if ($USER->IsAdmin() || in_array(6, $USER->GetUserGroupArray()) || in_array(7, $USER->GetUserGroupArray())) {

@@ -1,0 +1,6 @@
+{
+    "require": {
+        "business-ru/open-api-sdk-php": "^1.0",
+        "google/apiclient": "^2.16"
+    }
+}

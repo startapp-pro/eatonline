@@ -4050,3 +4050,17 @@ params: {
     req = list;
 }
 OS version: 16.2
+=============================
+Time: Wednesday 01st 2025f January 2025 16:28:13
+Error: loadDishTypesJSON error Error Domain=NSCocoaErrorDomain Code=3840 "Badly formed object around line 1, column 15784." UserInfo={NSDebugDescription=Badly formed object around line 1, column 15784., NSJSONSerializationErrorIndex=15784}
+params: {
+    req = types;
+}
+OS version: 16.5.1
+=============================
+Time: Wednesday 01st 2025f January 2025 16:28:14
+Error: loadDishTypesJSON error Error Domain=NSCocoaErrorDomain Code=3840 "Badly formed object around line 1, column 15784." UserInfo={NSDebugDescription=Badly formed object around line 1, column 15784., NSJSONSerializationErrorIndex=15784}
+params: {
+    req = types;
+}
+OS version: 16.5.1

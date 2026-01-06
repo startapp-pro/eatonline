@@ -1,0 +1,25 @@
+.r52-install-like-app {
+    display: inline-flex;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: #3da9c9;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .35s;
+}
+
+.r52-install-like-app--fixed {
+    position: fixed;
+    z-index: 100;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+}
+
+@media (min-width: 577px) {
+    
+}

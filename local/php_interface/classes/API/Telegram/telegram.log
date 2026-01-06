@@ -7,3 +7,30 @@ Module: telegram
 #1: CTelegramAPI->init
 	/home/eatonline/public_html/eatonline.ru/api/telegram/index.php:3
 ----------
+Host: eatonline.ru
+Date: 2025-02-24 20:25:55
+Module: telegram
+https://uglerod.online/1-sezon-6-seriya.html
+#0: CEnvironment::log
+	/home/eatonline/public_html/eatonline.ru/local/php_interface/classes/API/Telegram/CTelegramAPI.php:287
+#1: CTelegramAPI->init
+	/home/eatonline/public_html/eatonline.ru/api/telegram/index.php:3
+----------
+Host: eatonline.ru
+Date: 2025-03-01 14:54:11
+Module: telegram
+https://www.asus.com/support/faq/1044458/
+#0: CEnvironment::log
+	/home/eatonline/public_html/eatonline.ru/local/php_interface/classes/API/Telegram/CTelegramAPI.php:287
+#1: CTelegramAPI->init
+	/home/eatonline/public_html/eatonline.ru/api/telegram/index.php:3
+----------
+Host: eatonline.ru
+Date: 2025-03-03 20:08:47
+Module: telegram
+https://www.youtube.com/watch?v=at6VS3JdNXY
+#0: CEnvironment::log
+	/home/eatonline/public_html/eatonline.ru/local/php_interface/classes/API/Telegram/CTelegramAPI.php:287
+#1: CTelegramAPI->init
+	/home/eatonline/public_html/eatonline.ru/api/telegram/index.php:3
+----------
